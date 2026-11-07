@@ -1,1 +1,99 @@
-/* Typography implementation belongs to T2. */
+/* Typography classes (contract §3.3). Mirror the element defaults so any tag can carry a role. */
+@layer components {
+  .sb-h1,
+  .sb-h2,
+  .sb-h3,
+  .sb-h4,
+  .sb-display-sm,
+  .sb-display-md,
+  .sb-display-lg {
+    font-family: var(--sb-font-display);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-tight);
+    text-wrap: balance;
+    color: var(--sb-fg);
+  }
+
+  .sb-h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    font-weight: 650;
+  }
+
+  .sb-h2 {
+    font-size: 2rem;
+    line-height: 1.15;
+    font-weight: 650;
+  }
+
+  .sb-h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .sb-h4 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .sb-h5 {
+    font-family: var(--sb-font-sans);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: var(--sb-leading-snug);
+    color: var(--sb-fg);
+  }
+
+  .sb-h6,
+  .sb-eyebrow {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    line-height: var(--sb-leading-snug);
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+  }
+
+  .sb-display-sm {
+    font-size: var(--sb-text-5xl);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: var(--sb-tracking-tighter);
+  }
+
+  .sb-display-md {
+    font-size: var(--sb-text-6xl);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: var(--sb-tracking-tighter);
+  }
+
+  .sb-display-lg {
+    font-size: var(--sb-text-7xl);
+    line-height: 0.95;
+    font-weight: 750;
+    letter-spacing: var(--sb-tracking-tighter);
+  }
+
+  .sb-lead {
+    font-size: var(--sb-text-xl);
+    line-height: var(--sb-leading-relaxed);
+    color: var(--sb-fg-muted);
+    text-wrap: pretty;
+  }
+
+  .sb-mono {
+    font-family: var(--sb-font-mono);
+    font-feature-settings: 'liga', 'calt';
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sb-text-muted {
+    color: var(--sb-fg-muted);
+  }
+
+  .sb-text-subtle {
+    color: var(--sb-fg-subtle);
+  }
+}

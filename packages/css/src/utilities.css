@@ -1,1 +1,190 @@
-/* Utility implementation belongs to T2. */
+/* Effect utilities (contract §3.4 "utilities"). Pseudo-element budget: .sb-brackets owns ::before,
+   .sb-static owns ::after, .sb-scanlines paints into background-image, so the three combine. */
+@layer utilities {
+  /* Bloom glow */
+  .sb-glow {
+    box-shadow: var(--sb-glow-md);
+  }
+  .sb-glow-sm {
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-glow-lg {
+    box-shadow: var(--sb-glow-lg);
+  }
+  .sb-text-glow {
+    text-shadow: var(--sb-text-glow);
+  }
+
+  /* Glow color pickers: accents */
+  .sb-glow-plasma {
+    --sb-glow-color: var(--sb-plasma);
+  }
+  .sb-glow-laser {
+    --sb-glow-color: var(--sb-laser);
+  }
+  .sb-glow-ember {
+    --sb-glow-color: var(--sb-ember);
+  }
+  .sb-glow-sodium {
+    --sb-glow-color: var(--sb-sodium);
+  }
+  .sb-glow-halogen {
+    --sb-glow-color: var(--sb-halogen);
+  }
+  .sb-glow-acid {
+    --sb-glow-color: var(--sb-acid);
+  }
+  .sb-glow-coolant {
+    --sb-glow-color: var(--sb-coolant);
+  }
+  .sb-glow-frost {
+    --sb-glow-color: var(--sb-frost);
+  }
+  .sb-glow-ion {
+    --sb-glow-color: var(--sb-ion);
+  }
+  .sb-glow-ultraviolet {
+    --sb-glow-color: var(--sb-ultraviolet);
+  }
+  .sb-glow-orchid {
+    --sb-glow-color: var(--sb-orchid);
+  }
+  .sb-glow-chrome {
+    --sb-glow-color: var(--sb-chrome);
+  }
+
+  /* Glow color pickers: intents */
+  .sb-glow-primary {
+    --sb-glow-color: var(--sb-primary);
+  }
+  .sb-glow-secondary {
+    --sb-glow-color: var(--sb-secondary);
+  }
+  .sb-glow-info {
+    --sb-glow-color: var(--sb-info);
+  }
+  .sb-glow-success {
+    --sb-glow-color: var(--sb-success);
+  }
+  .sb-glow-warning {
+    --sb-glow-color: var(--sb-warning);
+  }
+  .sb-glow-danger {
+    --sb-glow-color: var(--sb-danger);
+  }
+
+  /* Static grain overlay */
+  .sb-static {
+    position: relative;
+    isolation: isolate;
+  }
+  .sb-static::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: var(--sb-noise);
+    background-size: 180px 180px;
+    opacity: var(--sb-static-opacity, calc(0.05 + 0.04 * var(--sb-flavor-dark)));
+    mix-blend-mode: overlay;
+  }
+
+  /* Scanlines (surface texture) */
+  .sb-scanlines {
+    background-image: var(--sb-scanlines);
+    background-size: 100% 3px;
+  }
+
+  /* Corner brackets: HUD frame ticks */
+  .sb-brackets {
+    position: relative;
+    --_bc: var(--sb-brackets-color, var(--sb-primary));
+    --_bs: var(--sb-brackets-size, 12px);
+    --_bw: var(--sb-brackets-width, 1.5px);
+  }
+  .sb-brackets::before {
+    content: '';
+    position: absolute;
+    inset: var(--sb-brackets-inset, -1px);
+    z-index: 2;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc)),
+      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc)),
+      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc)),
+      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc));
+    background-size:
+      var(--_bs) var(--_bw),
+      var(--_bw) var(--_bs),
+      var(--_bs) var(--_bw),
+      var(--_bw) var(--_bs),
+      var(--_bs) var(--_bw),
+      var(--_bw) var(--_bs),
+      var(--_bs) var(--_bw),
+      var(--_bw) var(--_bs);
+    background-position:
+      top left,
+      top left,
+      top right,
+      top right,
+      bottom left,
+      bottom left,
+      bottom right,
+      bottom right;
+    background-repeat: no-repeat;
+    filter: drop-shadow(
+      0 0 4px color-mix(in oklab, var(--_bc) calc(70% * var(--sb-glow-strength)), transparent)
+    );
+  }
+
+  /* Glass: legible panel over arbitrary game imagery */
+  .sb-glass {
+    background-color: var(--sb-glass);
+    -webkit-backdrop-filter: blur(var(--sb-blur-md)) saturate(1.4);
+    backdrop-filter: blur(var(--sb-blur-md)) saturate(1.4);
+    border: 1px solid color-mix(in oklab, var(--sb-text) 10%, transparent);
+  }
+
+  /* Plasma -> ultraviolet gradient text */
+  .sb-gradient-text {
+    /* Size the box to the text so the gradient spans the glyphs, not the full block width. */
+    width: fit-content;
+    max-width: 100%;
+    background-image: var(--sb-gradient-bloom);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: transparent;
+  }
+  .sb-gradient-text.sb-text-glow {
+    text-shadow: none;
+    filter: drop-shadow(
+      0 0 10px color-mix(in oklab, var(--sb-glow-color) calc(45% * var(--sb-glow-strength)), transparent)
+    );
+  }
+
+  /* Decorative animation hooks */
+  .sb-flicker {
+    animation: sb-flicker 6s steps(1, end) infinite;
+  }
+  .sb-pulse-glow {
+    animation: sb-pulse-glow 2.4s var(--sb-ease-standard) infinite;
+  }
+
+  /* Visually hidden */
+  .sb-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}

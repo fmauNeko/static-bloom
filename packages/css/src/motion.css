@@ -1,0 +1,189 @@
+/* Keyframes (contract §3.3) and the reduced-motion kill-switch. */
+@layer base {
+  @keyframes sb-flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    41% {
+      opacity: 1;
+    }
+    42% {
+      opacity: 0.55;
+    }
+    43% {
+      opacity: 1;
+    }
+    47% {
+      opacity: 0.85;
+    }
+    48% {
+      opacity: 1;
+    }
+    88% {
+      opacity: 1;
+    }
+    89% {
+      opacity: 0.6;
+    }
+    90% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sb-scan {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes sb-pulse-glow {
+    0%,
+    100% {
+      box-shadow: var(--sb-glow-sm);
+    }
+    50% {
+      box-shadow: var(--sb-glow-lg);
+    }
+  }
+
+  @keyframes sb-glitch {
+    0%,
+    100% {
+      transform: translate(0);
+      clip-path: inset(0);
+    }
+    10% {
+      transform: translate(-2px, 1px);
+      clip-path: inset(10% 0 60% 0);
+    }
+    20% {
+      transform: translate(2px, -1px);
+      clip-path: inset(50% 0 20% 0);
+    }
+    30% {
+      transform: translate(-1px, 2px);
+      clip-path: inset(80% 0 5% 0);
+    }
+    40% {
+      transform: translate(1px, -2px);
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes sb-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes sb-shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes sb-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes sb-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes sb-zoom-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes sb-zoom-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes sb-slide-in-from-top {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes sb-slide-in-from-bottom {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes sb-slide-in-from-left {
+    from {
+      opacity: 0;
+      transform: translateX(-0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes sb-slide-in-from-right {
+    from {
+      opacity: 0;
+      transform: translateX(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Kill-switch: decorative motion collapses to an instant state change. Durations go to ~0 (not
+     exactly 0, so animationend/transitionend still fire). Opt out per element with
+     .sb-motion-essential (e.g. a spinner that signals pending work). */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --sb-duration-instant: 0.01ms;
+      --sb-duration-fast: 0.01ms;
+      --sb-duration-base: 0.01ms;
+      --sb-duration-slow: 0.01ms;
+      --sb-duration-slower: 0.01ms;
+    }
+    :where(*:not(.sb-motion-essential)),
+    :where(*:not(.sb-motion-essential))::before,
+    :where(*:not(.sb-motion-essential))::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.locks/
+coverage/
+test-results/
+__screenshots__/
+*.tsbuildinfo
+.vite/
+.vitest/
+.omo/
+.env*

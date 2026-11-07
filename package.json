@@ -1,0 +1,29 @@
+{
+  "name": "static-bloom",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.1",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" build",
+    "build:css": "node scripts/with-lock.mjs css-build -- pnpm --filter @static-bloom/css build",
+    "build:vue": "node scripts/with-lock.mjs vue-build -- pnpm --filter @static-bloom/vue build",
+    "build:docs": "node scripts/with-lock.mjs docs-build -- pnpm --filter docs build",
+    "build:playground": "node scripts/with-lock.mjs playground-build -- pnpm --filter playground build",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "check:contrast": "pnpm --filter @static-bloom/palette check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev:docs": "pnpm --filter docs dev",
+    "dev:playground": "pnpm --filter playground dev",
+    "dev:vue": "pnpm --filter @static-bloom/vue dev"
+  },
+  "devDependencies": {
+    "prettier": "catalog:",
+    "typescript": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

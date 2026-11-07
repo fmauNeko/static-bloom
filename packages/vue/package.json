@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "reka-ui": "catalog:",
+    "@internationalized/date": "catalog:",
     "tailwind-variants": "catalog:",
     "tailwind-merge": "catalog:",
     "@lucide/vue": "catalog:",

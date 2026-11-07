@@ -1,0 +1,42 @@
+{
+  "name": "@static-bloom/starlight",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "styles.css",
+    "src/components"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./components/*": "./src/components/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@static-bloom/astro": "workspace:*",
+    "@static-bloom/css": "workspace:*",
+    "@static-bloom/palette": "workspace:*"
+  },
+  "peerDependencies": {
+    "astro": "^7",
+    "@astrojs/starlight": "^0.42"
+  },
+  "devDependencies": {
+    "astro": "catalog:",
+    "@astrojs/starlight": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

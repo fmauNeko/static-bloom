@@ -1,0 +1,8 @@
+export { default as SbTagGroup } from './SbTagGroup.vue'
+export { default as SbTagGroupItem } from './SbTagGroupItem.vue'
+export { default as SbTagGroupItemText } from './SbTagGroupItemText.vue'
+export { default as SbTagGroupItemDelete } from './SbTagGroupItemDelete.vue'
+export type { SbTagGroupProps } from './SbTagGroup.vue'
+export type { SbTagGroupItemProps } from './SbTagGroupItem.vue'
+export type { SbTagGroupItemTextProps } from './SbTagGroupItemText.vue'
+export type { SbTagGroupItemDeleteProps } from './SbTagGroupItemDelete.vue'

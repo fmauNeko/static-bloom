@@ -23,8 +23,11 @@
     "vue": "catalog:",
     "@static-bloom/starlight": "workspace:*",
     "@static-bloom/astro": "workspace:*",
+    "@static-bloom/css": "workspace:*",
+    "@static-bloom/palette": "workspace:*",
     "@static-bloom/tailwind": "workspace:*",
-    "@static-bloom/vue": "workspace:*"
+    "@static-bloom/vue": "workspace:*",
+    "@lucide/vue": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

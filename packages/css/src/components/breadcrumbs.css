@@ -1,1 +1,164 @@
-/* Component placeholder. */
+/* Static Bloom - breadcrumbs
+   <nav class="sb-breadcrumbs" aria-label="Breadcrumb">
+     <ol><li><a href="/">Home</a></li><li><a href="/docs">Docs</a></li><li aria-current="page">Tabs</li></ol>
+   </nav>
+   Separator is drawn by CSS (slash by default; .sb-breadcrumbs-chevron, .sb-breadcrumbs-dot). Markup that
+   renders its own <li class="sb-breadcrumbs-separator"> (Reka/shadcn style) turns the automatic one off. */
+@layer components {
+  .sb-breadcrumbs {
+    --_gap: var(--sb-space-2);
+    --_fg: var(--sb-fg-muted);
+    --_sep: var(--sb-fg-faint);
+    --_sep-content: '/';
+
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-snug);
+    color: var(--_fg);
+  }
+
+  .sb-breadcrumbs :is(ol, ul) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sb-space-1) var(--_gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sb-breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--_gap);
+    min-width: 0;
+  }
+
+  .sb-breadcrumbs li + li::before {
+    content: var(--_sep-content);
+    flex: 0 0 auto;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    color: var(--_sep);
+    user-select: none;
+  }
+
+  .sb-breadcrumbs:has(.sb-breadcrumbs-separator) li + li::before {
+    content: none;
+  }
+
+  .sb-breadcrumbs-separator {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    color: var(--_sep);
+    user-select: none;
+  }
+
+  .sb-breadcrumbs-separator svg {
+    width: 0.875em;
+    height: 0.875em;
+  }
+
+  .sb-breadcrumbs-chevron {
+    --_sep-content: '';
+  }
+
+  .sb-breadcrumbs-chevron li + li::before {
+    width: 0.35em;
+    height: 0.35em;
+    margin-inline-end: var(--sb-space-1);
+    border-right: 1.5px solid var(--_sep);
+    border-bottom: 1.5px solid var(--_sep);
+    transform: rotate(-45deg);
+  }
+
+  .sb-breadcrumbs-dot {
+    --_sep-content: '\2022';
+  }
+
+  .sb-breadcrumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sb-space-1);
+    min-width: 0;
+    padding: calc(var(--sb-space-1) / 2) 0;
+    color: var(--_fg);
+    text-decoration: none;
+    border-radius: var(--sb-radius-xs);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition:
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      text-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sb-breadcrumbs a:hover {
+    color: var(--sb-link);
+    text-shadow: var(--sb-text-glow);
+  }
+
+  .sb-breadcrumbs a:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sb-breadcrumbs [aria-current='page'],
+  .sb-breadcrumbs [aria-current='page'] a {
+    font-weight: 500;
+    color: var(--sb-fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sb-breadcrumbs-icon {
+    display: inline-flex;
+    width: 1em;
+    height: 1em;
+    color: var(--sb-fg-faint);
+  }
+
+  .sb-breadcrumbs-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    font-family: var(--sb-font-mono);
+    color: var(--sb-fg-subtle);
+    letter-spacing: var(--sb-tracking-wide);
+  }
+
+  /* Eyebrow treatment for HUD / section headers */
+  .sb-breadcrumbs-eyebrow {
+    --_fg: var(--sb-fg-subtle);
+
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+  }
+
+  .sb-breadcrumbs-eyebrow [aria-current='page'] {
+    color: var(--sb-primary);
+    text-shadow: var(--sb-text-glow);
+  }
+
+  .sb-breadcrumbs-sm {
+    font-size: var(--sb-text-xs);
+  }
+
+  .sb-breadcrumbs-lg {
+    font-size: var(--sb-text-base);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-breadcrumbs a {
+      transition: none;
+    }
+  }
+}

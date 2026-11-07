@@ -1,1 +1,69 @@
-/* Component placeholder. */
+/* Static Bloom - container
+   .sb-container               centered column, max 72rem, responsive inline padding (1rem / 1.5rem / 2rem)
+   .sb-container-sm|md|lg|xl   40 / 48 / 64 / 80rem
+   .sb-container-prose         65ch reading measure
+   .sb-container-fluid         full width, keeps the padding
+   .sb-container-flush         no inline padding (nested containers, HUD edges)
+   Override per instance with --sb-container-max / --sb-container-pad. */
+@layer components {
+  .sb-container {
+    --_max: var(--sb-container-max, 72rem);
+    --_pad: var(--sb-container-pad, var(--sb-space-4));
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--_max);
+    margin-inline: auto;
+    padding-inline: var(--_pad);
+  }
+
+  .sb-container-sm {
+    --_max: var(--sb-container-max, 40rem);
+  }
+
+  .sb-container-md {
+    --_max: var(--sb-container-max, 48rem);
+  }
+
+  .sb-container-lg {
+    --_max: var(--sb-container-max, 64rem);
+  }
+
+  .sb-container-xl {
+    --_max: var(--sb-container-max, 80rem);
+  }
+
+  .sb-container-prose {
+    --_max: var(--sb-container-max, 65ch);
+  }
+
+  .sb-container-fluid {
+    --_max: none;
+  }
+
+  .sb-container-flush {
+    --_pad: 0px;
+  }
+
+  .sb-container-start {
+    margin-inline: 0 auto;
+  }
+
+  @media (min-width: 40rem) {
+    .sb-container {
+      --_pad: var(--sb-container-pad, var(--sb-space-6));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .sb-container {
+      --_pad: var(--sb-container-pad, var(--sb-space-8));
+    }
+  }
+
+  @media (min-width: 40rem), (min-width: 64rem) {
+    .sb-container-flush {
+      --_pad: 0px;
+    }
+  }
+}

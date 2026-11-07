@@ -1,1 +1,198 @@
-/* Component placeholder. */
+/* Static Bloom - pagination
+   <nav class="sb-pagination" aria-label="Pagination">
+     <ul>
+       <li><a class="sb-pagination-item sb-pagination-prev" href="#" aria-label="Previous">..</a></li>
+       <li><a class="sb-pagination-item" href="#">1</a></li>
+       <li><a class="sb-pagination-item" href="#" aria-current="page">2</a></li>
+       <li><span class="sb-pagination-ellipsis">...</span></li>
+       <li><button class="sb-pagination-item sb-pagination-next" disabled>..</button></li>
+     </ul>
+   </nav>
+   Variants: .sb-pagination-sm/-lg, .sb-pagination-outline, .sb-pagination-pill, .sb-pagination-center/-end.
+   .sb-pagination-summary = "1-20 of 212" caption. */
+@layer components {
+  .sb-pagination {
+    --_size: 2.25rem;
+    --_gap: var(--sb-space-1);
+    --_radius: var(--sb-radius-md);
+    --_fg: var(--sb-fg-muted);
+    --_active: var(--sb-primary);
+    --_active-bg: color-mix(in oklab, var(--sb-primary) 14%, transparent);
+    --_border: transparent;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sb-space-3);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-sm);
+    color: var(--_fg);
+  }
+
+  .sb-pagination :is(ol, ul),
+  .sb-pagination-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--_gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sb-pagination-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sb-space-1);
+    box-sizing: border-box;
+    min-width: var(--_size);
+    height: var(--_size);
+    padding-inline: var(--sb-space-2);
+    font-family: var(--sb-font-mono);
+    font-size: inherit;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--_fg);
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid var(--_border);
+    border-radius: var(--_radius);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      background-color var(--sb-duration-fast) var(--sb-ease-standard),
+      border-color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sb-pagination-item:hover {
+    color: var(--sb-fg);
+    background: var(--sb-panel-hover);
+  }
+
+  .sb-pagination-item:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sb-pagination-item:active {
+    background: var(--sb-panel-active);
+  }
+
+  .sb-pagination-item[aria-current='page'],
+  .sb-pagination-item[data-selected] {
+    color: var(--_active);
+    background: var(--_active-bg);
+    border-color: color-mix(in oklab, var(--_active) 50%, transparent);
+    box-shadow: var(--sb-glow-sm);
+    text-shadow: var(--sb-text-glow);
+    cursor: default;
+  }
+
+  .sb-pagination-item:is(:disabled, [aria-disabled='true']) {
+    color: var(--sb-fg-disabled);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .sb-pagination-item svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .sb-pagination-prev,
+  .sb-pagination-next,
+  .sb-pagination-first,
+  .sb-pagination-last {
+    font-family: var(--sb-font-sans);
+    padding-inline: var(--sb-space-3);
+  }
+
+  .sb-pagination-prev:has(svg:only-child),
+  .sb-pagination-next:has(svg:only-child),
+  .sb-pagination-first:has(svg:only-child),
+  .sb-pagination-last:has(svg:only-child) {
+    padding-inline: 0;
+    width: var(--_size);
+  }
+
+  .sb-pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--_size);
+    height: var(--_size);
+    font-family: var(--sb-font-mono);
+    letter-spacing: var(--sb-tracking-wide);
+    color: var(--sb-fg-subtle);
+    user-select: none;
+  }
+
+  .sb-pagination-summary {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    letter-spacing: var(--sb-tracking-wide);
+    color: var(--sb-fg-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Layout */
+  .sb-pagination-center {
+    justify-content: center;
+  }
+
+  .sb-pagination-end {
+    justify-content: flex-end;
+  }
+
+  .sb-pagination-between {
+    justify-content: space-between;
+  }
+
+  /* Sizes */
+  .sb-pagination-sm {
+    --_size: 1.875rem;
+
+    font-size: var(--sb-text-xs);
+  }
+
+  .sb-pagination-lg {
+    --_size: 2.75rem;
+
+    font-size: var(--sb-text-base);
+  }
+
+  /* Variants */
+  .sb-pagination-outline {
+    --_border: var(--sb-line-strong);
+  }
+
+  .sb-pagination-outline .sb-pagination-item:hover {
+    border-color: var(--sb-line-bright);
+  }
+
+  .sb-pagination-pill {
+    --_radius: var(--sb-radius-full);
+  }
+
+  .sb-pagination-solid .sb-pagination-item[aria-current='page'] {
+    color: var(--sb-on-primary);
+    background: var(--_active);
+    border-color: var(--_active);
+    text-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-pagination-item {
+      transition: none;
+    }
+  }
+}

@@ -1,1 +1,265 @@
-/* Component placeholder. */
+/* Static Bloom - tabs (ARIA markup)
+   <div class="sb-tabs">
+     <div role="tablist"><button role="tab" aria-selected="true" aria-controls="p1">..</button>..</div>
+     <div role="tabpanel" id="p1">..</div>
+   </div>
+   Variants: underline (default), .sb-tabs-pill, .sb-tabs-vertical, .sb-tabs-sm/.sb-tabs-lg,
+   .sb-tabs-stretch (tabs share width). Styles both [role=tab] and .sb-tab for non-ARIA markup. */
+@layer components {
+  .sb-tabs {
+    --_indicator: var(--sb-primary);
+    --_indicator-size: 2px;
+    --_gap: var(--sb-space-1);
+    --_tab-px: var(--sb-space-3);
+    --_tab-py: var(--sb-space-2);
+    --_tab-h: 2.5rem;
+    --_font-size: var(--sb-text-sm);
+    --_list-line: var(--sb-line);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--sb-space-4);
+    color: var(--sb-fg);
+  }
+
+  .sb-tabs :is([role='tablist'], .sb-tablist) {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--_gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    box-shadow: inset 0 -1px 0 var(--_list-line);
+  }
+
+  .sb-tabs :is([role='tab'], .sb-tab) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sb-space-2);
+    box-sizing: border-box;
+    min-height: var(--_tab-h);
+    margin: 0;
+    padding: var(--_tab-py) var(--_tab-px);
+    font-family: var(--sb-font-display);
+    font-size: var(--_font-size);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-wide);
+    text-transform: uppercase;
+    line-height: var(--sb-leading-tight);
+    color: var(--sb-fg-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--sb-radius-md) var(--sb-radius-md) 0 0;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      background-color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  /* Underline indicator (default): 2px primary bar with bloom */
+  .sb-tabs :is([role='tab'], .sb-tab)::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--_tab-px);
+    bottom: 0;
+    height: var(--_indicator-size);
+    border-radius: var(--sb-radius-full);
+    background: var(--_indicator);
+    opacity: 0;
+    transform: scaleX(0.6);
+    transition:
+      opacity var(--sb-duration-fast) var(--sb-ease-out),
+      transform var(--sb-duration-base) var(--sb-ease-out),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sb-tabs :is([role='tab'], .sb-tab):hover {
+    color: var(--sb-fg);
+    background: color-mix(in oklab, var(--sb-panel-hover) 60%, transparent);
+  }
+
+  .sb-tabs :is([role='tab'], .sb-tab):focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: -2px;
+    box-shadow: var(--sb-glow-sm);
+    z-index: 1;
+  }
+
+  .sb-tabs :is([role='tab'][aria-selected='true'], .sb-tab[aria-selected='true'], .sb-tab-active) {
+    color: var(--sb-fg);
+  }
+
+  .sb-tabs :is([role='tab'][aria-selected='true'], .sb-tab[aria-selected='true'], .sb-tab-active)::after {
+    opacity: 1;
+    transform: scaleX(1);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sb-tabs :is([role='tab'], .sb-tab):is(:disabled, [aria-disabled='true']) {
+    color: var(--sb-fg-disabled);
+    background: transparent;
+    cursor: not-allowed;
+  }
+
+  .sb-tab-icon {
+    display: inline-flex;
+    width: 1.125em;
+    height: 1.125em;
+  }
+
+  .sb-tab-count {
+    display: inline-flex;
+    align-items: center;
+    min-width: 1.5em;
+    height: 1.5em;
+    padding-inline: 0.4em;
+    justify-content: center;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-normal);
+    color: var(--sb-fg-subtle);
+    background: var(--sb-panel);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-full);
+  }
+
+  .sb-tabs :is([role='tab'][aria-selected='true'], .sb-tab-active) .sb-tab-count {
+    color: var(--sb-primary);
+    border-color: color-mix(in oklab, var(--sb-primary) 45%, var(--sb-line));
+  }
+
+  .sb-tabs :is([role='tabpanel'], .sb-tabpanel) {
+    outline: none;
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
+  }
+
+  .sb-tabs :is([role='tabpanel'], .sb-tabpanel):focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    border-radius: var(--sb-radius-sm);
+  }
+
+  .sb-tabs :is([role='tabpanel'], .sb-tabpanel)[hidden] {
+    display: none;
+  }
+
+  .sb-tabs-stretch :is([role='tab'], .sb-tab) {
+    flex: 1 1 0;
+  }
+
+  .sb-tabs-sm {
+    --_tab-h: 2rem;
+    --_tab-px: var(--sb-space-2);
+    --_tab-py: var(--sb-space-1);
+    --_font-size: var(--sb-text-xs);
+  }
+
+  .sb-tabs-lg {
+    --_tab-h: 3rem;
+    --_tab-px: var(--sb-space-4);
+    --_font-size: var(--sb-text-base);
+  }
+
+  /* Pill variant: segmented control on a sunken track */
+  .sb-tabs-pill {
+    --_list-line: transparent;
+  }
+
+  .sb-tabs-pill :is([role='tablist'], .sb-tablist) {
+    align-self: flex-start;
+    padding: var(--sb-space-1);
+    background: var(--sb-canvas-subtle);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+    box-shadow: none;
+  }
+
+  .sb-tabs-pill.sb-tabs-stretch :is([role='tablist'], .sb-tablist) {
+    align-self: stretch;
+  }
+
+  .sb-tabs-pill :is([role='tab'], .sb-tab) {
+    min-height: calc(var(--_tab-h) - var(--sb-space-2));
+    border-radius: var(--sb-radius-md);
+  }
+
+  .sb-tabs-pill :is([role='tab'], .sb-tab)::after {
+    display: none;
+  }
+
+  .sb-tabs-pill :is([role='tab'][aria-selected='true'], .sb-tab[aria-selected='true'], .sb-tab-active) {
+    color: var(--sb-fg);
+    background: var(--sb-panel);
+    box-shadow:
+      inset 0 0 0 1px var(--sb-line-strong),
+      var(--sb-shadow-sm);
+  }
+
+  .sb-tabs-pill :is([role='tab'][aria-selected='true'], .sb-tab[aria-selected='true'], .sb-tab-active):focus-visible {
+    box-shadow:
+      inset 0 0 0 1px var(--sb-line-strong),
+      var(--sb-glow-sm);
+  }
+
+  /* Vertical orientation: list on the inline-start side, indicator on the end edge of the list */
+  .sb-tabs-vertical {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .sb-tabs-vertical :is([role='tablist'], .sb-tablist) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    box-shadow: inset -1px 0 0 var(--_list-line);
+  }
+
+  .sb-tabs-vertical :is([role='tab'], .sb-tab) {
+    justify-content: flex-start;
+    border-radius: var(--sb-radius-md) 0 0 var(--sb-radius-md);
+    text-align: start;
+  }
+
+  .sb-tabs-vertical :is([role='tab'], .sb-tab)::after {
+    inset-inline: auto 0;
+    inset-block: var(--_tab-py);
+    width: var(--_indicator-size);
+    height: auto;
+    transform: scaleY(0.6);
+  }
+
+  .sb-tabs-vertical :is([role='tab'][aria-selected='true'], .sb-tab[aria-selected='true'], .sb-tab-active)::after {
+    transform: scaleY(1);
+  }
+
+  .sb-tabs-vertical :is([role='tabpanel'], .sb-tabpanel) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .sb-tabs-vertical.sb-tabs-pill :is([role='tablist'], .sb-tablist) {
+    box-shadow: none;
+  }
+
+  .sb-tabs-vertical.sb-tabs-pill :is([role='tab'], .sb-tab) {
+    border-radius: var(--sb-radius-md);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-tabs :is([role='tab'], .sb-tab),
+    .sb-tabs :is([role='tab'], .sb-tab)::after {
+      transition: none;
+    }
+  }
+}

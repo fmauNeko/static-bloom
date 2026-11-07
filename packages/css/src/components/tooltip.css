@@ -1,1 +1,180 @@
-/* Component placeholder. */
+/* Static Bloom - tooltip
+
+   [data-tooltip="text"]              CSS-only tooltip rendered from the attribute via ::after
+   [data-tooltip-placement=top|bottom|left|right]   placement (default: top)
+   .sb-tooltip                        JS-positioned tooltip box (Reka Tooltip / Floating UI); data-side, data-state
+
+   WEBSITES ONLY: the CSS-only [data-tooltip] variant depends on :hover / :focus-visible, cannot escape
+   overflow:hidden / transformed ancestors, and has no touch or gamepad path. Never rely on it in OPEN//77
+   in-game pages (CEF overlay, controller input): render a .sb-tooltip box positioned by JS (Vue SbTooltip)
+   or put the information in the UI itself (a .sb-key-hint, a label). */
+@layer components {
+  [data-tooltip] {
+    --_tip-bg: var(--sb-panel-active);
+    --_tip-fg: var(--sb-fg);
+    --_tip-gap: 0.375rem;
+    --_tip-shift: 4px;
+
+    position: relative;
+  }
+
+  [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    z-index: var(--sb-z-tooltip);
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 18rem;
+    padding: var(--sb-space-1) var(--sb-space-2);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-normal);
+    line-height: var(--sb-leading-snug);
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+    color: var(--_tip-fg);
+    background: var(--_tip-bg);
+    border: 1px solid var(--sb-line-strong);
+    border-radius: var(--sb-radius-sm);
+    box-shadow: var(--sb-shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    bottom: calc(100% + var(--_tip-gap));
+    left: 50%;
+    translate: -50% var(--_tip-shift);
+    transition:
+      opacity var(--sb-duration-fast) var(--sb-ease-out),
+      translate var(--sb-duration-fast) var(--sb-ease-out);
+  }
+
+  [data-tooltip]:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    translate: -50% 0;
+    transition-delay: var(--sb-duration-slow);
+  }
+
+  [data-tooltip][data-tooltip-placement='bottom']::after {
+    bottom: auto;
+    top: calc(100% + var(--_tip-gap));
+    translate: -50% calc(var(--_tip-shift) * -1);
+  }
+
+  [data-tooltip][data-tooltip-placement='bottom']:is(:hover, :focus-visible)::after {
+    translate: -50% 0;
+  }
+
+  [data-tooltip][data-tooltip-placement='left']::after,
+  [data-tooltip][data-tooltip-placement='right']::after {
+    bottom: auto;
+    top: 50%;
+    left: auto;
+  }
+
+  [data-tooltip][data-tooltip-placement='left']::after {
+    right: calc(100% + var(--_tip-gap));
+    translate: var(--_tip-shift) -50%;
+  }
+
+  [data-tooltip][data-tooltip-placement='right']::after {
+    left: calc(100% + var(--_tip-gap));
+    translate: calc(var(--_tip-shift) * -1) -50%;
+  }
+
+  [data-tooltip][data-tooltip-placement='left']:is(:hover, :focus-visible)::after,
+  [data-tooltip][data-tooltip-placement='right']:is(:hover, :focus-visible)::after {
+    translate: 0 -50%;
+  }
+
+  [data-tooltip='']::after {
+    display: none;
+  }
+
+  /* JS-positioned tooltip box */
+  .sb-tooltip {
+    --_from: translateY(4px);
+
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 18rem;
+    padding: var(--sb-space-1) var(--sb-space-2);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    line-height: var(--sb-leading-snug);
+    color: var(--sb-fg);
+    background: var(--sb-panel-active);
+    border: 1px solid var(--sb-line-strong);
+    border-radius: var(--sb-radius-sm);
+    box-shadow: var(--sb-shadow-md);
+    z-index: var(--sb-z-tooltip);
+    pointer-events: none;
+    animation: sb-tooltip-in var(--sb-duration-fast) var(--sb-ease-out) both;
+  }
+
+  .sb-tooltip[data-state='closed'] {
+    animation-name: sb-tooltip-out;
+    animation-timing-function: var(--sb-ease-in);
+  }
+
+  .sb-tooltip[data-side='bottom'] {
+    --_from: translateY(-4px);
+  }
+
+  .sb-tooltip[data-side='left'] {
+    --_from: translateX(4px);
+  }
+
+  .sb-tooltip[data-side='right'] {
+    --_from: translateX(-4px);
+  }
+
+  .sb-tooltip-arrow {
+    fill: var(--sb-panel-active);
+    stroke: var(--sb-line-strong);
+    stroke-width: 1px;
+  }
+
+  .sb-tooltip-kbd {
+    margin-inline-start: var(--sb-space-2);
+    font-family: var(--sb-font-mono);
+    color: var(--sb-fg-subtle);
+  }
+
+  @keyframes sb-tooltip-in {
+    from {
+      opacity: 0;
+      transform: var(--_from);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sb-tooltip-out {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: var(--_from);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-tooltip]::after {
+      --_tip-shift: 0px;
+
+      transition-duration: 0s;
+    }
+
+    .sb-tooltip {
+      --_from: none;
+
+      animation-duration: 0s;
+    }
+  }
+}

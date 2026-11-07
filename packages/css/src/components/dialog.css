@@ -1,1 +1,329 @@
-/* Component placeholder. */
+/* Static Bloom - dialog (native <dialog>)
+   <dialog class="sb-dialog sb-dialog-md">
+     <header class="sb-dialog-header"><h2 class="sb-dialog-title">..</h2><p class="sb-dialog-description">..</p>
+       <button class="sb-dialog-close" aria-label="Close">..</button></header>
+     <div class="sb-dialog-body">..</div>
+     <footer class="sb-dialog-footer">..</footer>
+   </dialog>
+   Open with dialog.showModal() (modal, ::backdrop) or dialog.show() (inline).
+   Sizes: .sb-dialog-sm/-md (default)/-lg/-xl/-full. Drawer: .sb-dialog-drawer (+ -left/-right (default)/-top/-bottom).
+   In-game: <dialog> renders in the page's own DOM (not a native OS popup), so it is safe in OPEN//77 CEF pages. */
+@layer components {
+  .sb-dialog {
+    --_w: 32rem;
+    --_bg: var(--sb-canvas-subtle);
+    --_radius: var(--sb-radius-xl);
+    --_px: var(--sb-space-6);
+    --_py: var(--sb-space-5);
+    --_from: translateY(12px) scale(0.98);
+    --_duration: var(--sb-duration-base);
+
+    display: none;
+    box-sizing: border-box;
+    width: min(var(--_w), calc(100% - var(--sb-space-8)));
+    max-width: none;
+    max-height: calc(100dvh - var(--sb-space-16));
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-base);
+    line-height: var(--sb-leading-normal);
+    color: var(--sb-fg);
+    background: var(--_bg);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--_radius);
+    box-shadow: var(--sb-shadow-overlay);
+    z-index: var(--sb-z-modal);
+    opacity: 0;
+    transform: var(--_from);
+    transition:
+      opacity var(--_duration) var(--sb-ease-out),
+      transform var(--_duration) var(--sb-ease-out),
+      overlay var(--_duration) allow-discrete,
+      display var(--_duration) allow-discrete;
+  }
+
+  .sb-dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .sb-dialog[open] {
+      opacity: 0;
+      transform: var(--_from);
+    }
+  }
+
+  /* Gradient-bloom top hairline (the signature "tube" edge). */
+  .sb-dialog::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: var(--sb-gradient-bloom);
+    box-shadow: var(--sb-glow-sm);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sb-dialog::backdrop {
+    background: var(--sb-backdrop);
+    backdrop-filter: blur(var(--sb-blur-sm));
+    -webkit-backdrop-filter: blur(var(--sb-blur-sm));
+    opacity: 0;
+    /* ::backdrop only inherits custom properties from its dialog in recent Chromium; use the token directly. */
+    transition:
+      opacity var(--sb-duration-base) var(--sb-ease-out),
+      overlay var(--sb-duration-base) allow-discrete,
+      display var(--sb-duration-base) allow-discrete;
+  }
+
+  .sb-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .sb-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .sb-dialog:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+  }
+
+  /* Parts */
+  .sb-dialog-header {
+    position: relative;
+    display: grid;
+    gap: var(--sb-space-1);
+    padding: var(--_py) var(--_px) var(--sb-space-4);
+    padding-inline-end: calc(var(--_px) + var(--sb-space-8));
+    border-bottom: 1px solid var(--sb-line);
+  }
+
+  .sb-dialog-title {
+    margin: 0;
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-xl);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-tight);
+    line-height: var(--sb-leading-tight);
+    color: var(--sb-fg);
+  }
+
+  .sb-dialog-description {
+    margin: 0;
+    font-size: var(--sb-text-sm);
+    color: var(--sb-fg-muted);
+  }
+
+  .sb-dialog-eyebrow {
+    margin: 0;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--sb-primary);
+  }
+
+  .sb-dialog-close {
+    position: absolute;
+    top: calc(var(--_py) - var(--sb-space-1));
+    inset-inline-end: calc(var(--_px) - var(--sb-space-2));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    font: inherit;
+    color: var(--sb-fg-subtle);
+    background: transparent;
+    border: 0;
+    border-radius: var(--sb-radius-md);
+    cursor: pointer;
+    transition:
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      background-color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sb-dialog-close:hover {
+    color: var(--sb-fg);
+    background: var(--sb-panel-hover);
+  }
+
+  .sb-dialog-close:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sb-dialog-close svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .sb-dialog-body {
+    min-height: 0;
+    padding: var(--sb-space-4) var(--_px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-line-strong) transparent;
+  }
+
+  .sb-dialog-body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .sb-dialog-body > :last-child {
+    margin-block-end: 0;
+  }
+
+  .sb-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--sb-space-2);
+    padding: var(--sb-space-4) var(--_px) var(--_py);
+    border-top: 1px solid var(--sb-line);
+    background: color-mix(in oklab, var(--sb-canvas-sunken) 40%, transparent);
+  }
+
+  .sb-dialog-footer-start {
+    margin-inline-end: auto;
+  }
+
+  /* A header-less / footer-less dialog still pads its body. */
+  .sb-dialog-body:first-child {
+    padding-block-start: var(--_py);
+  }
+
+  .sb-dialog-body:last-child {
+    padding-block-end: var(--_py);
+  }
+
+  /* Sizes */
+  .sb-dialog-sm {
+    --_w: 24rem;
+    --_px: var(--sb-space-5);
+    --_py: var(--sb-space-4);
+  }
+
+  .sb-dialog-md {
+    --_w: 32rem;
+  }
+
+  .sb-dialog-lg {
+    --_w: 48rem;
+  }
+
+  .sb-dialog-xl {
+    --_w: 64rem;
+  }
+
+  .sb-dialog-full {
+    --_w: 100vw;
+    --_radius: 0;
+
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+  }
+
+  /* Danger / destructive: hairline turns laser */
+  .sb-dialog-danger::before {
+    background: var(--sb-danger);
+    box-shadow: 0 0 12px color-mix(in oklab, var(--sb-danger) 60%, transparent);
+  }
+
+  /* Drawer: slides in from a viewport edge (right by default) */
+  .sb-dialog-drawer {
+    --_w: 26rem;
+    --_radius: 0;
+    --_from: translateX(100%);
+
+    width: min(var(--_w), 100%);
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    inset: 0 0 0 auto;
+    border: 0;
+    border-inline-start: 1px solid var(--sb-line);
+  }
+
+  .sb-dialog-drawer::before {
+    inset: 0 auto 0 0;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, var(--sb-plasma), var(--sb-ultraviolet));
+  }
+
+  .sb-dialog-drawer-left {
+    --_from: translateX(-100%);
+
+    inset: 0 auto 0 0;
+    border-inline-start: 0;
+    border-inline-end: 1px solid var(--sb-line);
+  }
+
+  .sb-dialog-drawer-left::before {
+    inset: 0 0 0 auto;
+  }
+
+  .sb-dialog-drawer-bottom,
+  .sb-dialog-drawer-top {
+    --_w: 100vw;
+
+    width: 100vw;
+    height: auto;
+    max-height: min(85dvh, 48rem);
+    border: 0;
+  }
+
+  .sb-dialog-drawer-bottom {
+    --_from: translateY(100%);
+
+    inset: auto 0 0 0;
+    border-top: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-2xl) var(--sb-radius-2xl) 0 0;
+  }
+
+  .sb-dialog-drawer-bottom::before {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: 1px;
+    background: var(--sb-gradient-bloom);
+  }
+
+  .sb-dialog-drawer-top {
+    --_from: translateY(-100%);
+
+    inset: 0 0 auto 0;
+    border-bottom: 1px solid var(--sb-line);
+  }
+
+  .sb-dialog-drawer-top::before {
+    inset: auto 0 0 0;
+    width: auto;
+    height: 1px;
+    background: var(--sb-gradient-bloom);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-dialog,
+    .sb-dialog::backdrop {
+      --_from: none;
+
+      transition-duration: 0s;
+    }
+  }
+}

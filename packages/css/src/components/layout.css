@@ -1,1 +1,227 @@
-/* Component placeholder. */
+/* Static Bloom - layout primitives
+   .sb-stack     vertical flow; gap = --sb-stack-gap (default space-4); .sb-stack-{0,1,2,3,4,6,8} presets;
+                 .sb-stack-split pushes the last child to the end
+   .sb-cluster   wrapping inline row; gap = --sb-cluster-gap (default space-2); -between/-center/-end/-start/-nowrap
+   .sb-grid      auto-fit grid; min column = --sb-grid-min (default 16rem), gap = --sb-grid-gap; .sb-grid-fill;
+                 .sb-grid-{2,3,4} fixed columns that collapse below 40rem
+   .sb-center    horizontally centered measure (--sb-center-max, default 65ch); -text / -intrinsic
+   .sb-spacer    flexible spacer inside a flex row/column
+   .sb-sidebar   two-column: fixed side (--sb-sidebar-width) + fluid main, wraps when narrow */
+@layer components {
+  .sb-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--sb-stack-gap, var(--sb-space-4));
+  }
+
+  .sb-stack > * {
+    margin-block: 0;
+  }
+
+  .sb-stack-0 {
+    --sb-stack-gap: 0px;
+  }
+
+  .sb-stack-1 {
+    --sb-stack-gap: var(--sb-space-1);
+  }
+
+  .sb-stack-2 {
+    --sb-stack-gap: var(--sb-space-2);
+  }
+
+  .sb-stack-3 {
+    --sb-stack-gap: var(--sb-space-3);
+  }
+
+  .sb-stack-4 {
+    --sb-stack-gap: var(--sb-space-4);
+  }
+
+  .sb-stack-6 {
+    --sb-stack-gap: var(--sb-space-6);
+  }
+
+  .sb-stack-8 {
+    --sb-stack-gap: var(--sb-space-8);
+  }
+
+  .sb-stack-12 {
+    --sb-stack-gap: var(--sb-space-12);
+  }
+
+  .sb-stack-split > :last-child {
+    margin-block-start: auto;
+  }
+
+  .sb-stack-center {
+    align-items: center;
+  }
+
+  .sb-stack-start {
+    align-items: flex-start;
+  }
+
+  .sb-stack-end {
+    align-items: flex-end;
+  }
+
+  .sb-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--sb-cluster-gap, var(--sb-space-2));
+  }
+
+  .sb-cluster-1 {
+    --sb-cluster-gap: var(--sb-space-1);
+  }
+
+  .sb-cluster-3 {
+    --sb-cluster-gap: var(--sb-space-3);
+  }
+
+  .sb-cluster-4 {
+    --sb-cluster-gap: var(--sb-space-4);
+  }
+
+  .sb-cluster-6 {
+    --sb-cluster-gap: var(--sb-space-6);
+  }
+
+  .sb-cluster-between {
+    justify-content: space-between;
+  }
+
+  .sb-cluster-center {
+    justify-content: center;
+  }
+
+  .sb-cluster-end {
+    justify-content: flex-end;
+  }
+
+  .sb-cluster-start {
+    align-items: flex-start;
+  }
+
+  .sb-cluster-baseline {
+    align-items: baseline;
+  }
+
+  .sb-cluster-nowrap {
+    flex-wrap: nowrap;
+  }
+
+  .sb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--sb-grid-min, 16rem), 100%), 1fr));
+    gap: var(--sb-grid-gap, var(--sb-space-4));
+  }
+
+  .sb-grid-fill {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--sb-grid-min, 16rem), 100%), 1fr));
+  }
+
+  .sb-grid-sm {
+    --sb-grid-min: 10rem;
+  }
+
+  .sb-grid-lg {
+    --sb-grid-min: 22rem;
+  }
+
+  .sb-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sb-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sb-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sb-grid-dense {
+    grid-auto-flow: dense;
+  }
+
+  .sb-grid-span-2 {
+    grid-column: span 2;
+  }
+
+  .sb-grid-span-full {
+    grid-column: 1 / -1;
+  }
+
+  .sb-center {
+    box-sizing: content-box;
+    max-width: var(--sb-center-max, 65ch);
+    margin-inline: auto;
+    padding-inline: var(--sb-center-pad, 0px);
+  }
+
+  .sb-center-text {
+    text-align: center;
+  }
+
+  .sb-center-intrinsic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sb-center-xy {
+    display: grid;
+    place-items: center;
+    min-height: var(--sb-center-min-height, 100%);
+  }
+
+  .sb-spacer {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    align-self: stretch;
+    pointer-events: none;
+  }
+
+  .sb-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sb-sidebar-gap, var(--sb-space-6));
+  }
+
+  .sb-sidebar > :first-child {
+    flex: 1 1 var(--sb-sidebar-width, 16rem);
+  }
+
+  .sb-sidebar > :last-child {
+    flex: 999 1 0;
+    min-width: var(--sb-sidebar-main-min, 50%);
+  }
+
+  .sb-sidebar-end > :first-child {
+    flex: 999 1 0;
+    min-width: var(--sb-sidebar-main-min, 50%);
+  }
+
+  .sb-sidebar-end > :last-child {
+    flex: 1 1 var(--sb-sidebar-width, 16rem);
+    min-width: 0;
+  }
+
+  @media (max-width: 40rem) {
+    .sb-grid-2,
+    .sb-grid-3,
+    .sb-grid-4 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sb-grid-span-2 {
+      grid-column: auto;
+    }
+  }
+}

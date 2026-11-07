@@ -1,1 +1,145 @@
-/* Component placeholder. */
+/* Static Bloom - link
+   .sb-link            primary ink, soft underline that brightens + text glow on hover
+   .sb-link-muted      inherits the muted ink, turns primary on hover
+   .sb-link-subtle     no underline until hover
+   .sb-link-external   trailing arrow glyph (or wrap your own svg in .sb-link-icon)
+   .sb-link-nav        navigation item: uppercase display font, no underline, [aria-current] glows */
+@layer components {
+  .sb-link {
+    --_fg: var(--sb-link);
+    --_fg-hover: var(--sb-link);
+    --_underline: color-mix(in oklab, var(--sb-link) 40%, transparent);
+    --_underline-hover: var(--sb-link);
+
+    display: inline;
+    color: var(--_fg);
+    text-decoration: underline;
+    text-decoration-color: var(--_underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    border-radius: var(--sb-radius-xs);
+    cursor: pointer;
+    transition:
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      text-decoration-color var(--sb-duration-fast) var(--sb-ease-standard),
+      text-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sb-link:hover {
+    color: var(--_fg-hover);
+    text-decoration-color: var(--_underline-hover);
+    text-shadow: var(--sb-text-glow);
+  }
+
+  .sb-link:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+    text-decoration: none;
+  }
+
+  .sb-link:active {
+    color: color-mix(in oklab, var(--_fg-hover) 80%, var(--sb-fg));
+  }
+
+  .sb-link:is([aria-disabled='true'], .sb-link-disabled) {
+    color: var(--sb-fg-disabled);
+    text-decoration-color: transparent;
+    text-shadow: none;
+    pointer-events: none;
+  }
+
+  .sb-link-muted {
+    --_fg: var(--sb-fg-muted);
+    --_underline: color-mix(in oklab, var(--sb-fg-muted) 35%, transparent);
+  }
+
+  .sb-link-subtle {
+    text-decoration-color: transparent;
+  }
+
+  .sb-link-subtle:hover {
+    text-decoration-color: var(--_underline-hover);
+  }
+
+  .sb-link-inherit {
+    --_fg: inherit;
+    --_underline: color-mix(in oklab, currentColor 35%, transparent);
+  }
+
+  /* Icon slot (svg before or after the label) */
+  .sb-link-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-inline: 0.25em;
+    vertical-align: -0.125em;
+  }
+
+  .sb-link-icon:first-child {
+    margin-inline-start: 0;
+  }
+
+  .sb-link-icon:last-child {
+    margin-inline-end: 0;
+  }
+
+  /* External: north-east arrow glyph */
+  .sb-link-external::after {
+    content: '\2197';
+    display: inline-block;
+    margin-inline-start: 0.25em;
+    font-size: 0.75em;
+    line-height: 1;
+    vertical-align: 0.15em;
+    text-decoration: none;
+    opacity: 0.7;
+    transition:
+      opacity var(--sb-duration-fast) var(--sb-ease-standard),
+      translate var(--sb-duration-fast) var(--sb-ease-out);
+  }
+
+  .sb-link-external:hover::after {
+    opacity: 1;
+    translate: 0.1em -0.1em;
+  }
+
+  /* Navigation link */
+  .sb-link-nav {
+    --_fg: var(--sb-fg-muted);
+    --_fg-hover: var(--sb-fg);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sb-space-2);
+    padding: var(--sb-space-1) var(--sb-space-2);
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-sm);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-wide);
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--sb-radius-sm);
+  }
+
+  .sb-link-nav:hover {
+    background: color-mix(in oklab, var(--sb-panel-hover) 60%, transparent);
+    text-shadow: none;
+  }
+
+  .sb-link-nav:is([aria-current='page'], [aria-current='true'], .sb-link-active) {
+    color: var(--sb-primary);
+    text-shadow: var(--sb-text-glow);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-link,
+    .sb-link-external::after {
+      transition: none;
+    }
+
+    .sb-link-external:hover::after {
+      translate: none;
+    }
+  }
+}

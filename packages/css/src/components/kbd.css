@@ -1,1 +1,156 @@
-/* Component placeholder. */
+/* Static Bloom - kbd / key hint
+   .sb-kbd        keycap (mono, tube border with a 2px bottom "key edge", panel bg)
+   .sb-key-hint   keycap + label prompt row for HUD / in-game ("[F] Interact")
+   .sb-key-hints  wrapping row of several hints */
+@layer components {
+  .sb-kbd {
+    --_bg: var(--sb-panel);
+    --_fg: var(--sb-fg);
+    --_border: var(--sb-line-strong);
+    --_size: 1.5rem;
+    --_font-size: var(--sb-text-xs);
+    --_glow: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: var(--_size);
+    height: var(--_size);
+    padding-inline: calc(var(--_size) * 0.3);
+    font-family: var(--sb-font-mono);
+    font-size: var(--_font-size);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: var(--sb-tracking-wide);
+    color: var(--_fg);
+    background: var(--_bg);
+    border: 1px solid var(--_border);
+    border-bottom-width: 2px;
+    border-radius: var(--sb-radius-sm);
+    box-shadow: var(--_glow);
+    vertical-align: middle;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      border-color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard),
+      transform var(--sb-duration-instant) var(--sb-ease-standard);
+  }
+
+  .sb-kbd-sm {
+    --_size: 1.25rem;
+    --_font-size: var(--sb-text-2xs);
+  }
+
+  .sb-kbd-lg {
+    --_size: 2rem;
+    --_font-size: var(--sb-text-sm);
+  }
+
+  /* Highlighted / bound key: primary ink + bloom. */
+  .sb-kbd-primary {
+    --_fg: var(--sb-primary);
+    --_border: color-mix(in oklab, var(--sb-primary) 55%, var(--sb-line-strong));
+    --_glow: var(--sb-glow-sm);
+  }
+
+  /* Pressed state (JS sets data-pressed on keydown): key sinks 1px. */
+  .sb-kbd[data-pressed],
+  .sb-kbd[aria-pressed='true'] {
+    --_fg: var(--sb-primary);
+    --_border: var(--sb-primary);
+    --_glow: var(--sb-glow-sm);
+    border-bottom-width: 1px;
+    transform: translateY(1px);
+  }
+
+  .sb-kbd-group {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--sb-space-1) * 0.75);
+    font-size: var(--sb-text-xs);
+    color: var(--sb-fg-subtle);
+  }
+
+  /* HUD key hint: "[F]  INTERACT" */
+  .sb-key-hint {
+    --_fg: var(--sb-fg-muted);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sb-space-2);
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-sm);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-wide);
+    text-transform: uppercase;
+    color: var(--_fg);
+    white-space: nowrap;
+    transition: color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sb-key-hint .sb-kbd {
+    --_bg: var(--sb-canvas-sunken);
+  }
+
+  .sb-key-hint-label {
+    color: inherit;
+  }
+
+  /* Active / currently available prompt. */
+  .sb-key-hint[data-active],
+  .sb-key-hint-active {
+    --_fg: var(--sb-fg);
+  }
+
+  .sb-key-hint[data-active] .sb-kbd,
+  .sb-key-hint-active .sb-kbd {
+    --_fg: var(--sb-primary);
+    --_border: color-mix(in oklab, var(--sb-primary) 55%, var(--sb-line-strong));
+    --_glow: var(--sb-glow-sm);
+  }
+
+  .sb-key-hint[aria-disabled='true'],
+  .sb-key-hint-disabled {
+    --_fg: var(--sb-fg-disabled);
+  }
+
+  .sb-key-hint[aria-disabled='true'] .sb-kbd,
+  .sb-key-hint-disabled .sb-kbd {
+    --_fg: var(--sb-fg-disabled);
+    --_border: var(--sb-line);
+    --_glow: none;
+  }
+
+  .sb-key-hint-sm {
+    font-size: var(--sb-text-xs);
+    gap: calc(var(--sb-space-1) * 1.5);
+  }
+
+  .sb-key-hint-lg {
+    font-size: var(--sb-text-base);
+    gap: var(--sb-space-3);
+  }
+
+  .sb-key-hints {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sb-space-2) var(--sb-space-5);
+  }
+
+  .sb-key-hints-vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sb-space-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-kbd,
+    .sb-key-hint {
+      transition: none;
+    }
+  }
+}

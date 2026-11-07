@@ -1,1 +1,236 @@
-/* Component placeholder. */
+/* Static Bloom - accordion (native <details>/<summary>)
+   <div class="sb-accordion">
+     <details name="group"><summary>Title</summary><div class="sb-accordion-content">..</div></details>
+   </div>
+   Variants: .sb-accordion-boxed (each item is a panel), .sb-accordion-ghost (no hairlines).
+   Nested accordions indent and drop the outer hairlines. */
+@layer components {
+  .sb-accordion {
+    --_line: var(--sb-line);
+    --_px: var(--sb-space-1);
+    --_py: var(--sb-space-3);
+    --_gap: 0px;
+    --_radius: var(--sb-radius-md);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--_gap);
+    color: var(--sb-fg);
+    border-top: 1px solid var(--_line);
+  }
+
+  .sb-accordion > details,
+  .sb-accordion-item {
+    border-bottom: 1px solid var(--_line);
+  }
+
+  .sb-accordion summary {
+    --_chevron: var(--sb-fg-faint);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sb-space-3);
+    padding: var(--_py) var(--_px);
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-base);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-tight);
+    line-height: var(--sb-leading-snug);
+    color: var(--sb-fg-muted);
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    border-radius: var(--_radius);
+    transition:
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      background-color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sb-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sb-accordion summary::marker {
+    content: '';
+  }
+
+  /* Chevron: drawn with borders so it inherits the ink (no asset, no color literal). */
+  .sb-accordion summary::after {
+    content: '';
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    width: 0.5em;
+    height: 0.5em;
+    margin-block-start: -0.25em;
+    border-right: 1.5px solid var(--_chevron);
+    border-bottom: 1.5px solid var(--_chevron);
+    transform: rotate(45deg);
+    transition:
+      transform var(--sb-duration-base) var(--sb-ease-out),
+      border-color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sb-accordion summary:hover {
+    color: var(--sb-fg);
+    background: color-mix(in oklab, var(--sb-panel-hover) 50%, transparent);
+  }
+
+  .sb-accordion summary:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sb-accordion details[open] > summary {
+    --_chevron: var(--sb-primary);
+
+    color: var(--sb-fg);
+  }
+
+  .sb-accordion details[open] > summary::after {
+    margin-block-start: 0.25em;
+    transform: rotate(-135deg);
+    filter: drop-shadow(0 0 4px var(--sb-primary));
+  }
+
+  .sb-accordion-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    width: 1.125em;
+    height: 1.125em;
+    color: var(--sb-fg-faint);
+  }
+
+  .sb-accordion details[open] > summary .sb-accordion-icon {
+    color: var(--sb-primary);
+  }
+
+  .sb-accordion-meta {
+    margin-inline-start: auto;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-weight: 400;
+    letter-spacing: var(--sb-tracking-wide);
+    color: var(--sb-fg-subtle);
+  }
+
+  .sb-accordion summary .sb-accordion-meta + * {
+    margin-inline-start: 0;
+  }
+
+  .sb-accordion-content {
+    padding: 0 var(--_px) var(--_py);
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
+    color: var(--sb-fg-muted);
+  }
+
+  .sb-accordion-content > :first-child {
+    margin-block-start: 0;
+  }
+
+  .sb-accordion-content > :last-child {
+    margin-block-end: 0;
+  }
+
+  .sb-accordion details[open] > .sb-accordion-content {
+    animation: sb-accordion-in var(--sb-duration-base) var(--sb-ease-out) both;
+  }
+
+  /* Disabled item: summary stays visible but inert (set inert or aria-disabled on <details>). */
+  .sb-accordion details[aria-disabled='true'] > summary,
+  .sb-accordion details[inert] > summary {
+    color: var(--sb-fg-disabled);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .sb-accordion details[aria-disabled='true'] > summary::after {
+    --_chevron: var(--sb-fg-disabled);
+  }
+
+  /* Boxed: every item is its own panel */
+  .sb-accordion-boxed {
+    --_gap: var(--sb-space-2);
+    --_px: var(--sb-space-4);
+    --_radius: var(--sb-radius-lg);
+
+    border-top: 0;
+  }
+
+  .sb-accordion-boxed > details,
+  .sb-accordion-boxed .sb-accordion-item {
+    background: var(--sb-panel);
+    border: 1px solid var(--_line);
+    border-radius: var(--sb-radius-lg);
+    transition: border-color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sb-accordion-boxed > details[open] {
+    border-color: color-mix(in oklab, var(--sb-primary) 35%, var(--_line));
+  }
+
+  .sb-accordion-boxed summary {
+    border-radius: inherit;
+  }
+
+  .sb-accordion-boxed details[open] > summary {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* Ghost: no hairlines at all */
+  .sb-accordion-ghost {
+    border-top: 0;
+  }
+
+  .sb-accordion-ghost > details,
+  .sb-accordion-ghost .sb-accordion-item {
+    border-bottom: 0;
+  }
+
+  /* Nested accordion inside a content block */
+  .sb-accordion .sb-accordion {
+    --_py: var(--sb-space-2);
+
+    margin-block-start: var(--sb-space-2);
+    padding-inline-start: var(--sb-space-3);
+    border-top: 0;
+    border-inline-start: 1px solid var(--_line);
+  }
+
+  .sb-accordion .sb-accordion > details:last-child {
+    border-bottom: 0;
+  }
+
+  .sb-accordion .sb-accordion summary {
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-sm);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-normal);
+  }
+
+  @keyframes sb-accordion-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-accordion summary,
+    .sb-accordion summary::after,
+    .sb-accordion-boxed > details {
+      transition: none;
+    }
+
+    .sb-accordion details[open] > .sb-accordion-content {
+      animation: none;
+    }
+  }
+}

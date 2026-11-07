@@ -1,1 +1,291 @@
-/* Component placeholder. */
+/* Static Bloom - code
+   .sb-code     inline code chip
+   .sb-pre      code block frame; use on <pre> directly, or as a wrapper:
+     <figure class="sb-pre">
+       <div class="sb-pre-header"><span class="sb-pre-filename">client.lua</span><span class="sb-pre-lang">lua</span>
+         <div class="sb-pre-actions"><button class="sb-btn sb-btn-ghost sb-btn-xs">Copy</button></div></div>
+       <pre><code><span class="sb-line">..</span><span class="sb-line sb-line-highlight">..</span></code></pre>
+     </figure>
+   .sb-pre-lines adds line numbers via counters; .sb-line-highlight / .sb-line-add / .sb-line-del mark lines. */
+@layer components {
+  .sb-code {
+    --_bg: var(--sb-panel);
+    --_fg: var(--sb-fg);
+    --_border: var(--sb-line);
+
+    display: inline;
+    padding: 0.125em 0.4em;
+    font-family: var(--sb-font-mono);
+    font-size: 0.875em;
+    font-weight: 450;
+    letter-spacing: var(--sb-tracking-normal);
+    line-height: 1;
+    color: var(--_fg);
+    background: var(--_bg);
+    border: 1px solid var(--_border);
+    border-radius: var(--sb-radius-sm);
+    white-space: nowrap;
+    overflow-wrap: anywhere;
+  }
+
+  .sb-code-wrap {
+    white-space: normal;
+  }
+
+  .sb-code-primary {
+    --_fg: var(--sb-primary);
+    --_border: color-mix(in oklab, var(--sb-primary) 35%, var(--sb-line));
+  }
+
+  .sb-code-secondary {
+    --_fg: var(--sb-secondary);
+    --_border: color-mix(in oklab, var(--sb-secondary) 35%, var(--sb-line));
+  }
+
+  .sb-code-muted {
+    --_fg: var(--sb-fg-muted);
+    --_bg: transparent;
+  }
+
+  a .sb-code,
+  .sb-link .sb-code {
+    color: inherit;
+  }
+
+  /* Block */
+  .sb-pre {
+    --_bg: var(--sb-canvas-sunken);
+    --_border: var(--sb-line);
+    --_px: var(--sb-space-4);
+    --_py: var(--sb-space-4);
+    --_highlight: color-mix(in oklab, var(--sb-primary) 12%, transparent);
+    --_highlight-bar: var(--sb-primary);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    margin: 0;
+    max-width: 100%;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-relaxed);
+    tab-size: 2;
+    color: var(--sb-fg);
+    background: var(--_bg);
+    border: 1px solid var(--_border);
+    border-radius: var(--sb-radius-lg);
+    overflow: hidden;
+  }
+
+  .sb-pre > pre,
+  pre.sb-pre {
+    margin: 0;
+    padding: var(--_py) var(--_px);
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-line-strong) transparent;
+  }
+
+  pre.sb-pre {
+    display: block;
+  }
+
+  .sb-pre > pre::-webkit-scrollbar,
+  pre.sb-pre::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .sb-pre > pre::-webkit-scrollbar-thumb,
+  pre.sb-pre::-webkit-scrollbar-thumb {
+    background: var(--sb-line-strong);
+    border-radius: var(--sb-radius-full);
+  }
+
+  .sb-pre > pre::-webkit-scrollbar-thumb:hover,
+  pre.sb-pre::-webkit-scrollbar-thumb:hover {
+    background: var(--sb-line-bright);
+  }
+
+  .sb-pre code {
+    display: block;
+    min-width: max-content;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+  }
+
+  /* Header / filename bar */
+  .sb-pre-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sb-space-3);
+    min-height: 2.5rem;
+    padding: var(--sb-space-1) var(--sb-space-2) var(--sb-space-1) var(--_px);
+    background: var(--sb-canvas-subtle);
+    border-bottom: 1px solid var(--_border);
+  }
+
+  .sb-pre-filename {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sb-space-2);
+    min-width: 0;
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-wide);
+    color: var(--sb-fg-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sb-pre-filename svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--sb-fg-faint);
+  }
+
+  .sb-pre-lang {
+    font-size: var(--sb-text-2xs);
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+  }
+
+  .sb-pre-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sb-space-1);
+    margin-inline-start: auto;
+  }
+
+  .sb-pre-title {
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-sm);
+    font-weight: 600;
+    color: var(--sb-fg);
+  }
+
+  /* Footer caption */
+  .sb-pre-caption {
+    padding: var(--sb-space-2) var(--_px);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-xs);
+    color: var(--sb-fg-subtle);
+    border-top: 1px solid var(--_border);
+  }
+
+  /* Lines: each line spans the full width so highlights reach the frame edges */
+  .sb-line {
+    display: block;
+    margin-inline: calc(var(--_px) * -1);
+    padding-inline: var(--_px);
+    min-width: max-content;
+  }
+
+  .sb-line-highlight {
+    background: var(--_highlight);
+    box-shadow: inset 2px 0 0 var(--_highlight-bar);
+  }
+
+  .sb-line-add {
+    --_highlight-bar: var(--sb-success);
+
+    background: color-mix(in oklab, var(--sb-success) 12%, transparent);
+    box-shadow: inset 2px 0 0 var(--_highlight-bar);
+  }
+
+  .sb-line-del {
+    --_highlight-bar: var(--sb-danger);
+
+    background: color-mix(in oklab, var(--sb-danger) 12%, transparent);
+    box-shadow: inset 2px 0 0 var(--_highlight-bar);
+  }
+
+  .sb-line-focus ~ .sb-line:not(.sb-line-focus),
+  .sb-pre:has(.sb-line-focus) .sb-line:not(.sb-line-focus) {
+    opacity: 0.5;
+    filter: blur(0.3px);
+    transition: opacity var(--sb-duration-base) var(--sb-ease-standard);
+  }
+
+  .sb-pre:has(.sb-line-focus):hover .sb-line {
+    opacity: 1;
+    filter: none;
+  }
+
+  /* Line numbers */
+  .sb-pre-lines code {
+    counter-reset: sb-line;
+  }
+
+  .sb-pre-lines .sb-line {
+    display: flex;
+    gap: var(--sb-space-4);
+    counter-increment: sb-line;
+  }
+
+  .sb-pre-lines .sb-line::before {
+    content: counter(sb-line);
+    flex: 0 0 auto;
+    min-width: 2ch;
+    text-align: end;
+    color: var(--sb-fg-faint);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+
+  .sb-pre-lines .sb-line-highlight::before {
+    color: var(--sb-primary);
+  }
+
+  /* Wrap long lines instead of scrolling */
+  .sb-pre-wrap code,
+  .sb-pre-wrap .sb-line {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Terminal flavor: prompt glyph + bloom hairline on top */
+  .sb-pre-terminal {
+    --_bg: var(--sb-canvas-sunken);
+  }
+
+  .sb-pre-terminal::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: var(--sb-gradient-bloom);
+    box-shadow: var(--sb-glow-sm);
+    pointer-events: none;
+  }
+
+  .sb-pre-terminal .sb-prompt::before {
+    content: '$ ';
+    color: var(--sb-primary);
+    user-select: none;
+  }
+
+  .sb-pre-sm {
+    --_px: var(--sb-space-3);
+    --_py: var(--sb-space-3);
+
+    font-size: var(--sb-text-xs);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-line-focus ~ .sb-line:not(.sb-line-focus),
+    .sb-pre:has(.sb-line-focus) .sb-line:not(.sb-line-focus) {
+      transition: none;
+    }
+  }
+}

@@ -1,1 +1,241 @@
-/* Component placeholder. */
+/* Static Bloom - popover (Popover API)
+   <button popovertarget="p">Open</button>
+   <div id="p" popover class="sb-popover">..</div>
+   The UA centers an unpositioned popover in the viewport; position it with JS (Floating UI) or CSS anchor
+   positioning. Sizes: .sb-popover-sm/-md (default)/-lg. Parts: .sb-popover-header/-title/-description/-body/-footer.
+   Also styles .sb-popover used as a plain JS-positioned box (no [popover] attribute). */
+@layer components {
+  .sb-popover {
+    --_w: 16rem;
+    --_bg: var(--sb-panel);
+    --_border: var(--sb-line);
+    --_px: var(--sb-space-4);
+    --_py: var(--sb-space-3);
+    --_from: translateY(-4px) scale(0.98);
+    --_duration: var(--sb-duration-fast);
+
+    box-sizing: border-box;
+    width: max-content;
+    min-width: var(--_w);
+    max-width: min(24rem, calc(100vw - var(--sb-space-8)));
+    margin: 0;
+    padding: var(--_py) var(--_px);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
+    color: var(--sb-fg);
+    background: var(--_bg);
+    border: 1px solid var(--_border);
+    border-radius: var(--sb-radius-md);
+    box-shadow: var(--sb-shadow-overlay);
+    overflow: auto;
+    z-index: var(--sb-z-popover);
+    transform-origin: var(--_origin, top center);
+  }
+
+  /* As a Popover API element: hidden by default, animated in via :popover-open + @starting-style. */
+  .sb-popover[popover] {
+    inset: auto;
+    opacity: 0;
+    transform: var(--_from);
+    transition:
+      opacity var(--_duration) var(--sb-ease-out),
+      transform var(--_duration) var(--sb-ease-out),
+      overlay var(--_duration) allow-discrete,
+      display var(--_duration) allow-discrete;
+  }
+
+  .sb-popover:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .sb-popover:popover-open {
+      opacity: 0;
+      transform: var(--_from);
+    }
+  }
+
+  .sb-popover::backdrop {
+    background: transparent;
+  }
+
+  /* JS-positioned box (Reka/Floating UI): data-state drives the same enter/leave motion. */
+  .sb-popover[data-state='open'] {
+    animation: sb-popover-in var(--_duration) var(--sb-ease-out) both;
+  }
+
+  .sb-popover[data-state='closed'] {
+    animation: sb-popover-out var(--_duration) var(--sb-ease-in) both;
+  }
+
+  .sb-popover[data-side='top'] {
+    --_origin: bottom center;
+    --_from: translateY(4px) scale(0.98);
+  }
+
+  .sb-popover[data-side='left'] {
+    --_origin: center right;
+    --_from: translateX(4px) scale(0.98);
+  }
+
+  .sb-popover[data-side='right'] {
+    --_origin: center left;
+    --_from: translateX(-4px) scale(0.98);
+  }
+
+  .sb-popover:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+  }
+
+  /* Parts */
+  .sb-popover-header {
+    display: grid;
+    gap: var(--sb-space-1);
+    margin: calc(var(--_py) * -1) calc(var(--_px) * -1) var(--_py);
+    padding: var(--_py) var(--_px);
+    border-bottom: 1px solid var(--sb-line);
+  }
+
+  .sb-popover-title {
+    margin: 0;
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-base);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-tight);
+    line-height: var(--sb-leading-tight);
+    color: var(--sb-fg);
+  }
+
+  .sb-popover-description {
+    margin: 0;
+    font-size: var(--sb-text-xs);
+    color: var(--sb-fg-muted);
+  }
+
+  .sb-popover-body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .sb-popover-body > :last-child {
+    margin-block-end: 0;
+  }
+
+  .sb-popover-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--sb-space-2);
+    margin: var(--_py) calc(var(--_px) * -1) calc(var(--_py) * -1);
+    padding: var(--_py) var(--_px);
+    border-top: 1px solid var(--sb-line);
+    background: color-mix(in oklab, var(--sb-canvas-sunken) 35%, transparent);
+  }
+
+  .sb-popover-close {
+    position: absolute;
+    top: var(--sb-space-2);
+    inset-inline-end: var(--sb-space-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    font: inherit;
+    color: var(--sb-fg-subtle);
+    background: transparent;
+    border: 0;
+    border-radius: var(--sb-radius-sm);
+    cursor: pointer;
+  }
+
+  .sb-popover-close:hover {
+    color: var(--sb-fg);
+    background: var(--sb-panel-hover);
+  }
+
+  .sb-popover-close:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  /* Sizes */
+  .sb-popover-sm {
+    --_w: 12rem;
+    --_px: var(--sb-space-3);
+    --_py: var(--sb-space-2);
+
+    font-size: var(--sb-text-xs);
+  }
+
+  .sb-popover-md {
+    --_w: 16rem;
+  }
+
+  .sb-popover-lg {
+    --_w: 22rem;
+
+    max-width: min(32rem, calc(100vw - var(--sb-space-8)));
+  }
+
+  /* Glass variant for HUD overlays over game imagery */
+  .sb-popover-glass {
+    --_bg: var(--sb-glass);
+
+    backdrop-filter: blur(var(--sb-blur-md));
+    -webkit-backdrop-filter: blur(var(--sb-blur-md));
+  }
+
+  /* Arrow: 8px rotated square sharing the panel bg + border (position with JS). */
+  .sb-popover-arrow {
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--_bg, var(--sb-panel));
+    border: 1px solid var(--_border, var(--sb-line));
+    border-top-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  @keyframes sb-popover-in {
+    from {
+      opacity: 0;
+      transform: var(--_from);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sb-popover-out {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: var(--_from);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-popover {
+      --_from: none;
+    }
+
+    .sb-popover[popover] {
+      transition-duration: 0s;
+    }
+
+    .sb-popover[data-state='open'],
+    .sb-popover[data-state='closed'] {
+      animation-duration: 0s;
+    }
+  }
+}

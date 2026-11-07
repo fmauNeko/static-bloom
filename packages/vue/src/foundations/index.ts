@@ -1,1 +1,6 @@
 export { default as SbProvider } from './SbProvider.vue'
+export type { SbProviderProps } from './SbProvider.vue'
+export { default as SbFlavorSelect } from './SbFlavorSelect.vue'
+export type { SbFlavorSelectProps } from './SbFlavorSelect.vue'
+export * from './useFlavor'
+export * from './flavors'

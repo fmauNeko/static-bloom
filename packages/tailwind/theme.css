@@ -1,7 +1,177 @@
 @import '@static-bloom/css/tokens.css';
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 @custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+@custom-variant dusk (&:where([data-flavor=dusk], [data-flavor=dusk] *));
+@custom-variant midnight (&:where([data-flavor=midnight], [data-flavor=midnight] *));
+@custom-variant blackout (&:where([data-flavor=blackout], [data-flavor=blackout] *));
+@custom-variant daybreak (&:where([data-flavor=daybreak], [data-flavor=daybreak] *));
+
 @theme inline {
-  --color-primary: var(--sb-primary);
+  --color-sb-crust: var(--sb-crust);
+  --color-sb-mantle: var(--sb-mantle);
   --color-sb-base: var(--sb-base);
+  --color-sb-surface-0: var(--sb-surface-0);
+  --color-sb-surface-1: var(--sb-surface-1);
+  --color-sb-surface-2: var(--sb-surface-2);
+  --color-sb-overlay-0: var(--sb-overlay-0);
+  --color-sb-overlay-1: var(--sb-overlay-1);
+  --color-sb-overlay-2: var(--sb-overlay-2);
+  --color-sb-subtext-0: var(--sb-subtext-0);
+  --color-sb-subtext-1: var(--sb-subtext-1);
+  --color-sb-text: var(--sb-text);
+  --color-sb-plasma: var(--sb-plasma);
+  --color-sb-laser: var(--sb-laser);
+  --color-sb-ember: var(--sb-ember);
+  --color-sb-sodium: var(--sb-sodium);
+  --color-sb-halogen: var(--sb-halogen);
+  --color-sb-acid: var(--sb-acid);
+  --color-sb-coolant: var(--sb-coolant);
+  --color-sb-frost: var(--sb-frost);
+  --color-sb-ion: var(--sb-ion);
+  --color-sb-ultraviolet: var(--sb-ultraviolet);
+  --color-sb-orchid: var(--sb-orchid);
+  --color-sb-chrome: var(--sb-chrome);
+  --color-canvas: var(--sb-canvas);
+  --color-canvas-subtle: var(--sb-canvas-subtle);
+  --color-canvas-sunken: var(--sb-canvas-sunken);
+  --color-panel: var(--sb-panel);
+  --color-panel-hover: var(--sb-panel-hover);
+  --color-panel-active: var(--sb-panel-active);
+  --color-fg: var(--sb-fg);
+  --color-fg-muted: var(--sb-fg-muted);
+  --color-fg-subtle: var(--sb-fg-subtle);
+  --color-fg-faint: var(--sb-fg-faint);
+  --color-fg-disabled: var(--sb-fg-disabled);
+  --color-line: var(--sb-line);
+  --color-line-strong: var(--sb-line-strong);
+  --color-line-bright: var(--sb-line-bright);
+  --color-primary: var(--sb-primary);
+  --color-on-primary: var(--sb-on-primary);
+  --color-secondary: var(--sb-secondary);
+  --color-on-secondary: var(--sb-on-secondary);
+  --color-info: var(--sb-info);
+  --color-on-info: var(--sb-on-info);
+  --color-success: var(--sb-success);
+  --color-on-success: var(--sb-on-success);
+  --color-warning: var(--sb-warning);
+  --color-on-warning: var(--sb-on-warning);
+  --color-danger: var(--sb-danger);
+  --color-on-danger: var(--sb-on-danger);
+  --color-ring: var(--sb-ring);
+  --color-link: var(--sb-link);
+  --color-backdrop: var(--sb-backdrop);
+  --color-glass: var(--sb-glass);
+  --font-display: var(--sb-font-display);
+  --font-sans: var(--sb-font-sans);
+  --font-mono: var(--sb-font-mono);
+  --radius-xs: var(--sb-radius-xs);
+  --radius-sm: var(--sb-radius-sm);
+  --radius-md: var(--sb-radius-md);
+  --radius-lg: var(--sb-radius-lg);
+  --radius-xl: var(--sb-radius-xl);
+  --radius-2xl: var(--sb-radius-2xl);
+  --shadow-sm: var(--sb-shadow-sm);
+  --shadow-md: var(--sb-shadow-md);
+  --shadow-lg: var(--sb-shadow-lg);
+  --shadow-overlay: var(--sb-shadow-overlay);
+  --ease-standard: var(--sb-ease-standard);
+  --ease-out: var(--sb-ease-out);
+  --ease-in: var(--sb-ease-in);
+  --ease-emphasized: var(--sb-ease-emphasized);
+  --animate-flicker: sb-flicker 3s steps(1, end) infinite;
+  --animate-scan: sb-scan 4s linear infinite;
+  --animate-pulse-glow: sb-pulse-glow 2s var(--sb-ease-standard) infinite;
+  --animate-glitch: sb-glitch 3s steps(1, end) infinite;
+  --animate-shimmer: sb-shimmer 2s linear infinite;
+  --animate-fade-in: sb-fade-in var(--sb-duration-base) var(--sb-ease-out) both;
+  --animate-fade-out: sb-fade-out var(--sb-duration-fast) var(--sb-ease-in) both;
+  --animate-zoom-in: sb-zoom-in var(--sb-duration-base) var(--sb-ease-out) both;
+  --animate-zoom-out: sb-zoom-out var(--sb-duration-fast) var(--sb-ease-in) both;
+  --animate-slide-in-from-top: sb-slide-in-from-top var(--sb-duration-base) var(--sb-ease-out) both;
+  --animate-slide-in-from-bottom: sb-slide-in-from-bottom var(--sb-duration-base) var(--sb-ease-out) both;
+  --animate-slide-in-from-left: sb-slide-in-from-left var(--sb-duration-base) var(--sb-ease-out) both;
+  --animate-slide-in-from-right: sb-slide-in-from-right var(--sb-duration-base) var(--sb-ease-out) both;
+  --animate-slide-out-to-top: sb-slide-out-to-top var(--sb-duration-fast) var(--sb-ease-in) both;
+  --animate-slide-out-to-bottom: sb-slide-out-to-bottom var(--sb-duration-fast) var(--sb-ease-in) both;
+  --animate-slide-out-to-left: sb-slide-out-to-left var(--sb-duration-fast) var(--sb-ease-in) both;
+  --animate-slide-out-to-right: sb-slide-out-to-right var(--sb-duration-fast) var(--sb-ease-in) both;
+  --animate-collapsible-down: sb-collapsible-down var(--sb-duration-base) var(--sb-ease-out) both;
+  --animate-collapsible-up: sb-collapsible-up var(--sb-duration-base) var(--sb-ease-out) both;
+  --animate-accordion-down: sb-accordion-down var(--sb-duration-base) var(--sb-ease-out) both;
+  --animate-accordion-up: sb-accordion-up var(--sb-duration-base) var(--sb-ease-out) both;
+
+  @keyframes sb-flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: .55; }
+  }
+  @keyframes sb-scan {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(100%); }
+  }
+  @keyframes sb-pulse-glow {
+    0%, 100% { box-shadow: var(--sb-glow-sm); }
+    50% { box-shadow: var(--sb-glow-lg); }
+  }
+  @keyframes sb-glitch {
+    0%, 94%, 100% { transform: translate(0); }
+    95%, 97% { transform: translate(-2px, 1px); }
+    96%, 98% { transform: translate(2px, -1px); }
+  }
+  @keyframes sb-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes sb-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sb-fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes sb-zoom-in { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+  @keyframes sb-zoom-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.95); } }
+  @keyframes sb-slide-in-from-top { from { opacity: 0; transform: translateY(-1rem); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes sb-slide-in-from-bottom { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes sb-slide-in-from-left { from { opacity: 0; transform: translateX(-1rem); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes sb-slide-in-from-right { from { opacity: 0; transform: translateX(1rem); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes sb-slide-out-to-top { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-1rem); } }
+  @keyframes sb-slide-out-to-bottom { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(1rem); } }
+  @keyframes sb-slide-out-to-left { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-1rem); } }
+  @keyframes sb-slide-out-to-right { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(1rem); } }
+  @keyframes sb-collapsible-down { from { height: 0; } to { height: var(--reka-collapsible-content-height); } }
+  @keyframes sb-collapsible-up { from { height: var(--reka-collapsible-content-height); } to { height: 0; } }
+  @keyframes sb-accordion-down { from { height: 0; } to { height: var(--reka-accordion-content-height); } }
+  @keyframes sb-accordion-up { from { height: var(--reka-accordion-content-height); } to { height: 0; } }
+}
+
+@utility glow { box-shadow: var(--sb-glow-md); }
+@utility glow-sm { box-shadow: var(--sb-glow-sm); }
+@utility glow-lg { box-shadow: var(--sb-glow-lg); }
+/* Short effect aliases resolve the prefixed palette without creating color keys. */
+@utility glow-* { --sb-glow-color: --value(--color-sb-*, --color-*); }
+@utility text-glow { text-shadow: var(--sb-text-glow); }
+@utility text-glow-* { --sb-glow-color: --value(--color-sb-*, --color-*); }
+@utility static { background-image: var(--sb-noise); }
+@utility scanlines {
+  background-image: var(--sb-scanlines);
+}
+@utility brackets {
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-size: 8px 1px, 1px 8px, 8px 1px, 1px 8px, 8px 1px, 1px 8px, 8px 1px, 1px 8px;
+  background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+  background-repeat: no-repeat;
+}
+@utility bg-bloom { background-image: var(--sb-gradient-bloom); }
+@utility text-bloom {
+  background-image: var(--sb-gradient-bloom);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@utility glass {
+  background-color: var(--sb-glass);
+  -webkit-backdrop-filter: blur(var(--sb-blur-md));
+  backdrop-filter: blur(var(--sb-blur-md));
+}
+
+@utility animate-* {
+  animation: --value(--animate-*);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
 }

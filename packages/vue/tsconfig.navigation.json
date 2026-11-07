@@ -1,11 +1,11 @@
 {
   "extends": "./tsconfig.json",
   "include": [
-    "src/components/navigation/**",
-    "test/navigation/**",
-    "src/utils/**",
-    "src/theme/**",
-    "src/foundations/**",
+    "src/components/navigation/**/*",
+    "test/navigation/**/*",
+    "src/utils/**/*",
+    "src/theme/**/*",
+    "src/foundations/**/*",
     "env.d.ts"
   ]
 }

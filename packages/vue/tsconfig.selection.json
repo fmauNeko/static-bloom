@@ -1,11 +1,11 @@
 {
   "extends": "./tsconfig.json",
   "include": [
-    "src/components/selection/**",
-    "test/selection/**",
-    "src/utils/**",
-    "src/theme/**",
-    "src/foundations/**",
+    "src/components/selection/**/*",
+    "test/selection/**/*",
+    "src/utils/**/*",
+    "src/theme/**/*",
+    "src/foundations/**/*",
     "env.d.ts"
   ]
 }

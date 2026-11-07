@@ -1,11 +1,11 @@
 {
   "extends": "./tsconfig.json",
   "include": [
-    "src/components/actions/**",
-    "test/actions/**",
-    "src/utils/**",
-    "src/theme/**",
-    "src/foundations/**",
+    "src/components/actions/**/*",
+    "test/actions/**/*",
+    "src/utils/**/*",
+    "src/theme/**/*",
+    "src/foundations/**/*",
     "env.d.ts"
   ]
 }

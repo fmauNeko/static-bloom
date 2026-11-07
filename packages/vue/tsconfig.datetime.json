@@ -1,11 +1,11 @@
 {
   "extends": "./tsconfig.json",
   "include": [
-    "src/components/datetime/**",
-    "test/datetime/**",
-    "src/utils/**",
-    "src/theme/**",
-    "src/foundations/**",
+    "src/components/datetime/**/*",
+    "test/datetime/**/*",
+    "src/utils/**/*",
+    "src/theme/**/*",
+    "src/foundations/**/*",
     "env.d.ts"
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "name": "docs",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro sync && tsc --noEmit"
+  },
+  "dependencies": {
+    "astro": "catalog:",
+    "@astrojs/starlight": "catalog:",
+    "@astrojs/vue": "catalog:",
+    "vue": "catalog:",
+    "@static-bloom/starlight": "workspace:*",
+    "@static-bloom/astro": "workspace:*",
+    "@static-bloom/tailwind": "workspace:*",
+    "@static-bloom/vue": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

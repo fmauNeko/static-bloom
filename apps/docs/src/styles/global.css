@@ -1,0 +1,12 @@
+@layer base, starlight, theme, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@static-bloom/tailwind';
+@import '@static-bloom/vue/tailwind.css';
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border: 0 solid;
+  }
+}

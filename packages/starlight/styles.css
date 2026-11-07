@@ -1,1 +1,957 @@
-/* Starlight theme implementation belongs to its theme task. */
+/*
+ * Static Bloom theme for Starlight 0.42 (`@static-bloom/starlight/styles.css`).
+ *
+ * The plugin registers this file first in `customCss`, so its layer statements define the page's
+ * cascade order: `base < starlight (+ its sublayers) < theme < components < utilities < unlayered`.
+ *   1. Tokens (`@layer theme`) and the locally bundled fonts.
+ *   2. An UNLAYERED mapping of every Starlight color/shadow/font variable to Static Bloom tokens. It
+ *      beats Starlight's layered defaults (dark and `:root[data-theme='light']`) and any layered
+ *      Tailwind mapping; your own unlayered CSS, loaded after this file, still wins.
+ *   3. Component restyles in `@layer starlight.static-bloom`, ordered after Starlight's sublayers.
+ * Colors come only from `--sb-*` tokens, so every rule follows the active flavor and accent.
+ */
+@layer base, starlight, theme, components, utilities;
+@layer starlight.base, starlight.reset, starlight.core, starlight.content, starlight.components, starlight.utils, starlight.static-bloom;
+@import '@static-bloom/css/tokens.css';
+@import '@static-bloom/css/fonts.css';
+/* Paper is light: print with the Daybreak palette, like Starlight's own print stylesheet. */
+@import '@static-bloom/palette/css/daybreak.css' print;
+
+/* ---------------------------------------------------------------------------------------------
+   Starlight variables -> Static Bloom tokens (unlayered). Re-declared on flavor/accent scopes so
+   nested `data-flavor` regions resolve against their own palette.
+   --------------------------------------------------------------------------------------------- */
+:root,
+[data-flavor],
+[data-accent],
+::backdrop {
+  /* Ink ramp: Starlight's "white" is the strongest ink and "black" the page, in both themes. */
+  --sl-color-white: var(--sb-fg);
+  --sl-color-gray-1: color-mix(in oklab, var(--sb-fg) 50%, var(--sb-fg-muted));
+  --sl-color-gray-2: var(--sb-fg-muted);
+  --sl-color-gray-3: var(--sb-fg-subtle);
+  --sl-color-gray-4: var(--sb-fg-faint);
+  --sl-color-gray-5: var(--sb-line);
+  --sl-color-gray-6: var(--sb-panel);
+  --sl-color-gray-7: color-mix(in oklab, var(--sb-panel) 50%, var(--sb-canvas));
+  --sl-color-black: var(--sb-canvas);
+
+  /* Accent = the primary intent (plasma, or the configured accent). */
+  --sl-color-accent-low: color-mix(in oklab, var(--sb-primary) 22%, var(--sb-canvas));
+  --sl-color-accent: var(--sb-primary);
+  --sl-color-accent-high: color-mix(in oklab, var(--sb-primary) 72%, var(--sb-fg));
+
+  --sl-color-text: var(--sb-fg-muted);
+  --sl-color-text-accent: var(--sb-link);
+  --sl-color-text-invert: var(--sb-on-primary);
+  --sl-color-bg: var(--sb-canvas);
+  --sl-color-bg-nav: var(--sb-canvas-subtle);
+  --sl-color-bg-sidebar: var(--sb-canvas-subtle);
+  --sl-color-bg-inline-code: var(--sb-canvas-sunken);
+  --sl-color-bg-accent: var(--sb-primary);
+  --sl-color-hairline-light: var(--sb-line);
+  --sl-color-hairline: var(--sb-line);
+  --sl-color-hairline-shade: var(--sb-canvas-sunken);
+  --sl-color-backdrop-overlay: var(--sb-backdrop);
+
+  /* Aside, badge and card hues: -low = tinted surface, base = edge, -high = readable ink. */
+  --sl-color-orange-low: color-mix(in oklab, var(--sb-sodium) 16%, var(--sb-canvas));
+  --sl-color-orange: var(--sb-sodium);
+  --sl-color-orange-high: color-mix(in oklab, var(--sb-sodium) 72%, var(--sb-fg));
+  --sl-color-green-low: color-mix(in oklab, var(--sb-acid) 16%, var(--sb-canvas));
+  --sl-color-green: var(--sb-acid);
+  --sl-color-green-high: color-mix(in oklab, var(--sb-acid) 72%, var(--sb-fg));
+  --sl-color-blue-low: color-mix(in oklab, var(--sb-ion) 16%, var(--sb-canvas));
+  --sl-color-blue: var(--sb-ion);
+  --sl-color-blue-high: color-mix(in oklab, var(--sb-ion) 72%, var(--sb-fg));
+  --sl-color-purple-low: color-mix(in oklab, var(--sb-ultraviolet) 16%, var(--sb-canvas));
+  --sl-color-purple: var(--sb-ultraviolet);
+  --sl-color-purple-high: color-mix(in oklab, var(--sb-ultraviolet) 72%, var(--sb-fg));
+  --sl-color-red-low: color-mix(in oklab, var(--sb-laser) 16%, var(--sb-canvas));
+  --sl-color-red: var(--sb-laser);
+  --sl-color-red-high: color-mix(in oklab, var(--sb-laser) 72%, var(--sb-fg));
+
+  --sl-shadow-sm: var(--sb-shadow-sm);
+  --sl-shadow-md: var(--sb-shadow-md);
+  --sl-shadow-lg: var(--sb-shadow-lg);
+
+  --sl-font: var(--sb-font-sans);
+  --sl-font-mono: var(--sb-font-mono);
+}
+
+/* Focus offset as a low default so Starlight's own inside offsets (tabs, mobile TOC) still win. */
+@layer starlight.reset {
+  :focus-visible {
+    outline-offset: var(--sb-ring-offset);
+  }
+}
+
+@layer starlight.static-bloom {
+  /* -------------------------------------------------------------------------------------------
+     Document: browser surfaces, focus, grain
+     ------------------------------------------------------------------------------------------- */
+  :root,
+  [data-flavor],
+  [data-accent] {
+    --sl-text-h6: var(--sb-text-xs);
+
+    /* Soft badges: intent tint + intent ink pulled 28% toward the text color, which keeps small
+       labels at 4.5:1 on the tint in every flavor. */
+    --sl-badge-default-border: color-mix(in oklab, var(--sb-primary) 40%, transparent);
+    --sl-badge-default-bg: color-mix(in oklab, var(--sb-primary) 14%, transparent);
+    --sl-badge-default-text: color-mix(in oklab, var(--sb-primary) 72%, var(--sb-fg));
+    --sl-badge-note-border: color-mix(in oklab, var(--sb-info) 40%, transparent);
+    --sl-badge-note-bg: color-mix(in oklab, var(--sb-info) 14%, transparent);
+    --sl-badge-note-text: color-mix(in oklab, var(--sb-info) 72%, var(--sb-fg));
+    --sl-badge-tip-border: color-mix(in oklab, var(--sb-secondary) 40%, transparent);
+    --sl-badge-tip-bg: color-mix(in oklab, var(--sb-secondary) 14%, transparent);
+    --sl-badge-tip-text: color-mix(in oklab, var(--sb-secondary) 72%, var(--sb-fg));
+    --sl-badge-success-border: color-mix(in oklab, var(--sb-success) 40%, transparent);
+    --sl-badge-success-bg: color-mix(in oklab, var(--sb-success) 14%, transparent);
+    --sl-badge-success-text: color-mix(in oklab, var(--sb-success) 72%, var(--sb-fg));
+    --sl-badge-caution-border: color-mix(in oklab, var(--sb-warning) 40%, transparent);
+    --sl-badge-caution-bg: color-mix(in oklab, var(--sb-warning) 14%, transparent);
+    --sl-badge-caution-text: color-mix(in oklab, var(--sb-warning) 72%, var(--sb-fg));
+    --sl-badge-danger-border: color-mix(in oklab, var(--sb-danger) 40%, transparent);
+    --sl-badge-danger-bg: color-mix(in oklab, var(--sb-danger) 14%, transparent);
+    --sl-badge-danger-text: color-mix(in oklab, var(--sb-danger) 72%, var(--sb-fg));
+  }
+
+  html {
+    caret-color: var(--sb-primary);
+    scrollbar-color: var(--sb-line-strong) transparent;
+  }
+
+  body {
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Static grain painted between the page background and the content. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--sb-noise);
+    background-size: 180px 180px;
+    opacity: calc(0.035 + 0.035 * var(--sb-flavor-dark));
+    mix-blend-mode: overlay;
+  }
+
+  ::selection {
+    background-color: var(--sb-selection);
+  }
+
+  :focus-visible {
+    outline: var(--sb-ring-width) solid var(--sb-ring);
+  }
+
+  .sl-skip-link:focus {
+    border-radius: var(--sb-radius-md);
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Header: glass bar with a neon hairline
+     ------------------------------------------------------------------------------------------- */
+  .page > header.header {
+    background-color: var(--sb-glass);
+    -webkit-backdrop-filter: blur(var(--sb-blur-md)) saturate(1.4);
+    backdrop-filter: blur(var(--sb-blur-md)) saturate(1.4);
+    border-bottom-color: var(--sb-line);
+  }
+
+  .page > header.header::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    pointer-events: none;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--sb-primary) 25%,
+      var(--sb-secondary) 75%,
+      transparent
+    );
+    opacity: calc(0.45 + 0.35 * var(--sb-flavor-dark));
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .site-title {
+    font-family: var(--sb-font-display);
+    font-weight: 650;
+    letter-spacing: var(--sb-tracking-tight);
+    color: var(--sb-fg);
+    transition: color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .site-title:hover {
+    color: var(--sb-primary);
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Search: trigger, modal, Pagefind results
+     ------------------------------------------------------------------------------------------- */
+  site-search button[data-open-modal] {
+    color: var(--sb-fg-muted);
+    transition:
+      border-color var(--sb-duration-fast) var(--sb-ease-standard),
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  site-search button[data-open-modal]:hover {
+    color: var(--sb-fg);
+  }
+
+  @media (min-width: 50rem) {
+    site-search button[data-open-modal] {
+      border-color: var(--sb-line-strong);
+      border-radius: var(--sb-radius-md);
+      background-color: var(--sb-canvas-subtle);
+      color: var(--sb-fg-subtle);
+    }
+
+    site-search button[data-open-modal]:hover {
+      border-color: var(--sb-line-bright);
+      color: var(--sb-fg);
+    }
+  }
+
+  site-search button[data-open-modal] > kbd {
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-sm);
+    background-color: var(--sb-panel);
+    color: var(--sb-fg-subtle);
+  }
+
+  site-search button[data-open-modal] kbd {
+    font-family: var(--sb-font-mono);
+  }
+
+  site-search dialog {
+    border-color: var(--sb-line);
+    border-top-color: transparent;
+    background-color: var(--sb-canvas-subtle);
+    color: var(--sb-fg);
+    box-shadow: var(--sb-shadow-overlay);
+  }
+
+  site-search dialog::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--sb-space-6) auto;
+    height: 1px;
+    pointer-events: none;
+    background-image: var(--sb-gradient-bloom);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  site-search dialog::backdrop {
+    background-color: var(--sb-backdrop);
+    -webkit-backdrop-filter: blur(var(--sb-blur-sm));
+    backdrop-filter: blur(var(--sb-blur-sm));
+  }
+
+  @media (min-width: 50rem) {
+    site-search dialog {
+      border-radius: var(--sb-radius-xl);
+    }
+  }
+
+  #starlight__search {
+    --pagefind-ui-primary: var(--sb-primary);
+    --pagefind-ui-text: var(--sb-fg-muted);
+    --pagefind-ui-font: var(--sb-font-sans);
+    --pagefind-ui-background: var(--sb-canvas);
+    --pagefind-ui-border: var(--sb-line-strong);
+    --pagefind-ui-border-radius: var(--sb-radius-md);
+    --pagefind-ui-tag: var(--sb-panel);
+    --sl-search-corners: var(--sb-radius-md);
+  }
+
+  #starlight__search .pagefind-ui__search-input {
+    color: var(--sb-fg);
+    transition:
+      border-color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  #starlight__search .pagefind-ui__search-input::placeholder {
+    color: var(--sb-fg-subtle);
+  }
+
+  #starlight__search .pagefind-ui__search-input:focus {
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  #starlight__search .pagefind-ui__message {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-wider);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+  }
+
+  #starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)),
+  #starlight__search .pagefind-ui__result-nested,
+  #starlight__search .pagefind-ui__result-tags {
+    background-color: var(--sb-panel);
+    transition:
+      background-color var(--sb-duration-fast) var(--sb-ease-standard),
+      outline-color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  #starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):hover,
+  #starlight__search .pagefind-ui__result-nested:hover {
+    background-color: var(--sb-panel-hover);
+    outline-color: color-mix(in oklab, var(--sb-primary) 55%, transparent);
+  }
+
+  #starlight__search
+    .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
+  #starlight__search .pagefind-ui__result-nested:focus-within {
+    background-color: color-mix(in oklab, var(--sb-primary) 14%, var(--sb-panel));
+    outline-color: var(--sb-primary);
+  }
+
+  #starlight__search .pagefind-ui__result-link {
+    font-family: var(--sb-font-display);
+    letter-spacing: var(--sb-tracking-tight);
+  }
+
+  #starlight__search .pagefind-ui__result-nested .pagefind-ui__result-link {
+    font-family: var(--sb-font-sans);
+    letter-spacing: var(--sb-tracking-normal);
+  }
+
+  #starlight__search mark {
+    color: var(--sb-primary);
+    background-color: transparent;
+  }
+
+  #starlight__search .pagefind-ui__button {
+    font-family: var(--sb-font-sans);
+    font-weight: 600;
+    transition:
+      border-color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  #starlight__search .pagefind-ui__button:hover {
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Sidebar and mobile menu
+     ------------------------------------------------------------------------------------------- */
+  .sidebar-pane {
+    background-color: var(--sb-canvas-subtle);
+    scrollbar-width: thin;
+  }
+
+  .sidebar-content a {
+    border-radius: var(--sb-radius-sm);
+    transition:
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      background-color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sidebar-content a:hover,
+  .sidebar-content a:focus-visible {
+    color: var(--sb-fg);
+    background-color: color-mix(in oklab, var(--sb-fg) 6%, transparent);
+  }
+
+  /* Active page: primary wash + a glowing 2px primary bar (contract: menus and sidebar). */
+  .sidebar-content a[aria-current='page'],
+  .sidebar-content a[aria-current='page']:hover,
+  .sidebar-content a[aria-current='page']:focus-visible {
+    position: relative;
+    color: color-mix(in oklab, var(--sb-primary) 72%, var(--sb-fg));
+    background-color: color-mix(in oklab, var(--sb-primary) 14%, transparent);
+  }
+
+  .sidebar-content a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.3em;
+    inset-inline-start: 0;
+    width: 2px;
+    border-radius: var(--sb-radius-full);
+    background-color: var(--sb-primary);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  /* Nested pages: the bar replaces the guide line segment next to the current item. */
+  .sidebar-content ul ul a[aria-current='page']::before {
+    inset-block: 0;
+    inset-inline-start: calc(-1 * var(--sl-sidebar-item-padding-inline) - 1.5px);
+  }
+
+  .sidebar-content summary {
+    border-radius: var(--sb-radius-sm);
+    padding-block: var(--sb-space-1-5);
+  }
+
+  .sidebar-content summary .group-label > .large {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+    transition: color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sidebar-content summary:hover .group-label > .large {
+    color: var(--sb-fg);
+  }
+
+  .sidebar-content summary .caret {
+    color: var(--sb-fg-faint);
+  }
+
+  .sl-menu-button {
+    border: 1px solid var(--sb-line-strong);
+    background-color: var(--sb-panel);
+    color: var(--sb-fg);
+    box-shadow: var(--sb-shadow-md);
+    transition:
+      background-color var(--sb-duration-fast) var(--sb-ease-standard),
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sl-menu-button:has(~ :popover-open) {
+    border-color: transparent;
+    background-color: var(--sb-primary);
+    color: var(--sb-on-primary);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .mobile-preferences {
+    border-top-color: var(--sb-line);
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Table of contents
+     ------------------------------------------------------------------------------------------- */
+  .right-sidebar-panel h2 {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+  }
+
+  .right-sidebar-panel a {
+    transition: color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .right-sidebar-panel a[aria-current='true'] {
+    color: var(--sb-primary);
+  }
+
+  mobile-starlight-toc .toggle {
+    border-radius: var(--sb-radius-md);
+  }
+
+  mobile-starlight-toc .display-current {
+    color: var(--sb-fg-muted);
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Content typography
+     ------------------------------------------------------------------------------------------- */
+  .sl-container > h1#_top,
+  .sl-markdown-content :is(h1, h2, h3, h4):not(:where(.not-content *)) {
+    font-family: var(--sb-font-display);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-tight);
+    text-wrap: balance;
+  }
+
+  .sl-container > h1#_top,
+  .sl-markdown-content :is(h1, h2):not(:where(.not-content *)) {
+    font-weight: 650;
+  }
+
+  .sl-markdown-content h5:not(:where(.not-content *)) {
+    font-family: var(--sb-font-sans);
+    font-weight: 600;
+  }
+
+  .sl-markdown-content h6:not(:where(.not-content *)) {
+    font-family: var(--sb-font-mono);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+  }
+
+  .sl-markdown-content :is(strong, b):not(:where(.not-content *)) {
+    font-weight: 650;
+    color: var(--sb-fg);
+  }
+
+  .sl-markdown-content
+    a:not(:where(.not-content *, .sl-link-card *, .starlight-aside__content *, .sl-anchor-link)) {
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+      text-decoration-color var(--sb-duration-fast) var(--sb-ease-standard),
+      text-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sl-markdown-content
+    a:hover:not(:where(.not-content *, .sl-link-card *, .starlight-aside__content *, .sl-anchor-link)) {
+    color: var(--sb-link);
+    text-decoration-color: currentColor;
+    text-shadow: var(--sb-text-glow);
+  }
+
+  .sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-sm);
+    color: var(--sb-orchid);
+  }
+
+  .sl-markdown-content a code:not(:where(.not-content *)) {
+    color: inherit;
+  }
+
+  .sl-markdown-content kbd:not(:where(.not-content *)) {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--sb-line-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--sb-radius-sm);
+    background-color: var(--sb-panel);
+    color: var(--sb-fg);
+    font-family: var(--sb-font-mono);
+    font-size: 0.8em;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    vertical-align: 0.05em;
+  }
+
+  .sl-markdown-content mark:not(:where(.not-content *)) {
+    padding: 0.05em 0.25em;
+    border-radius: var(--sb-radius-xs);
+    background-color: color-mix(in oklab, var(--sb-halogen) 30%, transparent);
+    color: var(--sb-fg);
+  }
+
+  .sl-markdown-content li:not(:where(.not-content *))::marker {
+    color: var(--sb-primary);
+  }
+
+  .sl-markdown-content ol > li:not(:where(.not-content *))::marker {
+    font-family: var(--sb-font-mono);
+    font-size: 0.875em;
+  }
+
+  .sl-markdown-content blockquote:not(:where(.not-content *)) {
+    border-inline-start-color: var(--sb-line-strong);
+    color: var(--sb-fg-muted);
+    font-style: italic;
+  }
+
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    font-size: var(--sb-text-sm);
+    font-variant-numeric: tabular-nums;
+    scrollbar-width: thin;
+  }
+
+  .sl-markdown-content thead th:not(:where(.not-content *)) {
+    border-bottom-color: var(--sb-line-strong);
+    color: var(--sb-fg-subtle);
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .sl-markdown-content details:not(:where(.not-content *)) {
+    --sl-details-border-color: var(--sb-line);
+    --sl-details-border-color--hover: var(--sb-line-bright);
+    border: 1px solid var(--sl-details-border-color);
+    border-radius: var(--sb-radius-md);
+    padding: var(--sb-space-3) var(--sb-space-4);
+    background-color: var(--sb-panel);
+    transition: border-color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sl-markdown-content .starlight-aside details:not(:where(.not-content *)) {
+    --sl-details-border-color: color-mix(in oklab, var(--sl-color-asides-border) 35%, transparent);
+    --sl-details-border-color--hover: var(--sl-color-asides-border);
+    background-color: transparent;
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Asides: tonal wash, 1px tube hairline, title in the intent ink (no side stripe)
+     ------------------------------------------------------------------------------------------- */
+  .starlight-aside {
+    border: 1px solid color-mix(in oklab, var(--sl-color-asides-border) 35%, transparent);
+    border-radius: var(--sb-radius-md);
+    background-color: color-mix(in oklab, var(--sl-color-asides-border) 10%, var(--sb-panel));
+    color: var(--sb-fg);
+  }
+
+  .starlight-aside__title {
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-base);
+    letter-spacing: var(--sb-tracking-tight);
+  }
+
+  .starlight-aside__icon {
+    filter: drop-shadow(
+      0 0 4px
+        color-mix(
+          in oklab,
+          var(--sl-color-asides-border) calc(60% * var(--sb-glow-strength)),
+          transparent
+        )
+    );
+  }
+
+  .starlight-aside__content a {
+    text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+    text-underline-offset: 0.2em;
+  }
+
+  .sl-markdown-content .starlight-aside :not(pre) > code:not(:where(.not-content *)) {
+    border-color: color-mix(in oklab, var(--sl-color-asides-border) 30%, transparent);
+    background-color: color-mix(in oklab, var(--sl-color-asides-border) 14%, transparent);
+    color: var(--sb-fg);
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Badges
+     ------------------------------------------------------------------------------------------- */
+  .sl-badge {
+    border-radius: var(--sb-radius-full);
+    font-family: var(--sb-font-mono);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-wide);
+  }
+
+  .sl-badge.small {
+    padding: 0.125rem 0.4375rem;
+  }
+
+  .sl-badge.medium {
+    padding: 0.175rem 0.5625rem;
+  }
+
+  .sl-badge.large {
+    padding: 0.225rem 0.6875rem;
+  }
+
+  .sidebar-content .sl-badge {
+    font-size: var(--sb-text-2xs);
+    padding: 0.125rem 0.4375rem;
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Cards, link cards, link buttons
+     ------------------------------------------------------------------------------------------- */
+  article.card {
+    border-color: var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+    background-color: var(--sb-panel);
+    box-shadow: var(--sb-shadow-sm);
+  }
+
+  article.card .title {
+    font-family: var(--sb-font-display);
+    letter-spacing: var(--sb-tracking-tight);
+  }
+
+  article.card .icon {
+    border-color: color-mix(in oklab, var(--sl-card-border) 40%, transparent);
+    border-radius: var(--sb-radius-md);
+    background-color: color-mix(in oklab, var(--sl-card-border) 14%, transparent);
+    color: var(--sl-card-border);
+  }
+
+  .sl-link-card {
+    border-color: var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+    background-color: var(--sb-panel);
+    box-shadow: var(--sb-shadow-sm);
+    transition:
+      background-color var(--sb-duration-base) var(--sb-ease-standard),
+      border-color var(--sb-duration-base) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-base) var(--sb-ease-standard),
+      transform var(--sb-duration-base) var(--sb-ease-out);
+  }
+
+  .sl-link-card:hover {
+    border-color: color-mix(in oklab, var(--sb-primary) 50%, var(--sb-line));
+    background-color: var(--sb-panel-hover);
+    box-shadow: var(--sb-shadow-md), var(--sb-glow-sm);
+    transform: translateY(-2px);
+  }
+
+  .sl-link-card .title {
+    font-family: var(--sb-font-display);
+    letter-spacing: var(--sb-tracking-tight);
+    color: var(--sb-fg);
+  }
+
+  .sl-link-card .icon {
+    transition: color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sl-link-card:hover .icon {
+    color: var(--sb-primary);
+  }
+
+  .sl-link-button {
+    border-radius: var(--sb-radius-md);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-tight);
+    transition:
+      background-color var(--sb-duration-fast) var(--sb-ease-standard),
+      border-color var(--sb-duration-fast) var(--sb-ease-standard),
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .sl-link-button.primary {
+    border-color: transparent;
+    background: var(--sb-primary);
+    color: var(--sb-on-primary);
+  }
+
+  .sl-link-button.primary:hover {
+    background: color-mix(in oklab, var(--sb-primary) 86%, var(--sb-fg));
+    color: var(--sb-on-primary);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sl-link-button.secondary {
+    border-color: var(--sb-line-strong);
+    color: var(--sb-fg);
+  }
+
+  .sl-link-button.secondary:hover {
+    border-color: color-mix(in oklab, var(--sb-primary) 60%, transparent);
+    color: var(--sb-primary);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sl-link-button.minimal {
+    color: var(--sb-fg);
+  }
+
+  .sl-link-button.minimal:hover {
+    color: var(--sb-primary);
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Tabs, steps, file tree
+     ------------------------------------------------------------------------------------------- */
+  starlight-tabs [role='tablist'] {
+    border-bottom: 1px solid var(--sb-line);
+  }
+
+  starlight-tabs .tab > [role='tab'] {
+    position: relative;
+    border-radius: var(--sb-radius-md) var(--sb-radius-md) 0 0;
+    color: var(--sb-fg-muted);
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-sm);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-wide);
+    text-transform: uppercase;
+    box-shadow: none;
+    transition:
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      background-color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  starlight-tabs .tab > [role='tab']:hover {
+    color: var(--sb-fg);
+    background-color: color-mix(in oklab, var(--sb-panel-hover) 60%, transparent);
+  }
+
+  /* Active indicator: 2px primary tube with bloom (contract §3.5 tabs). */
+  starlight-tabs .tab > [role='tab']::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--sb-space-3);
+    bottom: -1px;
+    height: 2px;
+    border-radius: var(--sb-radius-full);
+    background-color: var(--sb-primary);
+    opacity: 0;
+    transform: scaleX(0.6);
+    transition:
+      opacity var(--sb-duration-fast) var(--sb-ease-out),
+      transform var(--sb-duration-base) var(--sb-ease-out);
+  }
+
+  starlight-tabs .tab > [role='tab'][aria-selected='true'] {
+    color: var(--sb-fg);
+  }
+
+  starlight-tabs .tab > [role='tab'][aria-selected='true']::after {
+    opacity: 1;
+    transform: scaleX(1);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sl-steps > li::before {
+    background-color: var(--sb-canvas-sunken);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sb-primary) 45%, var(--sb-line));
+    color: var(--sb-primary);
+    font-family: var(--sb-font-mono);
+  }
+
+  starlight-file-tree {
+    border-color: var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+    background-color: var(--sb-canvas-sunken);
+    scrollbar-width: thin;
+  }
+
+  starlight-file-tree .file {
+    color: var(--sb-fg-muted);
+  }
+
+  starlight-file-tree .highlight {
+    border-radius: var(--sb-radius-sm);
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Expressive Code: colors come from the plugin's style overrides; these add the brand details
+     ------------------------------------------------------------------------------------------- */
+  .expressive-code .frame.has-title:not(.is-terminal) .title::after {
+    filter: drop-shadow(
+      0 0 3px color-mix(in oklab, var(--sb-primary) calc(70% * var(--sb-glow-strength)), transparent)
+    );
+  }
+
+  .expressive-code .frame.is-terminal .header::before {
+    background-color: transparent;
+    background-image: linear-gradient(
+      90deg,
+      var(--sb-laser) 0 30%,
+      var(--sb-sodium) 30% 70%,
+      var(--sb-acid) 70%
+    );
+    opacity: 0.85;
+  }
+
+  /* -------------------------------------------------------------------------------------------
+     Pagination, hero, banner
+     ------------------------------------------------------------------------------------------- */
+  .pagination-links a {
+    border-color: var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+    background-color: var(--sb-panel);
+    color: var(--sb-fg-subtle);
+    box-shadow: var(--sb-shadow-sm);
+    transition:
+      background-color var(--sb-duration-base) var(--sb-ease-standard),
+      border-color var(--sb-duration-base) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-base) var(--sb-ease-standard),
+      transform var(--sb-duration-base) var(--sb-ease-out);
+  }
+
+  .pagination-links a:hover {
+    border-color: color-mix(in oklab, var(--sb-primary) 50%, var(--sb-line));
+    background-color: var(--sb-panel-hover);
+    box-shadow: var(--sb-shadow-md), var(--sb-glow-sm);
+    transform: translateY(-2px);
+  }
+
+  .pagination-links a > span {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+  }
+
+  .pagination-links .link-title {
+    color: var(--sb-fg);
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-xl);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-tight);
+    text-transform: none;
+  }
+
+  .pagination-links a svg {
+    transition: color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .pagination-links a:hover svg {
+    color: var(--sb-primary);
+  }
+
+  .hero h1 {
+    width: fit-content;
+    max-width: 100%;
+    background-image: var(--sb-gradient-bloom);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: transparent;
+    font-family: var(--sb-font-display);
+    font-weight: 700;
+    letter-spacing: var(--sb-tracking-tighter);
+    filter: drop-shadow(
+      0 0 18px color-mix(in oklab, var(--sb-primary) calc(45% * var(--sb-glow-strength)), transparent)
+    );
+  }
+
+  .hero .tagline {
+    color: var(--sb-fg-muted);
+  }
+
+  .sl-banner {
+    background: var(--sl-color-banner-bg, var(--sb-gradient-bloom));
+    color: var(--sl-color-banner-text, var(--sb-on-primary));
+    font-weight: 500;
+  }
+
+  .sl-banner a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-link-card,
+    .pagination-links a,
+    starlight-tabs .tab > [role='tab']::after {
+      transition: none;
+    }
+
+    .sl-link-card:hover,
+    .pagination-links a:hover {
+      transform: none;
+    }
+  }
+
+  @media print, (forced-colors: active) {
+    body::before,
+    .page > header.header::after {
+      content: none;
+    }
+  }
+}

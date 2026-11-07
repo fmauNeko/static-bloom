@@ -1,0 +1,302 @@
+---
+title: Starlight kitchen sink
+description: Every Starlight UI element rendered with the Static Bloom theme, for visual checks across all four flavors.
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 6
+banner:
+  content: Static Bloom theme preview. Switch the flavor in the header to check <a href="#code-blocks">code blocks</a> and every component below.
+sidebar:
+  label: Kitchen sink
+  badge:
+    text: Demo
+    variant: tip
+prev:
+  link: /
+  label: Static Bloom home
+next:
+  link: /showcase/
+  label: Astro layout showcase
+---
+
+import {
+  Aside,
+  Badge,
+  Card,
+  CardGrid,
+  FileTree,
+  Icon,
+  LinkButton,
+  LinkCard,
+  Steps,
+  TabItem,
+  Tabs,
+} from '@astrojs/starlight/components'
+
+This page renders every Starlight building block with the Static Bloom plugin: **strong text**, _emphasis_, ~~struck text~~, `inline code`, a [link to the code blocks](#code-blocks), <mark>highlighted text</mark>, and the shortcut <kbd>Ctrl</kbd> + <kbd>K</kbd> that opens search.
+
+## Asides
+
+<Aside>A **note** with `inline code` and [a link](#badges). Notes map to the ion accent.</Aside>
+
+<Aside type="tip">A **tip** in ultraviolet. Tips work well for optional shortcuts.</Aside>
+
+<Aside type="caution" title="Watch the frame budget">
+  Each OPEN//77 WebUI page costs GPU memory. Group HUD widgets on one page.
+</Aside>
+
+<Aside type="danger">
+  Never use native `<select>` popups inside in-game CEF pages; use the Vue `SbSelect`.
+
+  | Surface | Native select |
+  | ------- | ------------- |
+  | Website | allowed       |
+  | In-game | forbidden     |
+</Aside>
+
+:::note[Markdown directive]
+Asides also come from the `:::note` directive syntax.
+:::
+
+## Badges
+
+<Badge text="Default" /> <Badge text="Note" variant="note" /> <Badge text="Tip" variant="tip" /> <Badge text="Success" variant="success" /> <Badge text="Caution" variant="caution" /> <Badge text="Danger" variant="danger" />
+
+<Badge text="Small" size="small" variant="note" /> <Badge text="Medium" size="medium" variant="success" /> <Badge text="Large" size="large" variant="danger" />
+
+### Badge in a heading <Badge text="v0.1" variant="tip" />
+
+## Cards
+
+<Card title="Flavors" icon="moon">
+  Dusk, Midnight and Blackout share the neon accents; Daybreak brings a deeper light set.
+</Card>
+
+<CardGrid>
+  <Card title="Palette" icon="star">
+    Twenty-four colors per flavor, frozen as hex.
+  </Card>
+  <Card title="Components" icon="puzzle">
+    CSS classes, Tailwind utilities and Vue components share one look.
+  </Card>
+  <Card title="Astro" icon="rocket">
+    An integration with a flash-free flavor runtime.
+  </Card>
+  <Card title="In-game" icon="setting">
+    Local fonts, no CDN, CEF-safe controls.
+  </Card>
+</CardGrid>
+
+## Link cards
+
+<CardGrid>
+  <LinkCard title="Home" href="/" description="Back to the splash page." />
+  <LinkCard title="Showcase" href="/showcase/" description="Astro layout outside Starlight." />
+</CardGrid>
+
+## Link buttons
+
+<LinkButton href="/" icon="right-arrow">Primary action</LinkButton>
+<LinkButton href="/showcase/" variant="secondary" icon="external">Secondary</LinkButton>
+<LinkButton href="#tabs" variant="minimal">Minimal</LinkButton>
+
+## Tabs
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm" icon="pnpm">
+
+```sh
+pnpm add @static-bloom/starlight
+```
+
+  </TabItem>
+  <TabItem label="npm" icon="npm">
+
+```sh
+npm install @static-bloom/starlight
+```
+
+  </TabItem>
+  <TabItem label="Bun" icon="bun">
+
+```sh
+bun add @static-bloom/starlight
+```
+
+  </TabItem>
+</Tabs>
+
+## Steps
+
+<Steps>
+
+1. Install the plugin next to Starlight.
+
+   ```sh
+   pnpm add @static-bloom/starlight
+   ```
+
+2. Register `staticBloomStarlight()` in the Starlight `plugins` array.
+
+3. Pick a flavor in the header. The choice persists in `localStorage`.
+
+</Steps>
+
+## File tree
+
+<FileTree>
+
+- astro.config.mjs register the plugin here
+- src/
+  - content/
+    - docs/
+      - **index.mdx**
+      - starlight/
+        - kitchen-sink.mdx
+  - styles/
+    - global.css
+- package.json
+- …
+
+</FileTree>
+
+## Icons
+
+<div class="not-content sl-flex" style="gap: 1rem; align-items: center">
+  <Icon name="star" size="1.5rem" label="Star" />
+  <Icon name="rocket" size="1.5rem" color="var(--sb-primary)" label="Rocket" />
+  <Icon name="moon" size="1.5rem" color="var(--sb-ultraviolet)" label="Moon" />
+  <Icon name="sun" size="1.5rem" color="var(--sb-sodium)" label="Sun" />
+  <Icon name="approve-check-circle" size="1.5rem" color="var(--sb-success)" label="Check" />
+</div>
+
+## Code blocks
+
+```ts title="flavor.ts" {3-4} ins={9} del={8} "setFlavor"
+import type { FlavorName } from '@static-bloom/palette'
+
+// Comments use overlay2 in italics.
+const storageKey = 'static-bloom:flavor'
+
+export function choose(flavor: FlavorName, retries = 3): boolean {
+  if (retries <= 0) return false
+  window.staticBloom?.setFlavor('auto')
+  window.staticBloom?.setFlavor(flavor)
+  return /^(dusk|midnight|blackout|daybreak)$/.test(flavor) && storageKey.length > 0
+}
+```
+
+```lua title="client.lua"
+local page = WebUI.create({ entry = "dist/index.html", layer = "menu" })
+
+page:on("flavor", function(data)
+  print(("flavor changed to %s"):format(data.flavor))
+  return true
+end)
+```
+
+```sh frame="terminal" title="Build the docs"
+pnpm build:docs
+pnpm --filter @static-bloom/starlight test
+```
+
+```css
+:root {
+  --sb-glow-color: var(--sb-primary); /* bloom */
+  color-scheme: dark;
+}
+
+.sb-btn:hover {
+  box-shadow: var(--sb-glow-sm);
+}
+```
+
+```json title="package.json"
+{
+  "name": "my-docs",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@astrojs/starlight": "^0.42.10",
+    "@static-bloom/starlight": "^0.1.0"
+  }
+}
+```
+
+```diff lang="ts"
+ const flavor = resolveFlavor(stored, prefersLight)
+-root.dataset.theme = 'dark'
++root.dataset.theme = flavors[flavor].dark ? 'dark' : 'light'
+```
+
+```vue title="FlavorBadge.vue"
+<script setup lang="ts">
+defineProps<{ flavor: string }>()
+</script>
+
+<template>
+  <span class="sb-badge sb-badge-soft" :data-flavor="flavor">{{ flavor }}</span>
+</template>
+```
+
+## Tables
+
+| Flavor   | Role             | Base      | Text      | Order |
+| -------- | ---------------- | --------- | --------- | ----: |
+| Dusk     | Long reading     | `#2f2235` | `#f1edf3` |     0 |
+| Midnight | Default dark     | `#111629` | `#ebedf2` |     1 |
+| Blackout | In-game HUD      | `#060910` | `#eef0f4` |     2 |
+| Daybreak | Light (docs/web) | `#f9f5fa` | `#2a1d2d` |     3 |
+
+## Blockquote
+
+> The city never sleeps; it just changes flavor.
+>
+> Static Bloom keeps the neon legible at every hour.
+
+## Keyboard
+
+Open search with <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> <kbd>K</kbd> on macOS) and close it with <kbd>Esc</kbd>.
+
+## Details
+
+<details>
+<summary>What changes between dark flavors?</summary>
+
+Only the neutral ramp: Dusk is plum, Midnight indigo and Blackout near-black steel. Accents are identical.
+
+</details>
+
+## Lists
+
+- Unordered list items take a primary marker.
+- Nested lists keep the same rhythm:
+  - Dusk
+  - Midnight
+- Last item.
+
+1. Ordered lists use mono numerals.
+2. Second step.
+3. Third step.
+
+## Heading levels
+
+### Level three heading
+
+Body copy under a level three heading.
+
+#### Level four heading
+
+Body copy under a level four heading.
+
+##### Level five heading
+
+Body copy under a level five heading.
+
+###### Level six heading
+
+Body copy under a level six heading, which renders as an eyebrow.
+
+---
+
+The horizontal rule above uses the hairline token.

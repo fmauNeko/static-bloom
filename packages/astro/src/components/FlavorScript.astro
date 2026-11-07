@@ -1,1 +1,9 @@
-<script is:inline>document.documentElement.dataset.flavor ||= 'midnight'; document.documentElement.dataset.theme ||= 'dark';</script>
+---
+import { buildFlavorScript } from '../../dist/index.js'
+import type { StaticBloomOptions } from '../../dist/index.js'
+
+type Props = StaticBloomOptions & { slot?: string }
+const { slot: _slot, ...options } = Astro.props
+const script = buildFlavorScript(options)
+---
+<script is:inline set:html={script}></script>

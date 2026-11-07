@@ -1,1 +1,66 @@
-<span data-static-bloom-flavor-select><slot /></span>
+---
+import { flavorEntries } from '@static-bloom/palette'
+
+interface Props {
+  label?: string
+  class?: string
+}
+const { label = 'Color flavor', class: className } = Astro.props
+---
+<!-- Websites only: in-game CEF interfaces must use the Vue SbFlavorSelect. -->
+<sb-flavor-select class={className}>
+  <label class="sb-label">
+    <span>{label}</span>
+    <select class="sb-select" aria-label={label} disabled>
+      <option value="auto">Auto</option>
+      {flavorEntries.map((flavor) => <option value={flavor.id}>{flavor.name}</option>)}
+    </select>
+  </label>
+</sb-flavor-select>
+
+<script>
+  import type {} from '../../dist/index.js'
+
+  class SbFlavorSelect extends HTMLElement {
+    private readonly sync = () => {
+      const select = this.querySelector('select')
+      const controller = window.staticBloom
+      if (select && controller) {
+        select.value = controller.getFlavor()
+        select.disabled = false
+      }
+    }
+
+    private readonly change = () => {
+      const value = this.querySelector('select')?.value
+      switch (value) {
+        case 'auto':
+        case 'dusk':
+        case 'midnight':
+        case 'blackout':
+        case 'daybreak':
+          window.staticBloom?.setFlavor(value)
+          break
+      }
+    }
+
+    connectedCallback() {
+      this.addEventListener('change', this.change)
+      document.addEventListener('static-bloom:flavor-change', this.sync)
+      this.sync()
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener('change', this.change)
+      document.removeEventListener('static-bloom:flavor-change', this.sync)
+    }
+  }
+
+  if (!customElements.get('sb-flavor-select')) customElements.define('sb-flavor-select', SbFlavorSelect)
+</script>
+
+<style>
+  sb-flavor-select { display: inline-block; max-inline-size: 100%; }
+  label { display: grid; gap: var(--sb-space-2); }
+  select { min-block-size: 2.75rem; max-inline-size: 100%; }
+</style>

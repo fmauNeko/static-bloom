@@ -1,5 +1,51 @@
+---
+import { flavors } from '@static-bloom/palette'
+import type { AccentName, FlavorName } from '@static-bloom/palette'
+import { normalizeOptions } from '../../dist/index.js'
+
+interface Props {
+  title?: string
+  description?: string
+  lang?: string
+  flavor?: FlavorName
+  accent?: AccentName
+  class?: string
+}
+
+const { title = 'Static Bloom', description, lang = 'en', flavor, accent, class: bodyClass } = Astro.props
+const config = normalizeOptions({
+  ...(flavor === undefined ? {} : { defaultFlavor: flavor }),
+  ...(accent === undefined ? {} : { accent }),
+})
+const selected = flavor === undefined ? undefined : flavors[flavor]
+---
 <!doctype html>
-<html lang="en" data-flavor="midnight" data-theme="dark">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Static Bloom</title><slot name="head" /></head>
-  <body><slot /></body>
+<html lang={lang} data-flavor={selected?.id} data-theme={selected ? (selected.dark ? 'dark' : 'light') : undefined} data-accent={accent}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {selected ? (
+      <meta name="theme-color" content={selected.colors.base.hex} data-static-bloom-theme-color />
+    ) : (
+      <>
+        <meta name="theme-color" content={flavors[config.flavors.dark].colors.base.hex} media="(prefers-color-scheme: dark)" data-static-bloom-theme-color />
+        <meta name="theme-color" content={flavors[config.flavors.light].colors.base.hex} media="(prefers-color-scheme: light)" data-static-bloom-theme-color />
+      </>
+    )}
+    <slot name="head" />
+  </head>
+  <body class:list={['sb-body', bodyClass]}><slot /></body>
 </html>
+
+<style>
+  .sb-body {
+    margin: 0;
+    min-block-size: 100vh;
+    background: var(--sb-canvas);
+    color: var(--sb-fg);
+    font-family: var(--sb-font-sans);
+    line-height: var(--sb-leading-normal);
+  }
+</style>

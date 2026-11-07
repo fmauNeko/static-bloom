@@ -1,0 +1,10 @@
+@layer theme {
+  :root,
+  [data-flavor],
+  [data-accent] {
+    --sb-canvas: var(--sb-base);
+    --sb-fg: var(--sb-text);
+    --sb-primary: var(--sb-plasma);
+    --sb-on-primary: var(--sb-on-accent);
+  }
+}

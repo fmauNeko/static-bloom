@@ -1,0 +1,9 @@
+@import '@static-bloom/palette/css';
+@import './semantic.css';
+@layer theme {
+  :root {
+    --sb-font-display: 'Oxanium Variable', ui-sans-serif, system-ui, sans-serif;
+    --sb-font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+    --sb-font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  }
+}

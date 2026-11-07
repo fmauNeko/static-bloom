@@ -1,0 +1,9 @@
+@import './typography.css';
+@layer base {
+  body {
+    margin: 0;
+    color: var(--sb-fg);
+    background: var(--sb-canvas);
+    font-family: var(--sb-font-sans);
+  }
+}

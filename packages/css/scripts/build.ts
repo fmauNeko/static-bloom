@@ -4,6 +4,12 @@ import { dirname, isAbsolute, resolve } from 'node:path'
 import { bundleAsync } from 'lightningcss'
 
 const require = createRequire(import.meta.url)
+const LAYER_ORDER = '@layer theme, base, components, utilities;'
+/* lightningcss 1.33 rewrites a leading `@layer a, b;` statement: it drops names that later get a
+   block and moves the remainder to the end of the file, which destroys the declared order. The
+   bundle therefore strips every layer statement it emits and re-prepends the canonical one. */
+const LAYER_STATEMENT = /^@layer\s+[\w.-]+(?:\s*,\s*[\w.-]+)*\s*;\s*$/gm
+
 await mkdir('dist/fonts', { recursive: true })
 const fonts = await readFile('src/fonts.css', 'utf8')
 await Promise.all(
@@ -40,6 +46,10 @@ await Promise.all(
         read: (file) => readFile(file, 'utf8'),
       },
     })
-    await writeFile(`dist/${output}.css`, result.code)
+    const code = result.code.toString()
+    const css =
+      output === 'static-bloom' ? `${LAYER_ORDER}\n${code.replace(LAYER_STATEMENT, '')}` : code
+    if (/^\s*@import\b/m.test(css)) throw new Error(`Unresolved @import left in dist/${output}.css`)
+    await writeFile(`dist/${output}.css`, css)
   }),
 )

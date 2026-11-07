@@ -1,9 +1,145 @@
 @import '@static-bloom/palette/css';
 @import './semantic.css';
+
+/* Non-color tokens (contract §3.3). Flavor-independent values live on :root; anything that
+   reads a flavor-dependent var is re-declared on every flavor/accent scope. */
 @layer theme {
   :root {
-    --sb-font-display: 'Oxanium Variable', ui-sans-serif, system-ui, sans-serif;
-    --sb-font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-    --sb-font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    /* Fonts */
+    --sb-font-display: 'Oxanium Variable', 'Oxanium', ui-sans-serif, system-ui, sans-serif;
+    --sb-font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --sb-font-mono:
+      'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas,
+      monospace;
+
+    /* Type scale */
+    --sb-text-2xs: 0.6875rem;
+    --sb-text-xs: 0.75rem;
+    --sb-text-sm: 0.875rem;
+    --sb-text-base: 1rem;
+    --sb-text-lg: 1.125rem;
+    --sb-text-xl: 1.25rem;
+    --sb-text-2xl: 1.5rem;
+    --sb-text-3xl: 1.875rem;
+    --sb-text-4xl: 2.25rem;
+    --sb-text-5xl: 3rem;
+    --sb-text-6xl: 3.75rem;
+    --sb-text-7xl: 4.5rem;
+
+    --sb-leading-tight: 1.15;
+    --sb-leading-snug: 1.3;
+    --sb-leading-normal: 1.55;
+    --sb-leading-relaxed: 1.7;
+
+    --sb-tracking-tighter: -0.02em;
+    --sb-tracking-tight: -0.01em;
+    --sb-tracking-normal: 0;
+    --sb-tracking-wide: 0.04em;
+    --sb-tracking-wider: 0.08em;
+    --sb-tracking-widest: 0.2em;
+
+    /* Space (0.25rem grid). Fractional steps use a hyphen: 0-5 = 0.5, 1-5 = 1.5. */
+    --sb-space-0: 0;
+    --sb-space-px: 1px;
+    --sb-space-0-5: 0.125rem;
+    --sb-space-1: 0.25rem;
+    --sb-space-1-5: 0.375rem;
+    --sb-space-2: 0.5rem;
+    --sb-space-3: 0.75rem;
+    --sb-space-4: 1rem;
+    --sb-space-5: 1.25rem;
+    --sb-space-6: 1.5rem;
+    --sb-space-8: 2rem;
+    --sb-space-10: 2.5rem;
+    --sb-space-12: 3rem;
+    --sb-space-16: 4rem;
+    --sb-space-20: 5rem;
+    --sb-space-24: 6rem;
+
+    /* Radius */
+    --sb-radius-xs: 2px;
+    --sb-radius-sm: 4px;
+    --sb-radius-md: 6px;
+    --sb-radius-lg: 10px;
+    --sb-radius-xl: 14px;
+    --sb-radius-2xl: 20px;
+    --sb-radius-full: 9999px;
+
+    /* Effects */
+    --sb-blur-sm: 4px;
+    --sb-blur-md: 12px;
+    --sb-blur-lg: 24px;
+    --sb-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+    /* Motion */
+    --sb-duration-instant: 75ms;
+    --sb-duration-fast: 150ms;
+    --sb-duration-base: 220ms;
+    --sb-duration-slow: 350ms;
+    --sb-duration-slower: 500ms;
+    --sb-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --sb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --sb-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --sb-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
+
+    /* Z-index */
+    --sb-z-dropdown: 1000;
+    --sb-z-sticky: 1100;
+    --sb-z-overlay: 1300;
+    --sb-z-modal: 1400;
+    --sb-z-popover: 1500;
+    --sb-z-toast: 1600;
+    --sb-z-tooltip: 1700;
+
+    /* Focus ring geometry (color = --sb-ring, offset color = --sb-ring-offset-color) */
+    --sb-ring-width: 2px;
+    --sb-ring-offset: 2px;
+  }
+
+  :root,
+  [data-flavor],
+  [data-accent] {
+    --sb-ring-offset-color: var(--sb-canvas);
+    --sb-gradient-bloom: linear-gradient(135deg, var(--sb-plasma), var(--sb-ultraviolet));
+    --sb-scanlines: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2px,
+      color-mix(in oklab, var(--sb-shadow-color) calc(8% + 8% * var(--sb-flavor-dark)), transparent)
+        2px 3px
+    );
+
+    /* Shadows: black-based on dark flavors, plum-tinted and softer on Daybreak. */
+    --sb-shadow-sm:
+      0 1px 2px color-mix(in oklab, var(--sb-shadow-color) calc(100% * var(--sb-shadow-alpha)), transparent);
+    --sb-shadow-md:
+      0 2px 6px -1px color-mix(in oklab, var(--sb-shadow-color) calc(90% * var(--sb-shadow-alpha)), transparent),
+      0 8px 24px -4px color-mix(in oklab, var(--sb-shadow-color) calc(70% * var(--sb-shadow-alpha)), transparent);
+    --sb-shadow-lg:
+      0 4px 12px -2px color-mix(in oklab, var(--sb-shadow-color) calc(90% * var(--sb-shadow-alpha)), transparent),
+      0 24px 56px -8px color-mix(in oklab, var(--sb-shadow-color) calc(90% * var(--sb-shadow-alpha)), transparent);
+    --sb-shadow-overlay:
+      0 0 0 1px color-mix(in oklab, var(--sb-shadow-color) calc(60% * var(--sb-shadow-alpha)), transparent),
+      0 12px 40px -8px color-mix(in oklab, var(--sb-shadow-color) calc(120% * var(--sb-shadow-alpha)), transparent);
+  }
+
+  /* Glow ("bloom"). Declared on every element so that setting --sb-glow-color on an element
+     (via .sb-glow-<accent>, a component, or inline style) rebuilds the shadow on that element
+     instead of inheriting a shadow already resolved against the root's glow color. */
+  *,
+  ::before,
+  ::after {
+    --sb-glow-sm:
+      0 0 6px color-mix(in oklab, var(--sb-glow-color) calc(45% * var(--sb-glow-strength)), transparent),
+      0 0 14px color-mix(in oklab, var(--sb-glow-color) calc(22% * var(--sb-glow-strength)), transparent);
+    --sb-glow-md:
+      0 0 10px color-mix(in oklab, var(--sb-glow-color) calc(55% * var(--sb-glow-strength)), transparent),
+      0 0 28px color-mix(in oklab, var(--sb-glow-color) calc(30% * var(--sb-glow-strength)), transparent);
+    --sb-glow-lg:
+      0 0 16px color-mix(in oklab, var(--sb-glow-color) calc(60% * var(--sb-glow-strength)), transparent),
+      0 0 44px color-mix(in oklab, var(--sb-glow-color) calc(36% * var(--sb-glow-strength)), transparent),
+      0 0 90px color-mix(in oklab, var(--sb-glow-color) calc(20% * var(--sb-glow-strength)), transparent);
+    --sb-text-glow:
+      0 0 6px color-mix(in oklab, var(--sb-glow-color) calc(70% * var(--sb-glow-strength)), transparent),
+      0 0 20px color-mix(in oklab, var(--sb-glow-color) calc(40% * var(--sb-glow-strength)), transparent);
   }
 }

@@ -5,13 +5,14 @@
   "type": "module",
   "files": [
     "dist",
+    "index.css",
     "theme.css"
   ],
   "sideEffects": [
     "*.css"
   ],
   "exports": {
-    ".": "./theme.css",
+    ".": "./index.css",
     "./theme.css": "./theme.css",
     "./merge": {
       "types": "./dist/merge.d.ts",

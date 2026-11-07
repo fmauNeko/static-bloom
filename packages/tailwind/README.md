@@ -12,7 +12,7 @@ Use the project's Tailwind Vite plugin or CLI, then put these imports in the con
 @import "@static-bloom/vue/tailwind.css";
 ```
 
-The third line registers the Vue package's distributed component sources. Omit it when using only CSS. Import `@static-bloom/css/fonts.css` separately to load the bundled Oxanium, Geist, and JetBrains Mono font files. `@static-bloom/tailwind/theme.css` is an alias of the CSS root entry.
+The third line registers the Vue package's distributed component sources. Omit it when using only CSS. The root entry also loads the locally bundled Oxanium, Geist, and JetBrains Mono font files (no network needed, which OPEN//77 in-game pages require). Import `@static-bloom/tailwind/theme.css` instead to get the theme without the fonts, e.g. when another entry already loads `@static-bloom/css/fonts.css`.
 
 Set flavor and theme together on the document or a nested scope:
 

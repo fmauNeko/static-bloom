@@ -1,0 +1,37 @@
+{
+  "name": "@static-bloom/palette",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./palette.json": "./dist/palette.json",
+    "./css": "./dist/css/palette.css",
+    "./css/*": "./dist/css/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build.ts",
+    "check": "node scripts/check.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "culori": "catalog:"
+  },
+  "devDependencies": {
+    "@types/culori": "catalog:",
+    "@types/node": "catalog:",
+    "apca-w3": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

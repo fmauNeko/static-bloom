@@ -1,0 +1,7 @@
+@import '@static-bloom/css/tokens.css';
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+@theme inline {
+  --color-primary: var(--sb-primary);
+  --color-sb-base: var(--sb-base);
+}

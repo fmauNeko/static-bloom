@@ -150,6 +150,9 @@ importers:
 
   apps/playground:
     dependencies:
+      '@lucide/vue':
+        specifier: 'catalog:'
+        version: 1.70.0(vue@3.5.45(typescript@6.0.3))
       '@static-bloom/tailwind':
         specifier: workspace:*
         version: link:../../packages/tailwind

@@ -19,7 +19,8 @@
   "dependencies": {
     "vue": "catalog:",
     "@static-bloom/vue": "workspace:*",
-    "@static-bloom/tailwind": "workspace:*"
+    "@static-bloom/tailwind": "workspace:*",
+    "@lucide/vue": "catalog:"
   },
   "devDependencies": {
     "vite": "catalog:",

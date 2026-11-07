@@ -116,9 +116,11 @@ test.each(source.flavorEntries)(
 test('combined CSS has four scoped flavors, midnight default, layered light fallback', () => {
   expect(css.trim().startsWith('@layer theme {')).toBe(true)
   expect([...css.matchAll(/\[data-flavor=/g)]).toHaveLength(4)
+  // The :root default ties with [data-flavor] on specificity, so it must precede every explicit
+  // flavor block; otherwise <html data-flavor="dusk"> would keep the midnight values.
   expect(blocks.map(({ selector }) => selector)).toEqual([
-    '[data-flavor="dusk"]',
     ':root, [data-flavor="midnight"]',
+    '[data-flavor="dusk"]',
     '[data-flavor="blackout"]',
     '[data-flavor="daybreak"]',
     ':root:not([data-flavor])',

@@ -38,7 +38,10 @@ function declarations(flavor: Flavor): string {
     `--sb-flavor-dark: ${flavor.dark ? 1 : 0};`,
   ].join('\n  ')
 }
-const blocks = flavorEntries.map((flavor) => {
+// `:root` and `[data-flavor="…"]` tie on specificity, so the default block must come first:
+// an explicit `data-flavor` on <html> then wins by source order.
+const ordered = [flavors.midnight, ...flavorEntries.filter((flavor) => flavor.id !== 'midnight')]
+const blocks = ordered.map((flavor) => {
   const selector =
     flavor.id === 'midnight' ? ':root, [data-flavor="midnight"]' : `[data-flavor="${flavor.id}"]`
   return `${selector} {\n  ${declarations(flavor)}\n}`

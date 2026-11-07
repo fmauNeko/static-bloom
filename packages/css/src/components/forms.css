@@ -1,1 +1,586 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Form controls
+   --------------------------------------------------------------------------
+   sb-label · sb-input · sb-textarea · sb-select · sb-checkbox · sb-radio ·
+   sb-switch (input[type=checkbox][role=switch]) · sb-range · sb-input-group
+   Sizes: sb-input-sm 2rem · (md) 2.5rem · sb-input-lg 3rem (contract §3.5).
+   Text controls: bg canvas-subtle, 1px line-strong, hover line-bright,
+   focus primary border + 2px ring + glow-sm, invalid danger border.
+
+   `.sb-select` styles the NATIVE <select>. WEBSITES ONLY: the OPEN//77 in-game
+   CEF compositor does not render native popups reliably, so in-game pages must
+   never use <select> (use the Vue SbSelect / a DOM-rendered listbox instead).
+   ========================================================================== */
+@layer components {
+  /* ---------- label ----------------------------------------------------- */
+  .sb-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-sm);
+    font-weight: 600;
+    line-height: var(--sb-leading-snug);
+    color: var(--sb-fg);
+    cursor: default;
+  }
+  .sb-label[for] {
+    cursor: pointer;
+  }
+  .sb-label-required::after {
+    content: '*';
+    color: var(--sb-danger);
+    margin-inline-start: 0.125rem;
+  }
+
+  /* ---------- text-like controls --------------------------------------- */
+  .sb-input,
+  .sb-textarea,
+  .sb-select {
+    --_h: 2.5rem;
+    --_px: 0.75rem;
+    --_fs: var(--sb-text-sm);
+
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: var(--_h);
+    padding: 0 var(--_px);
+    margin: 0;
+    font-family: var(--sb-font-sans);
+    font-size: var(--_fs);
+    font-weight: 400;
+    line-height: calc(var(--_h) - 2px);
+    color: var(--sb-fg);
+    background-color: var(--sb-canvas-subtle);
+    border: 1px solid var(--sb-line-strong);
+    border-radius: var(--sb-radius-md);
+    box-shadow: none;
+    outline: none;
+    appearance: none;
+    transition:
+      border-color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard),
+      background-color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+  .sb-input::placeholder,
+  .sb-textarea::placeholder {
+    color: var(--sb-fg-subtle);
+    opacity: 1;
+  }
+  .sb-input:hover,
+  .sb-textarea:hover,
+  .sb-select:hover {
+    border-color: var(--sb-line-bright);
+  }
+  .sb-input:focus,
+  .sb-textarea:focus,
+  .sb-select:focus {
+    --sb-glow-color: var(--sb-primary);
+    border-color: var(--sb-primary);
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-input[aria-invalid='true'],
+  .sb-textarea[aria-invalid='true'],
+  .sb-select[aria-invalid='true'] {
+    --sb-glow-color: var(--sb-danger);
+    border-color: var(--sb-danger);
+  }
+  .sb-input[aria-invalid='true']:focus,
+  .sb-textarea[aria-invalid='true']:focus,
+  .sb-select[aria-invalid='true']:focus {
+    outline-color: var(--sb-danger);
+  }
+  .sb-input:disabled,
+  .sb-textarea:disabled,
+  .sb-select:disabled,
+  .sb-input[aria-disabled='true'],
+  .sb-textarea[aria-disabled='true'] {
+    color: var(--sb-fg-disabled);
+    background-color: var(--sb-canvas-sunken);
+    border-color: var(--sb-line);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .sb-input:read-only:not(:disabled) {
+    background-color: var(--sb-canvas);
+  }
+
+  .sb-input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  .sb-input[type='number'] {
+    font-family: var(--sb-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .sb-input[type='file'] {
+    cursor: pointer;
+  }
+  .sb-input[type='file']::file-selector-button {
+    height: calc(var(--_h) - 0.75rem);
+    margin-inline-end: 0.75rem;
+    padding-inline: 0.75rem;
+    font: inherit;
+    font-size: var(--sb-text-xs);
+    font-weight: 600;
+    color: var(--sb-primary);
+    background-color: var(--sb-primary-soft, color-mix(in oklab, var(--sb-primary) 16%, transparent));
+    border: 0;
+    border-radius: var(--sb-radius-sm);
+    cursor: pointer;
+  }
+
+  .sb-textarea {
+    height: auto;
+    min-height: calc(var(--_h) * 2.5);
+    padding-block: 0.625rem;
+    line-height: var(--sb-leading-normal);
+    resize: vertical;
+  }
+
+  .sb-select {
+    padding-inline-end: 2.25rem;
+    cursor: pointer;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 1.125rem) 50%,
+      calc(100% - 0.75rem) 50%;
+    background-size: 0.375rem 0.375rem;
+    background-repeat: no-repeat;
+  }
+  .sb-select[multiple],
+  .sb-select[size]:not([size='1']) {
+    height: auto;
+    padding: 0.25rem;
+    line-height: var(--sb-leading-normal);
+    background-image: none;
+  }
+  .sb-select[multiple] option,
+  .sb-select[size]:not([size='1']) option {
+    padding: 0.375rem 0.5rem;
+    border-radius: var(--sb-radius-sm);
+  }
+  .sb-select option {
+    color: var(--sb-fg);
+    background-color: var(--sb-panel);
+  }
+  .sb-select option:checked {
+    background-color: var(--sb-primary-soft, color-mix(in oklab, var(--sb-primary) 16%, transparent));
+  }
+
+  .sb-input-sm {
+    --_h: 2rem;
+    --_px: 0.625rem;
+    --_fs: var(--sb-text-xs);
+  }
+  .sb-input-md {
+    --_h: 2.5rem;
+    --_px: 0.75rem;
+    --_fs: var(--sb-text-sm);
+  }
+  .sb-input-lg {
+    --_h: 3rem;
+    --_px: 1rem;
+    --_fs: var(--sb-text-base);
+  }
+
+  /* ---------- input group (addons + inline buttons) --------------------- */
+  .sb-input-group {
+    --_gh: 2.5rem;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    isolation: isolate;
+  }
+  .sb-input-group > * {
+    border-radius: 0;
+  }
+  .sb-input-group > :first-child {
+    border-start-start-radius: var(--sb-radius-md);
+    border-end-start-radius: var(--sb-radius-md);
+  }
+  .sb-input-group > :last-child {
+    border-start-end-radius: var(--sb-radius-md);
+    border-end-end-radius: var(--sb-radius-md);
+  }
+  .sb-input-group > :not(:first-child) {
+    margin-inline-start: -1px;
+  }
+  .sb-input-group > .sb-input,
+  .sb-input-group > .sb-select,
+  .sb-input-group > .sb-btn {
+    --_h: var(--_gh);
+  }
+  .sb-input-group > .sb-input,
+  .sb-input-group > .sb-select {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+  .sb-input-group > .sb-btn {
+    flex: none;
+  }
+  .sb-input-group > .sb-input:focus,
+  .sb-input-group > .sb-select:focus,
+  .sb-input-group > .sb-btn:focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+  .sb-input-group-sm {
+    --_gh: 2rem;
+  }
+  .sb-input-group-lg {
+    --_gh: 3rem;
+  }
+  .sb-input-addon {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: 0.375rem;
+    padding-inline: 0.75rem;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    letter-spacing: var(--sb-tracking-wide);
+    color: var(--sb-fg-muted);
+    background-color: var(--sb-panel);
+    border: 1px solid var(--sb-line-strong);
+    white-space: nowrap;
+  }
+  .sb-input-addon > svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--sb-fg-faint);
+  }
+
+  /* ---------- checkbox & radio (custom drawn) ------------------------- */
+  .sb-checkbox,
+  .sb-radio {
+    --_size: 1.125rem;
+    --_intent: var(--sb-primary);
+    --_on: var(--sb-on-primary);
+    --sb-glow-color: var(--_intent);
+
+    box-sizing: border-box;
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    width: var(--_size);
+    height: var(--_size);
+    margin: 0;
+    vertical-align: middle;
+    color: var(--_on);
+    background-color: var(--sb-canvas-subtle);
+    border: 1px solid var(--sb-line-bright);
+    appearance: none;
+    cursor: pointer;
+    transition:
+      background-color var(--sb-duration-fast) var(--sb-ease-standard),
+      border-color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+  .sb-checkbox {
+    border-radius: var(--sb-radius-sm);
+  }
+  .sb-radio {
+    border-radius: var(--sb-radius-full);
+  }
+  .sb-checkbox::before,
+  .sb-radio::before {
+    content: '';
+    display: block;
+    transform: scale(0);
+    transition: transform var(--sb-duration-fast) var(--sb-ease-out);
+  }
+  .sb-checkbox::before {
+    width: 0.3125rem;
+    height: 0.5625rem;
+    margin-top: -0.125rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: scale(0) rotate(45deg);
+  }
+  .sb-radio::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--sb-radius-full);
+    background-color: currentColor;
+  }
+  .sb-checkbox:hover,
+  .sb-radio:hover {
+    border-color: var(--_intent);
+  }
+  .sb-checkbox:checked,
+  .sb-radio:checked,
+  .sb-checkbox:indeterminate {
+    background-color: var(--_intent);
+    border-color: var(--_intent);
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-checkbox:checked::before {
+    transform: scale(1) rotate(45deg);
+  }
+  .sb-radio:checked::before {
+    transform: scale(1);
+  }
+  .sb-checkbox:indeterminate::before {
+    width: 0.625rem;
+    height: 0;
+    margin-top: 0;
+    border-width: 0 0 2px 0;
+    transform: scale(1);
+  }
+  .sb-checkbox:focus-visible,
+  .sb-radio:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-checkbox[aria-invalid='true'],
+  .sb-radio[aria-invalid='true'] {
+    border-color: var(--sb-danger);
+  }
+  .sb-checkbox:disabled,
+  .sb-radio:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+  }
+  .sb-checkbox-sm,
+  .sb-radio-sm {
+    --_size: 1rem;
+  }
+  .sb-checkbox-lg,
+  .sb-radio-lg {
+    --_size: 1.375rem;
+  }
+
+  /* inline wrapper: <label class="sb-choice"><input class="sb-checkbox"> Text</label> */
+  .sb-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-snug);
+    color: var(--sb-fg);
+    cursor: pointer;
+    user-select: none;
+  }
+  .sb-choice:has(> :disabled) {
+    color: var(--sb-fg-disabled);
+    cursor: not-allowed;
+  }
+
+  /* ---------- switch ----------------------------------------------------- */
+  .sb-switch {
+    --_w: 2.5rem;
+    --_h: 1.375rem;
+    --_pad: 0.1875rem;
+    --_intent: var(--sb-primary);
+    --_on: var(--sb-on-primary);
+    --sb-glow-color: var(--_intent);
+
+    box-sizing: border-box;
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--_w);
+    height: var(--_h);
+    margin: 0;
+    vertical-align: middle;
+    background-color: var(--sb-panel-active);
+    border: 1px solid var(--sb-line-strong);
+    border-radius: var(--sb-radius-full);
+    appearance: none;
+    cursor: pointer;
+    transition:
+      background-color var(--sb-duration-base) var(--sb-ease-standard),
+      border-color var(--sb-duration-base) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-base) var(--sb-ease-standard);
+  }
+  .sb-switch::before {
+    content: '';
+    position: absolute;
+    top: var(--_pad);
+    inset-inline-start: var(--_pad);
+    width: calc(var(--_h) - 2px - var(--_pad) * 2);
+    height: calc(var(--_h) - 2px - var(--_pad) * 2);
+    border-radius: var(--sb-radius-full);
+    background-color: var(--sb-fg-muted);
+    box-shadow: var(--sb-shadow-sm);
+    transition:
+      translate var(--sb-duration-base) var(--sb-ease-emphasized),
+      background-color var(--sb-duration-base) var(--sb-ease-standard);
+  }
+  .sb-switch:hover {
+    border-color: var(--sb-line-bright);
+  }
+  .sb-switch:checked {
+    background-color: var(--_intent);
+    border-color: var(--_intent);
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-switch:checked::before {
+    translate: calc(var(--_w) - var(--_h)) 0;
+    background-color: var(--_on);
+  }
+  .sb-switch:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-switch:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+  }
+  .sb-switch-sm {
+    --_w: 2rem;
+    --_h: 1.125rem;
+    --_pad: 0.125rem;
+  }
+  .sb-switch-lg {
+    --_w: 3.25rem;
+    --_h: 1.75rem;
+    --_pad: 0.25rem;
+  }
+
+  /* ---------- range ------------------------------------------------------ */
+  .sb-range {
+    --_intent: var(--sb-primary);
+    --_track: 0.375rem;
+    --_thumb: 1.125rem;
+    --sb-glow-color: var(--_intent);
+
+    display: block;
+    width: 100%;
+    height: var(--_thumb);
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+  }
+  .sb-range:focus {
+    outline: none;
+  }
+  .sb-range::-webkit-slider-runnable-track {
+    box-sizing: border-box;
+    height: var(--_track);
+    background-color: var(--sb-panel-active);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-full);
+  }
+  .sb-range::-moz-range-track {
+    box-sizing: border-box;
+    height: var(--_track);
+    background-color: var(--sb-panel-active);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-full);
+  }
+  .sb-range::-moz-range-progress {
+    height: var(--_track);
+    background-color: var(--_intent);
+    border-radius: var(--sb-radius-full);
+  }
+  .sb-range::-webkit-slider-thumb {
+    box-sizing: border-box;
+    width: var(--_thumb);
+    height: var(--_thumb);
+    margin-top: calc((var(--_track) - var(--_thumb)) / 2 - 1px);
+    background-color: var(--_intent);
+    border: 2px solid var(--sb-canvas);
+    border-radius: var(--sb-radius-full);
+    box-shadow: var(--sb-glow-sm);
+    appearance: none;
+    transition:
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard),
+      transform var(--sb-duration-fast) var(--sb-ease-out);
+  }
+  .sb-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--_thumb);
+    height: var(--_thumb);
+    background-color: var(--_intent);
+    border: 2px solid var(--sb-canvas);
+    border-radius: var(--sb-radius-full);
+    box-shadow: var(--sb-glow-sm);
+    transition:
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard),
+      transform var(--sb-duration-fast) var(--sb-ease-out);
+  }
+  .sb-range:hover::-webkit-slider-thumb,
+  .sb-range:active::-webkit-slider-thumb {
+    transform: scale(1.1);
+    box-shadow: var(--sb-glow-md);
+  }
+  .sb-range:hover::-moz-range-thumb,
+  .sb-range:active::-moz-range-thumb {
+    transform: scale(1.1);
+    box-shadow: var(--sb-glow-md);
+  }
+  .sb-range:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+  }
+  .sb-range:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+  }
+  .sb-range:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .sb-range:disabled::-webkit-slider-thumb {
+    box-shadow: none;
+    transform: none;
+  }
+  .sb-range:disabled::-moz-range-thumb {
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* ---------- intent overrides for toggles ------------------------------ */
+  .sb-checkbox.sb-intent-secondary,
+  .sb-radio.sb-intent-secondary,
+  .sb-switch.sb-intent-secondary,
+  .sb-range.sb-intent-secondary {
+    --_intent: var(--sb-secondary);
+    --_on: var(--sb-on-secondary);
+  }
+  .sb-checkbox.sb-intent-success,
+  .sb-radio.sb-intent-success,
+  .sb-switch.sb-intent-success,
+  .sb-range.sb-intent-success {
+    --_intent: var(--sb-success);
+    --_on: var(--sb-on-success);
+  }
+  .sb-checkbox.sb-intent-danger,
+  .sb-radio.sb-intent-danger,
+  .sb-switch.sb-intent-danger,
+  .sb-range.sb-intent-danger {
+    --_intent: var(--sb-danger);
+    --_on: var(--sb-on-danger);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-input,
+    .sb-textarea,
+    .sb-select,
+    .sb-checkbox,
+    .sb-radio,
+    .sb-checkbox::before,
+    .sb-radio::before,
+    .sb-switch,
+    .sb-switch::before,
+    .sb-range::-webkit-slider-thumb,
+    .sb-range::-moz-range-thumb {
+      transition: none;
+    }
+  }
+}

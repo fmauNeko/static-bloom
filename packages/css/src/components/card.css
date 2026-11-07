@@ -1,1 +1,144 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Card (`.sb-card`)
+   --------------------------------------------------------------------------
+   Surface: panel bg, 1px line hairline, radius lg, shadow-sm.
+   Parts: sb-card-header · sb-card-title · sb-card-description · sb-card-body ·
+          sb-card-footer. `.sb-card-interactive` adds hover lift + glow hairline.
+   ========================================================================== */
+@layer components {
+  .sb-card {
+    --_pad: 1.25rem;
+    --sb-glow-color: var(--sb-primary);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--sb-fg);
+    background-color: var(--sb-panel);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+    box-shadow: var(--sb-shadow-sm);
+    overflow: clip;
+  }
+  .sb-card-sm {
+    --_pad: 0.875rem;
+    border-radius: var(--sb-radius-md);
+  }
+  .sb-card-lg {
+    --_pad: 1.75rem;
+    border-radius: var(--sb-radius-xl);
+  }
+  .sb-card-flat {
+    box-shadow: none;
+    background-color: var(--sb-canvas-subtle);
+  }
+  .sb-card-glass {
+    background-color: var(--sb-glass);
+    backdrop-filter: blur(var(--sb-blur-md));
+    -webkit-backdrop-filter: blur(var(--sb-blur-md));
+  }
+
+  .sb-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: var(--_pad) var(--_pad) 0;
+  }
+  .sb-card-header-row {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .sb-card-title {
+    margin: 0;
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-lg);
+    font-weight: 600;
+    line-height: var(--sb-leading-tight);
+    letter-spacing: var(--sb-tracking-tight);
+    color: var(--sb-fg);
+  }
+  .sb-card-description {
+    margin: 0;
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
+    color: var(--sb-fg-muted);
+  }
+  .sb-card-body {
+    flex: 1 1 auto;
+    padding: var(--_pad);
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
+  }
+  .sb-card-header + .sb-card-body {
+    padding-top: 1rem;
+  }
+  .sb-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 var(--_pad) var(--_pad);
+  }
+  .sb-card-footer-divided {
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--sb-line);
+  }
+  .sb-card-footer-end {
+    justify-content: flex-end;
+  }
+
+  .sb-card-media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: var(--sb-canvas-sunken);
+  }
+  .sb-card-media:first-child {
+    border-bottom: 1px solid var(--sb-line);
+  }
+
+  /* ---------- interactive --------------------------------------------- */
+  .sb-card-interactive {
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      border-color var(--sb-duration-base) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-base) var(--sb-ease-standard),
+      background-color var(--sb-duration-base) var(--sb-ease-standard),
+      transform var(--sb-duration-base) var(--sb-ease-out);
+  }
+  .sb-card-interactive:hover {
+    background-color: var(--sb-panel-hover);
+    border-color: color-mix(in oklab, var(--sb-primary) 50%, var(--sb-line));
+    box-shadow: var(--sb-shadow-md), var(--sb-glow-sm);
+    transform: translateY(-2px);
+  }
+  .sb-card-interactive:active {
+    background-color: var(--sb-panel-active);
+    transform: translateY(0);
+    transition-duration: var(--sb-duration-instant);
+  }
+  .sb-card-interactive:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-card-interactive[aria-pressed='true'],
+  .sb-card-interactive[aria-selected='true'],
+  .sb-card-selected {
+    border-color: var(--sb-primary);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-card-interactive {
+      transition: none;
+    }
+    .sb-card-interactive:hover {
+      transform: none;
+    }
+  }
+}

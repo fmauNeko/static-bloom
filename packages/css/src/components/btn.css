@@ -1,1 +1,324 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Button (`.sb-btn`)
+   --------------------------------------------------------------------------
+   Composition model (mirror in Vue `tv()` config):
+     intent class  -> sets --_intent / --_on / --_soft
+     variant class -> consumes those vars (solid | soft | outline | ghost | link)
+     size class    -> sets --_h / --_px / --_fs / --_gap
+   Defaults: solid + primary + md.
+   Heights: xs 1.75rem · sm 2rem · md 2.5rem · lg 3rem (contract §3.5).
+   ========================================================================== */
+@layer components {
+  .sb-btn {
+    --_intent: var(--sb-primary);
+    --_on: var(--sb-on-primary);
+    --_soft: var(--sb-primary-soft, color-mix(in oklab, var(--_intent) 16%, transparent));
+    --_h: 2.5rem;
+    --_px: 1rem;
+    --_fs: var(--sb-text-sm);
+    --_gap: 0.5rem;
+    --_radius: var(--sb-radius-md);
+    --sb-glow-color: var(--_intent);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_gap);
+    box-sizing: border-box;
+    min-width: var(--_h);
+    height: var(--_h);
+    padding-inline: var(--_px);
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: var(--_radius);
+    font-family: var(--sb-font-sans);
+    font-size: var(--_fs);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: var(--sb-tracking-tight);
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    appearance: none;
+    transition:
+      background-color var(--sb-duration-fast) var(--sb-ease-standard),
+      border-color var(--sb-duration-fast) var(--sb-ease-standard),
+      color var(--sb-duration-fast) var(--sb-ease-standard),
+      box-shadow var(--sb-duration-fast) var(--sb-ease-standard),
+      transform var(--sb-duration-instant) var(--sb-ease-standard);
+
+    /* solid (default variant) */
+    color: var(--_on);
+    background-color: var(--_intent);
+    border-color: transparent;
+  }
+
+  .sb-btn > svg {
+    flex: none;
+    width: 1.125em;
+    height: 1.125em;
+  }
+
+  /* ---------- intents --------------------------------------------------- */
+  .sb-btn-primary {
+    --_intent: var(--sb-primary);
+    --_on: var(--sb-on-primary);
+    --_soft: var(--sb-primary-soft, color-mix(in oklab, var(--_intent) 16%, transparent));
+  }
+  .sb-btn-secondary {
+    --_intent: var(--sb-secondary);
+    --_on: var(--sb-on-secondary);
+    --_soft: var(--sb-secondary-soft, color-mix(in oklab, var(--_intent) 16%, transparent));
+  }
+  .sb-btn-neutral {
+    --_intent: var(--sb-fg);
+    --_on: var(--sb-canvas);
+    --_soft: color-mix(in oklab, var(--sb-fg) 12%, transparent);
+  }
+  .sb-btn-info {
+    --_intent: var(--sb-info);
+    --_on: var(--sb-on-info);
+    --_soft: var(--sb-info-soft, color-mix(in oklab, var(--_intent) 16%, transparent));
+  }
+  .sb-btn-success {
+    --_intent: var(--sb-success);
+    --_on: var(--sb-on-success);
+    --_soft: var(--sb-success-soft, color-mix(in oklab, var(--_intent) 16%, transparent));
+  }
+  .sb-btn-warning {
+    --_intent: var(--sb-warning);
+    --_on: var(--sb-on-warning);
+    --_soft: var(--sb-warning-soft, color-mix(in oklab, var(--_intent) 16%, transparent));
+  }
+  .sb-btn-danger {
+    --_intent: var(--sb-danger);
+    --_on: var(--sb-on-danger);
+    --_soft: var(--sb-danger-soft, color-mix(in oklab, var(--_intent) 16%, transparent));
+  }
+
+  /* ---------- variants -------------------------------------------------- */
+  /* solid: explicit class is identical to the default */
+  .sb-btn-solid {
+    color: var(--_on);
+    background-color: var(--_intent);
+    border-color: transparent;
+  }
+  /* Hover rules are guarded against disabled/aria-disabled and all share specificity (0,4,0), so
+     the variant rules below override the solid default purely by source order. */
+  .sb-btn:hover:not(:disabled, [aria-disabled='true']),
+  .sb-btn-solid:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: color-mix(in oklab, var(--_intent) 86%, var(--sb-fg));
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sb-btn-soft {
+    color: var(--_intent);
+    background-color: var(--_soft);
+    border-color: transparent;
+  }
+  .sb-btn-soft:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: color-mix(in oklab, var(--_intent) 24%, transparent);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sb-btn-outline {
+    color: var(--_intent);
+    background-color: transparent;
+    border-color: color-mix(in oklab, var(--_intent) 60%, transparent);
+  }
+  .sb-btn-outline:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--_soft);
+    border-color: var(--_intent);
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sb-btn-ghost {
+    color: var(--_intent);
+    background-color: transparent;
+    border-color: transparent;
+  }
+  .sb-btn-ghost:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--sb-panel-hover);
+    box-shadow: none;
+  }
+  .sb-btn-ghost.sb-btn-primary,
+  .sb-btn-ghost.sb-btn-neutral {
+    color: var(--sb-fg);
+  }
+  .sb-btn-ghost.sb-btn-primary:hover:not(:disabled, [aria-disabled='true']) {
+    color: var(--_intent);
+  }
+
+  .sb-btn-link {
+    --_h: auto;
+    --_px: 0;
+    min-width: 0;
+    color: var(--_intent);
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: var(--sb-radius-xs);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--_intent) 40%, transparent);
+    text-underline-offset: 0.2em;
+  }
+  .sb-btn-link:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: transparent;
+    box-shadow: none;
+    text-decoration-color: currentColor;
+    text-shadow: var(--sb-text-glow);
+  }
+
+  /* ---------- shared states --------------------------------------------- */
+  .sb-btn:active:not(:disabled, [aria-disabled='true']) {
+    transform: translateY(1px);
+  }
+  .sb-btn:active:not(:disabled, [aria-disabled='true']),
+  .sb-btn-solid:active:not(:disabled, [aria-disabled='true']),
+  .sb-btn-soft:active:not(:disabled, [aria-disabled='true']),
+  .sb-btn-outline:active:not(:disabled, [aria-disabled='true']) {
+    box-shadow: none;
+  }
+  .sb-btn-ghost:active:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--sb-panel-active);
+  }
+
+  .sb-btn:focus-visible {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    box-shadow: var(--sb-glow-sm);
+  }
+
+  .sb-btn:disabled,
+  .sb-btn[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+    transform: none;
+    text-shadow: none;
+  }
+
+  /* loading: hide label, draw a ring spinner centred over it */
+  .sb-btn[aria-busy='true'] {
+    cursor: progress;
+    color: transparent !important;
+    text-shadow: none;
+    pointer-events: none;
+  }
+  .sb-btn[aria-busy='true'] > * {
+    visibility: hidden;
+  }
+  .sb-btn[aria-busy='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1em;
+    height: 1em;
+    border: 2px solid color-mix(in oklab, var(--_on) 30%, transparent);
+    border-top-color: var(--_on);
+    border-radius: var(--sb-radius-full);
+    animation: sb-spin 0.7s linear infinite;
+  }
+  .sb-btn-soft[aria-busy='true']::after,
+  .sb-btn-outline[aria-busy='true']::after,
+  .sb-btn-ghost[aria-busy='true']::after,
+  .sb-btn-link[aria-busy='true']::after {
+    border-color: color-mix(in oklab, var(--_intent) 30%, transparent);
+    border-top-color: var(--_intent);
+  }
+
+  /* ---------- sizes ----------------------------------------------------- */
+  .sb-btn-xs {
+    --_h: 1.75rem;
+    --_px: 0.625rem;
+    --_fs: var(--sb-text-xs);
+    --_gap: 0.375rem;
+    --_radius: var(--sb-radius-sm);
+  }
+  .sb-btn-sm {
+    --_h: 2rem;
+    --_px: 0.75rem;
+    --_fs: var(--sb-text-sm);
+    --_gap: 0.375rem;
+  }
+  .sb-btn-md {
+    --_h: 2.5rem;
+    --_px: 1rem;
+    --_fs: var(--sb-text-sm);
+    --_gap: 0.5rem;
+  }
+  .sb-btn-lg {
+    --_h: 3rem;
+    --_px: 1.25rem;
+    --_fs: var(--sb-text-base);
+    --_gap: 0.625rem;
+    --_radius: var(--sb-radius-lg);
+  }
+
+  /* square icon-only button: width = height */
+  .sb-btn-icon {
+    --_px: 0;
+    width: var(--_h);
+    padding: 0;
+  }
+  .sb-btn-icon > svg {
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  .sb-btn-block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* ---------- group ----------------------------------------------------- */
+  .sb-btn-group {
+    display: inline-flex;
+    align-items: stretch;
+    isolation: isolate;
+    vertical-align: middle;
+  }
+  .sb-btn-group > .sb-btn {
+    position: relative;
+  }
+  .sb-btn-group > .sb-btn:not(:first-child) {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .sb-btn-group > .sb-btn:not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .sb-btn-group > .sb-btn:not(:first-child),
+  .sb-btn-group > .sb-btn-solid:not(:first-child) {
+    border-inline-start-color: color-mix(in oklab, var(--_on) 25%, transparent);
+  }
+  .sb-btn-group > .sb-btn-soft:not(:first-child),
+  .sb-btn-group > .sb-btn-ghost:not(:first-child) {
+    border-inline-start-color: color-mix(in oklab, var(--_intent) 25%, transparent);
+  }
+  .sb-btn-group > .sb-btn-outline:not(:first-child) {
+    border-inline-start-color: color-mix(in oklab, var(--_intent) 60%, transparent);
+  }
+  .sb-btn-group > .sb-btn:hover,
+  .sb-btn-group > .sb-btn:focus-visible {
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-btn {
+      transition: none;
+    }
+    .sb-btn:active:not(:disabled, [aria-disabled='true']) {
+      transform: none;
+    }
+    .sb-btn[aria-busy='true']::after {
+      animation-duration: 1.6s;
+    }
+  }
+}

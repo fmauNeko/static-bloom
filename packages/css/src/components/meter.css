@@ -1,1 +1,216 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Meter / Stat (`.sb-meter`, `.sb-stat`)
+   --------------------------------------------------------------------------
+   Segmented HUD stat bar (health, stamina, heat, ammo…).
+
+   <div class="sb-stat sb-stat-success" role="meter" aria-label="Health"
+        aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--sb-value: 72">
+     <span class="sb-stat-label">HP</span>
+     <span class="sb-meter"><span class="sb-meter-fill"></span></span>
+     <span class="sb-stat-value">72</span>
+   </div>
+
+   `--sb-value` (0-100, public) drives the fill width; `--sb-segments` (default 10)
+   the segment count. `.sb-meter` alone works without the stat wrapper.
+   Intents set --_c (default primary). `.sb-stat-critical` pulses in danger.
+   Sizes: sb-stat-sm · (md) · sb-stat-lg (bar height 0.375 / 0.5 / 0.75rem).
+   ========================================================================== */
+@layer components {
+  .sb-meter {
+    --_c: var(--sb-primary);
+    --_h: 0.5rem;
+    --_segments: var(--sb-segments, 10);
+    --_gap: 2px;
+    --sb-glow-color: var(--_c);
+
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 3rem;
+    height: var(--_h);
+    overflow: hidden;
+    background-color: color-mix(in oklab, var(--sb-panel-active) 85%, transparent);
+    border-radius: var(--sb-radius-xs);
+    color: var(--_c);
+    mask-image: repeating-linear-gradient(
+      to right,
+      currentColor 0,
+      currentColor calc(100% / var(--_segments) - var(--_gap)),
+      transparent calc(100% / var(--_segments) - var(--_gap)),
+      transparent calc(100% / var(--_segments))
+    );
+    -webkit-mask-image: repeating-linear-gradient(
+      to right,
+      currentColor 0,
+      currentColor calc(100% / var(--_segments) - var(--_gap)),
+      transparent calc(100% / var(--_segments) - var(--_gap)),
+      transparent calc(100% / var(--_segments))
+    );
+  }
+  .sb-meter-continuous {
+    mask-image: none;
+    -webkit-mask-image: none;
+    border-radius: var(--sb-radius-full);
+    border: 1px solid var(--sb-line);
+  }
+  .sb-meter-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--sb-value, 0) * 1%);
+    max-width: 100%;
+    background-color: var(--_c);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--_c) 70%, var(--sb-fg)) 0%,
+      var(--_c) 45%,
+      color-mix(in oklab, var(--_c) 85%, var(--sb-canvas-sunken)) 100%
+    );
+    box-shadow: 0 0 8px color-mix(in oklab, var(--_c) calc(80% * var(--sb-glow-strength)), transparent);
+    transition:
+      width var(--sb-duration-slow) var(--sb-ease-out),
+      background-color var(--sb-duration-base) var(--sb-ease-standard);
+  }
+  .sb-meter-continuous > .sb-meter-fill {
+    border-radius: inherit;
+  }
+  .sb-meter-reverse > .sb-meter-fill {
+    inset: 0 0 0 auto;
+  }
+
+  /* ---------- stat row -------------------------------------------------- */
+  .sb-stat {
+    --_c: var(--sb-primary);
+    --_h: 0.5rem;
+    --sb-glow-color: var(--_c);
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.625rem;
+    min-width: 0;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    line-height: 1;
+    letter-spacing: var(--sb-tracking-wide);
+    color: var(--sb-fg-muted);
+  }
+  .sb-stat > .sb-meter {
+    --_c: inherit;
+    --_h: inherit;
+  }
+  .sb-stat-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--sb-tracking-wider);
+    color: var(--sb-fg-subtle);
+  }
+  .sb-stat-label > svg {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--_c);
+  }
+  .sb-stat-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--sb-fg);
+    text-align: end;
+  }
+  .sb-stat-value > small {
+    font-size: var(--sb-text-2xs);
+    font-weight: 400;
+    color: var(--sb-fg-subtle);
+  }
+  .sb-stat-stacked {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.375rem;
+  }
+  .sb-stat-stacked > .sb-meter {
+    grid-column: 1 / -1;
+  }
+  .sb-stat-glow {
+    color: var(--_c);
+  }
+  .sb-stat-glow > .sb-stat-value {
+    color: var(--_c);
+    text-shadow: var(--sb-text-glow);
+  }
+
+  /* ---------- sizes ----------------------------------------------------- */
+  .sb-stat-sm,
+  .sb-meter-sm {
+    --_h: 0.375rem;
+    font-size: var(--sb-text-2xs);
+  }
+  .sb-stat-md,
+  .sb-meter-md {
+    --_h: 0.5rem;
+  }
+  .sb-stat-lg,
+  .sb-meter-lg {
+    --_h: 0.75rem;
+    font-size: var(--sb-text-sm);
+  }
+
+  /* ---------- intents (apply to .sb-stat or .sb-meter) ------------------ */
+  .sb-stat-primary,
+  .sb-meter-primary {
+    --_c: var(--sb-primary);
+  }
+  .sb-stat-secondary,
+  .sb-meter-secondary {
+    --_c: var(--sb-secondary);
+  }
+  .sb-stat-neutral,
+  .sb-meter-neutral {
+    --_c: var(--sb-chrome);
+  }
+  .sb-stat-info,
+  .sb-meter-info {
+    --_c: var(--sb-info);
+  }
+  .sb-stat-success,
+  .sb-meter-success {
+    --_c: var(--sb-success);
+  }
+  .sb-stat-warning,
+  .sb-meter-warning {
+    --_c: var(--sb-warning);
+  }
+  .sb-stat-danger,
+  .sb-meter-danger {
+    --_c: var(--sb-danger);
+  }
+
+  .sb-stat-critical,
+  .sb-meter-critical {
+    --_c: var(--sb-danger);
+  }
+  .sb-stat-critical .sb-meter-fill,
+  .sb-meter-critical > .sb-meter-fill {
+    animation: sb-meter-critical 1s var(--sb-ease-standard) infinite alternate;
+  }
+  .sb-stat-critical > .sb-stat-value {
+    color: var(--sb-danger);
+    text-shadow: var(--sb-text-glow);
+  }
+  @keyframes sb-meter-critical {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.55;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-meter-fill {
+      transition: none;
+      animation: none;
+    }
+  }
+}

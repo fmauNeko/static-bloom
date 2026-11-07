@@ -1,1 +1,121 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Divider (`.sb-divider`)
+   --------------------------------------------------------------------------
+   <hr class="sb-divider">                              1px line hairline
+   <div class="sb-divider" role="separator">Label</div> labelled (text centred)
+   <span class="sb-divider sb-divider-vertical"></span> vertical (in a flex row)
+   .sb-divider-neon   plasma→ultraviolet gradient tube with bloom
+   .sb-divider-strong line-strong · .sb-divider-dashed · .sb-divider-start/-end
+   ========================================================================== */
+@layer components {
+  .sb-divider {
+    --_c: var(--sb-line);
+    --_gap: 0.75rem;
+
+    display: flex;
+    align-items: center;
+    gap: var(--_gap);
+    width: 100%;
+    height: auto;
+    margin: 1rem 0;
+    border: 0;
+    color: var(--sb-fg-subtle);
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .sb-divider::before,
+  .sb-divider::after {
+    content: '';
+    flex: 1 1 0%;
+    height: 1px;
+    background-color: var(--_c);
+  }
+  .sb-divider:empty::after {
+    display: none;
+  }
+  .sb-divider-start::before {
+    flex: 0 0 1.5rem;
+  }
+  .sb-divider-end::after {
+    flex: 0 0 1.5rem;
+  }
+  .sb-divider-dashed::before,
+  .sb-divider-dashed::after {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--_c) 0 0.375rem,
+      transparent 0.375rem 0.75rem
+    );
+  }
+  .sb-divider-strong {
+    --_c: var(--sb-line-strong);
+    color: var(--sb-fg-muted);
+  }
+  .sb-divider-tight {
+    margin: 0.5rem 0;
+  }
+  .sb-divider-loose {
+    margin: 2rem 0;
+  }
+
+  /* ---------- neon ------------------------------------------------------ */
+  .sb-divider-neon {
+    --sb-glow-color: var(--sb-primary);
+    color: var(--sb-primary);
+    text-shadow: var(--sb-text-glow);
+  }
+  .sb-divider-neon::before,
+  .sb-divider-neon::after {
+    background-color: transparent;
+    background-image: var(--sb-gradient-bloom);
+    box-shadow: 0 0 6px
+      color-mix(in oklab, var(--sb-plasma) calc(60% * var(--sb-glow-strength)), transparent);
+  }
+  .sb-divider-neon::before {
+    background-image: linear-gradient(90deg, transparent, var(--sb-plasma));
+  }
+  .sb-divider-neon::after {
+    background-image: linear-gradient(90deg, var(--sb-ultraviolet), transparent);
+    box-shadow: 0 0 6px
+      color-mix(in oklab, var(--sb-ultraviolet) calc(60% * var(--sb-glow-strength)), transparent);
+  }
+  .sb-divider-neon:empty::before {
+    background-image: var(--sb-gradient-bloom);
+  }
+
+  /* ---------- vertical -------------------------------------------------- */
+  .sb-divider-vertical {
+    flex-direction: column;
+    align-self: stretch;
+    width: auto;
+    height: auto;
+    min-height: 1rem;
+    margin: 0 0.75rem;
+    writing-mode: vertical-rl;
+  }
+  .sb-divider-vertical::before,
+  .sb-divider-vertical::after {
+    width: 1px;
+    height: auto;
+  }
+  .sb-divider-vertical.sb-divider-dashed::before,
+  .sb-divider-vertical.sb-divider-dashed::after {
+    background-image: repeating-linear-gradient(
+      180deg,
+      var(--_c) 0 0.375rem,
+      transparent 0.375rem 0.75rem
+    );
+  }
+  .sb-divider-vertical.sb-divider-neon::before {
+    background-image: linear-gradient(180deg, transparent, var(--sb-plasma));
+  }
+  .sb-divider-vertical.sb-divider-neon::after {
+    background-image: linear-gradient(180deg, var(--sb-ultraviolet), transparent);
+  }
+}

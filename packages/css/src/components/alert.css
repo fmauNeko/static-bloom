@@ -1,1 +1,142 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Alert (`.sb-alert`)
+   --------------------------------------------------------------------------
+   <div class="sb-alert sb-alert-warning" role="alert">
+     <svg class="sb-alert-icon">…</svg>
+     <div class="sb-alert-content">
+       <p class="sb-alert-title">Title</p>
+       <p class="sb-alert-description">Body</p>
+     </div>
+     <div class="sb-alert-actions">…</div>
+   </div>
+   Intent class sets --_c; the box is a tonal wash (intent 12%) with a 1px
+   intent/35% tube hairline and a title in the intent ink. No side stripe.
+   Intents: info (default) · primary · secondary · neutral · success · warning · danger
+   Variants: sb-alert-solid (filled) · sb-alert-outline (transparent bg)
+   ========================================================================== */
+@layer components {
+  .sb-alert {
+    --_c: var(--sb-info);
+    --_on: var(--sb-on-info);
+    --sb-glow-color: var(--_c);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    align-items: start;
+    padding: 0.875rem 1rem;
+    color: var(--sb-fg);
+    background-color: color-mix(in oklab, var(--_c) 12%, var(--sb-panel));
+    border: 1px solid color-mix(in oklab, var(--_c) 35%, transparent);
+    border-radius: var(--sb-radius-md);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
+  }
+  .sb-alert:not(:has(> .sb-alert-icon)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .sb-alert:not(:has(> .sb-alert-actions)) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .sb-alert:not(:has(> .sb-alert-icon)):not(:has(> .sb-alert-actions)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sb-alert-icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.0625rem;
+    color: var(--_c);
+    filter: drop-shadow(
+      0 0 4px color-mix(in oklab, var(--_c) calc(60% * var(--sb-glow-strength)), transparent)
+    );
+  }
+  .sb-alert-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+  .sb-alert-title {
+    margin: 0;
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-sm);
+    font-weight: 600;
+    line-height: var(--sb-leading-snug);
+    letter-spacing: var(--sb-tracking-tight);
+    color: var(--_c);
+  }
+  .sb-alert-description {
+    margin: 0;
+    color: var(--sb-fg-muted);
+  }
+  .sb-alert-description a {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .sb-alert-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: -0.25rem -0.25rem -0.25rem 0;
+  }
+
+  /* ---------- variants -------------------------------------------------- */
+  .sb-alert-solid {
+    color: var(--_on);
+    background-color: var(--_c);
+    border-color: transparent;
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-alert-solid .sb-alert-icon,
+  .sb-alert-solid .sb-alert-title,
+  .sb-alert-solid .sb-alert-description {
+    color: inherit;
+    filter: none;
+  }
+  .sb-alert-solid .sb-alert-description {
+    opacity: 0.85;
+  }
+  .sb-alert-outline {
+    background-color: transparent;
+    border-color: color-mix(in oklab, var(--_c) 60%, transparent);
+  }
+
+  /* ---------- intents --------------------------------------------------- */
+  .sb-alert-info {
+    --_c: var(--sb-info);
+    --_on: var(--sb-on-info);
+  }
+  .sb-alert-primary {
+    --_c: var(--sb-primary);
+    --_on: var(--sb-on-primary);
+  }
+  .sb-alert-secondary {
+    --_c: var(--sb-secondary);
+    --_on: var(--sb-on-secondary);
+  }
+  .sb-alert-neutral {
+    --_c: var(--sb-fg-muted);
+    --_on: var(--sb-canvas);
+  }
+  .sb-alert-neutral .sb-alert-title {
+    color: var(--sb-fg);
+  }
+  .sb-alert-success {
+    --_c: var(--sb-success);
+    --_on: var(--sb-on-success);
+  }
+  .sb-alert-warning {
+    --_c: var(--sb-warning);
+    --_on: var(--sb-on-warning);
+  }
+  .sb-alert-danger {
+    --_c: var(--sb-danger);
+    --_on: var(--sb-on-danger);
+  }
+}

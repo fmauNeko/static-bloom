@@ -1,1 +1,185 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Progress (native `<progress class="sb-progress">`)
+   --------------------------------------------------------------------------
+   <progress class="sb-progress sb-progress-success sb-progress-sm" value="40" max="100"></progress>
+   <progress class="sb-progress"></progress>   (no value = indeterminate sweep)
+   Track: panel-active, 1px line hairline, radius full. Fill: intent colour with
+   a bloom that bleeds past the fill edge. Intents set --_c; sizes set --_h.
+   Sizes: xs 0.25rem · sm 0.375rem · md 0.5rem · lg 0.75rem
+   ========================================================================== */
+@layer components {
+  .sb-progress {
+    --_c: var(--sb-primary);
+    --_h: 0.5rem;
+    --_track: var(--sb-panel-active);
+    --sb-glow-color: var(--_c);
+
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: var(--_h);
+    margin: 0;
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-full);
+    background-color: var(--_track);
+    color: var(--_c);
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+    vertical-align: middle;
+  }
+  .sb-progress::-webkit-progress-bar {
+    background-color: transparent;
+    border-radius: inherit;
+  }
+  .sb-progress::-webkit-progress-value {
+    background-color: var(--_c);
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--_c) 80%, transparent),
+      var(--_c)
+    );
+    border-radius: inherit;
+    box-shadow: 0 0 10px color-mix(in oklab, var(--_c) calc(75% * var(--sb-glow-strength)), transparent);
+    transition: inline-size var(--sb-duration-slow) var(--sb-ease-out);
+  }
+  .sb-progress::-moz-progress-bar {
+    background-color: var(--_c);
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--_c) 80%, transparent),
+      var(--_c)
+    );
+    border-radius: inherit;
+    box-shadow: 0 0 10px color-mix(in oklab, var(--_c) calc(75% * var(--sb-glow-strength)), transparent);
+    transition: inline-size var(--sb-duration-slow) var(--sb-ease-out);
+  }
+
+  /* ---------- indeterminate -------------------------------------------- */
+  .sb-progress:indeterminate {
+    background-color: var(--_track);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--_c) 60%, transparent) 40%,
+      var(--_c) 50%,
+      color-mix(in oklab, var(--_c) 60%, transparent) 60%,
+      transparent 100%
+    );
+    background-size: 45% 100%;
+    background-repeat: no-repeat;
+    background-position: -45% 0;
+    animation: sb-progress-sweep 1.4s var(--sb-ease-standard) infinite;
+  }
+  .sb-progress:indeterminate::-webkit-progress-bar {
+    background-color: transparent;
+  }
+  .sb-progress:indeterminate::-moz-progress-bar {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+  @keyframes sb-progress-sweep {
+    0% {
+      background-position: -45% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* ---------- modifiers ------------------------------------------------- */
+  .sb-progress-glow {
+    box-shadow: var(--sb-glow-sm);
+    border-color: color-mix(in oklab, var(--_c) 40%, var(--sb-line));
+  }
+  .sb-progress-square {
+    border-radius: var(--sb-radius-xs);
+  }
+  .sb-progress-striped::-webkit-progress-value {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 0.375rem,
+      color-mix(in oklab, var(--sb-fg) 18%, transparent) 0.375rem 0.75rem
+    );
+  }
+  .sb-progress-striped::-moz-progress-bar {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 0.375rem,
+      color-mix(in oklab, var(--sb-fg) 18%, transparent) 0.375rem 0.75rem
+    );
+  }
+
+  /* ---------- sizes ----------------------------------------------------- */
+  .sb-progress-xs {
+    --_h: 0.25rem;
+    border-width: 0;
+  }
+  .sb-progress-sm {
+    --_h: 0.375rem;
+  }
+  .sb-progress-md {
+    --_h: 0.5rem;
+  }
+  .sb-progress-lg {
+    --_h: 0.75rem;
+  }
+
+  /* ---------- intents --------------------------------------------------- */
+  .sb-progress-primary {
+    --_c: var(--sb-primary);
+  }
+  .sb-progress-secondary {
+    --_c: var(--sb-secondary);
+  }
+  .sb-progress-neutral {
+    --_c: var(--sb-fg-muted);
+  }
+  .sb-progress-info {
+    --_c: var(--sb-info);
+  }
+  .sb-progress-success {
+    --_c: var(--sb-success);
+  }
+  .sb-progress-warning {
+    --_c: var(--sb-warning);
+  }
+  .sb-progress-danger {
+    --_c: var(--sb-danger);
+  }
+
+  /* labelled wrapper: <div class="sb-progress-row"><span>Label</span><progress…><span>40%</span></div> */
+  .sb-progress-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    letter-spacing: var(--sb-tracking-wide);
+    color: var(--sb-fg-muted);
+  }
+  .sb-progress-row > :last-child {
+    font-variant-numeric: tabular-nums;
+    color: var(--sb-fg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-progress::-webkit-progress-value,
+    .sb-progress::-moz-progress-bar {
+      transition: none;
+    }
+    .sb-progress:indeterminate {
+      animation: none;
+      background-image: linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in oklab, var(--_c) 70%, transparent),
+        transparent
+      );
+      background-size: 100% 100%;
+      background-position: 0 0;
+    }
+  }
+}

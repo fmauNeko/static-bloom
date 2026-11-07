@@ -1,1 +1,95 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Field (`.sb-field`)
+   --------------------------------------------------------------------------
+   <div class="sb-field">
+     <label class="sb-label" for="x">Label</label>
+     <input class="sb-input" id="x" aria-describedby="x-hint" />
+     <p class="sb-field-hint" id="x-hint">Hint</p>
+     <p class="sb-field-error">Error</p>        (shown when the control is invalid)
+   </div>
+   `.sb-field-invalid` or a descendant `[aria-invalid=true]` turns the field red.
+   ========================================================================== */
+@layer components {
+  .sb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+  .sb-field-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .sb-field > .sb-label {
+    margin-bottom: 0.0625rem;
+  }
+
+  .sb-field-hint,
+  .sb-field-error {
+    margin: 0;
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-xs);
+    line-height: var(--sb-leading-snug);
+  }
+  .sb-field-hint {
+    color: var(--sb-fg-muted);
+  }
+  .sb-field-error {
+    display: none;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--sb-danger);
+    font-weight: 500;
+  }
+  .sb-field-error > svg {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .sb-field:has([aria-invalid='true']) > .sb-field-error,
+  .sb-field-invalid > .sb-field-error,
+  .sb-field-error[data-visible],
+  .sb-field-error:not(.sb-field > *) {
+    display: flex;
+  }
+  .sb-field:has([aria-invalid='true']) > .sb-field-hint,
+  .sb-field-invalid > .sb-field-hint {
+    display: none;
+  }
+  .sb-field:has([aria-invalid='true']) > .sb-label,
+  .sb-field-invalid > .sb-label {
+    color: var(--sb-danger);
+  }
+  .sb-field-invalid .sb-input,
+  .sb-field-invalid .sb-textarea,
+  .sb-field-invalid .sb-select {
+    --sb-glow-color: var(--sb-danger);
+    border-color: var(--sb-danger);
+  }
+  .sb-field:has(:disabled) > .sb-label,
+  .sb-field:has(:disabled) > .sb-field-hint {
+    color: var(--sb-fg-disabled);
+  }
+
+  .sb-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .sb-field-group > legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+  }
+}

@@ -1,1 +1,179 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Avatar (`.sb-avatar`)
+   --------------------------------------------------------------------------
+   <span class="sb-avatar sb-avatar-md">
+     <img class="sb-avatar-img" src alt />           (optional)
+     <span class="sb-avatar-fallback">JD</span>      (shown when no/broken image)
+     <span class="sb-avatar-status sb-avatar-status-online"></span>
+   </span>
+   Sizes: xs 1.5rem · sm 2rem · md 2.5rem · lg 3rem · xl 4rem · 2xl 5rem
+   Shape: rounded (default, full) · sb-avatar-square (radius md)
+   Group: <div class="sb-avatar-group"> stacks with overlap + canvas ring.
+   ========================================================================== */
+@layer components {
+  .sb-avatar {
+    --_size: 2.5rem;
+    --_fs: var(--sb-text-sm);
+    --_ring: var(--sb-canvas);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: var(--sb-radius-full);
+    overflow: visible;
+    vertical-align: middle;
+    color: var(--sb-fg);
+    background-color: var(--sb-panel-active);
+    font-family: var(--sb-font-display);
+    font-size: var(--_fs);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-tight);
+    text-transform: uppercase;
+    user-select: none;
+    isolation: isolate;
+  }
+  .sb-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid color-mix(in oklab, var(--sb-fg) 12%, transparent);
+    pointer-events: none;
+  }
+  .sb-avatar-square {
+    border-radius: var(--sb-radius-md);
+  }
+
+  .sb-avatar-img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .sb-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    line-height: 1;
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--sb-primary) 28%, var(--sb-panel-active)),
+      color-mix(in oklab, var(--sb-secondary) 28%, var(--sb-panel-active))
+    );
+  }
+  .sb-avatar-fallback > svg {
+    width: 55%;
+    height: 55%;
+    color: var(--sb-fg-muted);
+  }
+  .sb-avatar:has(> .sb-avatar-img:not([src=''])) > .sb-avatar-fallback {
+    visibility: hidden;
+  }
+
+  /* ---------- status dot ------------------------------------------------ */
+  .sb-avatar-status {
+    --_c: var(--sb-fg-faint);
+    --sb-glow-color: var(--_c);
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: calc(var(--_size) * 0.3);
+    height: calc(var(--_size) * 0.3);
+    min-width: 0.5rem;
+    min-height: 0.5rem;
+    border-radius: var(--sb-radius-full);
+    background-color: var(--_c);
+    border: 2px solid var(--_ring);
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-avatar-square > .sb-avatar-status {
+    right: -0.125rem;
+    bottom: -0.125rem;
+  }
+  .sb-avatar-status-online {
+    --_c: var(--sb-success);
+  }
+  .sb-avatar-status-away {
+    --_c: var(--sb-warning);
+  }
+  .sb-avatar-status-busy {
+    --_c: var(--sb-danger);
+  }
+  .sb-avatar-status-offline {
+    --_c: var(--sb-fg-faint);
+    box-shadow: none;
+  }
+
+  /* ---------- sizes ----------------------------------------------------- */
+  .sb-avatar-xs {
+    --_size: 1.5rem;
+    --_fs: var(--sb-text-2xs);
+  }
+  .sb-avatar-sm {
+    --_size: 2rem;
+    --_fs: var(--sb-text-xs);
+  }
+  .sb-avatar-md {
+    --_size: 2.5rem;
+    --_fs: var(--sb-text-sm);
+  }
+  .sb-avatar-lg {
+    --_size: 3rem;
+    --_fs: var(--sb-text-base);
+  }
+  .sb-avatar-xl {
+    --_size: 4rem;
+    --_fs: var(--sb-text-xl);
+  }
+  .sb-avatar-2xl {
+    --_size: 5rem;
+    --_fs: var(--sb-text-2xl);
+  }
+
+  /* ---------- group (stack) --------------------------------------------- */
+  .sb-avatar-group {
+    display: inline-flex;
+    align-items: center;
+    isolation: isolate;
+  }
+  .sb-avatar-group > .sb-avatar {
+    --_ring: var(--sb-canvas);
+    box-shadow: 0 0 0 2px var(--_ring);
+  }
+  .sb-avatar-group > .sb-avatar:not(:first-child) {
+    margin-inline-start: calc(var(--_size) * -0.3);
+  }
+  .sb-avatar-group > .sb-avatar:hover {
+    z-index: 1;
+  }
+  .sb-avatar-group-count {
+    background-color: var(--sb-panel);
+    color: var(--sb-fg-muted);
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .sb-avatar-group-count > .sb-avatar-fallback {
+    background-image: none;
+  }
+
+  .sb-avatar-ring {
+    --sb-glow-color: var(--sb-primary);
+    box-shadow:
+      0 0 0 2px var(--sb-canvas),
+      0 0 0 3px var(--sb-primary),
+      var(--sb-glow-sm);
+  }
+}

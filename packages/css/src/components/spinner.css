@@ -1,1 +1,142 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Spinner (`.sb-spinner`)
+   --------------------------------------------------------------------------
+   <span class="sb-spinner sb-spinner-md" role="status" aria-label="Loading"></span>
+   Ring: 2px track (currentColor 25%) + glowing head in --_c (default currentColor,
+   so it inherits the parent's ink; intents override). Sizes xs…xl.
+   `.sb-spinner-dots` = three pulsing dots alternative.
+   ========================================================================== */
+@layer components {
+  .sb-spinner {
+    --_c: currentColor;
+    --_size: 1.25rem;
+    --_stroke: 2px;
+
+    box-sizing: border-box;
+    display: inline-block;
+    flex: none;
+    width: var(--_size);
+    height: var(--_size);
+    vertical-align: middle;
+    border: var(--_stroke) solid color-mix(in oklab, var(--_c) 22%, transparent);
+    border-top-color: var(--_c);
+    border-radius: var(--sb-radius-full);
+    filter: drop-shadow(
+      0 0 4px color-mix(in oklab, var(--_c) calc(60% * var(--sb-glow-strength)), transparent)
+    );
+    animation: sb-spinner-rotate 0.75s linear infinite;
+  }
+  @keyframes sb-spinner-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .sb-spinner-xs {
+    --_size: 0.75rem;
+    --_stroke: 1.5px;
+  }
+  .sb-spinner-sm {
+    --_size: 1rem;
+    --_stroke: 2px;
+  }
+  .sb-spinner-md {
+    --_size: 1.25rem;
+    --_stroke: 2px;
+  }
+  .sb-spinner-lg {
+    --_size: 2rem;
+    --_stroke: 3px;
+  }
+  .sb-spinner-xl {
+    --_size: 3rem;
+    --_stroke: 4px;
+  }
+
+  .sb-spinner-primary {
+    --_c: var(--sb-primary);
+  }
+  .sb-spinner-secondary {
+    --_c: var(--sb-secondary);
+  }
+  .sb-spinner-neutral {
+    --_c: var(--sb-fg-muted);
+  }
+  .sb-spinner-info {
+    --_c: var(--sb-info);
+  }
+  .sb-spinner-success {
+    --_c: var(--sb-success);
+  }
+  .sb-spinner-warning {
+    --_c: var(--sb-warning);
+  }
+  .sb-spinner-danger {
+    --_c: var(--sb-danger);
+  }
+
+  /* ---------- dots variant --------------------------------------------- */
+  .sb-spinner-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--_size) * 0.25);
+    width: auto;
+    height: var(--_size);
+    border: 0;
+    border-radius: 0;
+    animation: none;
+  }
+  .sb-spinner-dots::before,
+  .sb-spinner-dots::after,
+  .sb-spinner-dots > i {
+    content: '';
+    display: block;
+    width: calc(var(--_size) * 0.3);
+    height: calc(var(--_size) * 0.3);
+    border-radius: var(--sb-radius-full);
+    background-color: var(--_c);
+    animation: sb-spinner-dot 1s var(--sb-ease-standard) infinite;
+  }
+  .sb-spinner-dots > i {
+    animation-delay: 0.16s;
+  }
+  .sb-spinner-dots::after {
+    animation-delay: 0.32s;
+  }
+  @keyframes sb-spinner-dot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.3;
+      transform: scale(0.75);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* centred overlay: <div class="sb-spinner-overlay"><span class="sb-spinner sb-spinner-lg"></span></div> */
+  .sb-spinner-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: color-mix(in oklab, var(--sb-canvas) 55%, transparent);
+    backdrop-filter: blur(var(--sb-blur-sm));
+    -webkit-backdrop-filter: blur(var(--sb-blur-sm));
+    border-radius: inherit;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-spinner {
+      animation-duration: 1.6s;
+    }
+    .sb-spinner-dots::before,
+    .sb-spinner-dots::after,
+    .sb-spinner-dots > i {
+      animation-duration: 2s;
+    }
+  }
+}

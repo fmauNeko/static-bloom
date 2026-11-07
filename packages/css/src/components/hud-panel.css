@@ -1,1 +1,174 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — HUD panel (`.sb-hud-panel`)
+   --------------------------------------------------------------------------
+   In-game overlay frame: glass fill (--sb-glass + backdrop blur) so it stays
+   legible over game footage, 1px tube hairline, soft radius, and four L-shaped
+   corner brackets in the accent colour with bloom. Pair with `.sb-scanlines`.
+   Parts: sb-hud-panel-header · sb-hud-panel-title · sb-hud-panel-actions ·
+          sb-hud-panel-body · sb-hud-panel-footer
+   Accent: `--_accent` (default primary); sb-hud-panel-<intent> overrides it.
+   ========================================================================== */
+@layer components {
+  .sb-hud-panel {
+    --_accent: var(--sb-primary);
+    --_bracket: 0.875rem;
+    --_tick: 2px;
+    --_pad: 1rem;
+    --sb-glow-color: var(--_accent);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--sb-fg);
+    background-color: var(--sb-glass);
+    border: 1px solid color-mix(in oklab, var(--_accent) 35%, var(--sb-line));
+    border-radius: var(--sb-radius-md);
+    box-shadow: var(--sb-shadow-md);
+    backdrop-filter: blur(var(--sb-blur-md)) saturate(1.2);
+    -webkit-backdrop-filter: blur(var(--sb-blur-md)) saturate(1.2);
+    isolation: isolate;
+  }
+
+  /* corner brackets: 8 gradient strips, 2 per corner, with bloom via drop-shadow */
+  .sb-hud-panel::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image:
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent));
+    background-repeat: no-repeat;
+    background-size:
+      var(--_bracket) var(--_tick),
+      var(--_tick) var(--_bracket),
+      var(--_bracket) var(--_tick),
+      var(--_tick) var(--_bracket),
+      var(--_bracket) var(--_tick),
+      var(--_tick) var(--_bracket),
+      var(--_bracket) var(--_tick),
+      var(--_tick) var(--_bracket);
+    background-position:
+      left top,
+      left top,
+      right top,
+      right top,
+      left bottom,
+      left bottom,
+      right bottom,
+      right bottom;
+    filter: drop-shadow(
+      0 0 4px color-mix(in oklab, var(--_accent) calc(70% * var(--sb-glow-strength)), transparent)
+    );
+    z-index: 1;
+  }
+  .sb-hud-panel-no-brackets::before {
+    display: none;
+  }
+
+  .sb-hud-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.25rem;
+    padding: 0.5rem var(--_pad);
+    border-bottom: 1px solid color-mix(in oklab, var(--_accent) 25%, var(--sb-line));
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--_accent) 12%, transparent),
+      transparent 60%
+    );
+  }
+  .sb-hud-panel-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--_accent);
+    text-shadow: var(--sb-text-glow);
+  }
+  .sb-hud-panel-title::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--sb-radius-full);
+    background-color: var(--_accent);
+    box-shadow: var(--sb-glow-sm);
+  }
+  .sb-hud-panel-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+  }
+  .sb-hud-panel-body {
+    flex: 1 1 auto;
+    padding: var(--_pad);
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
+  }
+  .sb-hud-panel-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem var(--_pad);
+    border-top: 1px solid var(--sb-line);
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-2xs);
+    letter-spacing: var(--sb-tracking-wide);
+    color: var(--sb-fg-subtle);
+  }
+
+  .sb-hud-panel-compact {
+    --_pad: 0.625rem;
+    --_bracket: 0.625rem;
+  }
+  .sb-hud-panel-solid {
+    background-color: var(--sb-canvas-sunken);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .sb-hud-panel-secondary {
+    --_accent: var(--sb-secondary);
+  }
+  .sb-hud-panel-info {
+    --_accent: var(--sb-info);
+  }
+  .sb-hud-panel-success {
+    --_accent: var(--sb-success);
+  }
+  .sb-hud-panel-warning {
+    --_accent: var(--sb-warning);
+  }
+  .sb-hud-panel-danger {
+    --_accent: var(--sb-danger);
+  }
+  .sb-hud-panel-neutral {
+    --_accent: var(--sb-chrome);
+  }
+
+  .sb-hud-panel-alarm {
+    animation: sb-pulse-glow 1.6s var(--sb-ease-standard) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-hud-panel-alarm {
+      animation: none;
+      box-shadow: var(--sb-glow-md);
+    }
+  }
+}

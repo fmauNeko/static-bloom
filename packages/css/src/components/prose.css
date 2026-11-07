@@ -1,1 +1,411 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Prose (`.sb-prose`)
+   --------------------------------------------------------------------------
+   Rich-text container for docs, markdown output, long reading. All descendant
+   rules use `:where()` so they have zero specificity and any utility or
+   component class inside the prose wins without `!important`.
+   Measure 65ch; `.sb-prose-sm` / `.sb-prose-lg` scale; `.sb-prose-wide` lifts
+   the measure. Headings use the display face; h6 is the mono eyebrow.
+   ========================================================================== */
+@layer components {
+  .sb-prose {
+    --_fs: var(--sb-text-base);
+    --_measure: 65ch;
+
+    max-width: var(--_measure);
+    color: var(--sb-fg);
+    font-family: var(--sb-font-sans);
+    font-size: var(--_fs);
+    line-height: var(--sb-leading-relaxed);
+    text-wrap: pretty;
+  }
+  .sb-prose-sm {
+    --_fs: var(--sb-text-sm);
+  }
+  .sb-prose-lg {
+    --_fs: var(--sb-text-lg);
+  }
+  .sb-prose-wide {
+    --_measure: none;
+  }
+
+  .sb-prose :where(> :first-child) {
+    margin-top: 0;
+  }
+  .sb-prose :where(> :last-child) {
+    margin-bottom: 0;
+  }
+
+  /* ---------- block flow ------------------------------------------------ */
+  .sb-prose :where(p, ul, ol, dl, pre, table, figure, blockquote, hr, .sb-alert, .sb-card) {
+    margin-top: 0;
+    margin-bottom: 1.25em;
+  }
+  .sb-prose :where(.sb-lead) {
+    font-size: 1.2em;
+    line-height: var(--sb-leading-normal);
+    color: var(--sb-fg-muted);
+  }
+
+  /* ---------- headings -------------------------------------------------- */
+  .sb-prose :where(h1, h2, h3, h4, h5, h6) {
+    margin-top: 2em;
+    margin-bottom: 0.6em;
+    font-family: var(--sb-font-display);
+    font-weight: 600;
+    line-height: var(--sb-leading-tight);
+    letter-spacing: var(--sb-tracking-tight);
+    color: var(--sb-fg);
+    text-wrap: balance;
+    scroll-margin-top: 5rem;
+  }
+  .sb-prose :where(h1) {
+    margin-top: 0;
+    margin-bottom: 0.8em;
+    font-size: 2.5em;
+    font-weight: 650;
+    line-height: 1.1;
+  }
+  .sb-prose :where(h2) {
+    padding-bottom: 0.35em;
+    font-size: 1.75em;
+    font-weight: 650;
+    line-height: 1.15;
+    border-bottom: 1px solid var(--sb-line);
+  }
+  .sb-prose :where(h3) {
+    font-size: 1.375em;
+    line-height: 1.25;
+  }
+  .sb-prose :where(h4) {
+    font-size: 1.125em;
+    line-height: 1.3;
+  }
+  .sb-prose :where(h5) {
+    font-family: var(--sb-font-sans);
+    font-size: 1em;
+    line-height: 1.4;
+  }
+  .sb-prose :where(h6) {
+    font-family: var(--sb-font-mono);
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+  }
+  .sb-prose :where(h2 + *, h3 + *, h4 + *) {
+    margin-top: 0;
+  }
+  .sb-prose :where(h1, h2, h3) :where(code) {
+    font-size: 0.8em;
+  }
+
+  /* ---------- inline ---------------------------------------------------- */
+  .sb-prose :where(a) {
+    color: var(--sb-link);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--sb-link) 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+      text-decoration-color var(--sb-duration-fast) var(--sb-ease-standard),
+      text-shadow var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+  .sb-prose :where(a:hover) {
+    text-decoration-color: currentColor;
+    text-shadow: var(--sb-text-glow);
+  }
+  .sb-prose :where(a:focus-visible) {
+    outline: 2px solid var(--sb-ring);
+    outline-offset: 2px;
+    border-radius: var(--sb-radius-xs);
+  }
+  .sb-prose :where(strong, b) {
+    font-weight: 650;
+    color: var(--sb-fg);
+  }
+  .sb-prose :where(em, i) {
+    font-style: italic;
+  }
+  .sb-prose :where(mark) {
+    padding: 0.05em 0.25em;
+    color: var(--sb-fg);
+    background-color: color-mix(in oklab, var(--sb-halogen) 30%, transparent);
+    border-radius: var(--sb-radius-xs);
+  }
+  .sb-prose :where(small) {
+    font-size: 0.875em;
+    color: var(--sb-fg-muted);
+  }
+  .sb-prose :where(abbr[title]) {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
+  .sb-prose :where(sub, sup) {
+    font-size: 0.75em;
+    line-height: 0;
+  }
+  .sb-prose :where(del, s) {
+    color: var(--sb-fg-muted);
+    text-decoration-color: var(--sb-danger);
+  }
+  .sb-prose :where(ins) {
+    text-decoration-color: var(--sb-success);
+  }
+
+  /* ---------- code ------------------------------------------------------ */
+  .sb-prose :where(code, kbd, samp) {
+    font-family: var(--sb-font-mono);
+    font-size: 0.875em;
+    font-feature-settings: 'liga' 0;
+  }
+  .sb-prose :where(code) {
+    padding: 0.125em 0.375em;
+    color: var(--sb-orchid);
+    background-color: var(--sb-canvas-sunken);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-sm);
+    overflow-wrap: anywhere;
+  }
+  .sb-prose :where(a code) {
+    color: inherit;
+  }
+  .sb-prose :where(pre) {
+    padding: 1em 1.25em;
+    overflow-x: auto;
+    color: var(--sb-fg);
+    background-color: var(--sb-canvas-sunken);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+    font-family: var(--sb-font-mono);
+    font-size: 0.875em;
+    line-height: var(--sb-leading-normal);
+    tab-size: 2;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-line-strong) transparent;
+  }
+  .sb-prose :where(pre code) {
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .sb-prose :where(kbd) {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0.1em 0.4em;
+    font-size: 0.8em;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--sb-fg);
+    background-color: var(--sb-panel);
+    border: 1px solid var(--sb-line-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--sb-radius-sm);
+    vertical-align: 0.05em;
+  }
+
+  /* ---------- lists ----------------------------------------------------- */
+  .sb-prose :where(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+  .sb-prose :where(ul) {
+    list-style: none;
+  }
+  .sb-prose :where(ul > li) {
+    position: relative;
+  }
+  .sb-prose :where(ul > li)::before {
+    content: '';
+    position: absolute;
+    top: 0.75em;
+    inset-inline-start: -1.1em;
+    width: 0.375em;
+    height: 0.375em;
+    border-radius: var(--sb-radius-full);
+    background-color: var(--sb-primary);
+    box-shadow: 0 0 6px
+      color-mix(in oklab, var(--sb-primary) calc(70% * var(--sb-glow-strength)), transparent);
+  }
+  .sb-prose :where(ul ul > li)::before {
+    background-color: transparent;
+    border: 1px solid var(--sb-primary);
+    box-shadow: none;
+  }
+  .sb-prose :where(ol) {
+    list-style: decimal;
+  }
+  .sb-prose :where(ol > li)::marker {
+    color: var(--sb-primary);
+    font-family: var(--sb-font-mono);
+    font-size: 0.875em;
+    font-weight: 500;
+  }
+  .sb-prose :where(li) {
+    margin-block: 0.4em;
+    padding-inline-start: 0.25em;
+  }
+  .sb-prose :where(li > ul, li > ol) {
+    margin-block: 0.4em 0;
+  }
+  .sb-prose :where(li > p) {
+    margin-block: 0.5em;
+  }
+  .sb-prose :where(ul.contains-task-list, ul:has(> li > input[type='checkbox'])) {
+    padding-inline-start: 0.25em;
+  }
+  .sb-prose :where(li:has(> input[type='checkbox']))::before {
+    display: none;
+  }
+  .sb-prose :where(dt) {
+    margin-top: 1em;
+    font-weight: 600;
+    color: var(--sb-fg);
+  }
+  .sb-prose :where(dd) {
+    margin-inline-start: 1.5em;
+    color: var(--sb-fg-muted);
+  }
+
+  /* ---------- blockquote ------------------------------------------------ */
+  .sb-prose :where(blockquote) {
+    position: relative;
+    padding: 0.25em 0 0.25em 1.25em;
+    color: var(--sb-fg-muted);
+    font-style: italic;
+    border-inline-start: 1px solid var(--sb-line-strong);
+  }
+  .sb-prose :where(blockquote p:first-of-type)::before {
+    content: open-quote;
+    color: var(--sb-fg-faint);
+  }
+  .sb-prose :where(blockquote p:last-of-type)::after {
+    content: close-quote;
+    color: var(--sb-fg-faint);
+  }
+  .sb-prose :where(blockquote cite, blockquote footer) {
+    display: block;
+    margin-top: 0.5em;
+    font-family: var(--sb-font-mono);
+    font-size: 0.75em;
+    font-style: normal;
+    letter-spacing: var(--sb-tracking-wide);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+  }
+  .sb-prose :where(blockquote cite)::before {
+    content: '— ';
+  }
+
+  /* ---------- rule ------------------------------------------------------ */
+  .sb-prose :where(hr) {
+    height: 1px;
+    margin-block: 2.5em;
+    border: 0;
+    background-color: var(--sb-line);
+  }
+
+  /* ---------- table ----------------------------------------------------- */
+  .sb-prose :where(table) {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 0.875em;
+    line-height: var(--sb-leading-normal);
+    text-align: start;
+  }
+  .sb-prose :where(.sb-prose-scroll) {
+    overflow-x: auto;
+  }
+  .sb-prose :where(thead th) {
+    padding: 0.5em 0.75em;
+    font-family: var(--sb-font-mono);
+    font-size: 0.8em;
+    font-weight: 500;
+    letter-spacing: var(--sb-tracking-wider);
+    text-transform: uppercase;
+    text-align: start;
+    color: var(--sb-fg-subtle);
+    border-bottom: 1px solid var(--sb-line-strong);
+    vertical-align: bottom;
+  }
+  .sb-prose :where(tbody td, tbody th) {
+    padding: 0.6em 0.75em;
+    border-bottom: 1px solid var(--sb-line);
+    vertical-align: top;
+  }
+  .sb-prose :where(tbody th) {
+    font-weight: 600;
+  }
+  .sb-prose :where(tbody tr:hover) {
+    background-color: color-mix(in oklab, var(--sb-panel-hover) 60%, transparent);
+  }
+  .sb-prose :where(tfoot td, tfoot th) {
+    padding: 0.6em 0.75em;
+    font-weight: 600;
+    border-top: 1px solid var(--sb-line-strong);
+  }
+  .sb-prose :where(caption) {
+    padding-block: 0.5em;
+    caption-side: bottom;
+    font-size: 0.8em;
+    color: var(--sb-fg-subtle);
+    text-align: start;
+  }
+
+  /* ---------- media ----------------------------------------------------- */
+  .sb-prose :where(img, video, svg, canvas, iframe) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .sb-prose :where(img, video) {
+    border-radius: var(--sb-radius-lg);
+    border: 1px solid var(--sb-line);
+  }
+  .sb-prose :where(figure) {
+    margin-inline: 0;
+  }
+  .sb-prose :where(figure > *) {
+    margin-block: 0;
+  }
+  .sb-prose :where(figcaption) {
+    margin-top: 0.6em;
+    font-size: 0.8em;
+    line-height: var(--sb-leading-snug);
+    color: var(--sb-fg-subtle);
+    text-align: center;
+  }
+
+  /* ---------- details --------------------------------------------------- */
+  .sb-prose :where(details) {
+    padding: 0.75em 1em;
+    background-color: var(--sb-panel);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-md);
+  }
+  .sb-prose :where(summary) {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sb-prose :where(details[open] > summary) {
+    margin-bottom: 0.75em;
+  }
+
+  .sb-prose ::selection {
+    background-color: var(--sb-selection);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-prose :where(a) {
+      transition: none;
+    }
+  }
+}

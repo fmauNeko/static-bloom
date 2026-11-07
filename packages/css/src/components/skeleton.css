@@ -1,1 +1,91 @@
-/* Component placeholder. */
+/* ==========================================================================
+   Static Bloom — Skeleton (`.sb-skeleton`)
+   --------------------------------------------------------------------------
+   <div class="sb-skeleton" style="width: 12rem; height: 1rem"></div>
+   Base: panel-hover block with a shimmer sweep (fg 8% highlight).
+   Shapes: sb-skeleton-text (1em line, radius sm) · sb-skeleton-circle · sb-skeleton-rect
+   `.sb-skeleton-static` disables the shimmer; also off under reduced motion.
+   ========================================================================== */
+@layer components {
+  .sb-skeleton {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 1rem;
+    overflow: hidden;
+    color: transparent;
+    background-color: var(--sb-panel-hover);
+    border-radius: var(--sb-radius-md);
+    user-select: none;
+    pointer-events: none;
+  }
+  .sb-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    translate: -100% 0;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--sb-fg) 8%, transparent) 50%,
+      transparent 100%
+    );
+    animation: sb-skeleton-shimmer 1.6s var(--sb-ease-standard) infinite;
+  }
+  @keyframes sb-skeleton-shimmer {
+    to {
+      translate: 100% 0;
+    }
+  }
+
+  .sb-skeleton-text {
+    height: 1em;
+    min-height: 0;
+    border-radius: var(--sb-radius-sm);
+  }
+  .sb-skeleton-text + .sb-skeleton-text {
+    margin-top: 0.5em;
+  }
+  .sb-skeleton-text:last-child:not(:only-child) {
+    width: 60%;
+  }
+  .sb-skeleton-circle {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-height: 0;
+    border-radius: var(--sb-radius-full);
+    flex: none;
+  }
+  .sb-skeleton-rect {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--sb-radius-lg);
+  }
+  .sb-skeleton-inline {
+    display: inline-block;
+    width: auto;
+    min-width: 4em;
+    height: 1em;
+    min-height: 0;
+    vertical-align: middle;
+    border-radius: var(--sb-radius-sm);
+  }
+
+  .sb-skeleton-static::after {
+    display: none;
+  }
+  .sb-skeleton-neon::after {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--sb-primary) 18%, transparent) 50%,
+      transparent 100%
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-skeleton::after {
+      animation: none;
+      display: none;
+    }
+  }
+}

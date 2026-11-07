@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/components/color/**",
+    "test/color/**",
+    "src/utils/**",
+    "src/theme/**",
+    "src/foundations/**",
+    "env.d.ts"
+  ]
+}

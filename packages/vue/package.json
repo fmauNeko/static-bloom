@@ -1,0 +1,53 @@
+{
+  "name": "@static-bloom/vue",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "tailwind.css"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tailwind.css": "./tailwind.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly --outDir dist",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "dev": "vite --config vite.dev.config.ts"
+  },
+  "dependencies": {
+    "reka-ui": "catalog:",
+    "tailwind-variants": "catalog:",
+    "tailwind-merge": "catalog:",
+    "@lucide/vue": "catalog:",
+    "@vueuse/core": "catalog:",
+    "@static-bloom/tailwind": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.5"
+  },
+  "devDependencies": {
+    "vue": "catalog:",
+    "vite": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "tailwindcss": "catalog:",
+    "vue-tsc": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "vitest-browser-vue": "catalog:",
+    "playwright": "catalog:",
+    "axe-core": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

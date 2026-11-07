@@ -1,0 +1,62 @@
+---
+/*
+  Static Bloom replacement for Starlight's ThemeSelect: Auto + every flavor, rendered with
+  Starlight's own Select so it matches LanguageSelect. Websites only (native <select>); in-game
+  OPEN//77 UIs must use the Vue SbFlavorSelect. Requires the Static Bloom ThemeProvider.
+*/
+import Select from '@astrojs/starlight/components/Select.astro'
+import { flavorEntries } from '@static-bloom/palette'
+
+const options = [
+  { label: Astro.locals.t('themeSelect.auto'), value: 'auto', selected: true },
+  ...flavorEntries.map((flavor) => ({ label: flavor.name, value: flavor.id, selected: false })),
+]
+// Select.astro sizes its text box from `width`; grow it for long localized "Auto" labels.
+const longestLabel = Math.max(...options.map((option) => option.label.length))
+const width = `${Math.max(7.75, 0.56 * longestLabel + 3.2).toFixed(2)}em`
+---
+
+<sb-starlight-flavor-select>
+  <Select
+    icon="laptop"
+    label={Astro.locals.t('themeSelect.accessibleLabel')}
+    options={options}
+    width={width}
+  />
+</sb-starlight-flavor-select>
+
+{/* Inlined to show the stored flavor before first paint (runtime from ThemeProvider). */}
+<script is:inline>
+  window.StarlightThemeProvider?.updatePickers()
+</script>
+
+<script>
+  import type {} from '@static-bloom/astro'
+
+  class SbStarlightFlavorSelect extends HTMLElement {
+    private readonly change = (event: Event) => {
+      const value = event.target instanceof HTMLSelectElement ? event.target.value : undefined
+      switch (value) {
+        case 'auto':
+        case 'dusk':
+        case 'midnight':
+        case 'blackout':
+        case 'daybreak':
+          window.staticBloom?.setFlavor(value)
+          break
+      }
+    }
+
+    connectedCallback() {
+      this.addEventListener('change', this.change)
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener('change', this.change)
+    }
+  }
+
+  if (!customElements.get('sb-starlight-flavor-select')) {
+    customElements.define('sb-starlight-flavor-select', SbStarlightFlavorSelect)
+  }
+</script>

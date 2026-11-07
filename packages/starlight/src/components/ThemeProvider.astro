@@ -1,0 +1,22 @@
+---
+/*
+  Static Bloom replacement for Starlight's ThemeProvider (registered by the plugin).
+  The inline script runs before first paint: it resolves the stored flavor (or Auto), sets
+  `data-flavor`, `data-theme` (dark|light, read by Starlight and Expressive Code), `data-accent`
+  and `color-scheme` on <html>, exposes `window.staticBloom`, and provides a compatible
+  `window.StarlightThemeProvider.updatePickers()` so Starlight's own ThemeSelect keeps working.
+*/
+import { Icon } from '@astrojs/starlight/components'
+import runtime from 'virtual:static-bloom/starlight-runtime'
+---
+
+<meta name="theme-color" content={runtime.themeColor} data-static-bloom-theme-color />
+{/* Intentionally inline to avoid a flash of the wrong flavor. */}
+<script is:inline set:html={runtime.script}></script>
+
+{/* Label icons for theme pickers (Starlight's ThemeSelect and the Static Bloom flavor select). */}
+<template id="theme-icons">
+  <Icon name="sun" class="light" />
+  <Icon name="moon" class="dark" />
+  <Icon name="laptop" class="auto" />
+</template>

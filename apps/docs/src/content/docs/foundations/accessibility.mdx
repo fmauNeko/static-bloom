@@ -73,7 +73,7 @@ Button heights are 1.75rem (`xs`), 2rem (`sm`), 2.5rem (`md`, the default) and 3
 OPEN//77 pages are Chromium pages drawn over the game, which adds constraints:
 
 - **No native popups.** `<select>`, date, time and color inputs, `<datalist>` and `title` tooltips open browser-drawn popups that do not render reliably over the game. The Vue components draw every list, popover and tooltip in the page instead.
-- **Legibility over any scene.** Use Blackout, glass or solid panels, and enough size for text; never rely on the scene behind a page being dark.
+- **Legibility over the game.** The scene behind a page can be anything, so never rely on it being dark: use Blackout, put text on glass or solid panels, and keep it large enough. [HUD legibility](/open77/hud-patterns/#legibility-over-the-game) has the measured contrast per flavor.
 - **Focus belongs to the game.** A page that takes keyboard focus stops game input. Release it on every exit path, and give each dialog a visible close button, because the platform handles Escape itself unless the page asks to consume it.
 
 [In-game UIs](/open77/in-game/) has the details and the client API.

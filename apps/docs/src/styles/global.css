@@ -57,7 +57,7 @@
   }
 
   /* A busy neon stand-in for game imagery: light pools, stripes and a dark-to-accent wash. Glass
-     and HUD demos sit on it to show legibility over arbitrary pictures. */
+     and HUD demos sit on it to test legibility over game imagery. */
   .sb-docs-demo-game {
     background-color: var(--sb-crust);
     background-image:

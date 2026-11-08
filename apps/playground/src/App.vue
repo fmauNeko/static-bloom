@@ -10,7 +10,7 @@ import { onLua } from './open77'
 import { preview, toggleBackdrop } from './preview'
 import { applyHudPatch, parseHudState, parseMenuOpen, parseToast } from './protocol'
 
-// Blackout is the in-game default: its neutrals are the darkest, so text stays legible over any scene.
+// Blackout is the in-game default: its darkest neutrals give text on glass the most contrast over bright scenes.
 useFlavor({ defaultFlavor: 'blackout', defaults: { dark: 'blackout' } })
 
 // Registered during setup, before main.ts calls Open77.ready(), so the first page:send is never missed.

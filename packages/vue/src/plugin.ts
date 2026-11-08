@@ -9,6 +9,7 @@ import * as overlays from './components/overlays'
 import * as navigation from './components/navigation'
 
 function isComponent(value: unknown): value is Component {
+  if (typeof value === 'function') return true
   return typeof value === 'object' && value !== null && ('setup' in value || 'render' in value)
 }
 

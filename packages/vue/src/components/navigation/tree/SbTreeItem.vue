@@ -1,9 +1,9 @@
 <script lang="ts">
 import type { HTMLAttributes } from 'vue'
 import type { TreeItemProps } from 'reka-ui'
-export interface SbTreeItemProps<T extends Record<string, unknown>> extends TreeItemProps<T> { class?: HTMLAttributes['class']; hasChildren?: boolean }
+export interface SbTreeItemProps<T extends object> extends TreeItemProps<T> { class?: HTMLAttributes['class']; hasChildren?: boolean }
 </script>
-<script setup lang="ts" generic="T extends Record<string, unknown>">
+<script setup lang="ts" generic="T extends object">
 import { reactiveOmit } from '@vueuse/core'
 import { cn } from '../../../utils'
 import { TreeItem, useForwardPropsEmits, useForwardExpose, type TreeItemEmits } from 'reka-ui'

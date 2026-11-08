@@ -1,0 +1,94 @@
+---
+title: Vue islands
+description: Render @static-bloom/vue components in Astro pages, hydrate them as islands, and keep them in sync with the page's flavor.
+---
+
+import { Aside, Code, Steps } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import CommsPanel from '../../../components/demos/CommsPanel.vue'
+import commsSource from '../../../components/demos/CommsPanel.vue?raw'
+
+Astro renders Vue components to HTML on the server and hydrates only the ones you mark with a `client:*` directive. Static Bloom's Vue components work both ways: without a directive they ship as static HTML, and as islands they become interactive.
+
+<Demo label="Comms panel island">
+  <CommsPanel client:visible />
+</Demo>
+
+The panel above is a Vue island on this Starlight page: a switch, a slider and a select from `@static-bloom/vue`. Switch the flavor in the header and it follows.
+
+## Setup
+
+<Steps>
+
+1. Add Vue, the Astro renderer, the components and Tailwind.
+
+   ```sh
+   pnpm add @astrojs/vue vue @static-bloom/astro @static-bloom/vue @static-bloom/tailwind
+   pnpm add -D tailwindcss @tailwindcss/vite
+   ```
+
+2. Register the Vue renderer and the Tailwind Vite plugin next to the integration. Tailwind brings the theme, so the integration imports no CSS.
+
+   ```js title="astro.config.mjs"
+   import { defineConfig } from 'astro/config'
+   import vue from '@astrojs/vue'
+   import tailwindcss from '@tailwindcss/vite'
+   import staticBloom from '@static-bloom/astro'
+
+   export default defineConfig({
+     integrations: [vue(), staticBloom({ styles: false })],
+     vite: { plugins: [tailwindcss()] },
+   })
+   ```
+
+3. Create the global stylesheet and import it in your layout.
+
+   ```css title="src/styles/global.css"
+   @import 'tailwindcss';
+   @import '@static-bloom/tailwind';
+   @import '@static-bloom/vue/tailwind.css';
+   ```
+
+   The last line makes Tailwind scan the components' sources, so their classes are generated.
+
+</Steps>
+
+On a Starlight site, keep the [Starlight stylesheet](/starlight/setup/#tailwind-in-starlight) instead and add only `vue()` to the integrations.
+
+## Write an island
+
+Each island is its own Vue app, so wrap its content in `SbProvider`. This is the panel above:
+
+<Code code={commsSource} lang="vue" title="src/components/CommsPanel.vue" />
+
+Then render it with a directive:
+
+```astro title="src/pages/settings.astro"
+---
+import CommsPanel from '../components/CommsPanel.vue'
+---
+<CommsPanel client:visible />
+```
+
+| Directive        | Hydrates                           | Use for                                          |
+| ---------------- | ---------------------------------- | ------------------------------------------------ |
+| none             | never: static HTML                 | Components that only display                     |
+| `client:visible` | when it scrolls into view          | Most interactive components                      |
+| `client:idle`    | when the browser is idle           | Below-the-fold widgets that should be ready soon |
+| `client:load`    | immediately                        | Controls the visitor uses first, above the fold  |
+
+Islands do not share Vue state. Pass data through props, or keep shared state outside Vue, such as the flavor runtime.
+
+## Flavors
+
+The flavor runtime from the integration (or the Starlight plugin) owns `<html>`. Inside an island, `useFlavor` and `SbFlavorSelect` detect `window.staticBloom`, delegate to it, and listen to `static-bloom:flavor-change`, so every island and the page's own selectors agree. The head script applies the flavor before islands hydrate, so nothing flashes.
+
+To pin one island to a flavor, pass it to the provider: `<SbProvider flavor="blackout">` wraps the content in a `data-flavor` scope.
+
+<Aside>
+  Select lists, menus and dialogs render through portals into `<body>`, outside that scope, so they take the page's flavor. To keep a scoped island's popups in its flavor, set `SbProvider`'s `teleport-to` to an element inside the scope.
+</Aside>
+
+## Server rendering
+
+Static Bloom's components are safe to render on the server: `SbProvider` hands Vue's `useId` to Reka so ids match after hydration, and `useFlavor` reads nothing from `window` until the component mounts. Avoid `client:only="vue"` unless a component cannot render on the server; it removes the HTML until the script loads.

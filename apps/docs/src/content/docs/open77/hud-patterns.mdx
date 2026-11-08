@@ -1,0 +1,170 @@
+---
+title: HUD patterns
+description: HUD panels, stat bars, key hints and toasts from @static-bloom/css, laid out on one transparent page and kept legible and cheap over the game.
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+
+A HUD lives on one full-viewport, transparent page drawn over gameplay. The examples below use the framework-free classes from `@static-bloom/css` in the Blackout flavor, over a busy stand-in for game imagery. The Vue package has the same pieces as components: `SbHudPanel`, `SbStatBar`, `SbKeyHint`, `SbKbd`, and `SbToast`, whose provider is part of `SbProvider`.
+
+<Demo flavor="blackout" backdrop="game" class="sb-docs-hud" label="HUD mock-up over a game backdrop">
+  <section class="sb-hud-panel sb-scanlines" data-area="vitals">
+    <header class="sb-hud-panel-header">
+      <h3 class="sb-hud-panel-title">Vitals</h3>
+    </header>
+    <div class="sb-hud-panel-body sb-stack sb-stack-3">
+      <div class="sb-stat sb-stat-success" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--sb-value: 72">
+        <span class="sb-stat-label">HP</span>
+        <span class="sb-meter"><span class="sb-meter-fill"></span></span>
+        <span class="sb-stat-value">72</span>
+      </div>
+      <div class="sb-stat sb-stat-info" role="meter" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" style="--sb-value: 45">
+        <span class="sb-stat-label">STA</span>
+        <span class="sb-meter"><span class="sb-meter-fill"></span></span>
+        <span class="sb-stat-value">45</span>
+      </div>
+      <div class="sb-stat sb-stat-critical" role="meter" aria-label="Armor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" style="--sb-value: 12">
+        <span class="sb-stat-label">ARM</span>
+        <span class="sb-meter"><span class="sb-meter-fill"></span></span>
+        <span class="sb-stat-value">12</span>
+      </div>
+    </div>
+  </section>
+  <section class="sb-hud-panel sb-hud-panel-info sb-hud-panel-compact" data-area="objective">
+    <header class="sb-hud-panel-header">
+      <h3 class="sb-hud-panel-title">Objective</h3>
+    </header>
+    <div class="sb-hud-panel-body">
+      Meet the courier at the night market. <span class="sb-badge sb-badge-info sb-badge-sm">1.2 km</span>
+    </div>
+  </section>
+  <div class="sb-key-hints sb-glass sb-docs-hud-strip" data-area="hints">
+    <span class="sb-key-hint" data-active><kbd class="sb-kbd">F</kbd><span class="sb-key-hint-label">Interact</span></span>
+    <span class="sb-key-hint"><kbd class="sb-kbd">Tab</kbd><span class="sb-key-hint-label">Scanner</span></span>
+    <span class="sb-key-hint" aria-disabled="true"><kbd class="sb-kbd">R</kbd><span class="sb-key-hint-label">Reload</span></span>
+  </div>
+  <div class="sb-toast sb-toast-success" role="status" data-area="toast">
+    <svg class="sb-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+    <div class="sb-toast-title">Job accepted</div>
+    <div class="sb-toast-description">Courier run · 4,500 credits</div>
+  </div>
+</Demo>
+
+On a real page the widgets sit in the corners of the viewport with fixed positioning; `<html>` and `<body>` stay transparent so the game shows everywhere else. The whole HUD is one page: see [Performance](#performance).
+
+## HUD panel
+
+`sb-hud-panel` is a glass frame with a tube hairline, corner brackets and a mono title in the accent color. Add `sb-scanlines` for texture.
+
+```html
+<section class="sb-hud-panel sb-scanlines">
+  <header class="sb-hud-panel-header">
+    <h3 class="sb-hud-panel-title">Vitals</h3>
+    <div class="sb-hud-panel-actions">…</div>
+  </header>
+  <div class="sb-hud-panel-body">…</div>
+  <footer class="sb-hud-panel-footer">…</footer>
+</section>
+```
+
+| Modifier                                                       | Effect                                                  |
+| -------------------------------------------------------------- | ------------------------------------------------------- |
+| `sb-hud-panel-{secondary,info,success,warning,danger,neutral}` | Accent of the hairline, brackets and title              |
+| `sb-hud-panel-compact`                                         | Tighter padding and smaller brackets                    |
+| `sb-hud-panel-solid`                                           | Opaque `canvas-sunken` fill instead of glass, no blur   |
+| `sb-hud-panel-no-brackets`                                     | Drops the corner brackets                               |
+| `sb-hud-panel-alarm`                                           | Pulses the glow; static under reduced motion            |
+
+## Stat bars
+
+`sb-stat` is a labelled, segmented bar. `--sb-value` (0 to 100) sets the fill, `--sb-segments` the number of segments (10 by default). Keep `role="meter"` and the `aria-value*` attributes in sync with the value so assistive technology reads it.
+
+```html
+<div class="sb-stat sb-stat-success" role="meter" aria-label="Health"
+     aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--sb-value: 72">
+  <span class="sb-stat-label">HP</span>
+  <span class="sb-meter"><span class="sb-meter-fill"></span></span>
+  <span class="sb-stat-value">72</span>
+</div>
+```
+
+Intents (`sb-stat-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger`) color the fill. `sb-stat-critical` turns it to danger and pulses it; `sb-stat-sm` and `sb-stat-lg` change the size, `sb-stat-stacked` puts the bar under the label, and `sb-meter-continuous` drops the segments. The fill animates its width when the value changes.
+
+<Demo flavor="blackout" layout="stack" label="Stat bar sizes and states">
+  <div class="sb-stat sb-stat-sm sb-stat-warning" role="meter" aria-label="Heat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" style="--sb-value: 64">
+    <span class="sb-stat-label">HEAT</span>
+    <span class="sb-meter"><span class="sb-meter-fill"></span></span>
+    <span class="sb-stat-value">64</span>
+  </div>
+  <div class="sb-stat sb-stat-secondary sb-stat-glow" role="meter" aria-label="RAM" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" style="--sb-value: 80; --sb-segments: 5">
+    <span class="sb-stat-label">RAM</span>
+    <span class="sb-meter"><span class="sb-meter-fill"></span></span>
+    <span class="sb-stat-value">4<small>/5</small></span>
+  </div>
+  <div class="sb-stat sb-stat-lg sb-stat-info sb-stat-stacked" role="meter" aria-label="Upload" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38" style="--sb-value: 38">
+    <span class="sb-stat-label">Upload</span>
+    <span class="sb-stat-value">38%</span>
+    <span class="sb-meter sb-meter-continuous"><span class="sb-meter-fill"></span></span>
+  </div>
+</Demo>
+
+## Key hints
+
+`sb-key-hint` pairs a keycap with a label. Mark the prompt the player can use right now with `data-active`, and an unavailable one with `aria-disabled="true"`. Group them in `sb-key-hints` (or `sb-key-hints-vertical`).
+
+```html
+<div class="sb-key-hints">
+  <span class="sb-key-hint" data-active><kbd class="sb-kbd">F</kbd><span class="sb-key-hint-label">Interact</span></span>
+  <span class="sb-key-hint" aria-disabled="true"><kbd class="sb-kbd">R</kbd><span class="sb-key-hint-label">Reload</span></span>
+</div>
+```
+
+Show the key the player actually bound, not a hard-coded default: the client script knows the mapping and can send it with the HUD state.
+
+## Toasts
+
+`sb-toast` styles a notification: glass, an intent bar on the leading edge, an optional icon, title, description, action and close button. It slides in on mount. Place toasts in a `sb-toast-region` (`-top-right`, `-bottom-left`, `-top-center`, …), which is fixed to the viewport and stacks them.
+
+```html
+<div class="sb-toast-region sb-toast-region-top-right" role="region" aria-label="Notifications">
+  <div class="sb-toast sb-toast-success" role="status">
+    <div class="sb-toast-title">Job accepted</div>
+    <div class="sb-toast-description">Courier run · 4,500 credits</div>
+  </div>
+</div>
+```
+
+Toasts tell the player something without taking focus, so they never need `page:setFocus`. Keep them short and remove them after a few seconds.
+
+## Legibility over the game
+
+The scene behind a HUD can be anything: a white sky, neon signs, an explosion. Contrast guarantees hold only for solid colors, so:
+
+- Use **Blackout**, the flavor with the darkest neutrals.
+- Put every piece of text on a **panel**: glass for most widgets, `sb-hud-panel-solid` or `sb-card` for dense text and over very bright scenes. Never set bare text on the game, which is why the key hints above sit on a glass strip.
+- Keep text at **0.875rem** (`text-sm`) or larger, use the display face for short labels only, and show numbers in the mono face with tabular figures, as `sb-stat-value` does.
+- Reserve **glow** for state: a critical stat, an alarm, the active prompt. A glowing HUD has no hierarchy.
+
+<Demo flavor="blackout" backdrop="game" layout="grid" label="Glass and solid panels over the backdrop">
+  <section class="sb-hud-panel sb-hud-panel-compact">
+    <header class="sb-hud-panel-header"><h3 class="sb-hud-panel-title">Glass</h3></header>
+    <div class="sb-hud-panel-body">Base at 74% with a 12px blur. Readable over most scenes.</div>
+  </section>
+  <section class="sb-hud-panel sb-hud-panel-compact sb-hud-panel-solid">
+    <header class="sb-hud-panel-header"><h3 class="sb-hud-panel-title">Solid</h3></header>
+    <div class="sb-hud-panel-body">Opaque canvas-sunken. For long text and bright scenes.</div>
+  </section>
+</Demo>
+
+## Performance
+
+- **One page for the HUD.** Every WebUI page is a separate browser with its own GPU memory, and a client allows 32 pages for all of a server's resources. Stat bars, key hints, toasts and the minimap frame belong on the same page ([budget](/open77/in-game/#budget)).
+- **Keep it still when nothing changes.** A page repaints for every animation frame. Use the looping effects (`sb-hud-panel-alarm`, `sb-stat-critical`, `animate-pulse-glow`, `animate-flicker`) for real alerts and remove them when the alert ends. Pages render at 30 frames per second unless `WebUI.create` sets another `fps`.
+- **Few glass panels.** `backdrop-filter` blurs the game behind the panel on every repaint. A handful of small panels is fine; for a large or always-visible surface, prefer `sb-hud-panel-solid`.
+- **Animate cheap properties.** Transitions on `transform` and `opacity` stay on the compositor; the stat fill animates its width only when the value changes.
+- **Batch state.** Send one `hud:state` event with every value rather than one event per widget, and update the DOM once per event.
+
+<Aside type="tip">
+  Under `prefers-reduced-motion: reduce`, Static Bloom stops its decorative loops. Alarm panels keep a steady glow and critical stats stay red, so the state is still visible.
+</Aside>

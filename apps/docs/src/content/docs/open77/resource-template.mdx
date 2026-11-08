@@ -1,0 +1,165 @@
+---
+title: Resource template
+description: Package a Vite and Vue app built with Static Bloom as an OPEN//77 resource - the folder layout, the manifest, the client script, the page side and a development setup with hot reload.
+---
+
+import { Aside, FileTree, Steps } from '@astrojs/starlight/components'
+
+An OPEN//77 resource is a folder with a manifest (`open77.lua`), scripts and files. An in-game interface adds a built web app to it. This repository's playground, a Vite, Vue and Static Bloom mock of in-game screens, keeps its resource files in `apps/playground/open77/`: `open77.lua`, `client.lua` and a README that walks through building and packaging. This page explains each piece so you can do the same with your own app.
+
+## Layout
+
+<FileTree>
+
+- night_hud/
+  - open77.lua the manifest
+  - client.lua creates and wires the page
+  - dist/ the `vite build` output
+    - index.html
+    - assets/
+      - index-….js
+      - index-….css
+      - …woff2 the bundled Static Bloom fonts
+
+</FileTree>
+
+Everything the page loads is inside `dist/`: Vite copies the Static Bloom fonts next to the CSS, and the icons are compiled into the JavaScript.
+
+## Build the page
+
+<Steps>
+
+1. Build with relative asset URLs. Bundled pages are served from an isolated virtual origin, so absolute `/assets/…` URLs would not resolve.
+
+   ```ts title="vite.config.ts"
+   import { defineConfig } from 'vite'
+   import vue from '@vitejs/plugin-vue'
+   import tailwindcss from '@tailwindcss/vite'
+
+   export default defineConfig({ base: './', plugins: [vue(), tailwindcss()] })
+   ```
+
+2. Start in Blackout and keep the document transparent, so the game shows through.
+
+   ```html title="index.html"
+   <!doctype html>
+   <html lang="en" data-flavor="blackout" data-theme="dark">
+     <head>
+       <meta charset="utf-8" />
+       <meta name="viewport" content="width=device-width, initial-scale=1" />
+       <title>Night HUD</title>
+     </head>
+     <body>
+       <div id="app"></div>
+       <script type="module" src="/src/main.ts"></script>
+     </body>
+   </html>
+   ```
+
+3. Mount the app, then tell the client script the page is ready.
+
+   ```ts title="src/main.ts"
+   import { createApp } from 'vue'
+   import App from './App.vue'
+   import './style.css'
+
+   createApp(App).mount('#app')
+   window.Open77?.ready()
+   ```
+
+   `window.Open77` only exists in the game; declare it as optional ([In-game UIs](/open77/in-game/#the-bridge) has the declaration), and the same build runs in a desktop browser.
+
+4. Build.
+
+   ```sh
+   pnpm vite build
+   ```
+
+</Steps>
+
+## The manifest
+
+```lua title="open77.lua"
+resource "night_hud"
+version "1.0.0"
+
+web_ui_page "dist/index.html"
+web_files { "dist/**" }
+client_script "client.lua"
+```
+
+- `web_ui_page` is the page the client creates automatically when the resource starts. Add `web_ui_auto_create false` to create it yourself instead.
+- `web_files` declares the files the page may load. `**` is fine here, where the folders exist.
+- `client_script` lists Lua entry points one by one. Never glob script entries: a pattern that matches nothing stops the resource from starting.
+
+## The client script
+
+```lua title="client.lua"
+local page
+
+CreateThread(function()
+    page = assert(WebUI.default())
+
+    -- Anything sent before the page called Open77.ready() is dropped.
+    page:on("ui:ready", function()
+        page:send("hud:state", { health = 100, stamina = 100 })
+    end)
+
+    page:on("menu:close", function()
+        page:setFocus(false, false)
+    end)
+end)
+
+RegisterKeyMapping("night_hud_menu", "Open the HUD menu", "F3", function()
+    if not page then return end
+    page:setFocus(true, true)
+    page:send("menu:open", {})
+end)
+```
+
+The page listens with `Open77.on('hud:state', …)` and `Open77.on('menu:open', …)`, and its close button calls `Open77.emit('menu:close', {})`. Release focus on every way out of a menu.
+
+<Aside>
+  Validate anything the page asks for on the server. The page and its client script run on the player's machine.
+</Aside>
+
+## Install it
+
+Put the folder, with its `dist/`, in your server's resources directory and enable it in the server's resource selection. Players download it like any other resource. Add `auto_start true` to the manifest if it should start with the resource set.
+
+## Develop with hot reload
+
+During development, load the page from Vite's dev server instead of `dist/`. Stop the client from creating the manifest page, and create the page yourself:
+
+```lua title="open77.lua" ins={5}
+resource "night_hud"
+version "1.0.0"
+
+web_ui_page "dist/index.html"
+web_ui_auto_create false
+web_files { "dist/**" }
+client_script "client.lua"
+```
+
+```lua title="client.lua" ins={4}
+local page
+
+CreateThread(function()
+    page = assert(WebUI.create({ entry = "http://localhost:5173/", layer = "menu" }))
+    page:on("ui:ready", function()
+        page:send("hud:state", { health = 100, stamina = 100 })
+    end)
+end)
+```
+
+Run `pnpm vite` and start the resource. `localhost` is the player's own PC, so this works for one developer; testers on other machines need a reachable host. A page reload injects the bridge again and the app calls `Open77.ready()` again, so the state arrives after every hot reload. Before you ship, remove `web_ui_auto_create false`, go back to `WebUI.default()`, and build `dist/`.
+
+## Checklist
+
+- `base: './'` in the Vite config.
+- `data-flavor="blackout" data-theme="dark"` on `<html>`, and a transparent document.
+- `Open77.ready()` after mount; the first `page:send` from the `ui:ready` handler.
+- No native `<select>`, date, time or color inputs and no `title` tooltips: use the Vue components.
+- Fonts and icons bundled; nothing loaded from a CDN.
+- One page for the whole HUD; menus that most players rarely open created on demand.
+- Focus released on every exit path, and a visible close button on every menu.

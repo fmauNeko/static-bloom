@@ -1,0 +1,6 @@
+export { default as SbPopover, type SbPopoverProps } from './SbPopover.vue'
+export { default as SbPopoverTrigger, type SbPopoverTriggerProps } from './SbPopoverTrigger.vue'
+export { default as SbPopoverAnchor, type SbPopoverAnchorProps } from './SbPopoverAnchor.vue'
+export { default as SbPopoverContent, type SbPopoverContentProps } from './SbPopoverContent.vue'
+export { default as SbPopoverClose, type SbPopoverCloseProps } from './SbPopoverClose.vue'
+export type { PopoverVariants } from '../../../theme/popover'

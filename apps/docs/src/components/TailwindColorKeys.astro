@@ -1,0 +1,78 @@
+---
+/* Tailwind color keys of @static-bloom/tailwind with a chip resolved in the current flavor. Raw keys
+   come from the palette's color names; semantic keys mirror theme.css. */
+import { accentNames, neutralNames } from '@static-bloom/palette'
+import { paletteKey, paletteVar } from '../lib/palette'
+
+const semantic = [
+  { group: 'Surfaces', keys: ['canvas', 'canvas-subtle', 'canvas-sunken', 'panel', 'panel-hover', 'panel-active'] },
+  { group: 'Foreground', keys: ['fg', 'fg-muted', 'fg-subtle', 'fg-faint', 'fg-disabled'] },
+  { group: 'Lines', keys: ['line', 'line-strong', 'line-bright'] },
+  {
+    group: 'Intents',
+    keys: ['primary', 'on-primary', 'secondary', 'on-secondary', 'info', 'on-info', 'success', 'on-success', 'warning', 'on-warning', 'danger', 'on-danger'],
+  },
+  { group: 'Other', keys: ['ring', 'link', 'backdrop', 'glass'] },
+] as const
+const raw = [
+  { group: 'Raw neutrals', keys: neutralNames.map((name) => ({ key: paletteKey(name), value: `var(${paletteVar(name)})` })) },
+  { group: 'Raw accents', keys: accentNames.map((name) => ({ key: paletteKey(name), value: `var(${paletteVar(name)})` })) },
+]
+const groups = [
+  ...semantic.map(({ group, keys }) => ({ group, keys: keys.map((key) => ({ key, value: `var(--sb-${key})` })) })),
+  ...raw,
+]
+---
+
+<div class="not-content keys">
+  {
+    groups.map(({ group, keys }) => (
+      <section class="group" aria-label={group}>
+        <p class="sb-eyebrow">{group}</p>
+        <ul class="grid">
+          {keys.map(({ key, value }) => (
+            <li class="key">
+              <span class="sb-docs-swatch sb-docs-swatch-sm" style={`--swatch: ${value}`} aria-hidden="true" />
+              <code>{key}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .keys {
+    display: grid;
+    gap: var(--sb-space-5);
+    margin-block: var(--sb-space-6);
+  }
+
+  .group {
+    display: grid;
+    gap: var(--sb-space-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+    gap: var(--sb-space-2) var(--sb-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .key {
+    display: flex;
+    align-items: center;
+    gap: var(--sb-space-2);
+    min-inline-size: 0;
+  }
+
+  code {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    color: var(--sb-fg);
+  }
+</style>

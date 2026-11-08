@@ -1,0 +1,107 @@
+---
+/* Live results of the palette gate's WCAG rules, computed at build time from the frozen palette
+   (relative luminance in ../lib/palette.ts). Each cell shows the weakest pair of the rule. */
+import { flavorEntries } from '@static-bloom/palette'
+import { closestAccents, formatRatio } from '../lib/palette'
+import { evaluateRule, gateRules } from '../lib/contrast-gate'
+
+const rows = gateRules.map((rule) => ({
+  rule,
+  results: flavorEntries.map((flavor) => ({ flavor, result: evaluateRule(rule, flavor) })),
+}))
+const separation = flavorEntries.map((flavor) => ({ flavor, closest: closestAccents(flavor) }))
+---
+
+<div class="not-content sb-table-wrap sb-docs-table">
+  <table class="sb-table">
+    <caption class="sb-sr-only">WCAG contrast gate: the weakest pair of every rule in every flavor</caption>
+    <thead>
+      <tr>
+        <th scope="col">Rule</th>
+        <th scope="col" class="sb-table-num">Minimum</th>
+        {flavorEntries.map((flavor) => <th scope="col" class="sb-table-num">{flavor.name}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ rule, results }) => (
+          <tr>
+            <th scope="row" class="rule">
+              <code>{rule.foreground}</code> <span class="on">on {rule.background}</span>
+            </th>
+            <td class="sb-table-num sb-docs-mono">{rule.min.toFixed(1)}:1</td>
+            {results.map(({ result }) => (
+              <td class="sb-table-num">
+                <span class:list={['result', result.pass ? 'pass' : 'fail']}>
+                  <span class="verdict">
+                    <span class="sb-docs-mono">{formatRatio(result.ratio)}</span> {result.pass ? 'pass' : 'fail'}
+                  </span>
+                  <span class="pair">
+                    {result.foreground} on {result.background}
+                  </span>
+                </span>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+      <tr>
+        <th scope="row" class="rule">
+          <code>accents</code> <span class="on">closest pair, ΔE<sub>OK</sub></span>
+        </th>
+        <td class="sb-table-num sb-docs-mono">0.06</td>
+        {
+          separation.map(({ closest }) => (
+            <td class="sb-table-num">
+              <span class:list={['result', closest.distance >= 0.06 ? 'pass' : 'fail']}>
+                <span class="verdict">
+                  <span class="sb-docs-mono">{closest.distance.toFixed(3)}</span> {closest.distance >= 0.06 ? 'pass' : 'fail'}
+                </span>
+                <span class="pair">
+                  {closest.a} / {closest.b}
+                </span>
+              </span>
+            </td>
+          ))
+        }
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .rule {
+    min-inline-size: 9rem;
+  }
+
+  .on {
+    display: block;
+    font-size: var(--sb-text-xs);
+    font-weight: 400;
+    color: var(--sb-fg-muted);
+  }
+
+  .result {
+    display: inline-grid;
+    justify-items: end;
+    gap: var(--sb-space-0-5);
+  }
+
+  .verdict {
+    white-space: nowrap;
+    font-size: var(--sb-text-xs);
+  }
+
+  .pass .verdict {
+    color: var(--sb-success);
+  }
+
+  .fail .verdict {
+    color: var(--sb-danger);
+  }
+
+  .pair {
+    font-size: var(--sb-text-2xs);
+    color: var(--sb-fg-muted);
+  }
+</style>

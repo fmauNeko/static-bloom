@@ -1,0 +1,48 @@
+---
+/* WCAG 2.x ratio with its level. Ratios below 3:1 (backgrounds, hairlines) show no badge. */
+import { contrastLevel, formatRatio } from '../lib/palette'
+
+interface Props {
+  readonly ratio: number
+}
+
+const { ratio } = Astro.props
+const level = contrastLevel(ratio)
+const intent = (() => {
+  switch (level) {
+    case 'AAA':
+      return 'sb-badge-success'
+    case 'AA':
+      return 'sb-badge-info'
+    case 'AA large':
+      return 'sb-badge-neutral'
+    case 'below 3:1':
+      return undefined
+    default: {
+      const unreachable: never = level
+      throw new TypeError(`Unknown contrast level: ${String(unreachable)}`)
+    }
+  }
+})()
+---
+
+<span class="contrast">
+  <span class="ratio">{formatRatio(ratio)}</span>
+  {intent && <span class:list={['sb-badge sb-badge-sm', intent]}>{level}</span>}
+</span>
+
+<style>
+  .contrast {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--sb-space-2);
+    white-space: nowrap;
+  }
+
+  .ratio {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

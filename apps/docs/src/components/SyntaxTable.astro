@@ -1,0 +1,92 @@
+---
+/* Syntax roles, generated from @static-bloom/palette `syntaxRoles`, sampled on the code background
+   (crust) of Midnight and Daybreak. Background roles render as fills instead of text. */
+import { syntaxRoles } from '@static-bloom/palette'
+import { paletteVar } from '../lib/palette'
+
+const fills = new Set(['editor-bg', 'selection', 'line-highlight'])
+const rows = Object.entries(syntaxRoles).map(([role, spec]) => {
+  const opacity = 'opacity' in spec ? spec.opacity : undefined
+  const fontStyle = 'fontStyle' in spec ? spec.fontStyle : undefined
+  const percent = opacity === undefined ? undefined : Math.round(opacity * 100)
+  const value =
+    percent === undefined
+      ? `var(${paletteVar(spec.color)})`
+      : `color-mix(in oklab, var(${paletteVar(spec.color)}) ${percent}%, transparent)`
+  return { role, color: spec.color, percent, fontStyle, value, fill: fills.has(role) }
+})
+const scopes = [
+  { id: 'midnight', theme: 'dark', label: 'Midnight' },
+  { id: 'daybreak', theme: 'light', label: 'Daybreak' },
+] as const
+---
+
+<div class="not-content sb-table-wrap sb-docs-table">
+  <table class="sb-table">
+    <caption class="sb-sr-only">Syntax highlighting roles with their palette color and samples in Midnight and Daybreak</caption>
+    <thead>
+      <tr>
+        <th scope="col">Role</th>
+        <th scope="col">Palette</th>
+        {scopes.map((scope) => <th scope="col">{scope.label}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">{row.role}</th>
+            <td>
+              <code>{row.color}</code>
+              {row.fontStyle && <span class="note">{row.fontStyle}</span>}
+              {row.percent !== undefined && <span class="note">{row.percent}%</span>}
+            </td>
+            {scopes.map((scope) => (
+              <td class="sample" data-flavor={scope.id} data-theme={scope.theme}>
+                {row.fill ? (
+                  <span class="fill" style={`--sample: ${row.value}`}>
+                    <span class="sb-sr-only">{row.color} fill</span>
+                  </span>
+                ) : (
+                  <code class:list={['ink', row.fontStyle === 'italic' && 'italic']} style={`--sample: ${row.value}`}>
+                    {row.role}
+                  </code>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .sample {
+    background-color: var(--sb-canvas-sunken);
+  }
+
+  .ink {
+    color: var(--sample);
+    font-size: var(--sb-text-sm);
+  }
+
+  .italic {
+    font-style: italic;
+  }
+
+  .fill {
+    display: block;
+    inline-size: 4.5rem;
+    block-size: 1.25rem;
+    background-color: var(--sample);
+    border-radius: var(--sb-radius-xs);
+    box-shadow: inset 0 0 0 1px var(--sb-line);
+  }
+
+  .note {
+    margin-inline-start: var(--sb-space-2);
+    font-size: var(--sb-text-xs);
+    color: var(--sb-fg-muted);
+  }
+</style>

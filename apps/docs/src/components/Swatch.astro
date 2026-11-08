@@ -1,0 +1,25 @@
+---
+/* Color chip. `color` is any CSS color, normally `var(--sb-*)` resolved in the chip's own scope.
+   Without a label the chip is decorative (the table row carries the value). */
+import type { FlavorName } from '@static-bloom/palette'
+import { flavors } from '@static-bloom/palette'
+import { themeOf } from '../lib/palette'
+
+interface Props {
+  readonly color: string
+  readonly flavor?: FlavorName
+  readonly size?: 'sm' | 'md'
+  readonly label?: string
+}
+
+const { color, flavor, size = 'md', label } = Astro.props
+---
+
+<span
+  class:list={['sb-docs-swatch', size === 'sm' && 'sb-docs-swatch-sm']}
+  style={`--swatch: ${color}`}
+  data-flavor={flavor}
+  data-theme={flavor === undefined ? undefined : themeOf(flavors[flavor])}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}></span>

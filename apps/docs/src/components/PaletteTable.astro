@@ -1,0 +1,125 @@
+---
+/* One flavor's 24 colors, generated from @static-bloom/palette at build time. The table is a
+   nested `data-flavor` scope, so it renders on that flavor's own base color. */
+import { colorNames, flavors } from '@static-bloom/palette'
+import type { FlavorName } from '@static-bloom/palette'
+import {
+  colorRoles,
+  contrastRatio,
+  formatOklch,
+  formatRgb,
+  paletteVar,
+  themeOf,
+} from '../lib/palette'
+import ContrastBadge from './ContrastBadge.astro'
+import Swatch from './Swatch.astro'
+
+interface Props {
+  readonly flavor: FlavorName
+}
+
+const flavor = flavors[Astro.props.flavor]
+const base = flavor.colors.base
+const rows = colorNames.map((name) => {
+  const color = flavor.colors[name]
+  return {
+    name,
+    color,
+    cssVar: paletteVar(name),
+    role: colorRoles[name],
+    ratio: name === 'base' ? undefined : contrastRatio(color.rgb, base.rgb),
+  }
+})
+---
+
+<div
+  class="not-content sb-table-wrap sb-docs-table palette"
+  data-flavor={flavor.id}
+  data-theme={themeOf(flavor)}
+>
+  <table class="sb-table sb-table-hover">
+    <caption class="sb-sr-only">
+      {flavor.name} palette: every color with its hex, RGB and OKLCH values and its contrast against {flavor.name} base
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="sb-sr-only">Swatch</span></th>
+        <th scope="col">Color</th>
+        <th scope="col">Hex</th>
+        <th scope="col">RGB</th>
+        <th scope="col">OKLCH</th>
+        <th scope="col" class="sb-table-num">vs base</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td class="chip">
+              <Swatch color={`var(${row.cssVar})`} />
+            </td>
+            <th scope="row">
+              <span class="color">
+                <span class="head">
+                  <span class="name">{row.color.label}</span>
+                  <code>{row.cssVar}</code>
+                </span>
+                <span class="role">{row.role}</span>
+              </span>
+            </th>
+            <td class="sb-docs-mono">{row.color.hex}</td>
+            <td class="sb-docs-mono">{formatRgb(row.color.rgb)}</td>
+            <td class="sb-docs-mono">{formatOklch(row.color.oklch)}</td>
+            <td class="sb-table-num">
+              {row.ratio === undefined ? <span class="self">base</span> : <ContrastBadge ratio={row.ratio} />}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  /* Six columns of values: tighter cell padding keeps the contrast column in view. */
+  .sb-table {
+    --_px: var(--sb-space-2);
+  }
+
+  th[scope='row'] {
+    white-space: normal;
+  }
+
+  .color {
+    display: grid;
+    min-inline-size: 9rem;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--sb-space-2);
+  }
+
+  .name {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .role {
+    font-size: var(--sb-text-xs);
+    font-weight: 400;
+    color: var(--sb-fg-muted);
+  }
+
+  .chip {
+    inline-size: 2.75rem;
+  }
+
+  .self {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    color: var(--sb-fg-subtle);
+  }
+</style>

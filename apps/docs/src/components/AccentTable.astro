@@ -1,0 +1,79 @@
+---
+/* The twelve accents: meaning, tokens, and a live `sb-badge-<accent>` rendered in a dark scope
+   (accents are shared by Dusk, Midnight and Blackout) and in Daybreak. */
+import { accentNames, flavors, semanticRoles } from '@static-bloom/palette'
+import type { AccentName } from '@static-bloom/palette'
+import { colorRoles, paletteKey, paletteVar } from '../lib/palette'
+
+const intents = Object.entries(semanticRoles).filter(
+  ([role]) => !role.startsWith('canvas') && !role.startsWith('panel') && !role.startsWith('fg') && !role.startsWith('line'),
+)
+const intentsOf = (accent: AccentName): string[] =>
+  intents.filter(([, color]) => color === accent).map(([role]) => role)
+const rows = accentNames.map((name) => ({ name, intents: intentsOf(name) }))
+const dark = flavors.midnight
+const light = flavors.daybreak
+---
+
+<div class="not-content sb-table-wrap sb-docs-table">
+  <table class="sb-table sb-table-hover">
+    <caption class="sb-sr-only">The twelve accents with their meaning, tokens and a badge in a dark and a light flavor</caption>
+    <thead>
+      <tr>
+        <th scope="col">Accent</th>
+        <th scope="col">Meaning</th>
+        <th scope="col">Tokens</th>
+        <th scope="col">Dark</th>
+        <th scope="col">Daybreak</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">{row.name}</th>
+            <td>
+              <span class="meaning">{colorRoles[row.name]}</span>
+              {row.intents.length > 0 && <span class="intents">{row.intents.map((intent) => <code>{intent}</code>)}</span>}
+            </td>
+            <td>
+              <span class="tokens">
+                <code>{paletteVar(row.name)}</code>
+                <code>{paletteKey(row.name)}</code>
+              </span>
+            </td>
+            <td class="scope" data-flavor={dark.id} data-theme="dark">
+              <span class:list={['sb-badge sb-badge-dot', `sb-badge-${row.name}`]}>{row.name}</span>
+            </td>
+            <td class="scope" data-flavor={light.id} data-theme="light">
+              <span class:list={['sb-badge sb-badge-dot', `sb-badge-${row.name}`]}>{row.name}</span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .meaning {
+    display: block;
+  }
+
+  .intents,
+  .tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sb-space-1) var(--sb-space-2);
+    margin-block-start: var(--sb-space-1);
+  }
+
+  .tokens {
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .scope {
+    background-color: var(--sb-canvas);
+  }
+</style>

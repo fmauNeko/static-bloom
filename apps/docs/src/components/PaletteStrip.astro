@@ -1,0 +1,84 @@
+---
+/* Overview: every flavor's neutral ramp (crust to text) above its twelve accents, each strip in its
+   own `data-flavor` scope. Names link to the generated tables below. */
+import { accentNames, flavorEntries, neutralNames } from '@static-bloom/palette'
+import { paletteVar, themeOf } from '../lib/palette'
+---
+
+<div class="not-content strips">
+  {
+    flavorEntries.map((flavor) => (
+      <div class="strip" data-flavor={flavor.id} data-theme={themeOf(flavor)}>
+        <a class="name" href={`#${flavor.id}`}>
+          {flavor.name}
+          <span class="sb-sr-only">palette table</span>
+        </a>
+        <div class="chips" aria-hidden="true">
+          {neutralNames.map((name) => (
+            <span class="chip" style={`--swatch: var(${paletteVar(name)})`} />
+          ))}
+          {accentNames.map((name) => (
+            <span class="chip accent" style={`--swatch: var(${paletteVar(name)})`} />
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .strips {
+    display: grid;
+    gap: var(--sb-space-3);
+    margin-block: var(--sb-space-6);
+  }
+
+  .strip {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sb-space-4);
+    padding: var(--sb-space-3) var(--sb-space-4);
+    background-color: var(--sb-canvas);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+  }
+
+  .name {
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-lg);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-tight);
+    color: var(--sb-fg);
+    text-decoration: none;
+    border-radius: var(--sb-radius-xs);
+  }
+
+  .name:hover {
+    color: var(--sb-link);
+  }
+
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--sb-space-1);
+  }
+
+  .chip {
+    block-size: 1.75rem;
+    background-color: var(--swatch);
+    border-radius: var(--sb-radius-xs);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sb-fg) 10%, transparent);
+  }
+
+  @media (max-width: 30rem) {
+    .strip {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sb-space-2);
+    }
+
+    .chip {
+      block-size: 1.25rem;
+    }
+  }
+</style>

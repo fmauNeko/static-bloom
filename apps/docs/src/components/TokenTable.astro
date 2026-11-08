@@ -1,0 +1,58 @@
+---
+/* Semantic roles, generated from @static-bloom/palette `semanticRoles`: CSS variable, Tailwind
+   color key, palette color, and the resolved color in each flavor (one scoped chip per flavor). */
+import { flavorEntries, semanticRoles } from '@static-bloom/palette'
+import Swatch from './Swatch.astro'
+
+const roles = Object.entries(semanticRoles)
+---
+
+<div class="not-content sb-table-wrap sb-docs-table">
+  <table class="sb-table sb-table-hover">
+    <caption class="sb-sr-only">
+      Semantic color roles with their CSS variable, Tailwind key, palette color and the hex value in every flavor
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">CSS variable</th>
+        <th scope="col">Tailwind key</th>
+        <th scope="col">Palette</th>
+        {flavorEntries.map((flavor) => <th scope="col">{flavor.name}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        roles.map(([role, color]) => (
+          <tr>
+            <th scope="row">
+              <code>--sb-{role}</code>
+            </th>
+            <td>
+              <code>{role}</code>
+            </td>
+            <td>
+              <code>{color}</code>
+            </td>
+            {flavorEntries.map((flavor) => (
+              <td>
+                <Swatch color={`var(--sb-${role})`} flavor={flavor.id} size="sm" />
+                <span class="sb-sr-only">{flavor.colors[color].hex}</span>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  /* Seven columns: tighter cells and header tracking keep every flavor in view. */
+  .sb-table {
+    --_px: var(--sb-space-2);
+  }
+
+  th[scope='col'] {
+    letter-spacing: var(--sb-tracking-wider);
+  }
+</style>

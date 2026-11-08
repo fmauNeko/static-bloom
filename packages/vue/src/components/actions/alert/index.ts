@@ -1,0 +1,6 @@
+export { default as SbAlert } from './SbAlert.vue'
+export type { SbAlertProps } from './SbAlert.vue'
+export { default as SbAlertTitle } from './SbAlertTitle.vue'
+export type { SbAlertTitleProps } from './SbAlertTitle.vue'
+export { default as SbAlertDescription } from './SbAlertDescription.vue'
+export type { SbAlertDescriptionProps } from './SbAlertDescription.vue'

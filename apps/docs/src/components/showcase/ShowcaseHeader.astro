@@ -1,0 +1,135 @@
+---
+import FlavorSelectDemo from '../demos/FlavorSelectDemo.vue'
+import ShowcaseIcon from './ShowcaseIcon.vue'
+
+const links = [
+  { href: '#shifts', label: 'Shifts' },
+  { href: '#jobs', label: 'Jobs' },
+  { href: '#join', label: 'Join' },
+]
+---
+
+<a class="skip sb-btn sb-btn-sm" href="#main">Skip to content</a>
+<p class="notice">
+  Showcase: NIGHT//SHIFT RP is a fictional server, built with the <code>@static-bloom/astro</code> Layout, the CSS
+  components and Vue islands. <a class="sb-link" href="/">Back to the docs</a>
+</p>
+<header class="header">
+  <div class="sb-container bar">
+    <a class="brand" href="#main">
+      <ShowcaseIcon name="brand" />
+      <span>NIGHT//SHIFT</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <FlavorSelectDemo client:load size="sm" showLabels={false} status={false} label="Page flavor" />
+  </div>
+</header>
+
+<style>
+  .skip {
+    position: absolute;
+    inset-block-start: var(--sb-space-2);
+    inset-inline-start: var(--sb-space-2);
+    z-index: var(--sb-z-sticky);
+    transform: translateY(-200%);
+  }
+
+  .skip:focus-visible {
+    transform: none;
+  }
+
+  .notice {
+    margin: 0;
+    padding: var(--sb-space-2) var(--sb-space-4);
+    font-size: var(--sb-text-xs);
+    text-align: center;
+    color: var(--sb-fg-muted);
+    background-color: var(--sb-canvas-sunken);
+    border-block-end: 1px solid var(--sb-line);
+  }
+
+  .notice code {
+    font-family: var(--sb-font-mono);
+  }
+
+  .header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--sb-z-sticky);
+    background-color: var(--sb-glass);
+    backdrop-filter: blur(var(--sb-blur-md));
+    border-block-end: 1px solid var(--sb-line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sb-space-6);
+    min-block-size: 4rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sb-space-2);
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-lg);
+    font-weight: 700;
+    letter-spacing: var(--sb-tracking-tight);
+    color: var(--sb-fg);
+    text-decoration: none;
+  }
+
+  .brand :global(svg) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--sb-primary);
+  }
+
+  nav {
+    margin-inline-end: auto;
+  }
+
+  .links {
+    display: flex;
+    gap: var(--sb-space-1);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.25rem;
+    padding-inline: var(--sb-space-3);
+    font-size: var(--sb-text-sm);
+    font-weight: 500;
+    color: var(--sb-fg-muted);
+    text-decoration: none;
+    border-radius: var(--sb-radius-md);
+    transition: color var(--sb-duration-fast) var(--sb-ease-standard);
+  }
+
+  .links a:hover {
+    color: var(--sb-fg);
+    background-color: var(--sb-panel-hover);
+  }
+
+  @media (max-width: 48rem) {
+    nav {
+      display: none;
+    }
+
+    .brand {
+      margin-inline-end: auto;
+    }
+  }
+</style>

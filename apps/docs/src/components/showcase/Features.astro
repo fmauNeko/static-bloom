@@ -1,0 +1,92 @@
+---
+import ShowcaseIcon from './ShowcaseIcon.vue'
+
+interface Shift {
+  readonly icon: 'courier' | 'clinic' | 'market'
+  readonly title: string
+  readonly hours: string
+  readonly body: string
+  readonly badge: { readonly text: string; readonly intent: 'info' | 'success' | 'warning' }
+}
+
+const shifts: readonly Shift[] = [
+  {
+    icon: 'courier',
+    title: 'Courier runs',
+    hours: '20:00–04:00',
+    body: 'Parcels, data shards and the odd crate nobody asks about. Routes cross six districts, and pay rises with distance and heat.',
+    badge: { text: 'Solo or crew', intent: 'info' },
+  },
+  {
+    icon: 'clinic',
+    title: 'Night clinic',
+    hours: '22:00–06:00',
+    body: 'Medics answer downed-player calls, stabilize the injured and keep the only clinic in town open after midnight.',
+    badge: { text: 'Whitelisted', intent: 'warning' },
+  },
+  {
+    icon: 'market',
+    title: 'Night market',
+    hours: '23:00–05:00',
+    body: 'Player stalls trade parts, food and data. Prices follow supply and demand, not an admin rolling dice.',
+    badge: { text: 'Open to all', intent: 'success' },
+  },
+]
+---
+
+<section class="section" id="shifts" aria-labelledby="shifts-title">
+  <div class="sb-container sb-stack sb-stack-8">
+    <h2 class="sb-h2" id="shifts-title">Pick a shift</h2>
+    <div class="sb-grid">
+      {
+        shifts.map((shift) => (
+          <article class="sb-card">
+            <header class="sb-card-header sb-card-header-row">
+              <h3 class="sb-card-title shift-title">
+                <ShowcaseIcon name={shift.icon} />
+                {shift.title}
+              </h3>
+              <span class="hours">{shift.hours}</span>
+            </header>
+            <p class="sb-card-body body">{shift.body}</p>
+            <footer class="sb-card-footer">
+              <span class:list={['sb-badge sb-badge-sm', `sb-badge-${shift.badge.intent}`]}>{shift.badge.text}</span>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--sb-space-20);
+  }
+
+  .shift-title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sb-space-2);
+  }
+
+  .shift-title :global(svg) {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--sb-primary);
+  }
+
+  .hours {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--sb-fg-subtle);
+    white-space: nowrap;
+  }
+
+  .body {
+    margin: 0;
+    color: var(--sb-fg-muted);
+  }
+</style>

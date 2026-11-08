@@ -1,0 +1,101 @@
+---
+const hints = [
+  { key: 'F', label: 'Interact', active: true },
+  { key: 'Tab', label: 'Scanner', active: false },
+  { key: 'F3', label: 'Shift menu', active: false },
+]
+---
+
+<section class="section" id="join" aria-labelledby="join-title">
+  <div class="sb-container layout">
+    <div class="sb-stack sb-stack-6">
+      <h2 class="sb-h2" id="join-title">How to join</h2>
+      <ol class="steps">
+        <li>
+          <h3 class="sb-h4">Install OPEN//77</h3>
+          <p>
+            Download the launcher from <a class="sb-link" href="https://open2077.net/download">open2077.net</a> and sign
+            in. You need your own copy of Cyberpunk 2077.
+          </p>
+        </li>
+        <li>
+          <h3 class="sb-h4">Find the server</h3>
+          <p>Open the server browser and search for NIGHT//SHIFT.</p>
+        </li>
+        <li>
+          <h3 class="sb-h4">Clock in</h3>
+          <p>Read the rules on the first screen, pick a starter shift and head out.</p>
+        </li>
+      </ol>
+    </div>
+    <aside class="sb-hud-panel sb-hud-panel-compact controls" aria-labelledby="controls-title">
+      <header class="sb-hud-panel-header">
+        <h3 class="sb-hud-panel-title" id="controls-title">Controls</h3>
+      </header>
+      <div class="sb-hud-panel-body">
+        <div class="sb-key-hints sb-key-hints-vertical">
+          {
+            hints.map((hint) => (
+              <span class="sb-key-hint" data-active={hint.active ? '' : undefined}>
+                <kbd class="sb-kbd">{hint.key}</kbd>
+                <span class="sb-key-hint-label">{hint.label}</span>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--sb-space-20);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+    align-items: start;
+    gap: var(--sb-space-12);
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--sb-space-6);
+    counter-reset: step;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: var(--sb-space-4);
+    row-gap: var(--sb-space-1);
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    font-family: var(--sb-font-mono);
+    font-weight: 600;
+    color: var(--sb-primary);
+    border: 1px solid color-mix(in oklab, var(--sb-primary) 50%, var(--sb-line));
+    border-radius: var(--sb-radius-full);
+  }
+
+  .steps p {
+    margin: 0;
+    color: var(--sb-fg-muted);
+  }
+
+  @media (max-width: 48rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

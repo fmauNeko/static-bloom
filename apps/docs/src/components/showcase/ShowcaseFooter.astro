@@ -1,0 +1,46 @@
+---
+const links = [
+  { href: '/', label: 'Static Bloom docs' },
+  { href: '/astro/components/', label: 'Astro components' },
+  { href: '/astro/vue-islands/', label: 'Vue islands' },
+  { href: '/open77/hud-patterns/', label: 'HUD patterns' },
+]
+---
+
+<footer class="footer">
+  <div class="sb-container bar">
+    <p class="sb-text-subtle">Built with Static Bloom.</p>
+    <ul class="sb-cluster sb-cluster-4">
+      {
+        links.map((link) => (
+          <li>
+            <a class="sb-link" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--sb-space-8);
+    background-color: var(--sb-canvas-sunken);
+    border-block-start: 1px solid var(--sb-line);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sb-space-4);
+    font-size: var(--sb-text-sm);
+  }
+
+  .bar p {
+    margin: 0;
+  }
+</style>

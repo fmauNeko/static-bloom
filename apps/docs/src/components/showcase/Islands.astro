@@ -1,0 +1,56 @@
+---
+/* Live components. Each card hosts one demo; add Vue islands as new cards in the grid. */
+import FlavorSelect from '@static-bloom/astro/components/FlavorSelect.astro'
+import FlavorSelectDemo from '../demos/FlavorSelectDemo.vue'
+---
+
+<section class="section" id="islands" aria-labelledby="islands-title">
+  <div class="sb-container sb-stack sb-stack-8">
+    <div class="sb-stack sb-stack-3 intro">
+      <h2 class="sb-h2" id="islands-title">Pick your hour</h2>
+      <p class="sb-text-muted">
+        Both pickers drive the same flavor runtime: a native select from <code>@static-bloom/astro</code> and a Vue
+        island from <code>@static-bloom/vue</code>. Change one and the other follows; the docs remember the choice.
+      </p>
+    </div>
+    <div class="sb-grid sb-grid-lg">
+      <article class="sb-card">
+        <header class="sb-card-header">
+          <h3 class="sb-card-title">Astro FlavorSelect</h3>
+        </header>
+        <div class="sb-card-body">
+          <FlavorSelect label="Flavor" />
+        </div>
+      </article>
+      <article class="sb-card">
+        <header class="sb-card-header">
+          <h3 class="sb-card-title">Vue SbFlavorSelect</h3>
+        </header>
+        <div class="sb-card-body">
+          <FlavorSelectDemo client:visible />
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--sb-space-20);
+    background-color: var(--sb-canvas-subtle);
+    border-block-start: 1px solid var(--sb-line);
+  }
+
+  .intro {
+    max-inline-size: 42rem;
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  .intro code {
+    font-family: var(--sb-font-mono);
+    font-size: 0.9em;
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import Skyline from './Skyline.astro'
+import StatusPanel from './StatusPanel.astro'
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="sky" aria-hidden="true">
+    <Skyline />
+  </div>
+  <div class="sb-container inner">
+    <div class="copy">
+      <h1 class="title" id="hero-title">
+        <span class="sb-gradient-text sb-text-glow">NIGHT//SHIFT</span>
+        <span class="tag">RP</span>
+      </h1>
+      <p class="sb-lead lead">
+        A slow-burn roleplay server for OPEN//77. Clock in after dark: run parcels across the city, keep the
+        clinic open, and trade at the night market until sunrise.
+      </p>
+      <div class="sb-cluster sb-cluster-3">
+        <a class="sb-btn sb-btn-lg" href="#join">How to join</a>
+        <a class="sb-btn sb-btn-lg sb-btn-outline sb-btn-neutral" href="#jobs">Browse jobs</a>
+      </div>
+    </div>
+    <StatusPanel />
+  </div>
+</section>
+
+<style>
+  .hero {
+    --sky-height: 11rem;
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding-block: var(--sb-space-16) calc(var(--sky-height) + var(--sb-space-6));
+    background-image:
+      radial-gradient(48rem 26rem at 12% 0%, color-mix(in oklab, var(--sb-ultraviolet) 22%, transparent), transparent 70%),
+      radial-gradient(40rem 24rem at 92% 30%, color-mix(in oklab, var(--sb-plasma) 16%, transparent), transparent 70%),
+      linear-gradient(to bottom, var(--sb-canvas), color-mix(in oklab, var(--sb-plasma) 10%, var(--sb-canvas)));
+  }
+
+  .sky {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    block-size: var(--sky-height);
+    mask-image: linear-gradient(to top, black 60%, transparent);
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sb-space-12);
+  }
+
+  .copy {
+    display: grid;
+    gap: var(--sb-space-6);
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sb-space-3);
+    margin: 0;
+    font-family: var(--sb-font-display);
+    font-size: clamp(2.75rem, 1.75rem + 4.25vw, 5rem);
+    font-weight: 750;
+    line-height: 0.95;
+    letter-spacing: var(--sb-tracking-tighter);
+  }
+
+  .tag {
+    padding: var(--sb-space-1) var(--sb-space-2);
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-sm);
+    font-weight: 600;
+    letter-spacing: var(--sb-tracking-widest);
+    color: var(--sb-fg-muted);
+    border: 1px solid var(--sb-line-strong);
+    border-radius: var(--sb-radius-sm);
+  }
+
+  .lead {
+    max-inline-size: 36rem;
+    margin: 0;
+    color: var(--sb-fg-muted);
+  }
+
+  @media (max-width: 56rem) {
+    .hero {
+      --sky-height: 7rem;
+
+      padding-block-start: var(--sb-space-10);
+    }
+
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sb-space-10);
+    }
+  }
+</style>

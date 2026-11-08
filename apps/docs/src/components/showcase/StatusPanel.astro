@@ -1,0 +1,93 @@
+---
+/* Server status as a HUD panel: glass, corner brackets, scanlines and segmented stat bars. */
+interface Stat {
+  readonly label: string
+  readonly name: string
+  readonly value: number
+  readonly display: string
+  readonly intent: 'success' | 'info' | 'warning' | 'secondary'
+}
+
+const stats: readonly Stat[] = [
+  { label: 'Players', name: 'Players online', value: 68, display: '87/128', intent: 'success' },
+  { label: 'Load', name: 'Server load', value: 41, display: '41%', intent: 'info' },
+  { label: 'Night', name: 'Night cycle', value: 72, display: '22:40', intent: 'secondary' },
+]
+---
+
+<section class="sb-hud-panel sb-scanlines status" aria-labelledby="status-title">
+  <header class="sb-hud-panel-header">
+    <h2 class="sb-hud-panel-title" id="status-title">Server status</h2>
+    <div class="sb-hud-panel-actions">
+      <span class="sb-badge sb-badge-success sb-badge-dot sb-badge-sm">Online</span>
+    </div>
+  </header>
+  <div class="sb-hud-panel-body sb-stack sb-stack-4">
+    {
+      stats.map((stat) => (
+        <div
+          class:list={['sb-stat sb-stat-stacked', `sb-stat-${stat.intent}`]}
+          role="meter"
+          aria-label={stat.name}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={stat.value}
+          aria-valuetext={stat.display}
+          style={`--sb-value: ${stat.value}`}
+        >
+          <span class="sb-stat-label">{stat.label}</span>
+          <span class="sb-stat-value">{stat.display}</span>
+          <span class="sb-meter">
+            <span class="sb-meter-fill" />
+          </span>
+        </div>
+      ))
+    }
+    <dl class="facts">
+      <div>
+        <dt>Region</dt>
+        <dd>EU West</dd>
+      </div>
+      <div>
+        <dt>Whitelist</dt>
+        <dd>Open</dd>
+      </div>
+      <div>
+        <dt>Restart</dt>
+        <dd>06:00</dd>
+      </div>
+    </dl>
+  </div>
+  <footer class="sb-hud-panel-footer">Sample data · this server is fictional</footer>
+</section>
+
+<style>
+  .status {
+    inline-size: 100%;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sb-space-3);
+    margin: 0;
+    padding-block-start: var(--sb-space-3);
+    border-block-start: 1px solid var(--sb-line);
+  }
+
+  .facts dt {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-2xs);
+    letter-spacing: var(--sb-tracking-widest);
+    text-transform: uppercase;
+    color: var(--sb-fg-subtle);
+  }
+
+  .facts dd {
+    margin: var(--sb-space-1) 0 0;
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-base);
+    font-weight: 600;
+    color: var(--sb-fg);
+  }
+</style>

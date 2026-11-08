@@ -1,0 +1,72 @@
+---
+/* Decorative night skyline: towers and lit windows generated from a fixed seed, so every build
+   draws the same city. Colors are tokens, so the skyline follows the flavor. */
+interface Tower {
+  readonly x: number
+  readonly width: number
+  readonly height: number
+}
+
+interface LitWindow {
+  readonly x: number
+  readonly y: number
+  readonly tone: 'warm' | 'neon'
+}
+
+const WIDTH = 1440
+const HEIGHT = 180
+
+let seed = 77
+const random = (): number => {
+  seed = (seed * 16807) % 2147483647
+  return seed / 2147483647
+}
+
+const towers: Tower[] = []
+for (let x = -12; x < WIDTH; ) {
+  const width = 36 + Math.round(random() * 74)
+  const height = 50 + Math.round(random() * 125)
+  towers.push({ x, width, height })
+  x += width + Math.round(random() * 10)
+}
+
+const lights: LitWindow[] = towers.flatMap((tower) => {
+  const lit: LitWindow[] = []
+  for (let y = HEIGHT - tower.height + 14; y < HEIGHT - 12; y += 16) {
+    for (let x = tower.x + 8; x < tower.x + tower.width - 10; x += 14) {
+      const roll = random()
+      if (roll > 0.86) lit.push({ x, y, tone: roll > 0.97 ? 'neon' : 'warm' })
+    }
+  }
+  return lit
+})
+---
+
+<svg class="skyline" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  {towers.map((tower) => <rect class="tower" x={tower.x} y={HEIGHT - tower.height} width={tower.width} height={tower.height} />)}
+  {lights.map((light) => <rect class:list={['window', light.tone]} x={light.x} y={light.y} width="5" height="7" />)}
+</svg>
+
+<style>
+  .skyline {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .tower {
+    fill: var(--sb-canvas-sunken);
+  }
+
+  .window {
+    opacity: 0.75;
+  }
+
+  .warm {
+    fill: var(--sb-halogen);
+  }
+
+  .neon {
+    fill: var(--sb-plasma);
+  }
+</style>

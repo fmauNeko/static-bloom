@@ -1,0 +1,91 @@
+---
+type Status = 'open' | 'urgent' | 'running' | 'full'
+
+interface Job {
+  readonly title: string
+  readonly district: string
+  readonly pay: number
+  readonly crew: string
+  readonly status: Status
+}
+
+const jobs: readonly Job[] = [
+  { title: 'Cold-chain delivery', district: 'Harbor Row', pay: 4500, crew: '1–2', status: 'urgent' },
+  { title: 'Clinic night shift', district: 'Glass Heights', pay: 3200, crew: '2–4', status: 'open' },
+  { title: 'Market stall setup', district: 'Neon Mile', pay: 1800, crew: '1', status: 'open' },
+  { title: 'Tow and repair', district: 'Old Docks', pay: 2600, crew: '1–2', status: 'running' },
+  { title: 'Rooftop antenna fix', district: 'Southline', pay: 5100, crew: '3', status: 'full' },
+]
+
+const statusBadge = (status: Status): { readonly label: string; readonly className: string } => {
+  switch (status) {
+    case 'open':
+      return { label: 'Open', className: 'sb-badge-success' }
+    case 'urgent':
+      return { label: 'Urgent', className: 'sb-badge-danger' }
+    case 'running':
+      return { label: 'In progress', className: 'sb-badge-info' }
+    case 'full':
+      return { label: 'Crew full', className: 'sb-badge-neutral' }
+    default: {
+      const unreachable: never = status
+      throw new TypeError(`Unknown job status: ${String(unreachable)}`)
+    }
+  }
+}
+
+const credits = new Intl.NumberFormat('en-US')
+---
+
+<section class="section" id="jobs" aria-labelledby="jobs-title">
+  <div class="sb-container sb-stack sb-stack-6">
+    <div class="sb-cluster sb-cluster-between">
+      <h2 class="sb-h2" id="jobs-title">Job board</h2>
+      <span class="sb-badge sb-badge-dot sb-badge-success">{jobs.length} posted tonight</span>
+    </div>
+    <div class="sb-table-wrap">
+      <table class="sb-table sb-table-hover">
+        <caption class="sb-sr-only">Jobs posted tonight, with district, pay, crew size and status</caption>
+        <thead>
+          <tr>
+            <th scope="col">Job</th>
+            <th scope="col">District</th>
+            <th scope="col" class="sb-table-num">Pay</th>
+            <th scope="col" class="sb-table-num">Crew</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            jobs.map((job) => {
+              const badge = statusBadge(job.status)
+              return (
+                <tr>
+                  <th scope="row">{job.title}</th>
+                  <td>{job.district}</td>
+                  <td class="sb-table-num">{credits.format(job.pay)} cr</td>
+                  <td class="sb-table-num">{job.crew}</td>
+                  <td>
+                    <span class:list={['sb-badge sb-badge-sm', badge.className]}>{badge.label}</span>
+                  </td>
+                </tr>
+              )
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--sb-space-20);
+    background-color: var(--sb-canvas-subtle);
+    border-block: 1px solid var(--sb-line);
+  }
+
+  .sb-table-num {
+    white-space: nowrap;
+  }
+</style>

@@ -1,6 +1,36 @@
 ---
+/*
+  Landing page for a fictional OPEN//77 server, outside Starlight: @static-bloom/astro's Layout in
+  standalone mode. This app does not use the staticBloom() integration (Starlight's ThemeProvider
+  override runs the flavor runtime on docs pages), so this page adds FlavorScript to the head and
+  imports its styles itself. Each section is a component in src/components/showcase/.
+*/
+import '@static-bloom/css'
+import '../styles/showcase.css'
 import Layout from '@static-bloom/astro/components/Layout.astro'
-import { SbProvider } from '@static-bloom/vue'
-import '../styles/global.css'
+import FlavorScript from '@static-bloom/astro/components/FlavorScript.astro'
+import Features from '../components/showcase/Features.astro'
+import Hero from '../components/showcase/Hero.astro'
+import Islands from '../components/showcase/Islands.astro'
+import JobBoard from '../components/showcase/JobBoard.astro'
+import JoinSteps from '../components/showcase/JoinSteps.astro'
+import ShowcaseFooter from '../components/showcase/ShowcaseFooter.astro'
+import ShowcaseHeader from '../components/showcase/ShowcaseHeader.astro'
 ---
-<Layout><SbProvider><p>Static Bloom Vue SSR showcase</p></SbProvider></Layout>
+
+<Layout
+  title="NIGHT//SHIFT RP · Static Bloom showcase"
+  description="A landing page for a fictional OPEN//77 roleplay server, built with the Static Bloom Astro layout, CSS components and Vue islands."
+>
+  <FlavorScript slot="head" />
+  <link slot="head" rel="icon" href="/favicon.svg" />
+  <ShowcaseHeader />
+  <main id="main">
+    <Hero />
+    <Features />
+    <JobBoard />
+    <JoinSteps />
+    <Islands />
+  </main>
+  <ShowcaseFooter />
+</Layout>

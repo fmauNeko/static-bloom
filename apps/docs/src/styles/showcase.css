@@ -1,0 +1,17 @@
+/* Showcase page, outside Starlight. The page imports the full @static-bloom/css bundle (tokens,
+   fonts, reset, components, utilities); this file adds Tailwind's theme and utilities for the
+   layout classes and for the Vue islands. Tailwind's preflight stays out: the bundle's base layer
+   is the reset. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@static-bloom/tailwind/theme.css';
+@import '@static-bloom/vue/tailwind.css';
+
+@layer components {
+  /* sb-table leaves header cells to the browser's centered default; start-align them like their
+     columns. Zero specificity, so .sb-table-num keeps numbers end-aligned. */
+  :where(.sb-table th) {
+    text-align: start;
+  }
+}

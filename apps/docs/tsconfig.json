@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "noEmit": true, "types": ["astro/client"] },
+  "compilerOptions": { "noEmit": true, "types": ["astro/client"], "exactOptionalPropertyTypes": false },
   "include": [".astro/types.d.ts", "src/**/*"],
   "exclude": ["dist"]
 }

@@ -6,7 +6,7 @@ export const badge = tv({
   base: 'box-border inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-transparent align-middle font-mono font-medium leading-none tracking-wide no-underline [--sb-glow-color:var(--_i)] [&>svg]:size-[0.875em] [&>svg]:shrink-0',
   variants: {
     variant: {
-      soft: 'border-[color:color-mix(in_oklab,var(--_i)_24%,transparent)] bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] text-(color:--_i)',
+      soft: 'border-[color:color-mix(in_oklab,var(--_i)_24%,transparent)] bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] text-[color:color-mix(in_oklab,var(--_i)_var(--sb-soft-ink,100%),var(--sb-fg))]',
       solid: 'bg-(color:--_i) font-semibold text-(color:--_on)',
       outline:
         'border-[color:color-mix(in_oklab,var(--_i)_60%,transparent)] bg-transparent text-(color:--_i)',

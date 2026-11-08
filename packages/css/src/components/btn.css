@@ -116,7 +116,7 @@
   }
 
   .sb-btn-soft {
-    color: var(--_intent);
+    color: color-mix(in oklab, var(--_intent) var(--sb-soft-ink, 100%), var(--sb-fg));
     background-color: var(--_soft);
     border-color: transparent;
   }

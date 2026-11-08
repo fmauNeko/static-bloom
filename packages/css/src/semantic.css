@@ -64,6 +64,29 @@
     --sb-shadow-alpha: calc(0.22 + 0.26 * var(--sb-flavor-dark));
   }
 
+  /* Soft ink: the share of the intent color in soft-variant text (soft badges and buttons); the rest
+     is the flavor's --sb-fg. Soft text sits on a 16% tint of its own color, which costs contrast;
+     these are the lightest mixes that keep 4.5:1 for every intent and accent on canvas,
+     canvas-subtle, panel and canvas-sunken. Set on flavor scopes only (the selectors of the
+     palette blocks), so a nested data-accent scope inherits its flavor's value. */
+  :root,
+  [data-flavor='midnight'] {
+    --sb-soft-ink: 90%;
+  }
+  [data-flavor='blackout'] {
+    --sb-soft-ink: 100%;
+  }
+  [data-flavor='dusk'],
+  [data-flavor='daybreak'] {
+    --sb-soft-ink: 75%;
+  }
+  /* An unconfigured root follows a light system preference with the Daybreak palette. */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-flavor]) {
+      --sb-soft-ink: 75%;
+    }
+  }
+
   /* Accent swap: data-accent re-points the primary intent (and everything derived from it).
 
      Each accent rule has three selectors, forming a specificity ladder over the generic reset

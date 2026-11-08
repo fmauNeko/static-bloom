@@ -8,7 +8,7 @@ export const button = tv({
     variant: {
       solid:
         'bg-(color:--_i) text-(color:--_on) hover:bg-[color:color-mix(in_oklab,var(--_i)_86%,var(--sb-fg))] hover:glow-sm',
-      soft: 'bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] text-(color:--_i) hover:bg-[color:color-mix(in_oklab,var(--_i)_24%,transparent)] hover:glow-sm',
+      soft: 'bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] text-[color:color-mix(in_oklab,var(--_i)_var(--sb-soft-ink,100%),var(--sb-fg))] hover:bg-[color:color-mix(in_oklab,var(--_i)_24%,transparent)] hover:glow-sm',
       outline:
         'border-[color:color-mix(in_oklab,var(--_i)_60%,transparent)] bg-transparent text-(color:--_i) hover:border-(color:--_i) hover:bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] hover:glow-sm',
       ghost: 'bg-transparent text-(color:--_i) hover:bg-panel-hover active:bg-panel-active',

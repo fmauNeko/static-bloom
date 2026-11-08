@@ -50,20 +50,20 @@ The bundle uses the cascade layers `theme, base, components, utilities`, the sam
 
 All tokens are CSS custom properties prefixed `--sb-`.
 
-| Group      | Tokens                                                                                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Palette    | `--sb-base`, `--sb-mantle`, `--sb-crust`, `--sb-surface-0..2`, `--sb-overlay-0..2`, `--sb-subtext-0..1`, `--sb-text`, the 12 accents, `--sb-on-accent` |
-| Surfaces   | `--sb-canvas`, `--sb-canvas-subtle`, `--sb-canvas-sunken`, `--sb-panel`, `--sb-panel-hover`, `--sb-panel-active`                                       |
-| Text       | `--sb-fg`, `--sb-fg-muted`, `--sb-fg-subtle`, `--sb-fg-faint`, `--sb-fg-disabled`                                                                      |
-| Lines      | `--sb-line`, `--sb-line-strong`, `--sb-line-bright`                                                                                                    |
-| Intents    | `--sb-primary`, `--sb-secondary`, `--sb-info`, `--sb-success`, `--sb-warning`, `--sb-danger`, each with `--sb-on-*` and `--sb-*-soft`                  |
-| Misc color | `--sb-ring`, `--sb-link`, `--sb-selection`, `--sb-backdrop`, `--sb-glass`                                                                              |
-| Type       | `--sb-font-display`, `--sb-font-sans`, `--sb-font-mono`, `--sb-text-2xs..7xl`, `--sb-leading-*`, `--sb-tracking-*`                                     |
-| Space      | `--sb-space-*` on a 0.25rem grid (`--sb-space-1-5` is 0.375rem)                                                                                        |
-| Shape      | `--sb-radius-xs..2xl`, `--sb-radius-full`, `--sb-shadow-sm/md/lg/overlay`                                                                              |
-| Bloom      | `--sb-glow-color`, `--sb-glow-sm/md/lg`, `--sb-text-glow`, `--sb-gradient-bloom`, `--sb-noise`, `--sb-scanlines`                                       |
-| Motion     | `--sb-duration-instant..slower`, `--sb-ease-standard/out/in/emphasized`                                                                                |
-| Layers     | `--sb-z-dropdown`, `--sb-z-sticky`, `--sb-z-overlay`, `--sb-z-modal`, `--sb-z-popover`, `--sb-z-toast`, `--sb-z-tooltip`                               |
+| Group      | Tokens                                                                                                                                                                                                            |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Palette    | `--sb-base`, `--sb-mantle`, `--sb-crust`, `--sb-surface-0..2`, `--sb-overlay-0..2`, `--sb-subtext-0..1`, `--sb-text`, the 12 accents, `--sb-on-accent`                                                            |
+| Surfaces   | `--sb-canvas`, `--sb-canvas-subtle`, `--sb-canvas-sunken`, `--sb-panel`, `--sb-panel-hover`, `--sb-panel-active`                                                                                                  |
+| Text       | `--sb-fg`, `--sb-fg-muted`, `--sb-fg-subtle`, `--sb-fg-faint`, `--sb-fg-disabled`                                                                                                                                 |
+| Lines      | `--sb-line`, `--sb-line-strong`, `--sb-line-bright`                                                                                                                                                               |
+| Intents    | `--sb-primary`, `--sb-secondary`, `--sb-info`, `--sb-success`, `--sb-warning`, `--sb-danger`, each with `--sb-on-*` and `--sb-*-soft`; `--sb-soft-ink` is the per-flavor share of the intent in soft-variant text |
+| Misc color | `--sb-ring`, `--sb-link`, `--sb-selection`, `--sb-backdrop`, `--sb-glass`                                                                                                                                         |
+| Type       | `--sb-font-display`, `--sb-font-sans`, `--sb-font-mono`, `--sb-text-2xs..7xl`, `--sb-leading-*`, `--sb-tracking-*`                                                                                                |
+| Space      | `--sb-space-*` on a 0.25rem grid (`--sb-space-1-5` is 0.375rem)                                                                                                                                                   |
+| Shape      | `--sb-radius-xs..2xl`, `--sb-radius-full`, `--sb-shadow-sm/md/lg/overlay`                                                                                                                                         |
+| Bloom      | `--sb-glow-color`, `--sb-glow-sm/md/lg`, `--sb-text-glow`, `--sb-gradient-bloom`, `--sb-noise`, `--sb-scanlines`                                                                                                  |
+| Motion     | `--sb-duration-instant..slower`, `--sb-ease-standard/out/in/emphasized`                                                                                                                                           |
+| Layers     | `--sb-z-dropdown`, `--sb-z-sticky`, `--sb-z-overlay`, `--sb-z-modal`, `--sb-z-popover`, `--sb-z-toast`, `--sb-z-tooltip`                                                                                          |
 
 Glow is full strength on the dark flavors and dimmed on Daybreak. Setting `--sb-glow-color` on an element re-tints its glow.
 

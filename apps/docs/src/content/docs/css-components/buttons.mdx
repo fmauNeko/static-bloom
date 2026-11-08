@@ -87,14 +87,14 @@ Always set `type="button"` on a `<button>` that is not meant to submit a form.
 
 <CssDemo label="Button variants" code={variants} />
 
-| Class            | Effect                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------- |
-| `sb-btn`         | Base button: layout, type, hairline border, focus ring. Defaults to solid, primary, medium. |
-| `sb-btn-solid`   | Filled with the intent color and its on-accent ink (the default).                           |
-| `sb-btn-soft`    | Tinted wash of the intent color with intent-colored text.                                   |
-| `sb-btn-outline` | Transparent with an intent-colored border.                                                  |
-| `sb-btn-ghost`   | No fill or border until hover. Primary and neutral ghosts use the foreground ink.           |
-| `sb-btn-link`    | Underlined text without padding or fixed height.                                            |
+| Class            | Effect                                                                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `sb-btn`         | Base button: layout, type, hairline border, focus ring. Defaults to solid, primary, medium.                                         |
+| `sb-btn-solid`   | Filled with the intent color and its on-accent ink (the default).                                                                   |
+| `sb-btn-soft`    | Tinted wash of the intent color. The text mixes the intent with the foreground per flavor (`--sb-soft-ink`) to stay AA on the tint. |
+| `sb-btn-outline` | Transparent with an intent-colored border.                                                                                          |
+| `sb-btn-ghost`   | No fill or border until hover. Primary and neutral ghosts use the foreground ink.                                                   |
+| `sb-btn-link`    | Underlined text without padding or fixed height.                                                                                    |
 
 ## Intents
 

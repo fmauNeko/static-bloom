@@ -20,7 +20,8 @@ The gate also checks identity: every dark accent must stay at least 0.07 ΔE<sub
 What follows from the table:
 
 - `text` is 7:1 (AAA) on every background and 4.5:1 on raised fills; `subtext1` and `subtext0` are body-safe on the page backgrounds.
-- Every accent is AA on `crust`, `mantle`, `base` and `surface0`, so colored text, links and badges stay readable.
+- Every accent is AA on `crust`, `mantle`, `base` and `surface0`, so colored text, links and outline badges stay readable.
+- Soft badges and buttons sit on a 16% tint of their own color, so their text mixes the intent with `text` per flavor (`--sb-soft-ink`: 100% in Blackout, 90% in Midnight, 75% in Dusk and Daybreak). That keeps them AA on `crust`, `mantle`, `base` and `surface0`; the Vue tests measure every intent and accent in every flavor.
 - `on-accent` text is AA on every solid accent fill, which covers solid buttons and badges.
 - `overlay1` (`line-strong`) meets the 3:1 non-text minimum for input borders and control edges; `overlay0` (`line`) is decorative only.
 

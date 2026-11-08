@@ -43,6 +43,7 @@ const SEMANTIC = [
   'selection',
   'backdrop',
   'glass',
+  'soft-ink',
 ]
 const NON_COLOR = [
   'font-display',
@@ -125,6 +126,17 @@ describe('dist/static-bloom.css', () => {
       /--sb-gradient-bloom:\s*linear-gradient\(135deg,\s*var\(--sb-plasma\),\s*var\(--sb-ultraviolet\)\)/,
     )
     expect(bundle).toMatch(/--sb-noise:\s*url\("data:image\/svg\+xml,[^"]*feTurbulence/)
+  })
+
+  test('soft ink is set per flavor, including the light-preference root', () => {
+    expect(bundle).toMatch(/:root,\s*\[data-flavor="midnight"\]\s*\{\s*--sb-soft-ink:\s*90%;\s*\}/)
+    expect(bundle).toMatch(/\[data-flavor="blackout"\]\s*\{\s*--sb-soft-ink:\s*100%;\s*\}/)
+    expect(bundle).toMatch(
+      /\[data-flavor="dusk"\],\s*\[data-flavor="daybreak"\]\s*\{\s*--sb-soft-ink:\s*75%;\s*\}/,
+    )
+    expect(bundle).toMatch(
+      /@media \(prefers-color-scheme: light\)\s*\{\s*:root:not\(\[data-flavor\]\)\s*\{\s*--sb-soft-ink:\s*75%;\s*\}/,
+    )
   })
 
   test('glass is the flavor base at 88%, dense enough for HUD text over bright scenes', () => {

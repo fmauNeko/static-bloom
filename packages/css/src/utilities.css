@@ -139,7 +139,7 @@
     );
   }
 
-  /* Glass: legible panel over arbitrary game imagery */
+  /* Glass: blurred, tinted panel for text over game imagery */
   .sb-glass {
     background-color: var(--sb-glass);
     -webkit-backdrop-filter: blur(var(--sb-blur-md)) saturate(1.4);

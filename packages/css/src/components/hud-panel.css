@@ -1,8 +1,8 @@
 /* ==========================================================================
    Static Bloom — HUD panel (`.sb-hud-panel`)
    --------------------------------------------------------------------------
-   In-game overlay frame: glass fill (--sb-glass + backdrop blur) so it stays
-   legible over game footage, 1px tube hairline, soft radius, and four L-shaped
+   In-game overlay frame: glass fill (--sb-glass + backdrop blur) for panels
+   over game footage, 1px tube hairline, soft radius, and four L-shaped
    corner brackets in the accent colour with bloom. Pair with `.sb-scanlines`.
    Parts: sb-hud-panel-header · sb-hud-panel-title · sb-hud-panel-actions ·
           sb-hud-panel-body · sb-hud-panel-footer

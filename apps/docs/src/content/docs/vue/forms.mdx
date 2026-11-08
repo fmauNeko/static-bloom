@@ -1,0 +1,342 @@
+---
+title: Forms
+description: Text fields, validation, choice controls and structured input, with live Vue islands, anatomy and API tables.
+sidebar:
+  label: Forms
+  order: 2
+---
+
+import { Code } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import InputDemo from '../../../components/vue-docs/forms/InputDemo.vue'
+import inputSource from '../../../components/vue-docs/forms/InputDemo.vue?raw'
+import InputGroupDemo from '../../../components/vue-docs/forms/InputGroupDemo.vue'
+import inputGroupSource from '../../../components/vue-docs/forms/InputGroupDemo.vue?raw'
+import TextareaDemo from '../../../components/vue-docs/forms/TextareaDemo.vue'
+import textareaSource from '../../../components/vue-docs/forms/TextareaDemo.vue?raw'
+import FormDemo from '../../../components/vue-docs/forms/FormDemo.vue'
+import formSource from '../../../components/vue-docs/forms/FormDemo.vue?raw'
+import CheckboxDemo from '../../../components/vue-docs/forms/CheckboxDemo.vue'
+import checkboxSource from '../../../components/vue-docs/forms/CheckboxDemo.vue?raw'
+import RadioGroupDemo from '../../../components/vue-docs/forms/RadioGroupDemo.vue'
+import radioGroupSource from '../../../components/vue-docs/forms/RadioGroupDemo.vue?raw'
+import SwitchDemo from '../../../components/vue-docs/forms/SwitchDemo.vue'
+import switchSource from '../../../components/vue-docs/forms/SwitchDemo.vue?raw'
+import SliderDemo from '../../../components/vue-docs/forms/SliderDemo.vue'
+import sliderSource from '../../../components/vue-docs/forms/SliderDemo.vue?raw'
+import NumberFieldDemo from '../../../components/vue-docs/forms/NumberFieldDemo.vue'
+import numberFieldSource from '../../../components/vue-docs/forms/NumberFieldDemo.vue?raw'
+import PinInputDemo from '../../../components/vue-docs/forms/PinInputDemo.vue'
+import pinInputSource from '../../../components/vue-docs/forms/PinInputDemo.vue?raw'
+import TagsInputDemo from '../../../components/vue-docs/forms/TagsInputDemo.vue'
+import tagsInputSource from '../../../components/vue-docs/forms/TagsInputDemo.vue?raw'
+import EditableDemo from '../../../components/vue-docs/forms/EditableDemo.vue'
+import editableSource from '../../../components/vue-docs/forms/EditableDemo.vue?raw'
+import TagGroupDemo from '../../../components/vue-docs/forms/TagGroupDemo.vue'
+import tagGroupSource from '../../../components/vue-docs/forms/TagGroupDemo.vue?raw'
+
+Each example imports from `@static-bloom/vue`, wraps its controls in `SbProvider`, and hydrates when visible. [Vue setup](/vue/) explains the styles and provider.
+
+Tables describe the wrapper's additions and defaults, including theme defaults. Every component accepts a merged `class` (`HTMLAttributes['class']`, unset). Unless a table says otherwise, optional flags are false and optional values are unset. The remaining props and declared emits of each named Reka primitive pass through; use its root model with `v-model` and `update:modelValue`. Input and textarea expose their own native text model.
+
+## SbLabel + SbInput
+
+`SbLabel` wraps Reka `Label`. `SbInput` renders an input through `Primitive`, or through `FieldControl` inside `SbField`, so labels, validation and field values stay connected.
+
+<Demo label="Input demo"><InputDemo client:visible /></Demo>
+<Code code={inputSource} lang="vue" title="InputDemo.vue" />
+
+| Component / prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| Label `class` | `HTMLAttributes['class']` | unset | Merged label styling; remaining `LabelProps` pass through |
+| Input `modelValue` | `string \| number` | unset | Controlled value |
+| Input `defaultValue` | `string \| number` | `''` effective fallback | Initial uncontrolled value |
+| Input `type` | `'text' \| 'email' \| 'password' \| 'search' \| 'number' \| 'tel' \| 'url'` | `'text'` | Native input type |
+| Input `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input height and type size |
+| Input `invalid` | `boolean` | `false` | Sets `aria-invalid` |
+
+Native attributes such as `id`, `disabled`, `readonly`, `autocomplete` and `inputmode` reach the input. The `leading` and `trailing` slots add non-interactive adornments. The model emits `update:modelValue` with a string or number; a native number input's text edits are still strings.
+
+Connect `SbLabel`'s `for` to the input's `id`, or use `SbFieldLabel` in a field. Clicking the label focuses the input. Native text editing and Tab navigation remain available. Use selection and datetime components for in-game popups; the input's type union deliberately excludes native date, time and color types.
+
+## SbInputGroup
+
+`SbInputGroup` wraps Reka `Primitive` to attach an input to `SbInputGroupAddon` text. It changes layout without replacing the input's semantics.
+
+<Demo label="Input group demo"><InputGroupDemo client:visible /></Demo>
+<Code code={inputGroupSource} lang="vue" title="InputGroupDemo.vue" />
+
+### Anatomy
+
+```vue
+<SbInputGroup>
+  <SbInputGroupAddon />
+  <SbInput />
+  <SbInputGroupAddon />
+</SbInputGroup>
+```
+
+| Prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Group input height |
+
+Remaining `PrimitiveProps` pass through. Give the input its own label; addon text is not automatically a description or a label. The addon defaults to `as="span"`. The input remains keyboard editable.
+
+## SbTextarea
+
+`SbTextarea` renders a native textarea through Reka `Primitive` or `FieldControl` inside a field. `autoResize` measures the control on mount and input, growing it with the content.
+
+<Demo label="Textarea demo"><TextareaDemo client:visible /></Demo>
+<Code code={textareaSource} lang="vue" title="TextareaDemo.vue" />
+
+| Prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `modelValue` | `string \| number` | unset | Controlled text |
+| `defaultValue` | `string \| number` | `''` effective fallback | Initial text |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Minimum height and type size |
+| `invalid` | `boolean` | `false` | `aria-invalid` |
+| `autoResize` | `boolean` | `false` | Content-driven height; disables manual resize |
+
+It emits `update:modelValue`; native textarea attributes pass through. Enter inserts a line break, so do not use it as a form-wide submit shortcut. Label the control and let Tab move to the next field.
+
+## SbField + SbForm
+
+`SbField` wraps Reka `FieldRoot`, with label, description and error parts. `SbForm` wraps `FormRoot` to collect named fields, validate on submission and focus the first invalid control.
+
+<Demo label="Validated form demo" layout="stack"><FormDemo client:visible /></Demo>
+<Code code={formSource} lang="vue" title="FormDemo.vue" />
+
+### Anatomy
+
+```vue
+<SbForm>
+  <SbField name="callSign" required>
+    <SbFieldLabel />
+    <SbInput />
+    <SbFieldDescription />
+    <SbFieldError />
+  </SbField>
+  <SbButton type="submit" />
+</SbForm>
+```
+
+| Component / prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| Field `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | Field layout |
+| Form `layout` | `'stacked' \| 'inline' \| 'columns'` | `'stacked'` | Form layout |
+
+Remaining `FieldRootProps`, `FormRootProps` and declared form emits pass through. Put `name`, `required`, `invalid` or `disabled` on the field when they describe the whole field. The form's `formSubmit` event receives valid named values; listen with `@form-submit` as shown.
+
+The field associates label and description/error ids with its input. Invalid fields expose `aria-invalid`; disabled fields disable native controls. Required validation focuses the first invalid control on submit. Server errors can be displayed and clear when edited. Validation here is UI feedback; the server still owns acceptance of submitted data.
+
+## SbCheckbox + SbCheckboxGroup
+
+`SbCheckbox` composes Reka `CheckboxRoot` and `CheckboxIndicator`. `SbCheckboxGroup` wraps `CheckboxGroupRoot` for a collection of selected values.
+
+<Demo label="Checkbox demo"><CheckboxDemo client:visible /></Demo>
+<Code code={checkboxSource} lang="vue" title="CheckboxDemo.vue" />
+
+### Anatomy
+
+```vue
+<SbCheckboxGroup>
+  <SbCheckbox value="radio" />
+  <SbCheckbox value="toolkit" />
+</SbCheckboxGroup>
+```
+
+| Component / prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| Checkbox `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Checkbox dimensions |
+| Checkbox `intent` | `'primary' \| 'secondary' \| 'success' \| 'danger'` | `'primary'` | Checked color |
+| Checkbox `invalid` | `boolean` | `false` | `aria-invalid` |
+| Group `class` | `HTMLAttributes['class']` | unset | Layout classes; other props/emits are `CheckboxGroupRootProps`/emits |
+
+Checkbox uses Reka's `modelValue`/`defaultValue`, including `'indeterminate'`; indeterminate is announced as `aria-checked="mixed"`. Space toggles an enabled checkbox. Group items need distinct `value`s and names; a group label does not label each checkbox. Disabled checkboxes cannot toggle.
+
+## SbRadioGroup
+
+`SbRadioGroup` wraps Reka `RadioGroupRoot`; `SbRadioGroupItem` composes `RadioGroupItem`, `RadioGroupIndicator` and an associated label for its text slot.
+
+<Demo label="Radio group demo"><RadioGroupDemo client:visible /></Demo>
+<Code code={radioGroupSource} lang="vue" title="RadioGroupDemo.vue" />
+
+### Anatomy
+
+```vue
+<SbRadioGroup>
+  <SbRadioGroupItem value="courier">Courier</SbRadioGroupItem>
+  <SbRadioGroupItem value="recovery">Recovery</SbRadioGroupItem>
+</SbRadioGroup>
+```
+
+| Component / prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| Group `class` | `HTMLAttributes['class']` | unset | Root styling; remaining `RadioGroupRootProps`/emits pass through |
+| Item `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Radio dimensions |
+| Item `intent` | `'primary' \| 'secondary' \| 'success' \| 'danger'` | `'primary'` | Selected color |
+| Item `invalid` | `boolean` | `false` | `aria-invalid` |
+
+Arrow keys focus and select the next radio; disabled options are unavailable. Use the group's `v-model` for the selected value and `aria-label` or `aria-labelledby` for the question. Item slots provide their associated visible labels. Set `orientation="horizontal"` when options flow across a row.
+
+## SbSwitch
+
+`SbSwitch` wraps Reka `SwitchRoot` and supplies `SwitchThumb` for a binary setting.
+
+<Demo label="Switch demo"><SwitchDemo client:visible /></Demo>
+<Code code={switchSource} lang="vue" title="SwitchDemo.vue" />
+
+| Prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Track and thumb dimensions |
+| `intent` | `'primary' \| 'secondary' \| 'success' \| 'danger'` | `'primary'` | On-state color |
+| `invalid` | `boolean` | `false` | `aria-invalid` |
+
+Remaining `SwitchRootProps` and emits pass through. `v-model` is the on/off value; Space toggles the named switch and updates `aria-checked`. Disabled switches expose their disabled state. Give it a stable setting name, independent of the current on/off value.
+
+## SbSlider
+
+`SbSlider` wraps Reka `SliderRoot` and supplies track, range and one thumb per value. Its default slot can replace that composition.
+
+<Demo label="Slider demo"><SliderDemo client:visible /></Demo>
+<Code code={sliderSource} lang="vue" title="SliderDemo.vue" />
+
+| Prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Track and thumb dimensions |
+| `thumbLabels` | `readonly string[]` | unset | Each thumb's accessible name; fallback `Value 1`, `Value 2`, etc. |
+
+Remaining `SliderRootProps` and emits pass through. The model is an array, even for one thumb. Use `:default-value="[20, 80]"` for a range. ArrowRight changes the value; Home/End move to the bounds. Each thumb exposes `aria-valuenow`. A disabled vertical slider removes thumbs from tab order. Name both ends of a range distinctly.
+
+For game settings, coordinate pointer focus with the game client so dragging a slider does not also move the camera. Keep a numeric alternative available when exact entry matters.
+
+## SbNumberField
+
+`SbNumberField` wraps Reka `NumberFieldRoot` and supplies decrement, input and increment parts by default. Compose those exported parts yourself when their order or labels need to change.
+
+<Demo label="Number field demo"><NumberFieldDemo client:visible /></Demo>
+<Code code={numberFieldSource} lang="vue" title="NumberFieldDemo.vue" />
+
+### Anatomy
+
+```vue
+<SbNumberField>
+  <SbNumberFieldDecrement />
+  <SbNumberFieldInput />
+  <SbNumberFieldIncrement />
+</SbNumberField>
+```
+
+| Prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Inherited input size |
+| `label` | `string` | `'Value'` | Root and default input accessible name |
+| `invalid` | `boolean` | `false` | `aria-invalid` on the default input |
+
+Remaining `NumberFieldRootProps`/emits pass through, including bounds and numeric `v-model`. Increase/Decrease controls default to the labels `Increase` and `Decrease`. ArrowUp increments; Home/End use the configured min/max. The input exposes the spinbutton role. With custom composition, label the input and carry its invalid state yourself.
+
+## SbPinInput
+
+`SbPinInput` wraps Reka `PinInputRoot`. Add one `SbPinInputInput` per character, with zero-based indexes.
+
+<Demo label="PIN input demo"><PinInputDemo client:visible /></Demo>
+<Code code={pinInputSource} lang="vue" title="PinInputDemo.vue" />
+
+### Anatomy
+
+```vue
+<SbPinInput>
+  <SbPinInputInput :index="0" />
+  <SbPinInputInput :index="1" />
+</SbPinInput>
+```
+
+| Component / prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| Root `class` | `HTMLAttributes['class']` | unset | Root styling; `PinInputRootProps` and emits pass through |
+| Input `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Character box dimensions |
+
+Entering a character advances focus. The root's `mask` uses password inputs, and `disabled` reaches the inputs. `otp` enables one-time-code usage. Name the group and its digit controls; use the root model for the character array. A visible PIN UI is not itself an authentication boundary.
+
+## SbTagsInput
+
+`SbTagsInput` wraps Reka `TagsInputRoot` for editing a list of values. Text, delete and clear parts keep the displayed tags tied to the root model.
+
+<Demo label="Tags input demo"><TagsInputDemo client:visible /></Demo>
+<Code code={tagsInputSource} lang="vue" title="TagsInputDemo.vue" />
+
+### Anatomy
+
+```vue
+<SbTagsInput>
+  <SbTagsInputItem value="Driving">
+    <SbTagsInputItemText />
+    <SbTagsInputItemDelete />
+  </SbTagsInputItem>
+  <SbTagsInputInput />
+  <SbTagsInputClear />
+</SbTagsInput>
+```
+
+| Prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Root dimensions |
+
+Remaining generic `TagsInputRootProps<T>`/emits pass through; `T` is string by default and can also be number, bigint or a record. Enter adds a typed tag. The delete part removes its value, and Clear empties the model. Their default labels are `Remove tag` and `Clear tags`; use value-specific removal names. Label the text input separately from its placeholder.
+
+## SbEditable
+
+`SbEditable` wraps Reka `EditableRoot` for an inline preview/edit cycle. Its exported area, preview, input and trigger parts let the consumer make edit and commit controls explicit.
+
+<Demo label="Editable demo"><EditableDemo client:visible /></Demo>
+<Code code={editableSource} lang="vue" title="EditableDemo.vue" />
+
+### Anatomy
+
+```vue
+<SbEditable>
+  <SbEditableArea>
+    <SbEditablePreview />
+    <SbEditableInput />
+  </SbEditableArea>
+  <SbEditableEditTrigger />
+  <SbEditableSubmitTrigger />
+  <SbEditableCancelTrigger />
+</SbEditable>
+```
+
+| Component / prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| Root `class` | `HTMLAttributes['class']` | unset | Root styling; `EditableRootProps`/emits pass through |
+| Input `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Editor dimensions |
+| Input `label` | `string` | `'Editable text'` | Input accessible name |
+| Edit / Submit / Cancel trigger `label` | `string` | `'Edit'` / `'Submit'` / `'Cancel'` | Accessible name and fallback text |
+
+The example explicitly sets `activation-mode="none"` and `submit-mode="enter"`. Its `[&[hidden]]:hidden` utilities preserve Reka's hidden state when component display classes override the browser's default hidden rule. Edit starts entry, Submit commits, and Escape cancels edits. Give the editor a name describing the record. In-game Escape handling depends on the page's keep-input configuration; retain the visible Cancel trigger.
+
+## SbTagGroup
+
+`SbTagGroup` wraps Reka `TagGroupRoot` for selecting and removing existing tags. Unlike tags input, it has no text-entry field.
+
+<Demo label="Tag group demo"><TagGroupDemo client:visible /></Demo>
+<Code code={tagGroupSource} lang="vue" title="TagGroupDemo.vue" />
+
+### Anatomy
+
+```vue
+<SbTagGroup>
+  <SbTagGroupItem value="Harbor">
+    <SbTagGroupItemText />
+    <SbTagGroupItemDelete />
+  </SbTagGroupItem>
+</SbTagGroup>
+```
+
+| Component / prop | Type | Default | Effect |
+| --- | --- | --- | --- |
+| Root `class` | `HTMLAttributes['class']` | unset | Root styling; remaining `TagGroupRootProps`/emits pass through |
+| ItemDelete `label` | `string` | `'Remove'` | Delete control name |
+
+The root model tracks selected values. A `remove` event supplies values for the consumer to remove from its own collection, as shown above. The tests exercise keyboard selection and Delete removal. Label the group and give each item readable text; disable locked tags instead of removing their explanation.
+
+All these controls render in the document and need WebUI focus to receive keyboard input in OPEN//77. Keep game shortcuts from interfering while a text control is focused, and call the platform's ready hook after the app mounts. See [In-game UIs](/open77/in-game/).

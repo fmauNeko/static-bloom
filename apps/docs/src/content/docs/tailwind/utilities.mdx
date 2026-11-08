@@ -1,0 +1,146 @@
+---
+title: Utilities & variants
+description: Glow, text glow, grain, scanlines, corner brackets, the bloom gradient, glass, animations, and the theme and flavor variants of @static-bloom/tailwind, with live examples.
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+
+The theme adds the Static Bloom effects as Tailwind utilities. Every example on this page is rendered with the real utilities; switch the flavor in the header to see them follow it. The class-only equivalents for plain HTML (`.sb-glow`, `.sb-brackets`, …) are on [Effects & motion](/foundations/effects-motion/).
+
+## Glow
+
+`glow-sm`, `glow` and `glow-lg` set a box shadow from `--sb-glow-sm`, `--sb-glow-md` and `--sb-glow-lg`. The color comes from `--sb-glow-color`, which defaults to the primary intent. Pick another color with `glow-<color>`: any semantic key (`glow-danger`), any raw key (`glow-sb-ion`), or the short raw form (`glow-ion`).
+
+<Demo layout="grid" label="Glow utilities">
+  <div class="sb-docs-tile border-primary/60 glow-sm">glow-sm</div>
+  <div class="sb-docs-tile border-primary/60 glow">glow</div>
+  <div class="sb-docs-tile border-primary/60 glow-lg">glow-lg</div>
+  <div class="sb-docs-tile border-sb-ion/60 glow glow-ion">glow glow-ion</div>
+  <div class="sb-docs-tile border-sb-acid/60 glow glow-acid">glow glow-acid</div>
+  <div class="sb-docs-tile border-danger/60 glow glow-danger">glow glow-danger</div>
+</Demo>
+
+```html
+<button class="rounded-md bg-primary px-4 py-2 text-on-primary glow-sm">Connect</button>
+<div class="rounded-lg border border-sb-ion/60 glow glow-ion">…</div>
+```
+
+Its strength, `--sb-glow-strength`, is 1 on dark flavors and 0.35 on Daybreak, where a full glow would smudge. Glow is an effect, not elevation: it sets `box-shadow`, so it replaces a `shadow-*` on the same element.
+
+## Text glow
+
+`text-glow` adds `--sb-text-glow`. It shares `--sb-glow-color` with `glow`, so `text-glow-<color>` picks its color the same way.
+
+<Demo layout="stack" label="Text glow utilities">
+  <p class="font-display text-3xl font-semibold text-primary text-glow">text-primary text-glow</p>
+  <p class="font-display text-3xl font-semibold text-sb-ion text-glow text-glow-ion">text-sb-ion text-glow text-glow-ion</p>
+  <p class="font-mono text-sm text-success text-glow text-glow-success">ONLINE · text-success text-glow text-glow-success</p>
+</Demo>
+
+Keep text glow for short labels and headings; body text stays crisp without it.
+
+## Bloom gradient
+
+`bg-bloom` paints `--sb-gradient-bloom` (135°, plasma to ultraviolet). `text-bloom` clips the same gradient to the glyphs and makes the text color transparent, so do not combine it with a `text-*` color.
+
+<Demo layout="stack" label="Bloom gradient utilities">
+  <p class="font-display text-5xl font-bold tracking-tight text-bloom">text-bloom</p>
+  <div class="rounded-lg bg-bloom px-5 py-4 font-semibold text-on-primary">bg-bloom with text-on-primary</div>
+</Demo>
+
+## Grain, scanlines and brackets
+
+| Utility     | Paints                                                             |
+| ----------- | ------------------------------------------------------------------ |
+| `static`    | The `--sb-noise` grain (an inline SVG). Also keeps Tailwind's `position: static` |
+| `scanlines` | `--sb-scanlines`: a 1px line every 3px in the flavor's shadow ink  |
+| `brackets`  | Four 8px corner brackets, 1px thick, in `currentColor`             |
+
+All three, like `bg-bloom`, set `background-image`, so only one of them applies per element. Put each effect on its own layer:
+
+<Demo layout="grid" label="Grain, scanlines and brackets">
+  <div class="grid overflow-hidden rounded-lg border border-line bg-panel">
+    <div class="static col-start-1 row-start-1 opacity-20 mix-blend-overlay" aria-hidden="true"></div>
+    <p class="col-start-1 row-start-1 m-0 p-5 font-semibold">static, on its own layer</p>
+  </div>
+  <div class="rounded-lg border border-line bg-panel p-5 font-semibold scanlines">scanlines</div>
+  <div class="rounded-lg bg-panel p-5 font-semibold text-sb-coolant brackets">
+    <span class="text-fg">brackets in text-sb-coolant</span>
+  </div>
+</Demo>
+
+```html
+<!-- Grain on a decorative layer: both children share one grid cell. -->
+<div class="grid overflow-hidden rounded-lg bg-panel">
+  <div class="static col-start-1 row-start-1 opacity-20 mix-blend-overlay" aria-hidden="true"></div>
+  <div class="col-start-1 row-start-1 p-5">…</div>
+</div>
+```
+
+<Aside type="caution">
+  `static` also sets `position: static`, and it wins over `relative` or `absolute` on the same element. Put the grain on a child that does not need positioning, as above.
+</Aside>
+
+## Glass
+
+`glass` fills an element with `--sb-glass` (`base` at 74%) and blurs what is behind it by `--sb-blur-md`. It keeps panels readable over game imagery, here a busy stand-in.
+
+<Demo backdrop="game" label="Glass over a busy backdrop">
+  <div class="glass rounded-lg border border-line px-5 py-4 font-semibold">glass</div>
+  <div class="glass rounded-lg px-5 py-4 text-sb-frost brackets">
+    <span class="font-semibold text-fg">glass with brackets</span>
+  </div>
+</Demo>
+
+`glass` replaces an earlier `bg-*` color or `backdrop-blur-*` when classes are merged with [`cn()`](/tailwind/merging/).
+
+## Animations
+
+The decorative loops, rendered with the animation utilities from the [theme](/tailwind/theme-reference/#animations):
+
+<Demo layout="grid" label="Looping animations">
+  <div class="sb-docs-tile border-primary/60 animate-pulse-glow">animate-pulse-glow</div>
+  <div class="sb-docs-tile animate-flicker">animate-flicker</div>
+  <div class="sb-docs-tile animate-glitch">animate-glitch</div>
+  <div class="sb-docs-tile bg-bloom bg-size-[200%_100%] text-on-primary animate-shimmer">animate-shimmer</div>
+</Demo>
+
+```html
+<div class="rounded-lg border border-danger/60 glow-danger animate-pulse-glow">Wanted</div>
+<div class="bg-bloom bg-size-[200%_100%] animate-shimmer">Loading</div>
+```
+
+`animate-shimmer` slides the background, so give it an image larger than the element. With `prefers-reduced-motion: reduce`, every `animate-*` utility stops; check this page with reduced motion turned on in your system settings and the tiles stand still.
+
+## Variants
+
+| Variant                                        | Applies when                                              |
+| ---------------------------------------------- | --------------------------------------------------------- |
+| `dark:`, `light:`                              | the element or an ancestor has `data-theme="dark"` / `"light"` |
+| `dusk:`, `midnight:`, `blackout:`, `daybreak:` | the element or an ancestor has that `data-flavor`          |
+
+The line below shows one sentence per flavor, and only the current one is visible. Switch the flavor in the header:
+
+<Demo label="Flavor variants">
+  <p class="m-0 font-display text-xl font-semibold">
+    <span class="hidden dusk:inline">dusk: Plum ink, the softest dark.</span>
+    <span class="hidden midnight:inline">midnight: Saturated indigo, the default.</span>
+    <span class="hidden blackout:inline">blackout: Near-black steel for the HUD.</span>
+    <span class="hidden daybreak:inline">daybreak: Pale dawn, the light flavor.</span>
+  </p>
+</Demo>
+
+```html
+<span class="hidden dusk:inline">…</span>
+<div class="bg-panel blackout:bg-canvas-sunken">…</div>
+```
+
+The variants match ancestors, and a nested scope does not cancel an outer one. This Daybreak scope sits inside the page: on a dark page both badges show, on Daybreak only `light:` does.
+
+<Demo flavor="daybreak" label="Theme variants inside a nested light scope">
+  <span class="sb-badge sb-badge-info hidden dark:inline-flex">dark: matches</span>
+  <span class="sb-badge sb-badge-success hidden light:inline-flex">light: matches</span>
+</Demo>
+
+Prefer semantic utilities (`bg-canvas`, `text-fg`, `border-line`): they resolve in the nearest scope, nested or not. Keep variants for changes the tokens cannot express, such as a different shadow or layout per flavor. The variants read attributes only, so set `data-theme` together with `data-flavor`; the flavor runtimes and `SbProvider` do this for you.

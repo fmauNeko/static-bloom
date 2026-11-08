@@ -49,7 +49,7 @@
     --sb-link: var(--sb-primary);
     --sb-selection: color-mix(in oklab, var(--sb-ultraviolet) 35%, transparent);
     --sb-backdrop: color-mix(in oklab, var(--sb-crust) 72%, transparent);
-    --sb-glass: color-mix(in oklab, var(--sb-base) 74%, transparent);
+    --sb-glass: color-mix(in oklab, var(--sb-base) 88%, transparent);
 
     /* Flavor-derived scalars: the palette exposes --sb-flavor-dark as 1 (dark) or 0 (light).
        Glow is full-strength on dark flavors and dimmed to .35 on Daybreak. */

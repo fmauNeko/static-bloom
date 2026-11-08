@@ -127,6 +127,12 @@ describe('dist/static-bloom.css', () => {
     expect(bundle).toMatch(/--sb-noise:\s*url\("data:image\/svg\+xml,[^"]*feTurbulence/)
   })
 
+  test('glass is the flavor base at 88%, dense enough for HUD text over bright scenes', () => {
+    expect(bundle).toMatch(
+      /:root,\s*\[data-flavor\],\s*\[data-accent\]\s*\{[^}]*--sb-glass:\s*color-mix\(in oklab,\s*var\(--sb-base\) 88%,\s*transparent\)/,
+    )
+  })
+
   test('ships every keyframe and a prefers-reduced-motion kill-switch', () => {
     const keyframes = [
       'sb-flicker',

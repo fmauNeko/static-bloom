@@ -35,7 +35,9 @@ describe.each(themes)('%s theme', (type, theme, flavor) => {
       }))
     expect(actual).toEqual(expected)
     expect(theme.type).toBe(type)
-    expect(theme.colors['editor.background']).toBe(flavor.colors[syntaxRoles['editor-bg'].color].hex)
+    expect(theme.colors['editor.background']).toBe(
+      flavor.colors[syntaxRoles['editor-bg'].color].hex,
+    )
   })
 })
 

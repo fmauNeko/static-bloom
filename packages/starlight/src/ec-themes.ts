@@ -211,4 +211,5 @@ export function createExpressiveCodeTheme(
 /** Dark theme built from Midnight neutrals and the accents shared by every dark flavor. */
 export const staticBloomDark: StaticBloomExpressiveCodeTheme = createExpressiveCodeTheme('midnight')
 /** Light theme built from Daybreak. */
-export const staticBloomLight: StaticBloomExpressiveCodeTheme = createExpressiveCodeTheme('daybreak')
+export const staticBloomLight: StaticBloomExpressiveCodeTheme =
+  createExpressiveCodeTheme('daybreak')

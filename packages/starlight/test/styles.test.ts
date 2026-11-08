@@ -27,7 +27,9 @@ function unlayeredDeclarations(css: string): Map<string, string> {
     } else if (char === '}') {
       depth--
       if (depth === 0 && !prelude.startsWith('@')) {
-        for (const [, name, value] of css.slice(start, index).matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) {
+        for (const [, name, value] of css
+          .slice(start, index)
+          .matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) {
           if (name !== undefined && value !== undefined) declarations.set(name, value.trim())
         }
       }
@@ -58,5 +60,7 @@ test('maps Starlight variables only to Static Bloom tokens', () => {
 })
 
 test('contains no hard-coded colors', () => {
-  expect(themeCss.match(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(/gi)).toBeNull()
+  expect(
+    themeCss.match(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(/gi),
+  ).toBeNull()
 })

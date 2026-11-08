@@ -111,7 +111,11 @@ user `themes` replace the generated ones, and user `styleOverrides` are merged o
 Expressive Code or Shiki setups:
 
 ```js
-import { staticBloomDark, staticBloomLight, createExpressiveCodeTheme } from '@static-bloom/starlight'
+import {
+  staticBloomDark,
+  staticBloomLight,
+  createExpressiveCodeTheme,
+} from '@static-bloom/starlight'
 
 const blackoutTheme = createExpressiveCodeTheme('blackout')
 ```

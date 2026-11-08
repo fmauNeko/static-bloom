@@ -22,7 +22,10 @@ type Setup = {
 }
 
 /** Runs the plugin's `config:setup` hook the way Starlight's plugin runner calls it. */
-function setup(user: Readonly<Record<string, unknown>>, options: StaticBloomStarlightOptions = {}): Setup {
+function setup(
+  user: Readonly<Record<string, unknown>>,
+  options: StaticBloomStarlightOptions = {},
+): Setup {
   const hook = staticBloomStarlight(options).hooks['config:setup']
   if (!hook) throw new Error('Missing config:setup hook')
   const updates: StarlightConfigUpdate[] = []
@@ -93,12 +96,13 @@ describe('Expressive Code', () => {
       { expressiveCode: { styleOverrides: { borderRadius: '0px' } } },
       { expressiveCode: false },
     ],
-  ] satisfies readonly (readonly [string, Readonly<Record<string, unknown>>, StaticBloomStarlightOptions])[])(
-    'is left untouched when %s',
-    (_reason, user, options) => {
-      expect('expressiveCode' in setup(user, options).update).toBe(false)
-    },
-  )
+  ] satisfies readonly (readonly [
+    string,
+    Readonly<Record<string, unknown>>,
+    StaticBloomStarlightOptions,
+  ])[])('is left untouched when %s', (_reason, user, options) => {
+    expect('expressiveCode' in setup(user, options).update).toBe(false)
+  })
 
   test('generates palette themes for the configured dark flavor and AA contrast by default', () => {
     const ec = expressiveCode(setup({}, { flavors: { dark: 'blackout' } }).update)
@@ -158,7 +162,8 @@ test('serves the ThemeProvider runtime through a Vite virtual module', () => {
   const plugins: { resolveId: (id: string) => unknown; load: (id: string) => unknown }[] = []
   Reflect.apply(hook, null, [
     {
-      updateConfig: (config: { vite: { plugins: typeof plugins } }) => plugins.push(...config.vite.plugins),
+      updateConfig: (config: { vite: { plugins: typeof plugins } }) =>
+        plugins.push(...config.vite.plugins),
     },
   ])
   const [plugin] = plugins

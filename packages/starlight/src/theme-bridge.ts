@@ -55,11 +55,15 @@ export function starlightThemeBridge(config: StarlightThemeBridgeConfig): void {
     const theme = current()
     write(config.legacyKey, theme === 'auto' ? '' : theme)
     const template = document.getElementById('theme-icons')
-    const icon = template instanceof HTMLTemplateElement ? template.content.querySelector(`.${theme}`) : null
-    for (const picker of document.querySelectorAll('starlight-theme-select, sb-starlight-flavor-select')) {
+    const icon =
+      template instanceof HTMLTemplateElement ? template.content.querySelector(`.${theme}`) : null
+    for (const picker of document.querySelectorAll(
+      'starlight-theme-select, sb-starlight-flavor-select',
+    )) {
       const select = picker.querySelector('select')
       if (select) {
-        select.value = picker.localName === 'starlight-theme-select' ? theme : controller.getFlavor()
+        select.value =
+          picker.localName === 'starlight-theme-select' ? theme : controller.getFlavor()
       }
       const label = picker.querySelector('svg.label-icon')
       if (icon && label) label.replaceChildren(...icon.cloneNode(true).childNodes)
@@ -67,7 +71,9 @@ export function starlightThemeBridge(config: StarlightThemeBridgeConfig): void {
   }
   const updatePickers = (theme?: string): void => {
     if ((theme === 'auto' || theme === 'dark' || theme === 'light') && theme !== current()) {
-      controller.setFlavor(theme === 'auto' ? 'auto' : theme === 'dark' ? config.dark : config.light)
+      controller.setFlavor(
+        theme === 'auto' ? 'auto' : theme === 'dark' ? config.dark : config.light,
+      )
     }
     sync()
   }

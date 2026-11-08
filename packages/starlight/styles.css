@@ -511,7 +511,9 @@
   }
 
   .sl-markdown-content
-    a:hover:not(:where(.not-content *, .sl-link-card *, .starlight-aside__content *, .sl-anchor-link)) {
+    a:hover:not(
+      :where(.not-content *, .sl-link-card *, .starlight-aside__content *, .sl-anchor-link)
+    ) {
     color: var(--sb-link);
     text-decoration-color: currentColor;
     text-shadow: var(--sb-text-glow);
@@ -841,7 +843,8 @@
      ------------------------------------------------------------------------------------------- */
   .expressive-code .frame.has-title:not(.is-terminal) .title::after {
     filter: drop-shadow(
-      0 0 3px color-mix(in oklab, var(--sb-primary) calc(70% * var(--sb-glow-strength)), transparent)
+      0 0 3px
+        color-mix(in oklab, var(--sb-primary) calc(70% * var(--sb-glow-strength)), transparent)
     );
   }
 
@@ -916,7 +919,8 @@
     font-weight: 700;
     letter-spacing: var(--sb-tracking-tighter);
     filter: drop-shadow(
-      0 0 18px color-mix(in oklab, var(--sb-primary) calc(45% * var(--sb-glow-strength)), transparent)
+      0 0 18px
+        color-mix(in oklab, var(--sb-primary) calc(45% * var(--sb-glow-strength)), transparent)
     );
   }
 

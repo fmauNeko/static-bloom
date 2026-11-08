@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { userEvent } from 'vitest/browser'
 import { defineComponent, h } from 'vue'
 import { SbBadge, SbButton } from '../../src/components/actions'
 import { renderWithProvider } from '../helpers'
@@ -84,19 +85,60 @@ test.each(FLAVORS)(
     const screen = await renderWithProvider(Harness)
     const cases = [...screen.container.querySelectorAll<HTMLElement>('[data-case]')]
     expect(cases).toHaveLength(SURFACES.length * (INTENTS.length * 2 + ACCENTS.length))
+    const failures = cases.map(measure).filter((failure) => failure !== undefined)
+    expect(failures).toEqual([])
+  },
+)
+
+test.each(FLAVORS)(
+  'soft, outline and ghost button hovers keep 4.5:1 text on every surface in %s',
+  async (flavor) => {
+    const variants = ['soft', 'outline', 'ghost'] as const
+    const Harness = defineComponent({
+      setup: () => () =>
+        h('div', { 'data-flavor': flavor }, [
+          // Hover colors are read the moment the pointer arrives: no transition to wait for.
+          h('style', '[data-case] { transition: none !important; }'),
+          ...SURFACES.map((surface) =>
+            h(
+              'div',
+              { 'data-surface': surface, style: { backgroundColor: `var(--sb-${surface})` } },
+              variants.flatMap((variant) =>
+                INTENTS.map((intent) =>
+                  h(
+                    SbButton,
+                    { variant, intent, 'data-case': `${variant} ${intent}` },
+                    () => 'Button',
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ]),
+    })
+    const screen = await renderWithProvider(Harness)
+    const cases = [...screen.container.querySelectorAll<HTMLElement>('[data-case]')]
+    expect(cases).toHaveLength(SURFACES.length * variants.length * INTENTS.length)
     const failures: string[] = []
     for (const element of cases) {
-      const surface = element.closest<HTMLElement>('[data-surface]')
-      if (!surface) throw new Error(`${element.dataset['case']} is outside a surface`)
-      const ground = paint(getComputedStyle(surface).backgroundColor, 'white')
-      const fill = paint(getComputedStyle(element).backgroundColor, css(ground))
-      const ink = paint(getComputedStyle(element).color, css(fill))
-      const ratio = contrast(ink, fill)
-      if (ratio < 4.5)
-        failures.push(
-          `${surface.dataset['surface']}: ${element.dataset['case']} ${ratio.toFixed(2)}:1`,
-        )
+      await userEvent.hover(element)
+      expect(element.matches(':hover')).toBe(true)
+      const failure = measure(element)
+      if (failure !== undefined) failures.push(`hover ${failure}`)
     }
     expect(failures).toEqual([])
   },
 )
+
+/** Contrast of an element's text on its own fill over the surrounding surface; undefined at 4.5:1+. */
+function measure(element: HTMLElement): string | undefined {
+  const surface = element.closest<HTMLElement>('[data-surface]')
+  if (!surface) throw new Error(`${element.dataset['case']} is outside a surface`)
+  const ground = paint(getComputedStyle(surface).backgroundColor, 'white')
+  const fill = paint(getComputedStyle(element).backgroundColor, css(ground))
+  const ink = paint(getComputedStyle(element).color, css(fill))
+  const ratio = contrast(ink, fill)
+  return ratio < 4.5
+    ? `${surface.dataset['surface']}: ${element.dataset['case']} ${ratio.toFixed(2)}:1`
+    : undefined
+}

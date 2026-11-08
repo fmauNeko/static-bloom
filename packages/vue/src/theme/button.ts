@@ -8,10 +8,11 @@ export const button = tv({
     variant: {
       solid:
         'bg-(color:--_i) text-(color:--_on) hover:bg-[color:color-mix(in_oklab,var(--_i)_86%,var(--sb-fg))] hover:glow-sm',
-      soft: 'bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] text-[color:color-mix(in_oklab,var(--_i)_var(--sb-soft-ink,100%),var(--sb-fg))] hover:bg-[color:color-mix(in_oklab,var(--_i)_24%,transparent)] hover:glow-sm',
+      soft: 'bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] text-[color:color-mix(in_oklab,var(--_i)_var(--sb-soft-ink,100%),var(--sb-fg))] hover:glow-sm',
       outline:
-        'border-[color:color-mix(in_oklab,var(--_i)_60%,transparent)] bg-transparent text-(color:--_i) hover:border-(color:--_i) hover:bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] hover:glow-sm',
-      ghost: 'bg-transparent text-(color:--_i) hover:bg-panel-hover active:bg-panel-active',
+        'border-[color:color-mix(in_oklab,var(--_i)_60%,transparent)] bg-transparent text-(color:--_i) hover:border-(color:--_i) hover:bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] hover:text-[color:color-mix(in_oklab,var(--_i)_var(--sb-soft-ink,100%),var(--sb-fg))] hover:glow-sm',
+      ghost:
+        'bg-transparent text-(color:--_i) hover:bg-panel-hover hover:text-[color:color-mix(in_oklab,var(--_i)_var(--sb-soft-ink,100%),var(--sb-fg))] active:bg-panel-active',
       link: 'rounded-xs bg-transparent text-(color:--_i) underline decoration-[color:color-mix(in_oklab,var(--_i)_40%,transparent)] underline-offset-[0.2em] hover:decoration-current hover:text-glow',
     },
     intent: intentVars,
@@ -28,7 +29,8 @@ export const button = tv({
     {
       variant: ['ghost'],
       intent: ['primary', 'neutral'],
-      class: 'text-fg hover:text-(color:--_i)',
+      class:
+        'text-fg hover:text-[color:color-mix(in_oklab,var(--_i)_var(--sb-soft-ink,100%),var(--sb-fg))]',
     },
     { variant: 'link', class: 'h-auto min-w-0 px-0 hover:bg-transparent hover:shadow-none' },
     { icon: true, size: 'xs', class: 'w-7' },

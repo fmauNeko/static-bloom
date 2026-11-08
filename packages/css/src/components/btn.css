@@ -120,8 +120,10 @@
     background-color: var(--_soft);
     border-color: transparent;
   }
+  /* Soft keeps its tint on hover (a deeper tint would cost the text its 4.5:1); the bloom marks it.
+     The tint is restated so the generic hover fill above does not apply. */
   .sb-btn-soft:hover:not(:disabled, [aria-disabled='true']) {
-    background-color: color-mix(in oklab, var(--_intent) 24%, transparent);
+    background-color: var(--_soft);
     box-shadow: var(--sb-glow-sm);
   }
 
@@ -131,6 +133,7 @@
     border-color: color-mix(in oklab, var(--_intent) 60%, transparent);
   }
   .sb-btn-outline:hover:not(:disabled, [aria-disabled='true']) {
+    color: color-mix(in oklab, var(--_intent) var(--sb-soft-ink, 100%), var(--sb-fg));
     background-color: var(--_soft);
     border-color: var(--_intent);
     box-shadow: var(--sb-glow-sm);
@@ -142,6 +145,7 @@
     border-color: transparent;
   }
   .sb-btn-ghost:hover:not(:disabled, [aria-disabled='true']) {
+    color: color-mix(in oklab, var(--_intent) var(--sb-soft-ink, 100%), var(--sb-fg));
     background-color: var(--sb-panel-hover);
     box-shadow: none;
   }
@@ -150,7 +154,7 @@
     color: var(--sb-fg);
   }
   .sb-btn-ghost.sb-btn-primary:hover:not(:disabled, [aria-disabled='true']) {
-    color: var(--_intent);
+    color: color-mix(in oklab, var(--_intent) var(--sb-soft-ink, 100%), var(--sb-fg));
   }
 
   .sb-btn-link {

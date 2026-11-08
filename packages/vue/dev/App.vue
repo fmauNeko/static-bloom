@@ -46,7 +46,7 @@ onMounted(() => {
 <template>
   <SbProvider>
     <div class="min-h-dvh bg-canvas font-sans text-fg selection:bg-secondary/35 selection:text-fg">
-      <header class="sticky top-0 z-sticky border-b border-line bg-canvas-sunken">
+      <header class="sticky top-0 z-(--sb-z-sticky) border-b border-line bg-canvas-sunken">
         <div
           class="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-8"
         >

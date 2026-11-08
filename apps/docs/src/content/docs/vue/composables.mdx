@@ -1,0 +1,165 @@
+---
+title: Composables & utilities
+description: The full API of useFlavor, useToast, cn, tv and StaticBloomPlugin from @static-bloom/vue.
+sidebar:
+  label: Composables & utilities
+  order: 8
+---
+
+import { Code } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import UseFlavorDemo from '../../../components/vue-docs/composables/UseFlavorDemo.vue'
+import useFlavorSource from '../../../components/vue-docs/composables/UseFlavorDemo.vue?raw'
+import UseToastDemo from '../../../components/vue-docs/composables/UseToastDemo.vue'
+import useToastSource from '../../../components/vue-docs/composables/UseToastDemo.vue?raw'
+import TvDemo from '../../../components/vue-docs/composables/TvDemo.vue'
+import tvSource from '../../../components/vue-docs/composables/TvDemo.vue?raw'
+
+Besides components, `@static-bloom/vue` exports two composables, two class helpers and a plugin. Everything on this page is a named export of the package root.
+
+```ts
+import { StaticBloomPlugin, cn, tv, useFlavor, useToast } from '@static-bloom/vue'
+```
+
+## useFlavor
+
+Reads and sets the flavor. [Flavors & theming](/foundations/flavors/#vue-useflavor) explains flavors themselves; this section is the reference.
+
+<Demo label="useFlavor demo"><UseFlavorDemo client:visible /></Demo>
+
+<Code code={useFlavorSource} lang="vue" title="UseFlavorDemo.vue" />
+
+On this site the buttons drive the page runtime, so the header's selector and every other island follow.
+
+### Returned values
+
+| Name             | Type                               | Description                                                       |
+| ---------------- | ---------------------------------- | ----------------------------------------------------------------- |
+| `flavor`         | `Readonly<Ref<FlavorPreference>>`  | The preference: `'auto'`, `'dusk'`, `'midnight'`, `'blackout'` or `'daybreak'` |
+| `resolvedFlavor` | `ComputedRef<FlavorName>`          | The flavor actually applied; `'auto'` resolved through the system preference |
+| `isDark`         | `ComputedRef<boolean>`             | Whether `resolvedFlavor` is a dark flavor (every flavor except Daybreak) |
+| `flavors`        | `readonly FlavorMeta[]`            | `{ id, label, dark }` for the four flavors                  |
+| `setFlavor`      | `(preference: FlavorPreference) => void` | Changes the preference                                      |
+
+### Options
+
+Options are read by the first `useFlavor` call in a Vue app, which creates the app's shared state. Later calls in the same app return that state and ignore their options.
+
+| Option          | Type                                                   | Default                     | Effect                                                         |
+| --------------- | ------------------------------------------------------ | --------------------------- | -------------------------------------------------------------- |
+| `defaults`      | `{ dark?: DarkFlavorName; light?: LightFlavorName }`   | `{ dark: 'midnight', light: 'daybreak' }` | Flavors that `'auto'` resolves to                |
+| `defaultFlavor` | `FlavorPreference`                                     | `'auto'`                    | Preference used when nothing is stored                         |
+| `storageKey`    | `string`                                               | `'static-bloom:flavor'`     | `localStorage` key of the preference                           |
+| `storage`       | `{ getItem; setItem } \| null`                         | `window.localStorage`       | Where the preference persists; `null` disables persistence     |
+| `target`        | `HTMLElement \| (() => HTMLElement \| null) \| null`   | `document.documentElement`  | Element that receives the attributes; `null` applies nothing   |
+| `matchMedia`    | `(query: string) => MediaQueryLike \| null`            | `window.matchMedia`         | Source of `prefers-color-scheme`, replaceable in tests         |
+| `runtime`       | `FlavorRuntimeLike \| null`                            | `window.staticBloom`        | Page runtime to delegate to; `null` forces standalone mode     |
+
+### Two modes
+
+**With a page runtime.** When `window.staticBloom` exists (installed by the [Astro integration](/astro/integration/) or the [Starlight plugin](/starlight/setup/)), the runtime owns `<html>`, storage and the media query. `useFlavor` reads its current preference on mount, `setFlavor` calls `staticBloom.setFlavor()`, and the change comes back through the runtime's event. Storage, target and media options are not used in this mode.
+
+**Standalone.** In-game pages and Vite apps have no runtime. Then `useFlavor` loads the stored preference, follows `prefers-color-scheme` while the preference is `'auto'`, writes each change to storage, and sets `data-flavor`, `data-theme` and `color-scheme` on the target.
+
+### Synchronization
+
+Every instance listens on `document` for the `static-bloom:flavor-change` event, a `CustomEvent` whose `detail` is `{ flavor, resolved, theme }`. The runtime dispatches it whenever the flavor changes, so all islands on a page, the header selector and `SbFlavorSelect` stay in agreement. Code outside Vue can listen to it too:
+
+```ts
+import { FLAVOR_CHANGE_EVENT } from '@static-bloom/vue'
+
+document.addEventListener(FLAVOR_CHANGE_EVENT, (event) => {
+  if (event instanceof CustomEvent) console.log(event.detail.flavor, event.detail.resolved)
+})
+```
+
+In standalone mode `useFlavor` does not dispatch the event itself; it only mirrors changes that another source announces.
+
+### Lifecycle and server rendering
+
+- `useFlavor` touches neither `window` nor `document` until the calling component mounts, so it renders on the server.
+- Every call inside one Vue app shares a single state, removed when the app unmounts. Each Astro island is its own app, with its own state, kept in step by the runtime event.
+- Called outside a component, it uses one detached state for the whole page and starts it at once.
+
+### Related exports
+
+| Export                | Value or signature                                    |
+| --------------------- | ----------------------------------------------------- |
+| `FLAVOR_STORAGE_KEY`  | `'static-bloom:flavor'`                               |
+| `FLAVOR_CHANGE_EVENT` | `'static-bloom:flavor-change'`                        |
+| `flavors`             | Flavor metadata, `{ id, label, dark }[]`              |
+| `flavorNames`         | `['dusk', 'midnight', 'blackout', 'daybreak']`        |
+| `flavorPreferences`   | `'auto'` followed by the flavor names                 |
+| `accentNames`         | The 12 accent names                                   |
+| `isFlavorName`, `isFlavorPreference`, `isAccentName` | Type guards for untrusted strings |
+| `isDarkFlavor(flavor)`| `true` for Dusk, Midnight and Blackout                |
+| `themeOf(flavor)`     | `'dark'` or `'light'`, the value of `data-theme`      |
+
+## useToast
+
+Queues toasts for the `SbToaster` mounted in the app. Toast components and the toaster's props are documented in [Overlays & menus](/vue/overlays/#sbtoaster-and-toasts).
+
+<Demo label="useToast demo"><UseToastDemo client:visible /></Demo>
+
+<Code code={useToastSource} lang="vue" title="UseToastDemo.vue" />
+
+`useToast()` takes no arguments and returns:
+
+| Name      | Type                                         | Description                                                           |
+| --------- | -------------------------------------------- | --------------------------------------------------------------------- |
+| `toast`   | `(options: SbToastOptions) => string`        | Queues a toast and returns its id                                     |
+| `dismiss` | `(id?: string) => void`                      | Closes the toast with that id, or every open toast without one        |
+| `toasts`  | `ComputedRef<readonly SbToastItem[]>`        | The live queue, including toasts playing their exit animation (`open: false`) |
+
+### Toast options
+
+| Option        | Type                                     | Default              | Effect                                                            |
+| ------------- | ---------------------------------------- | -------------------- | ----------------------------------------------------------------- |
+| `title`       | `string`                                 | required             | First line of the toast                                           |
+| `description` | `string`                                 | none                 | Second line                                                       |
+| `intent`      | `'primary' \| 'secondary' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'primary'` | Accent bar and icon color; `warning` and `danger` are announced assertively |
+| `duration`    | `number`                                 | `SbProvider`'s `toast-duration` (5000) | Visible time in ms; `0` keeps the toast until it is dismissed |
+| `action`      | `{ label: string; onClick: () => void }` | none                 | A button; the toast closes after `onClick` runs                   |
+| `icon`        | `Component`                              | intent icon          | Leading icon; `info`, `success`, `warning` and `danger` get one by default |
+
+An `SbToastItem` is the options plus a readonly `id` and `open`. The types are exported as `SbToastOptions`, `SbToastItem`, `SbToastIntent`, `SbToastActionOptions` and `UseToastReturn`.
+
+### Placement and lifetime
+
+- The queue is shared by the whole page: any component can call `toast()`, and the toasts appear in the mounted `SbToaster`. Mount exactly one, inside `SbProvider`.
+- `SbToaster`'s `position` picks the corner: `'top-right'`, `'top-left'`, `'top-center'`, `'bottom-right'` (default), `'bottom-left'` or `'bottom-center'`. The demo above uses `'top-right'`.
+- A closed toast leaves the queue 600 ms after it closes, once its exit animation is over.
+- When the last `SbToaster` unmounts, the queue is cleared, so toasts never outlive their viewport.
+
+## cn
+
+`cn(...classes)` joins class values (strings, arrays, objects) and resolves Tailwind conflicts with the Static Bloom tailwind-merge config, so a later utility replaces an earlier one, including theme utilities such as `glow-sm` or `text-fg-muted`. It is the same function as `@static-bloom/tailwind/merge`'s `cn`, documented in [Class merging](/tailwind/merging/#cn). Every component merges its `class` prop with it.
+
+```ts
+cn('rounded-md px-3 text-fg-muted', isActive && 'text-primary', 'rounded-full')
+// → 'px-3 text-primary rounded-full' when isActive is true
+```
+
+## tv
+
+`tv` is tailwind-variants' `tv`, created with `createTV({ twMergeConfig })` from `@static-bloom/tailwind/merge`. Recipes you build with it merge classes exactly like the components' own recipes, so variant classes and the `class` you pass at call time override the base without duplicates. [Recipes with tailwind-variants](/tailwind/merging/#recipes-with-tailwind-variants) covers the API.
+
+<Demo label="tv and cn demo"><TvDemo client:visible /></Demo>
+
+<Code code={tvSource} lang="vue" title="TvDemo.vue" />
+
+Use it to style your own components in the same idiom as the library. The package also re-exports the `VariantProps` and `ClassValue` types.
+
+## StaticBloomPlugin
+
+A Vue plugin that registers every `Sb*` component globally, from every family: foundations, actions, forms, selection, date and time, color, overlays and navigation. Composables and helpers are not registered; import them.
+
+```ts title="src/main.ts"
+import { createApp } from 'vue'
+import { StaticBloomPlugin } from '@static-bloom/vue'
+import App from './App.vue'
+
+createApp(App).use(StaticBloomPlugin).mount('#app')
+```
+
+It takes no options. Registering everything pulls every component into the bundle, so prefer named imports outside prototypes, as the [overview](/vue/#plugin-or-named-imports) explains. You still need `SbProvider` at the root of the app.

@@ -24,7 +24,13 @@ function sell(): void {
       <SbButton
         intent="warning"
         variant="outline"
-        @click="toast({ title: 'Heat rising', description: 'Two patrols are heading your way.', intent: 'warning' })"
+        @click="
+          toast({
+            title: 'Heat rising',
+            description: 'Two patrols are heading your way.',
+            intent: 'warning',
+          })
+        "
       >
         Warn
       </SbButton>

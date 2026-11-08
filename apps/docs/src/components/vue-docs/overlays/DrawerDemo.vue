@@ -23,7 +23,9 @@ import {
       <SbDrawerContent show-close>
         <SbDrawerHeader>
           <SbDrawerTitle>Stash</SbDrawerTitle>
-          <SbDrawerDescription>12 of 40 slots used. Swipe down or press Escape to close.</SbDrawerDescription>
+          <SbDrawerDescription
+            >12 of 40 slots used. Swipe down or press Escape to close.</SbDrawerDescription
+          >
         </SbDrawerHeader>
         <SbDrawerBody>
           <p class="text-fg-muted">Medkits, spare ammunition and a sealed data shard.</p>

@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SbButton, SbField, SbFieldLabel, SbFieldDescription, SbFieldError, SbForm, SbInput, SbProvider } from '@static-bloom/vue'
+import {
+  SbButton,
+  SbField,
+  SbFieldLabel,
+  SbFieldDescription,
+  SbFieldError,
+  SbForm,
+  SbInput,
+  SbProvider,
+} from '@static-bloom/vue'
 const saved = ref(false)
 </script>
 

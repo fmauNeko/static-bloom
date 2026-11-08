@@ -9,14 +9,14 @@ Static Bloom is a design system for servers on [OPEN//77](https://open2077.net/)
 
 ## Packages
 
-| Package                   | Contains                                                                                 | Use it for                                    |
-| ------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------- |
-| `@static-bloom/palette`   | 4 flavors × 24 colors as JS, JSON and CSS variables; semantic and syntax role maps       | Raw colors, editor themes, your own tooling   |
-| `@static-bloom/css`       | Tokens, bundled fonts, base styles, `sb-*` components and effect utilities               | Plain HTML pages and any framework            |
-| `@static-bloom/tailwind`  | Tailwind 4 theme (colors, fonts, radius, shadows, animations, effect utilities), `cn()` | Tailwind projects                             |
-| `@static-bloom/vue`       | `Sb*` components on Reka UI, `SbProvider`, `useFlavor`, `StaticBloomPlugin`             | Vue apps, in-game UIs, Astro islands          |
-| `@static-bloom/astro`     | Integration with a flash-free flavor script, `Layout`, `FlavorSelect`, `FlavorScript`   | Astro sites                                   |
-| `@static-bloom/starlight` | Starlight plugin: full theme, flavor select, Expressive Code themes                      | Documentation sites                           |
+| Package                   | Contains                                                                                | Use it for                                  |
+| ------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `@static-bloom/palette`   | 4 flavors × 24 colors as JS, JSON and CSS variables; semantic and syntax role maps      | Raw colors, editor themes, your own tooling |
+| `@static-bloom/css`       | Tokens, bundled fonts, base styles, `sb-*` components and effect utilities              | Plain HTML pages and any framework          |
+| `@static-bloom/tailwind`  | Tailwind 4 theme (colors, fonts, radius, shadows, animations, effect utilities), `cn()` | Tailwind projects                           |
+| `@static-bloom/vue`       | `Sb*` components on Reka UI, `SbProvider`, `useFlavor`, `StaticBloomPlugin`             | Vue apps, in-game UIs, Astro islands        |
+| `@static-bloom/astro`     | Integration with a flash-free flavor script, `Layout`, `FlavorSelect`, `FlavorScript`   | Astro sites                                 |
+| `@static-bloom/starlight` | Starlight plugin: full theme, flavor select, Expressive Code themes                     | Documentation sites                         |
 
 Each package builds on the one above it: the CSS package reads the palette, the Tailwind theme reads the CSS tokens, and the Vue components are styled with the Tailwind theme.
 
@@ -33,6 +33,14 @@ Each package builds on the one above it: the CSS package reads the palette, the 
 In-game WebUI pages are full-viewport, transparent Chromium pages drawn over gameplay. That shapes a few rules: no native `<select>` or date pickers, glass panels that stay readable over any scene, and one page for many HUD widgets. [In-game UIs](/open77/in-game/) explains each one. Websites get the same look plus web-only conveniences such as native selects and CSS tooltips.
 
 <CardGrid>
-  <LinkCard title="Installation" href="/getting-started/installation/" description="Pick a setup: CSS, Tailwind, Vue, Astro, Starlight or an in-game resource." />
-  <LinkCard title="Palette" href="/foundations/palette/" description="All four flavors with hex, OKLCH and contrast values." />
+  <LinkCard
+    title="Installation"
+    href="/getting-started/installation/"
+    description="Pick a setup: CSS, Tailwind, Vue, Astro, Starlight or an in-game resource."
+  />
+  <LinkCard
+    title="Palette"
+    href="/foundations/palette/"
+    description="All four flavors with hex, OKLCH and contrast values."
+  />
 </CardGrid>

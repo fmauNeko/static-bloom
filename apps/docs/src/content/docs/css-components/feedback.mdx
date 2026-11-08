@@ -219,17 +219,17 @@ Set `role="status"` for information that can wait and `role="alert"` for somethi
 
 <CssDemo label="Alert intents" code={alerts} layout="stack" />
 
-| Class                  | Effect                                                                |
-| ---------------------- | --------------------------------------------------------------------- |
-| `sb-alert`             | The box. Defaults to the info intent.                                 |
-| `sb-alert-info`, `-primary`, `-secondary`, `-neutral`, `-success`, `-warning`, `-danger` | Intent color. |
-| `sb-alert-solid`       | Filled with the intent and its on-accent ink.                         |
-| `sb-alert-outline`     | Transparent background with a stronger hairline.                      |
-| `sb-alert-icon`        | Leading icon cell; give the `<svg>` `aria-hidden="true"`.             |
-| `sb-alert-content`     | Column that holds the title and description.                          |
-| `sb-alert-title`       | Title, in the intent color.                                           |
-| `sb-alert-description` | Supporting text.                                                      |
-| `sb-alert-actions`     | Trailing cell for buttons.                                            |
+| Class                                                                                    | Effect                                                    |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `sb-alert`                                                                               | The box. Defaults to the info intent.                     |
+| `sb-alert-info`, `-primary`, `-secondary`, `-neutral`, `-success`, `-warning`, `-danger` | Intent color.                                             |
+| `sb-alert-solid`                                                                         | Filled with the intent and its on-accent ink.             |
+| `sb-alert-outline`                                                                       | Transparent background with a stronger hairline.          |
+| `sb-alert-icon`                                                                          | Leading icon cell; give the `<svg>` `aria-hidden="true"`. |
+| `sb-alert-content`                                                                       | Column that holds the title and description.              |
+| `sb-alert-title`                                                                         | Title, in the intent color.                               |
+| `sb-alert-description`                                                                   | Supporting text.                                          |
+| `sb-alert-actions`                                                                       | Trailing cell for buttons.                                |
 
 <CssDemo label="Alert variants" code={alertVariants} layout="stack" />
 
@@ -239,12 +239,12 @@ A badge is a small status label. It is **soft** by default, and takes an intent 
 
 <CssDemo label="Badge variants, intents and sizes" code={badges} layout="stack" />
 
-| Class                                  | Effect                                                         |
-| -------------------------------------- | -------------------------------------------------------------- |
-| `sb-badge`                             | Base badge (soft, medium).                                     |
-| `sb-badge-soft`, `-solid`, `-outline`  | Variant. Soft is the default.                                  |
-| `sb-badge-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger` | Intent color. |
-| `sb-badge-sm`, `-md`, `-lg`            | Height 1.125rem, 1.375rem (default) and 1.75rem.               |
+| Class                                                                                    | Effect                                           |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `sb-badge`                                                                               | Base badge (soft, medium).                       |
+| `sb-badge-soft`, `-solid`, `-outline`                                                    | Variant. Soft is the default.                    |
+| `sb-badge-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger` | Intent color.                                    |
+| `sb-badge-sm`, `-md`, `-lg`                                                              | Height 1.125rem, 1.375rem (default) and 1.75rem. |
 
 ### Accents
 
@@ -256,12 +256,12 @@ All twelve palette accents are classes: `sb-badge-plasma`, `-laser`, `-ember`, `
 
 <CssDemo label="Badge modifiers" code={badgeModifiers} layout="stack" />
 
-| Class               | Effect                                                              |
-| ------------------- | ------------------------------------------------------------------- |
-| `sb-badge-dot`      | Prepends a status dot in the badge color.                           |
-| `sb-badge-square`   | Square corners.                                                     |
-| `sb-badge-upper`    | Uppercase, wider tracking.                                          |
-| `sb-badge-glow`     | Adds a bloom.                                                       |
+| Class             | Effect                                    |
+| ----------------- | ----------------------------------------- |
+| `sb-badge-dot`    | Prepends a status dot in the badge color. |
+| `sb-badge-square` | Square corners.                           |
+| `sb-badge-upper`  | Uppercase, wider tracking.                |
+| `sb-badge-glow`   | Adds a bloom.                             |
 
 A direct child `<svg>` is sized to the badge. The class also works on `<a>` and `<button>`, which then get a hover and `:focus-visible` style.
 
@@ -271,15 +271,15 @@ Progress uses the native `<progress>` element, so `value` and `max` drive both t
 
 <CssDemo label="Progress intents" code={progress} layout="stack" />
 
-| Class                    | Effect                                                    |
-| ------------------------ | --------------------------------------------------------- |
-| `sb-progress`            | The bar: panel track, hairline, rounded, bloom on the fill. Primary, medium. |
-| `sb-progress-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger` | Fill color. |
-| `sb-progress-xs`, `-sm`, `-md`, `-lg` | Height 0.25, 0.375, 0.5 (default) and 0.75rem.      |
-| `sb-progress-glow`       | Stronger bloom on the fill.                               |
-| `sb-progress-square`     | Square ends.                                              |
-| `sb-progress-striped`    | Diagonal stripes on the fill.                             |
-| `sb-progress-row`        | Grid row that places a leading label, the bar and a trailing value on one line. |
+| Class                                                                                       | Effect                                                                          |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `sb-progress`                                                                               | The bar: panel track, hairline, rounded, bloom on the fill. Primary, medium.    |
+| `sb-progress-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger` | Fill color.                                                                     |
+| `sb-progress-xs`, `-sm`, `-md`, `-lg`                                                       | Height 0.25, 0.375, 0.5 (default) and 0.75rem.                                  |
+| `sb-progress-glow`                                                                          | Stronger bloom on the fill.                                                     |
+| `sb-progress-square`                                                                        | Square ends.                                                                    |
+| `sb-progress-striped`                                                                       | Diagonal stripes on the fill.                                                   |
+| `sb-progress-row`                                                                           | Grid row that places a leading label, the bar and a trailing value on one line. |
 
 <CssDemo label="Progress sizes and modifiers" code={progressVariants} layout="stack" />
 
@@ -291,24 +291,24 @@ A meter is a segmented HUD bar for health, stamina, heat or ammo. `sb-stat` wrap
 
 <CssDemo label="Stat bars by intent" code={stats} layout="stack" />
 
-| Class / property           | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-stat`                  | Row wrapper: label, meter and value. Primary by default.            |
-| `sb-stat-label`            | Short caption, uppercase mono.                                      |
-| `sb-stat-value`            | Numeric readout; a `<small>` inside is the muted unit or maximum.   |
-| `sb-stat-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger` | Bar color (neutral is chrome). |
-| `sb-stat-critical`         | Danger color; the fill pulses (stops under reduced motion).         |
-| `sb-stat-sm`, `-md`, `-lg` | Bar height 0.375, 0.5 (default) and 0.75rem.                        |
-| `sb-stat-glow`             | Sets the value readout in the bar color with a text glow.           |
-| `sb-stat-stacked`          | Two-column layout: label and value on the first row, the bar full width underneath. |
-| `sb-meter`                 | The bar alone; works without the stat wrapper.                      |
-| `sb-meter-fill`            | The filled part inside `sb-meter`.                                  |
-| `sb-meter-continuous`      | A solid bar instead of segments.                                    |
-| `sb-meter-reverse`         | Fills from the end.                                                 |
-| `sb-meter-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger`, `-critical` | Bar color. |
-| `sb-meter-sm`, `-md`, `-lg` | Bar height.                                                        |
-| `--sb-value`               | 0 to 100, the fill percentage.                                      |
-| `--sb-segments`            | Segment count, default 10.                                          |
+| Class / property                                                                                      | Effect                                                                              |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `sb-stat`                                                                                             | Row wrapper: label, meter and value. Primary by default.                            |
+| `sb-stat-label`                                                                                       | Short caption, uppercase mono.                                                      |
+| `sb-stat-value`                                                                                       | Numeric readout; a `<small>` inside is the muted unit or maximum.                   |
+| `sb-stat-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger`               | Bar color (neutral is chrome).                                                      |
+| `sb-stat-critical`                                                                                    | Danger color; the fill pulses (stops under reduced motion).                         |
+| `sb-stat-sm`, `-md`, `-lg`                                                                            | Bar height 0.375, 0.5 (default) and 0.75rem.                                        |
+| `sb-stat-glow`                                                                                        | Sets the value readout in the bar color with a text glow.                           |
+| `sb-stat-stacked`                                                                                     | Two-column layout: label and value on the first row, the bar full width underneath. |
+| `sb-meter`                                                                                            | The bar alone; works without the stat wrapper.                                      |
+| `sb-meter-fill`                                                                                       | The filled part inside `sb-meter`.                                                  |
+| `sb-meter-continuous`                                                                                 | A solid bar instead of segments.                                                    |
+| `sb-meter-reverse`                                                                                    | Fills from the end.                                                                 |
+| `sb-meter-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger`, `-critical` | Bar color.                                                                          |
+| `sb-meter-sm`, `-md`, `-lg`                                                                           | Bar height.                                                                         |
+| `--sb-value`                                                                                          | 0 to 100, the fill percentage.                                                      |
+| `--sb-segments`                                                                                       | Segment count, default 10.                                                          |
 
 <CssDemo label="Stat and meter variants" code={statVariants} layout="stack" />
 
@@ -318,13 +318,13 @@ A spinner is a ring with a glowing head. It inherits the surrounding text color 
 
 <CssDemo label="Spinners" code={spinners} layout="stack" />
 
-| Class                    | Effect                                                              |
-| ------------------------ | ------------------------------------------------------------------- |
-| `sb-spinner`             | The ring, in the current text color.                                |
-| `sb-spinner-xs`, `-sm`, `-md`, `-lg`, `-xl` | Size.                                            |
-| `sb-spinner-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger` | Color. |
-| `sb-spinner-dots`        | Three pulsing dots instead of a ring. Needs one empty `<i>` child.  |
-| `sb-spinner-overlay`     | Centers a spinner over its positioned parent.                       |
+| Class                                                                                      | Effect                                                             |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `sb-spinner`                                                                               | The ring, in the current text color.                               |
+| `sb-spinner-xs`, `-sm`, `-md`, `-lg`, `-xl`                                                | Size.                                                              |
+| `sb-spinner-primary`, `-secondary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger` | Color.                                                             |
+| `sb-spinner-dots`                                                                          | Three pulsing dots instead of a ring. Needs one empty `<i>` child. |
+| `sb-spinner-overlay`                                                                       | Centers a spinner over its positioned parent.                      |
 
 ## .sb-skeleton
 
@@ -332,12 +332,12 @@ A skeleton is a placeholder block with a shimmer. Size it with `width` and `heig
 
 <CssDemo label="Skeletons" code={skeletons} layout="stack" />
 
-| Class                   | Effect                                                  |
-| ----------------------- | ------------------------------------------------------- |
-| `sb-skeleton`           | Placeholder block with the default shimmer.             |
-| `sb-skeleton-text`      | One line of text (1em tall, small radius).              |
-| `sb-skeleton-circle`    | 2.5rem circle, for avatars.                             |
-| `sb-skeleton-rect`      | 16:9 rectangle, for images.                             |
-| `sb-skeleton-inline`    | Inline placeholder inside a sentence.                   |
-| `sb-skeleton-static`    | No shimmer. The shimmer is also off under `prefers-reduced-motion`. |
-| `sb-skeleton-neon`      | Neon-tinted shimmer.                                    |
+| Class                | Effect                                                              |
+| -------------------- | ------------------------------------------------------------------- |
+| `sb-skeleton`        | Placeholder block with the default shimmer.                         |
+| `sb-skeleton-text`   | One line of text (1em tall, small radius).                          |
+| `sb-skeleton-circle` | 2.5rem circle, for avatars.                                         |
+| `sb-skeleton-rect`   | 16:9 rectangle, for images.                                         |
+| `sb-skeleton-inline` | Inline placeholder inside a sentence.                               |
+| `sb-skeleton-static` | No shimmer. The shimmer is also off under `prefers-reduced-motion`. |
+| `sb-skeleton-neon`   | Neon-tinted shimmer.                                                |

@@ -49,11 +49,11 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 
 ## What each line does
 
-| Import                              | Brings                                                                                       |
-| ----------------------------------- | -------------------------------------------------------------------------------------------- |
-| `@static-bloom/tailwind`            | The locally bundled fonts (`@static-bloom/css/fonts.css`) and the theme                      |
-| `@static-bloom/tailwind/theme.css`  | The theme only: tokens, colors, fonts, radius, shadows, easings, animations, utilities, variants |
-| `@static-bloom/vue/tailwind.css`    | An `@source` for the Vue package's `dist`, so Tailwind generates the classes its components use |
+| Import                             | Brings                                                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `@static-bloom/tailwind`           | The locally bundled fonts (`@static-bloom/css/fonts.css`) and the theme                          |
+| `@static-bloom/tailwind/theme.css` | The theme only: tokens, colors, fonts, radius, shadows, easings, animations, utilities, variants |
+| `@static-bloom/vue/tailwind.css`   | An `@source` for the Vue package's `dist`, so Tailwind generates the classes its components use  |
 
 The theme imports `@static-bloom/css/tokens.css`, not the reset or the component classes: Tailwind's own preflight stays in charge of the base. Use `theme.css` when another stylesheet already loads the fonts, such as the full `@static-bloom/css` bundle.
 
@@ -62,7 +62,9 @@ The theme imports `@static-bloom/css/tokens.css`, not the reset or the component
 Every mapping uses `@theme inline`, so generated CSS points at the `--sb-*` variables directly. Switching `data-flavor` or `data-accent` restyles every utility without a rebuild, and opacity modifiers mix the variable: `bg-primary/20` compiles to `color-mix(in oklab, var(--sb-primary) 20%, transparent)`.
 
 <Aside>
-  Raw palette colors always carry the `sb-` prefix (`bg-sb-base`, `text-sb-plasma`). An unprefixed `base` color would make Tailwind read `text-base` as a color instead of the 1rem font size. Semantic keys (`bg-canvas`, `text-fg`) have no prefix because none collides with a Tailwind name.
+  Raw palette colors always carry the `sb-` prefix (`bg-sb-base`, `text-sb-plasma`). An unprefixed
+  `base` color would make Tailwind read `text-base` as a color instead of the 1rem font size.
+  Semantic keys (`bg-canvas`, `text-fg`) have no prefix because none collides with a Tailwind name.
 </Aside>
 
 ## Opt out of Tailwind's default colors

@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { Radar } from '@lucide/vue'
-import { SbButton, SbProvider, SbTooltip, SbTooltipContent, SbTooltipTrigger } from '@static-bloom/vue'
+import {
+  SbButton,
+  SbProvider,
+  SbTooltip,
+  SbTooltipContent,
+  SbTooltipTrigger,
+} from '@static-bloom/vue'
 </script>
 
 <template>

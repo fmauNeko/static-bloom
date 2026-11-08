@@ -4,6 +4,10 @@ import { SbDateRangePicker, SbProvider } from '@static-bloom/vue'
 
 <template>
   <SbProvider locale="en-US">
-    <SbDateRangePicker label="Contract window" trigger-label="Choose contract window" close-on-select />
+    <SbDateRangePicker
+      label="Contract window"
+      trigger-label="Choose contract window"
+      close-on-select
+    />
   </SbProvider>
 </template>

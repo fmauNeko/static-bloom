@@ -87,14 +87,14 @@ Always set `type="button"` on a `<button>` that is not meant to submit a form.
 
 <CssDemo label="Button variants" code={variants} />
 
-| Class            | Effect                                                                      |
-| ---------------- | --------------------------------------------------------------------------- |
+| Class            | Effect                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------- |
 | `sb-btn`         | Base button: layout, type, hairline border, focus ring. Defaults to solid, primary, medium. |
-| `sb-btn-solid`   | Filled with the intent color and its on-accent ink (the default).           |
-| `sb-btn-soft`    | Tinted wash of the intent color with intent-colored text.                   |
-| `sb-btn-outline` | Transparent with an intent-colored border.                                  |
-| `sb-btn-ghost`   | No fill or border until hover. Primary and neutral ghosts use the foreground ink. |
-| `sb-btn-link`    | Underlined text without padding or fixed height.                            |
+| `sb-btn-solid`   | Filled with the intent color and its on-accent ink (the default).                           |
+| `sb-btn-soft`    | Tinted wash of the intent color with intent-colored text.                                   |
+| `sb-btn-outline` | Transparent with an intent-colored border.                                                  |
+| `sb-btn-ghost`   | No fill or border until hover. Primary and neutral ghosts use the foreground ink.           |
+| `sb-btn-link`    | Underlined text without padding or fixed height.                                            |
 
 ## Intents
 
@@ -102,26 +102,26 @@ An intent class sets the color the variant uses.
 
 <CssDemo label="Button intents" code={intents} layout="stack" />
 
-| Class              | Color                                         |
-| ------------------ | --------------------------------------------- |
-| `sb-btn-primary`   | The active accent (default).                  |
-| `sb-btn-secondary` | Ultraviolet.                                  |
+| Class              | Color                                                     |
+| ------------------ | --------------------------------------------------------- |
+| `sb-btn-primary`   | The active accent (default).                              |
+| `sb-btn-secondary` | Ultraviolet.                                              |
 | `sb-btn-neutral`   | The foreground ink (`--sb-fg`), for low-emphasis actions. |
-| `sb-btn-info`      | Info.                                         |
-| `sb-btn-success`   | Success.                                      |
-| `sb-btn-warning`   | Warning.                                      |
-| `sb-btn-danger`    | Danger.                                       |
+| `sb-btn-info`      | Info.                                                     |
+| `sb-btn-success`   | Success.                                                  |
+| `sb-btn-warning`   | Warning.                                                  |
+| `sb-btn-danger`    | Danger.                                                   |
 
 ## Sizes
 
 <CssDemo label="Button sizes" code={sizes} layout="stack" />
 
-| Class        | Height  | Horizontal padding | Type     |
-| ------------ | ------- | ------------------ | -------- |
-| `sb-btn-xs`  | 1.75rem | 0.625rem           | text-xs  |
-| `sb-btn-sm`  | 2rem    | 0.75rem            | text-sm  |
-| `sb-btn-md`  | 2.5rem  | 1rem               | text-sm (default) |
-| `sb-btn-lg`  | 3rem    | 1.25rem            | text-base |
+| Class       | Height  | Horizontal padding | Type              |
+| ----------- | ------- | ------------------ | ----------------- |
+| `sb-btn-xs` | 1.75rem | 0.625rem           | text-xs           |
+| `sb-btn-sm` | 2rem    | 0.75rem            | text-sm           |
+| `sb-btn-md` | 2.5rem  | 1rem               | text-sm (default) |
+| `sb-btn-lg` | 3rem    | 1.25rem            | text-base         |
 
 A direct child `<svg>` is sized and spaced by the button; it inherits the text color.
 
@@ -135,11 +135,11 @@ A direct child `<svg>` is sized and spaced by the button; it inherits the text c
 
 <CssDemo label="Block button and button groups" code={layouts} layout="stack" />
 
-| Class            | Effect                                                              |
-| ---------------- | ------------------------------------------------------------------- |
-| `sb-btn-icon`    | Square, icon-only button.                                           |
-| `sb-btn-block`   | Full-width button.                                                  |
-| `sb-btn-group`   | Container that squares the inner corners and collapses the borders of child `.sb-btn` elements. |
+| Class          | Effect                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------- |
+| `sb-btn-icon`  | Square, icon-only button.                                                                       |
+| `sb-btn-block` | Full-width button.                                                                              |
+| `sb-btn-group` | Container that squares the inner corners and collapses the borders of child `.sb-btn` elements. |
 
 ## States
 
@@ -147,14 +147,14 @@ The CSS keys on these attributes and pseudo-classes; there are no state classes.
 
 <CssDemo label="Button states" code={states} layout="stack" />
 
-| Selector                | Effect                                                                                  |
-| ----------------------- | --------------------------------------------------------------------------------------- |
-| `:hover`                | Variant-specific hover fill and a small bloom. Not applied to disabled or `aria-disabled` buttons. |
-| `:active`               | Moves down 1px and drops the bloom. Not applied to disabled or `aria-disabled` buttons. |
-| `:focus-visible`        | Keyboard focus ring.                                                                    |
-| `:disabled`             | Dimmed, `not-allowed` cursor, no pointer feedback.                                      |
-| `[aria-disabled="true"]` | Same look as `:disabled` for elements that must stay focusable. Set the behavior yourself; the attribute does not block clicks. |
-| `[aria-busy="true"]`    | Loading: the label is hidden and a ring spinner is drawn over it. The button ignores pointer input. Wrap the text in a child element such as a `<span>` so it can be hidden without changing the button's width. |
+| Selector                 | Effect                                                                                                                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `:hover`                 | Variant-specific hover fill and a small bloom. Not applied to disabled or `aria-disabled` buttons.                                                                                                               |
+| `:active`                | Moves down 1px and drops the bloom. Not applied to disabled or `aria-disabled` buttons.                                                                                                                          |
+| `:focus-visible`         | Keyboard focus ring.                                                                                                                                                                                             |
+| `:disabled`              | Dimmed, `not-allowed` cursor, no pointer feedback.                                                                                                                                                               |
+| `[aria-disabled="true"]` | Same look as `:disabled` for elements that must stay focusable. Set the behavior yourself; the attribute does not block clicks.                                                                                  |
+| `[aria-busy="true"]`     | Loading: the label is hidden and a ring spinner is drawn over it. The button ignores pointer input. Wrap the text in a child element such as a `<span>` so it can be hidden without changing the button's width. |
 
 ## Notes
 

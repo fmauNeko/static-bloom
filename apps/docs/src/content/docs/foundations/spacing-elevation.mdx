@@ -10,18 +10,66 @@ import Demo from '../../../components/Demo.astro'
 Spacing tokens sit on a 0.25rem grid. Fractional steps use a hyphen: `--sb-space-0-5` is 0.125rem and `--sb-space-1-5` is 0.375rem.
 
 <Demo layout="stack" label="Spacing scale">
-  <div class="sb-docs-ruler"><code>--sb-space-1</code><i style="--size: var(--sb-space-1)"></i><span>0.25rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-2</code><i style="--size: var(--sb-space-2)"></i><span>0.5rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-3</code><i style="--size: var(--sb-space-3)"></i><span>0.75rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-4</code><i style="--size: var(--sb-space-4)"></i><span>1rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-5</code><i style="--size: var(--sb-space-5)"></i><span>1.25rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-6</code><i style="--size: var(--sb-space-6)"></i><span>1.5rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-8</code><i style="--size: var(--sb-space-8)"></i><span>2rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-10</code><i style="--size: var(--sb-space-10)"></i><span>2.5rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-12</code><i style="--size: var(--sb-space-12)"></i><span>3rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-16</code><i style="--size: var(--sb-space-16)"></i><span>4rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-20</code><i style="--size: var(--sb-space-20)"></i><span>5rem</span></div>
-  <div class="sb-docs-ruler"><code>--sb-space-24</code><i style="--size: var(--sb-space-24)"></i><span>6rem</span></div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-1</code>
+    <i style="--size: var(--sb-space-1)"></i>
+    <span>0.25rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-2</code>
+    <i style="--size: var(--sb-space-2)"></i>
+    <span>0.5rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-3</code>
+    <i style="--size: var(--sb-space-3)"></i>
+    <span>0.75rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-4</code>
+    <i style="--size: var(--sb-space-4)"></i>
+    <span>1rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-5</code>
+    <i style="--size: var(--sb-space-5)"></i>
+    <span>1.25rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-6</code>
+    <i style="--size: var(--sb-space-6)"></i>
+    <span>1.5rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-8</code>
+    <i style="--size: var(--sb-space-8)"></i>
+    <span>2rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-10</code>
+    <i style="--size: var(--sb-space-10)"></i>
+    <span>2.5rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-12</code>
+    <i style="--size: var(--sb-space-12)"></i>
+    <span>3rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-16</code>
+    <i style="--size: var(--sb-space-16)"></i>
+    <span>4rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-20</code>
+    <i style="--size: var(--sb-space-20)"></i>
+    <span>5rem</span>
+  </div>
+  <div class="sb-docs-ruler">
+    <code>--sb-space-24</code>
+    <i style="--size: var(--sb-space-24)"></i>
+    <span>6rem</span>
+  </div>
 </Demo>
 
 The full set is `0`, `px` (1px), `0-5`, `1`, `1-5`, `2`, `3`, `4`, `5`, `6`, `8`, `10`, `12`, `16`, `20` and `24`. Tailwind keeps its own spacing scale, which uses the same 0.25rem step, so `p-4` equals `--sb-space-4`.
@@ -31,12 +79,24 @@ The full set is `0`, `px` (1px), `0-5`, `1`, `1-5`, `2`, `3`, `4`, `5`, `6`, `8`
 Soft corners are part of the identity: Static Bloom never uses chamfers as its main motif. Buttons and inputs use `md`, cards `lg`, dialogs `xl`.
 
 <Demo layout="grid" label="Radius scale">
-  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-xs)">xs <code>2px</code></div>
-  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-sm)">sm <code>4px</code></div>
-  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-md)">md <code>6px</code></div>
-  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-lg)">lg <code>10px</code></div>
-  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-xl)">xl <code>14px</code></div>
-  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-2xl)">2xl <code>20px</code></div>
+  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-xs)">
+    xs <code>2px</code>
+  </div>
+  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-sm)">
+    sm <code>4px</code>
+  </div>
+  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-md)">
+    md <code>6px</code>
+  </div>
+  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-lg)">
+    lg <code>10px</code>
+  </div>
+  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-xl)">
+    xl <code>14px</code>
+  </div>
+  <div class="sb-docs-tile" style="border-radius: var(--sb-radius-2xl)">
+    2xl <code>20px</code>
+  </div>
 </Demo>
 
 Tokens: `--sb-radius-xs` to `--sb-radius-2xl` and `--sb-radius-full` (9999px). Tailwind: `rounded-xs` to `rounded-2xl` map to the tokens; `rounded-full` is Tailwind's own.
@@ -46,12 +106,24 @@ Tokens: `--sb-radius-xs` to `--sb-radius-2xl` and `--sb-radius-full` (9999px). T
 Depth comes first from tone. Each step raises the surface one level; hover and active states move one more.
 
 <Demo layout="grid" label="Surface ramp">
-  <div class="sb-docs-tile" style="background-color: var(--sb-canvas-sunken)">canvas-sunken <code>crust</code></div>
-  <div class="sb-docs-tile" style="background-color: var(--sb-canvas-subtle)">canvas-subtle <code>mantle</code></div>
-  <div class="sb-docs-tile" style="background-color: var(--sb-canvas)">canvas <code>base</code></div>
-  <div class="sb-docs-tile" style="background-color: var(--sb-panel)">panel <code>surface0</code></div>
-  <div class="sb-docs-tile" style="background-color: var(--sb-panel-hover)">panel-hover <code>surface1</code></div>
-  <div class="sb-docs-tile" style="background-color: var(--sb-panel-active)">panel-active <code>surface2</code></div>
+  <div class="sb-docs-tile" style="background-color: var(--sb-canvas-sunken)">
+    canvas-sunken <code>crust</code>
+  </div>
+  <div class="sb-docs-tile" style="background-color: var(--sb-canvas-subtle)">
+    canvas-subtle <code>mantle</code>
+  </div>
+  <div class="sb-docs-tile" style="background-color: var(--sb-canvas)">
+    canvas <code>base</code>
+  </div>
+  <div class="sb-docs-tile" style="background-color: var(--sb-panel)">
+    panel <code>surface0</code>
+  </div>
+  <div class="sb-docs-tile" style="background-color: var(--sb-panel-hover)">
+    panel-hover <code>surface1</code>
+  </div>
+  <div class="sb-docs-tile" style="background-color: var(--sb-panel-active)">
+    panel-active <code>surface2</code>
+  </div>
 </Demo>
 
 ## Shadows
@@ -59,22 +131,30 @@ Depth comes first from tone. Each step raises the surface one level; hover and a
 Shadows add separation for floating layers. They are near-black on dark flavors and a soft plum ink on Daybreak, at a lower strength.
 
 <Demo layout="grid" label="Shadow scale">
-  <div class="sb-docs-tile" style="box-shadow: var(--sb-shadow-sm)">shadow-sm <code>--sb-shadow-sm</code></div>
-  <div class="sb-docs-tile" style="box-shadow: var(--sb-shadow-md)">shadow-md <code>--sb-shadow-md</code></div>
-  <div class="sb-docs-tile" style="box-shadow: var(--sb-shadow-lg)">shadow-lg <code>--sb-shadow-lg</code></div>
-  <div class="sb-docs-tile" style="box-shadow: var(--sb-shadow-overlay)">shadow-overlay <code>--sb-shadow-overlay</code></div>
+  <div class="sb-docs-tile" style="box-shadow: var(--sb-shadow-sm)">
+    shadow-sm <code>--sb-shadow-sm</code>
+  </div>
+  <div class="sb-docs-tile" style="box-shadow: var(--sb-shadow-md)">
+    shadow-md <code>--sb-shadow-md</code>
+  </div>
+  <div class="sb-docs-tile" style="box-shadow: var(--sb-shadow-lg)">
+    shadow-lg <code>--sb-shadow-lg</code>
+  </div>
+  <div class="sb-docs-tile" style="box-shadow: var(--sb-shadow-overlay)">
+    shadow-overlay <code>--sb-shadow-overlay</code>
+  </div>
 </Demo>
 
 Cards use `sm`, toasts and HUD panels `md` or `lg`, menus, popovers and dialogs `overlay`. Tailwind: `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-overlay`. The neon glow is an effect, not elevation: see [Effects & motion](/foundations/effects-motion/).
 
 ## Layers
 
-| Token             | Value | For                          |
-| ----------------- | ----- | ---------------------------- |
-| `--sb-z-dropdown` | 1000  | Dropdowns and select lists   |
-| `--sb-z-sticky`   | 1100  | Sticky headers and toolbars  |
-| `--sb-z-overlay`  | 1300  | Backdrops                    |
-| `--sb-z-modal`    | 1400  | Dialogs and drawers          |
-| `--sb-z-popover`  | 1500  | Popovers and menus           |
-| `--sb-z-toast`    | 1600  | Toasts                       |
-| `--sb-z-tooltip`  | 1700  | Tooltips                     |
+| Token             | Value | For                         |
+| ----------------- | ----- | --------------------------- |
+| `--sb-z-dropdown` | 1000  | Dropdowns and select lists  |
+| `--sb-z-sticky`   | 1100  | Sticky headers and toolbars |
+| `--sb-z-overlay`  | 1300  | Backdrops                   |
+| `--sb-z-modal`    | 1400  | Dialogs and drawers         |
+| `--sb-z-popover`  | 1500  | Popovers and menus          |
+| `--sb-z-toast`    | 1600  | Toasts                      |
+| `--sb-z-tooltip`  | 1700  | Tooltips                    |

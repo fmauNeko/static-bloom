@@ -29,12 +29,12 @@ Every icon is exported under its name and with an `Icon` suffix (`Map` and `MapI
 
 ## Size and color
 
-| Prop                 | Default        | Notes                                                    |
-| -------------------- | -------------- | -------------------------------------------------------- |
-| `size`               | `24`           | Sets `width` and `height`                                |
-| `stroke-width`       | `2`            | In icon units, so it scales with the icon                |
-| `non-scaling-stroke` | `false`        | Keeps the stroke width constant at any size              |
-| `color`              | `currentColor` | The stroke; usually leave it and set the text color      |
+| Prop                 | Default        | Notes                                               |
+| -------------------- | -------------- | --------------------------------------------------- |
+| `size`               | `24`           | Sets `width` and `height`                           |
+| `stroke-width`       | `2`            | In icon units, so it scales with the icon           |
+| `non-scaling-stroke` | `false`        | Keeps the stroke width constant at any size         |
+| `color`              | `currentColor` | The stroke; usually leave it and set the text color |
 
 Inside Static Bloom components you rarely set `size`: the CSS sizes direct `svg` children to the text. Buttons use 1.125em (1.25em in `sb-btn-icon`), badges 0.875em, and stat labels 0.875rem in the stat's intent color. Elsewhere, use 16px next to small text, 20px next to body text and 24px for standalone icons. Each icon also gets the classes `lucide` and `lucide-<name>` for styling.
 

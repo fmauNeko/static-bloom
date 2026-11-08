@@ -228,22 +228,22 @@ Every control needs an accessible name: a `<label for>` (or a wrapping `<label>`
 
 <CssDemo label="Text input sizes and states" code={inputs} layout="grid" />
 
-| Class            | Effect                                                                         |
-| ---------------- | ------------------------------------------------------------------------------ |
-| `sb-input`       | Text-like `<input>`: sunken fill, hairline border, focus border, ring and bloom. 2.5rem tall. |
-| `sb-input-sm`    | 2rem tall. Also sizes `sb-select`.                                             |
-| `sb-input-md`    | 2.5rem tall (the default, listed for symmetry).                                |
-| `sb-input-lg`    | 3rem tall. Also sizes `sb-select`.                                             |
+| Class         | Effect                                                                                        |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| `sb-input`    | Text-like `<input>`: sunken fill, hairline border, focus border, ring and bloom. 2.5rem tall. |
+| `sb-input-sm` | 2rem tall. Also sizes `sb-select`.                                                            |
+| `sb-input-md` | 2.5rem tall (the default, listed for symmetry).                                               |
+| `sb-input-lg` | 3rem tall. Also sizes `sb-select`.                                                            |
 
-| Selector                  | Effect                                           |
-| ------------------------- | ------------------------------------------------ |
-| `:hover`                  | Brighter border.                                 |
-| `:focus-visible`          | Primary border, ring and bloom.                  |
-| `[aria-invalid="true"]`   | Danger border.                                   |
-| `:disabled`               | Dimmed, no pointer feedback.                     |
-| `:read-only`              | Read-only inputs (not disabled) get their own muted look. |
-| `[type="number"]`         | Monospace, tabular figures.                      |
-| `[type="file"]`           | The file button is themed.                       |
+| Selector                | Effect                                                    |
+| ----------------------- | --------------------------------------------------------- |
+| `:hover`                | Brighter border.                                          |
+| `:focus-visible`        | Primary border, ring and bloom.                           |
+| `[aria-invalid="true"]` | Danger border.                                            |
+| `:disabled`             | Dimmed, no pointer feedback.                              |
+| `:read-only`            | Read-only inputs (not disabled) get their own muted look. |
+| `[type="number"]`       | Monospace, tabular figures.                               |
+| `[type="file"]`         | The file button is themed.                                |
 
 <CssDemo label="Input types" code={inputTypes} layout="grid" />
 
@@ -257,9 +257,9 @@ Every control needs an accessible name: a `<label for>` (or a wrapping `<label>`
 
 <CssDemo label="Native select" code={select} layout="grid" />
 
-| Class          | Effect                                                                                          |
-| -------------- | ----------------------------------------------------------------------------------------------- |
-| `sb-select`    | Themed native `<select>` with a drawn chevron. Honors `sb-input-sm` and `sb-input-lg`, `[multiple]`, `[aria-invalid="true"]` and `:disabled`. |
+| Class       | Effect                                                                                                                                        |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sb-select` | Themed native `<select>` with a drawn chevron. Honors `sb-input-sm` and `sb-input-lg`, `[multiple]`, `[aria-invalid="true"]` and `:disabled`. |
 
 ## Input group: .sb-input-group
 
@@ -267,12 +267,12 @@ Joins an input with addons or buttons into one bordered control.
 
 <CssDemo label="Input groups" code={group} layout="stack" />
 
-| Class                  | Effect                                                               |
-| ---------------------- | -------------------------------------------------------------------- |
-| `sb-input-group`       | Flex row that merges the borders of child inputs, selects and buttons. |
-| `sb-input-group-sm`    | Small controls inside the group.                                     |
-| `sb-input-group-lg`    | Large controls inside the group.                                     |
-| `sb-input-addon`       | Static text or icon cell next to the input.                          |
+| Class               | Effect                                                                 |
+| ------------------- | ---------------------------------------------------------------------- |
+| `sb-input-group`    | Flex row that merges the borders of child inputs, selects and buttons. |
+| `sb-input-group-sm` | Small controls inside the group.                                       |
+| `sb-input-group-lg` | Large controls inside the group.                                       |
+| `sb-input-addon`    | Static text or icon cell next to the input.                            |
 
 ## Checkbox: .sb-checkbox
 
@@ -300,14 +300,14 @@ A switch is a checkbox with `role="switch"`; the CSS targets `input[type="checkb
 
 ## Choice controls reference
 
-| Class                                       | Effect                                                              |
-| ------------------------------------------- | ------------------------------------------------------------------- |
-| `sb-choice`                                 | Inline-flex label that aligns a checkbox, radio or switch with its text. |
-| `sb-checkbox`, `sb-radio`, `sb-switch`, `sb-range` | Themed native control (`appearance: none`). `:checked`, `:indeterminate` (checkbox), `:disabled`, `:focus-visible` and `[aria-invalid="true"]` are styled. |
-| `sb-checkbox-sm`, `sb-checkbox-lg`          | Smaller and larger checkbox.                                        |
-| `sb-radio-sm`, `sb-radio-lg`                | Smaller and larger radio.                                           |
-| `sb-switch-sm`, `sb-switch-lg`              | Smaller and larger switch.                                          |
-| `sb-intent-secondary`, `sb-intent-success`, `sb-intent-danger` | Recolors a checkbox, radio, switch or range (default is primary). |
+| Class                                                          | Effect                                                                                                                                                     |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sb-choice`                                                    | Inline-flex label that aligns a checkbox, radio or switch with its text.                                                                                   |
+| `sb-checkbox`, `sb-radio`, `sb-switch`, `sb-range`             | Themed native control (`appearance: none`). `:checked`, `:indeterminate` (checkbox), `:disabled`, `:focus-visible` and `[aria-invalid="true"]` are styled. |
+| `sb-checkbox-sm`, `sb-checkbox-lg`                             | Smaller and larger checkbox.                                                                                                                               |
+| `sb-radio-sm`, `sb-radio-lg`                                   | Smaller and larger radio.                                                                                                                                  |
+| `sb-switch-sm`, `sb-switch-lg`                                 | Smaller and larger switch.                                                                                                                                 |
+| `sb-intent-secondary`, `sb-intent-success`, `sb-intent-danger` | Recolors a checkbox, radio, switch or range (default is primary).                                                                                          |
 
 ## Label and field
 
@@ -315,16 +315,16 @@ A switch is a checkbox with `role="switch"`; the CSS targets `input[type="checkb
 
 <CssDemo label="Fields with hints and errors" code={field} layout="grid" />
 
-| Class                  | Effect                                                                           |
-| ---------------------- | -------------------------------------------------------------------------------- |
-| `sb-label`             | Form label type.                                                                 |
-| `sb-label-required`    | Adds a required marker after the label text. Add `required` or `aria-required` to the control too. |
-| `sb-field`             | Vertical stack of label, control, hint and error.                                |
-| `sb-field-row`         | Horizontal field, for a switch or checkbox beside its label.                     |
-| `sb-field-hint`        | Helper text under the control.                                                   |
-| `sb-field-error`       | Error text, hidden until the field is invalid.                                   |
-| `sb-field-invalid`     | Marks the whole field invalid without an `aria-invalid` on the control.          |
-| `sb-field-group`       | `<fieldset>` for related choices; its `<legend>` is styled as an eyebrow.       |
+| Class               | Effect                                                                                             |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| `sb-label`          | Form label type.                                                                                   |
+| `sb-label-required` | Adds a required marker after the label text. Add `required` or `aria-required` to the control too. |
+| `sb-field`          | Vertical stack of label, control, hint and error.                                                  |
+| `sb-field-row`      | Horizontal field, for a switch or checkbox beside its label.                                       |
+| `sb-field-hint`     | Helper text under the control.                                                                     |
+| `sb-field-error`    | Error text, hidden until the field is invalid.                                                     |
+| `sb-field-invalid`  | Marks the whole field invalid without an `aria-invalid` on the control.                            |
+| `sb-field-group`    | `<fieldset>` for related choices; its `<legend>` is styled as an eyebrow.                          |
 
 Validity is driven by markup:
 

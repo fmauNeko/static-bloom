@@ -44,13 +44,13 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 
 ## Options
 
-| Option          | Values                                                         | Default    |
-| --------------- | -------------------------------------------------------------- | ---------- |
-| `flavors.dark`  | `'dusk'`, `'midnight'`, `'blackout'`                           | `'midnight'` |
-| `flavors.light` | `'daybreak'`                                                   | `'daybreak'` |
-| `defaultFlavor` | `'auto'`, `'dusk'`, `'midnight'`, `'blackout'`, `'daybreak'`   | `'auto'`   |
-| `accent`        | any of the [12 accents](/foundations/color-roles/#accents)     | `'plasma'` |
-| `styles`        | `'full'`, `'tokens'`, `false`                                  | `'full'`   |
+| Option          | Values                                                       | Default      |
+| --------------- | ------------------------------------------------------------ | ------------ |
+| `flavors.dark`  | `'dusk'`, `'midnight'`, `'blackout'`                         | `'midnight'` |
+| `flavors.light` | `'daybreak'`                                                 | `'daybreak'` |
+| `defaultFlavor` | `'auto'`, `'dusk'`, `'midnight'`, `'blackout'`, `'daybreak'` | `'auto'`     |
+| `accent`        | any of the [12 accents](/foundations/color-roles/#accents)   | `'plasma'`   |
+| `styles`        | `'full'`, `'tokens'`, `false`                                | `'full'`     |
 
 - `flavors.dark` and `flavors.light` are the flavors `auto` resolves to when the system prefers a dark or a light color scheme.
 - `defaultFlavor` applies when the visitor has stored nothing. A stored choice always wins.
@@ -59,11 +59,11 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 
 ## Styles
 
-| `styles`   | Imports on every page                                    | Use when                                            |
-| ---------- | -------------------------------------------------------- | --------------------------------------------------- |
-| `'full'`   | `@static-bloom/css`: tokens, fonts, base, components and utilities | You use the `sb-*` classes                 |
-| `'tokens'` | `@static-bloom/css/tokens.css` and `@static-bloom/css/fonts.css`   | Your own CSS styles elements and components |
-| `false`    | nothing                                                  | Your global stylesheet imports what it needs        |
+| `styles`   | Imports on every page                                              | Use when                                     |
+| ---------- | ------------------------------------------------------------------ | -------------------------------------------- |
+| `'full'`   | `@static-bloom/css`: tokens, fonts, base, components and utilities | You use the `sb-*` classes                   |
+| `'tokens'` | `@static-bloom/css/tokens.css` and `@static-bloom/css/fonts.css`   | Your own CSS styles elements and components  |
+| `false`    | nothing                                                            | Your global stylesheet imports what it needs |
 
 With Tailwind, use `styles: false` and let the stylesheet bring the theme, fonts and tokens:
 
@@ -110,15 +110,15 @@ import type {} from '@static-bloom/astro'
 
 ## Library exports
 
-| Export                                             | Purpose                                                                  |
-| -------------------------------------------------- | ------------------------------------------------------------------------ |
-| `staticBloom(options?)` (default)                  | The integration                                                          |
-| `buildFlavorScript(options?)`                      | The validated inline runtime as a string, for your own `<script is:inline>` |
-| `resolveFlavor(stored, prefersLight, options?)`    | Pure resolution of a stored value to a flavor                            |
-| `flavorRuntime(config)`                            | The runtime function itself; `buildFlavorScript` stringifies it          |
-| `normalizeOptions(options?)`, `isFlavorPreference(value)`, `StaticBloomOptionsError` | Option validation                            |
-| `FLAVOR_STORAGE_KEY`, `FLAVOR_CHANGE_EVENT`         | `'static-bloom:flavor'`, `'static-bloom:flavor-change'`                  |
-| `FLAVOR_IDS` (alias `flavorIds`), `darkFlavorIds`   | Flavor ids from the palette                                              |
+| Export                                                                               | Purpose                                                                     |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| `staticBloom(options?)` (default)                                                    | The integration                                                             |
+| `buildFlavorScript(options?)`                                                        | The validated inline runtime as a string, for your own `<script is:inline>` |
+| `resolveFlavor(stored, prefersLight, options?)`                                      | Pure resolution of a stored value to a flavor                               |
+| `flavorRuntime(config)`                                                              | The runtime function itself; `buildFlavorScript` stringifies it             |
+| `normalizeOptions(options?)`, `isFlavorPreference(value)`, `StaticBloomOptionsError` | Option validation                                                           |
+| `FLAVOR_STORAGE_KEY`, `FLAVOR_CHANGE_EVENT`                                          | `'static-bloom:flavor'`, `'static-bloom:flavor-change'`                     |
+| `FLAVOR_IDS` (alias `flavorIds`), `darkFlavorIds`                                    | Flavor ids from the palette                                                 |
 
 ```ts
 import { resolveFlavor } from '@static-bloom/astro'
@@ -130,5 +130,8 @@ resolveFlavor(null, false, { flavors: { dark: 'blackout' } }) // 'blackout'
 Types: `StaticBloomOptions`, `FlavorConfig`, `FlavorRuntimeConfig`, `FlavorPreference`, `FlavorController`, `FlavorChangeDetail`, `FlavorName`, `DarkFlavorName` and `AccentName`.
 
 <Aside>
-  Starlight sites use [`@static-bloom/starlight`](/starlight/setup/) instead of this integration: the plugin installs the same runtime through Starlight's theme provider. A page outside Starlight in the same project puts [`FlavorScript`](/astro/components/#flavorscript) in its head, as this site's [showcase](/showcase/) does.
+  Starlight sites use [`@static-bloom/starlight`](/starlight/setup/) instead of this integration:
+  the plugin installs the same runtime through Starlight's theme provider. A page outside Starlight
+  in the same project puts [`FlavorScript`](/astro/components/#flavorscript) in its head, as this
+  site's [showcase](/showcase/) does.
 </Aside>

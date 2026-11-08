@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SbColorSlider, SbColorSwatch, SbProvider, type SbColorSliderProps } from '@static-bloom/vue'
+import {
+  SbColorSlider,
+  SbColorSwatch,
+  SbProvider,
+  type SbColorSliderProps,
+} from '@static-bloom/vue'
 
 const dye = ref<SbColorSliderProps['modelValue']>('#b580ffcc')
 const channels = [

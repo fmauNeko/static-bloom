@@ -190,16 +190,16 @@ A centered column with a maximum width and inline padding that grows with the vi
 
 <CssDemo label="Containers" code={containers} layout="stack" />
 
-| Class / property           | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-container`             | Maximum 72rem, responsive inline padding.                           |
+| Class / property                       | Effect                                                  |
+| -------------------------------------- | ------------------------------------------------------- |
+| `sb-container`                         | Maximum 72rem, responsive inline padding.               |
 | `sb-container-sm`, `-md`, `-lg`, `-xl` | Maximum 40, 48, 64 and 80rem.                           |
-| `sb-container-prose`       | Maximum 65ch, the reading measure.                                  |
-| `sb-container-fluid`       | No maximum; keeps the padding.                                      |
-| `sb-container-flush`       | No inline padding, for nested containers and HUD edges.             |
-| `sb-container-start`       | Aligns the column to the start instead of centering it.             |
-| `--sb-container-max`       | Overrides the maximum width of one instance.                        |
-| `--sb-container-pad`       | Overrides the inline padding of one instance.                       |
+| `sb-container-prose`                   | Maximum 65ch, the reading measure.                      |
+| `sb-container-fluid`                   | No maximum; keeps the padding.                          |
+| `sb-container-flush`                   | No inline padding, for nested containers and HUD edges. |
+| `sb-container-start`                   | Aligns the column to the start instead of centering it. |
+| `--sb-container-max`                   | Overrides the maximum width of one instance.            |
+| `--sb-container-pad`                   | Overrides the inline padding of one instance.           |
 
 ## .sb-stack and .sb-spacer
 
@@ -207,14 +207,14 @@ A centered column with a maximum width and inline padding that grows with the vi
 
 <CssDemo label="Stack" code={stacks} layout="grid" />
 
-| Class / property           | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-stack`                 | Column; gap `--sb-stack-gap` (default `--sb-space-4`).              |
-| `sb-stack-0`, `-1`, `-2`, `-3`, `-4`, `-6`, `-8`, `-12` | Gap presets: 0 and the matching `--sb-space-*` token. |
-| `sb-stack-split`           | Pushes the last child to the end of the column; give the stack a height. |
-| `sb-stack-start`, `sb-stack-center`, `sb-stack-end` | Cross-axis alignment of the children.      |
-| `--sb-stack-gap`           | Custom gap for one instance.                                        |
-| `sb-spacer`                | Flexible empty element that takes the free space in a flex row or column (used in the cluster demo below). |
+| Class / property                                        | Effect                                                                                                     |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `sb-stack`                                              | Column; gap `--sb-stack-gap` (default `--sb-space-4`).                                                     |
+| `sb-stack-0`, `-1`, `-2`, `-3`, `-4`, `-6`, `-8`, `-12` | Gap presets: 0 and the matching `--sb-space-*` token.                                                      |
+| `sb-stack-split`                                        | Pushes the last child to the end of the column; give the stack a height.                                   |
+| `sb-stack-start`, `sb-stack-center`, `sb-stack-end`     | Cross-axis alignment of the children.                                                                      |
+| `--sb-stack-gap`                                        | Custom gap for one instance.                                                                               |
+| `sb-spacer`                                             | Flexible empty element that takes the free space in a flex row or column (used in the cluster demo below). |
 
 ## .sb-cluster
 
@@ -222,15 +222,15 @@ A centered column with a maximum width and inline padding that grows with the vi
 
 <CssDemo label="Cluster" code={clusters} layout="stack" />
 
-| Class / property           | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-cluster`               | Wrapping row; gap `--sb-cluster-gap` (default `--sb-space-2`).      |
-| `sb-cluster-1`, `-3`, `-4`, `-6` | Gap presets.                                                  |
-| `sb-cluster-between`, `-center`, `-end` | Main-axis distribution.                                 |
-| `sb-cluster-start`         | Aligns items to the top of the row.                                 |
-| `sb-cluster-baseline`      | Aligns items on their text baseline.                                |
-| `sb-cluster-nowrap`        | Never wraps; use with `sb-spacer`.                                  |
-| `--sb-cluster-gap`         | Custom gap for one instance.                                        |
+| Class / property                        | Effect                                                         |
+| --------------------------------------- | -------------------------------------------------------------- |
+| `sb-cluster`                            | Wrapping row; gap `--sb-cluster-gap` (default `--sb-space-2`). |
+| `sb-cluster-1`, `-3`, `-4`, `-6`        | Gap presets.                                                   |
+| `sb-cluster-between`, `-center`, `-end` | Main-axis distribution.                                        |
+| `sb-cluster-start`                      | Aligns items to the top of the row.                            |
+| `sb-cluster-baseline`                   | Aligns items on their text baseline.                           |
+| `sb-cluster-nowrap`                     | Never wraps; use with `sb-spacer`.                             |
+| `--sb-cluster-gap`                      | Custom gap for one instance.                                   |
 
 ## .sb-grid
 
@@ -238,16 +238,16 @@ A centered column with a maximum width and inline padding that grows with the vi
 
 <CssDemo label="Grid" code={grids} layout="stack" />
 
-| Class / property           | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-grid`                  | Auto-fit columns of at least `--sb-grid-min`; gap `--sb-grid-gap` (default `--sb-space-4`). |
-| `sb-grid-fill`             | Auto-fill instead of auto-fit, keeping empty columns.               |
-| `sb-grid-sm`, `sb-grid-lg` | Minimum column width 10rem and 22rem.                               |
-| `sb-grid-2`, `-3`, `-4`    | Fixed column counts; they collapse to one column below 40rem.       |
-| `sb-grid-dense`            | Dense auto-flow.                                                    |
-| `sb-grid-span-2`           | Item spans two columns (one column below 40rem).                    |
-| `sb-grid-span-full`        | Item spans every column.                                            |
-| `--sb-grid-min`, `--sb-grid-gap` | Minimum column width and gap for one instance.                |
+| Class / property                 | Effect                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| `sb-grid`                        | Auto-fit columns of at least `--sb-grid-min`; gap `--sb-grid-gap` (default `--sb-space-4`). |
+| `sb-grid-fill`                   | Auto-fill instead of auto-fit, keeping empty columns.                                       |
+| `sb-grid-sm`, `sb-grid-lg`       | Minimum column width 10rem and 22rem.                                                       |
+| `sb-grid-2`, `-3`, `-4`          | Fixed column counts; they collapse to one column below 40rem.                               |
+| `sb-grid-dense`                  | Dense auto-flow.                                                                            |
+| `sb-grid-span-2`                 | Item spans two columns (one column below 40rem).                                            |
+| `sb-grid-span-full`              | Item spans every column.                                                                    |
+| `--sb-grid-min`, `--sb-grid-gap` | Minimum column width and gap for one instance.                                              |
 
 ## .sb-center
 
@@ -255,12 +255,12 @@ A centered column with a maximum width and inline padding that grows with the vi
 
 <CssDemo label="Center" code={centers} layout="stack" />
 
-| Class / property           | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-center`                | Centered block with maximum width `--sb-center-max` (default 65ch) and inline padding `--sb-center-pad` (default 0). |
-| `sb-center-text`           | Centers the text too.                                               |
-| `sb-center-intrinsic`      | Centers children by their own width.                                |
-| `sb-center-xy`             | Centers its content both ways; minimum height `--sb-center-min-height`. |
+| Class / property      | Effect                                                                                                               |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `sb-center`           | Centered block with maximum width `--sb-center-max` (default 65ch) and inline padding `--sb-center-pad` (default 0). |
+| `sb-center-text`      | Centers the text too.                                                                                                |
+| `sb-center-intrinsic` | Centers children by their own width.                                                                                 |
+| `sb-center-xy`        | Centers its content both ways; minimum height `--sb-center-min-height`.                                              |
 
 ## .sb-sidebar
 
@@ -268,13 +268,13 @@ A centered column with a maximum width and inline padding that grows with the vi
 
 <CssDemo label="Sidebar" code={sidebars} layout="stack" />
 
-| Class / property           | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-sidebar`               | Side first, main last.                                              |
-| `sb-sidebar-end`           | Main first, side last.                                              |
-| `--sb-sidebar-width`       | Side width (default 16rem).                                         |
-| `--sb-sidebar-gap`         | Gap (default `--sb-space-6`).                                       |
-| `--sb-sidebar-main-min`    | Minimum main width before wrapping (default 50%).                   |
+| Class / property        | Effect                                            |
+| ----------------------- | ------------------------------------------------- |
+| `sb-sidebar`            | Side first, main last.                            |
+| `sb-sidebar-end`        | Main first, side last.                            |
+| `--sb-sidebar-width`    | Side width (default 16rem).                       |
+| `--sb-sidebar-gap`      | Gap (default `--sb-space-6`).                     |
+| `--sb-sidebar-main-min` | Minimum main width before wrapping (default 50%). |
 
 ## Typography classes
 
@@ -282,15 +282,15 @@ The roles mirror the element defaults, so any tag can carry a role: `<p class="s
 
 <CssDemo label="Typography roles" code={typography} layout="stack" />
 
-| Class                         | Effect                                                              |
-| ----------------------------- | ------------------------------------------------------------------- |
-| `sb-display-sm`, `-md`, `-lg` | Display face, bold, tight tracking, at the 5xl, 6xl and 7xl token sizes. |
-| `sb-h1` to `sb-h4`            | Display face, balanced wrapping, at 2.5, 2, 1.5 and 1.25rem.        |
-| `sb-h5`                       | Body face, semibold, 1.125rem.                                      |
-| `sb-h6`, `sb-eyebrow`         | Small uppercase mono label with wide tracking, in the subtle ink.   |
-| `sb-lead`                     | Large, muted introductory paragraph.                                |
-| `sb-mono`                     | Mono face with tabular figures.                                     |
-| `sb-text-muted`, `sb-text-subtle` | Secondary and tertiary text ink.                                |
+| Class                             | Effect                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| `sb-display-sm`, `-md`, `-lg`     | Display face, bold, tight tracking, at the 5xl, 6xl and 7xl token sizes. |
+| `sb-h1` to `sb-h4`                | Display face, balanced wrapping, at 2.5, 2, 1.5 and 1.25rem.             |
+| `sb-h5`                           | Body face, semibold, 1.125rem.                                           |
+| `sb-h6`, `sb-eyebrow`             | Small uppercase mono label with wide tracking, in the subtle ink.        |
+| `sb-lead`                         | Large, muted introductory paragraph.                                     |
+| `sb-mono`                         | Mono face with tabular figures.                                          |
+| `sb-text-muted`, `sb-text-subtle` | Secondary and tertiary text ink.                                         |
 
 ## .sb-prose
 
@@ -300,16 +300,16 @@ The roles mirror the element defaults, so any tag can carry a role: `<p class="s
 
 <CssDemo label="Prose sizes" code={proseSizes} layout="grid" />
 
-| Class / element            | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-prose`                 | Container: 65ch measure, relaxed leading, styles for headings, lists, links, code, blockquotes, tables, figures, images, `details` and more. |
-| `sb-prose-sm`, `sb-prose-lg` | Smaller and larger base type.                                     |
-| `sb-prose-wide`            | Lifts the measure.                                                  |
-| `sb-prose-scroll`          | Put around a `<table>` so it scrolls sideways instead of widening the page. |
-| `.sb-lead` inside prose    | Scales to 1.2em of the prose size.                                  |
-| `.sb-alert`, `.sb-card` inside prose | Get the same block spacing as paragraphs.                 |
-| `h1` to `h6`               | Display face; h2 has a hairline underneath, h6 is the mono eyebrow. |
-| Task lists                 | A `ul` whose items start with a checkbox (`.sb-checkbox`) loses its bullets. |
+| Class / element                      | Effect                                                                                                                                       |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sb-prose`                           | Container: 65ch measure, relaxed leading, styles for headings, lists, links, code, blockquotes, tables, figures, images, `details` and more. |
+| `sb-prose-sm`, `sb-prose-lg`         | Smaller and larger base type.                                                                                                                |
+| `sb-prose-wide`                      | Lifts the measure.                                                                                                                           |
+| `sb-prose-scroll`                    | Put around a `<table>` so it scrolls sideways instead of widening the page.                                                                  |
+| `.sb-lead` inside prose              | Scales to 1.2em of the prose size.                                                                                                           |
+| `.sb-alert`, `.sb-card` inside prose | Get the same block spacing as paragraphs.                                                                                                    |
+| `h1` to `h6`                         | Display face; h2 has a hairline underneath, h6 is the mono eyebrow.                                                                          |
+| Task lists                           | A `ul` whose items start with a checkbox (`.sb-checkbox`) loses its bullets.                                                                 |
 
 ## Effect utilities
 
@@ -321,30 +321,35 @@ The effect utilities live in `@layer utilities`, so they win over component styl
 
 <CssDemo label="Glow and gradient text" code={glow} layout="stack" />
 
-| Class                      | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-glow`, `sb-glow-sm`, `sb-glow-lg` | Bloom around the box: medium, small and large.           |
-| `sb-text-glow`             | Bloom on text (`text-shadow`).                                      |
-| `sb-glow-plasma`, `-laser`, `-ember`, `-sodium`, `-halogen`, `-acid`, `-coolant`, `-frost`, `-ion`, `-ultraviolet`, `-orchid`, `-chrome` | Glow color: one class per palette accent. |
-| `sb-glow-primary`, `-secondary`, `-info`, `-success`, `-warning`, `-danger` | Glow color: one class per intent. |
-| `sb-gradient-text`         | Plasma-to-ultraviolet gradient clipped to the glyphs. The element shrinks to its text width. Combine with `sb-text-glow` for a drop-shadow bloom. |
+| Class                                                                                                                                    | Effect                                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sb-glow`, `sb-glow-sm`, `sb-glow-lg`                                                                                                    | Bloom around the box: medium, small and large.                                                                                                    |
+| `sb-text-glow`                                                                                                                           | Bloom on text (`text-shadow`).                                                                                                                    |
+| `sb-glow-plasma`, `-laser`, `-ember`, `-sodium`, `-halogen`, `-acid`, `-coolant`, `-frost`, `-ion`, `-ultraviolet`, `-orchid`, `-chrome` | Glow color: one class per palette accent.                                                                                                         |
+| `sb-glow-primary`, `-secondary`, `-info`, `-success`, `-warning`, `-danger`                                                              | Glow color: one class per intent.                                                                                                                 |
+| `sb-gradient-text`                                                                                                                       | Plasma-to-ultraviolet gradient clipped to the glyphs. The element shrinks to its text width. Combine with `sb-text-glow` for a drop-shadow bloom. |
 
 ### Brackets, scanlines and static
 
 These three each take a different part of the element, so they can be combined: brackets use `::before`, static uses `::after`, and scanlines paint into `background-image`. `sb-brackets` and `sb-static` make the element `position: relative` (`sb-static` also isolates it).
 
-<CssDemo label="Brackets, scanlines and static" code={surfaceEffects} layout="stack" backdrop="game" />
+<CssDemo
+  label="Brackets, scanlines and static"
+  code={surfaceEffects}
+  layout="stack"
+  backdrop="game"
+/>
 
-| Class / property           | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-brackets`              | Four L-shaped HUD corner ticks with a bloom, drawn inside the box.  |
-| `--sb-brackets-color`      | Tick color (default primary).                                       |
-| `--sb-brackets-size`       | Tick length (default 12px).                                         |
-| `--sb-brackets-width`      | Tick thickness (default 1.5px).                                     |
-| `--sb-brackets-inset`      | Offset from the box edge (default -1px).                            |
-| `sb-scanlines`             | Horizontal scanline texture, 3px pitch.                             |
-| `sb-static`                | Film-grain noise overlay in `overlay` blend mode, with `pointer-events: none`. |
-| `--sb-static-opacity`      | Grain strength (default 0.05 on light flavors, 0.09 on dark ones).  |
+| Class / property      | Effect                                                                         |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `sb-brackets`         | Four L-shaped HUD corner ticks with a bloom, drawn inside the box.             |
+| `--sb-brackets-color` | Tick color (default primary).                                                  |
+| `--sb-brackets-size`  | Tick length (default 12px).                                                    |
+| `--sb-brackets-width` | Tick thickness (default 1.5px).                                                |
+| `--sb-brackets-inset` | Offset from the box edge (default -1px).                                       |
+| `sb-scanlines`        | Horizontal scanline texture, 3px pitch.                                        |
+| `sb-static`           | Film-grain noise overlay in `overlay` blend mode, with `pointer-events: none`. |
+| `--sb-static-opacity` | Grain strength (default 0.05 on light flavors, 0.09 on dark ones).             |
 
 ### Glass
 
@@ -356,8 +361,8 @@ These three each take a different part of the element, so they can be combined: 
 
 <CssDemo label="Motion and screen-reader utilities" code={motionEffects} />
 
-| Class                      | Effect                                                              |
-| -------------------------- | ------------------------------------------------------------------- |
-| `sb-pulse-glow`            | Slow pulsing bloom (2.4s, infinite).                                |
-| `sb-flicker`               | Stepped flicker (6s, infinite). Keep it off anything people must read. |
-| `sb-sr-only`               | Hides content visually but keeps it available to screen readers.    |
+| Class           | Effect                                                                 |
+| --------------- | ---------------------------------------------------------------------- |
+| `sb-pulse-glow` | Slow pulsing bloom (2.4s, infinite).                                   |
+| `sb-flicker`    | Stepped flicker (6s, infinite). Keep it off anything people must read. |
+| `sb-sr-only`    | Hides content visually but keeps it available to screen readers.       |

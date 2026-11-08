@@ -25,7 +25,9 @@ import { StaticBloomPlugin, cn, tv, useFlavor, useToast } from '@static-bloom/vu
 
 Reads and sets the flavor. [Flavors & theming](/foundations/flavors/#vue-useflavor) explains flavors themselves; this section is the reference.
 
-<Demo label="useFlavor demo"><UseFlavorDemo client:visible /></Demo>
+<Demo label="useFlavor demo">
+  <UseFlavorDemo client:visible />
+</Demo>
 
 <Code code={useFlavorSource} lang="vue" title="UseFlavorDemo.vue" />
 
@@ -33,27 +35,27 @@ On this site the buttons drive the page runtime, so the header's selector and ev
 
 ### Returned values
 
-| Name             | Type                               | Description                                                       |
-| ---------------- | ---------------------------------- | ----------------------------------------------------------------- |
-| `flavor`         | `Readonly<Ref<FlavorPreference>>`  | The preference: `'auto'`, `'dusk'`, `'midnight'`, `'blackout'` or `'daybreak'` |
-| `resolvedFlavor` | `ComputedRef<FlavorName>`          | The flavor actually applied; `'auto'` resolved through the system preference |
-| `isDark`         | `ComputedRef<boolean>`             | Whether `resolvedFlavor` is a dark flavor (every flavor except Daybreak) |
-| `flavors`        | `readonly FlavorMeta[]`            | `{ id, label, dark }` for the four flavors                  |
-| `setFlavor`      | `(preference: FlavorPreference) => void` | Changes the preference                                      |
+| Name             | Type                                     | Description                                                                    |
+| ---------------- | ---------------------------------------- | ------------------------------------------------------------------------------ |
+| `flavor`         | `Readonly<Ref<FlavorPreference>>`        | The preference: `'auto'`, `'dusk'`, `'midnight'`, `'blackout'` or `'daybreak'` |
+| `resolvedFlavor` | `ComputedRef<FlavorName>`                | The flavor actually applied; `'auto'` resolved through the system preference   |
+| `isDark`         | `ComputedRef<boolean>`                   | Whether `resolvedFlavor` is a dark flavor (every flavor except Daybreak)       |
+| `flavors`        | `readonly FlavorMeta[]`                  | `{ id, label, dark }` for the four flavors                                     |
+| `setFlavor`      | `(preference: FlavorPreference) => void` | Changes the preference                                                         |
 
 ### Options
 
 Options are read by the first `useFlavor` call in a Vue app, which creates the app's shared state. Later calls in the same app return that state and ignore their options.
 
-| Option          | Type                                                   | Default                     | Effect                                                         |
-| --------------- | ------------------------------------------------------ | --------------------------- | -------------------------------------------------------------- |
-| `defaults`      | `{ dark?: DarkFlavorName; light?: LightFlavorName }`   | `{ dark: 'midnight', light: 'daybreak' }` | Flavors that `'auto'` resolves to                |
-| `defaultFlavor` | `FlavorPreference`                                     | `'auto'`                    | Preference used when nothing is stored                         |
-| `storageKey`    | `string`                                               | `'static-bloom:flavor'`     | `localStorage` key of the preference                           |
-| `storage`       | `{ getItem; setItem } \| null`                         | `window.localStorage`       | Where the preference persists; `null` disables persistence     |
-| `target`        | `HTMLElement \| (() => HTMLElement \| null) \| null`   | `document.documentElement`  | Element that receives the attributes; `null` applies nothing   |
-| `matchMedia`    | `(query: string) => MediaQueryLike \| null`            | `window.matchMedia`         | Source of `prefers-color-scheme`, replaceable in tests         |
-| `runtime`       | `FlavorRuntimeLike \| null`                            | `window.staticBloom`        | Page runtime to delegate to; `null` forces standalone mode     |
+| Option          | Type                                                 | Default                                   | Effect                                                       |
+| --------------- | ---------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------ |
+| `defaults`      | `{ dark?: DarkFlavorName; light?: LightFlavorName }` | `{ dark: 'midnight', light: 'daybreak' }` | Flavors that `'auto'` resolves to                            |
+| `defaultFlavor` | `FlavorPreference`                                   | `'auto'`                                  | Preference used when nothing is stored                       |
+| `storageKey`    | `string`                                             | `'static-bloom:flavor'`                   | `localStorage` key of the preference                         |
+| `storage`       | `{ getItem; setItem } \| null`                       | `window.localStorage`                     | Where the preference persists; `null` disables persistence   |
+| `target`        | `HTMLElement \| (() => HTMLElement \| null) \| null` | `document.documentElement`                | Element that receives the attributes; `null` applies nothing |
+| `matchMedia`    | `(query: string) => MediaQueryLike \| null`          | `window.matchMedia`                       | Source of `prefers-color-scheme`, replaceable in tests       |
+| `runtime`       | `FlavorRuntimeLike \| null`                          | `window.staticBloom`                      | Page runtime to delegate to; `null` forces standalone mode   |
 
 ### Two modes
 
@@ -83,44 +85,46 @@ In standalone mode `useFlavor` does not dispatch the event itself; it only mirro
 
 ### Related exports
 
-| Export                | Value or signature                                    |
-| --------------------- | ----------------------------------------------------- |
-| `FLAVOR_STORAGE_KEY`  | `'static-bloom:flavor'`                               |
-| `FLAVOR_CHANGE_EVENT` | `'static-bloom:flavor-change'`                        |
-| `flavors`             | Flavor metadata, `{ id, label, dark }[]`              |
-| `flavorNames`         | `['dusk', 'midnight', 'blackout', 'daybreak']`        |
-| `flavorPreferences`   | `'auto'` followed by the flavor names                 |
-| `accentNames`         | The 12 accent names                                   |
-| `isFlavorName`, `isFlavorPreference`, `isAccentName` | Type guards for untrusted strings |
-| `isDarkFlavor(flavor)`| `true` for Dusk, Midnight and Blackout                |
-| `themeOf(flavor)`     | `'dark'` or `'light'`, the value of `data-theme`      |
+| Export                                               | Value or signature                               |
+| ---------------------------------------------------- | ------------------------------------------------ |
+| `FLAVOR_STORAGE_KEY`                                 | `'static-bloom:flavor'`                          |
+| `FLAVOR_CHANGE_EVENT`                                | `'static-bloom:flavor-change'`                   |
+| `flavors`                                            | Flavor metadata, `{ id, label, dark }[]`         |
+| `flavorNames`                                        | `['dusk', 'midnight', 'blackout', 'daybreak']`   |
+| `flavorPreferences`                                  | `'auto'` followed by the flavor names            |
+| `accentNames`                                        | The 12 accent names                              |
+| `isFlavorName`, `isFlavorPreference`, `isAccentName` | Type guards for untrusted strings                |
+| `isDarkFlavor(flavor)`                               | `true` for Dusk, Midnight and Blackout           |
+| `themeOf(flavor)`                                    | `'dark'` or `'light'`, the value of `data-theme` |
 
 ## useToast
 
 Queues toasts for the `SbToaster` mounted in the app. Toast components and the toaster's props are documented in [Overlays & menus](/vue/overlays/#sbtoaster-and-toasts).
 
-<Demo label="useToast demo"><UseToastDemo client:visible /></Demo>
+<Demo label="useToast demo">
+  <UseToastDemo client:visible />
+</Demo>
 
 <Code code={useToastSource} lang="vue" title="UseToastDemo.vue" />
 
 `useToast()` takes no arguments and returns:
 
-| Name      | Type                                         | Description                                                           |
-| --------- | -------------------------------------------- | --------------------------------------------------------------------- |
-| `toast`   | `(options: SbToastOptions) => string`        | Queues a toast and returns its id                                     |
-| `dismiss` | `(id?: string) => void`                      | Closes the toast with that id, or every open toast without one        |
-| `toasts`  | `ComputedRef<readonly SbToastItem[]>`        | The live queue, including toasts playing their exit animation (`open: false`) |
+| Name      | Type                                  | Description                                                                   |
+| --------- | ------------------------------------- | ----------------------------------------------------------------------------- |
+| `toast`   | `(options: SbToastOptions) => string` | Queues a toast and returns its id                                             |
+| `dismiss` | `(id?: string) => void`               | Closes the toast with that id, or every open toast without one                |
+| `toasts`  | `ComputedRef<readonly SbToastItem[]>` | The live queue, including toasts playing their exit animation (`open: false`) |
 
 ### Toast options
 
-| Option        | Type                                     | Default              | Effect                                                            |
-| ------------- | ---------------------------------------- | -------------------- | ----------------------------------------------------------------- |
-| `title`       | `string`                                 | required             | First line of the toast                                           |
-| `description` | `string`                                 | none                 | Second line                                                       |
-| `intent`      | `'primary' \| 'secondary' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'primary'` | Accent bar and icon color; `warning` and `danger` are announced assertively |
-| `duration`    | `number`                                 | `SbProvider`'s `toast-duration` (5000) | Visible time in ms; `0` keeps the toast until it is dismissed |
-| `action`      | `{ label: string; onClick: () => void }` | none                 | A button; the toast closes after `onClick` runs                   |
-| `icon`        | `Component`                              | intent icon          | Leading icon; `info`, `success`, `warning` and `danger` get one by default |
+| Option        | Type                                                                                    | Default                                | Effect                                                                      |
+| ------------- | --------------------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------- |
+| `title`       | `string`                                                                                | required                               | First line of the toast                                                     |
+| `description` | `string`                                                                                | none                                   | Second line                                                                 |
+| `intent`      | `'primary' \| 'secondary' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'primary'`                            | Accent bar and icon color; `warning` and `danger` are announced assertively |
+| `duration`    | `number`                                                                                | `SbProvider`'s `toast-duration` (5000) | Visible time in ms; `0` keeps the toast until it is dismissed               |
+| `action`      | `{ label: string; onClick: () => void }`                                                | none                                   | A button; the toast closes after `onClick` runs                             |
+| `icon`        | `Component`                                                                             | intent icon                            | Leading icon; `info`, `success`, `warning` and `danger` get one by default  |
 
 An `SbToastItem` is the options plus a readonly `id` and `open`. The types are exported as `SbToastOptions`, `SbToastItem`, `SbToastIntent`, `SbToastActionOptions` and `UseToastReturn`.
 
@@ -144,7 +148,9 @@ cn('rounded-md px-3 text-fg-muted', isActive && 'text-primary', 'rounded-full')
 
 `tv` is tailwind-variants' `tv`, created with `createTV({ twMergeConfig })` from `@static-bloom/tailwind/merge`. Recipes you build with it merge classes exactly like the components' own recipes, so variant classes and the `class` you pass at call time override the base without duplicates. [Recipes with tailwind-variants](/tailwind/merging/#recipes-with-tailwind-variants) covers the API.
 
-<Demo label="tv and cn demo"><TvDemo client:visible /></Demo>
+<Demo label="tv and cn demo">
+  <TvDemo client:visible />
+</Demo>
 
 <Code code={tvSource} lang="vue" title="TvDemo.vue" />
 

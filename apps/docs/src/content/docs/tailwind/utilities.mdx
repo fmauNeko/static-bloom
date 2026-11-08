@@ -34,8 +34,12 @@ Its strength, `--sb-glow-strength`, is 1 on dark flavors and 0.35 on Daybreak, w
 
 <Demo layout="stack" label="Text glow utilities">
   <p class="font-display text-3xl font-semibold text-primary text-glow">text-primary text-glow</p>
-  <p class="font-display text-3xl font-semibold text-sb-ion text-glow text-glow-ion">text-sb-ion text-glow text-glow-ion</p>
-  <p class="font-mono text-sm text-success text-glow text-glow-success">ONLINE · text-success text-glow text-glow-success</p>
+  <p class="font-display text-3xl font-semibold text-sb-ion text-glow text-glow-ion">
+    text-sb-ion text-glow text-glow-ion
+  </p>
+  <p class="font-mono text-sm text-success text-glow text-glow-success">
+    ONLINE · text-success text-glow text-glow-success
+  </p>
 </Demo>
 
 Keep text glow for short labels and headings; body text stays crisp without it.
@@ -46,22 +50,27 @@ Keep text glow for short labels and headings; body text stays crisp without it.
 
 <Demo layout="stack" label="Bloom gradient utilities">
   <p class="font-display text-5xl font-bold tracking-tight text-bloom">text-bloom</p>
-  <div class="rounded-lg bg-bloom px-5 py-4 font-semibold text-on-primary">bg-bloom with text-on-primary</div>
+  <div class="rounded-lg bg-bloom px-5 py-4 font-semibold text-on-primary">
+    bg-bloom with text-on-primary
+  </div>
 </Demo>
 
 ## Grain, scanlines and brackets
 
-| Utility     | Paints                                                             |
-| ----------- | ------------------------------------------------------------------ |
+| Utility     | Paints                                                                           |
+| ----------- | -------------------------------------------------------------------------------- |
 | `static`    | The `--sb-noise` grain (an inline SVG). Also keeps Tailwind's `position: static` |
-| `scanlines` | `--sb-scanlines`: a 1px line every 3px in the flavor's shadow ink  |
-| `brackets`  | Four 8px corner brackets, 1px thick, in `currentColor`             |
+| `scanlines` | `--sb-scanlines`: a 1px line every 3px in the flavor's shadow ink                |
+| `brackets`  | Four 8px corner brackets, 1px thick, in `currentColor`                           |
 
 All three, like `bg-bloom`, set `background-image`, so only one of them applies per element. Put each effect on its own layer:
 
 <Demo layout="grid" label="Grain, scanlines and brackets">
   <div class="grid overflow-hidden rounded-lg border border-line bg-panel">
-    <div class="static col-start-1 row-start-1 opacity-20 mix-blend-overlay" aria-hidden="true"></div>
+    <div
+      class="static col-start-1 row-start-1 opacity-20 mix-blend-overlay"
+      aria-hidden="true"
+    ></div>
     <p class="col-start-1 row-start-1 m-0 p-5 font-semibold">static, on its own layer</p>
   </div>
   <div class="rounded-lg border border-line bg-panel p-5 font-semibold scanlines">scanlines</div>
@@ -79,7 +88,8 @@ All three, like `bg-bloom`, set `background-image`, so only one of them applies 
 ```
 
 <Aside type="caution">
-  `static` also sets `position: static`, and it wins over `relative` or `absolute` on the same element. Put the grain on a child that does not need positioning, as above.
+  `static` also sets `position: static`, and it wins over `relative` or `absolute` on the same
+  element. Put the grain on a child that does not need positioning, as above.
 </Aside>
 
 ## Glass
@@ -103,7 +113,9 @@ The decorative loops, rendered with the animation utilities from the [theme](/ta
   <div class="sb-docs-tile border-primary/60 animate-pulse-glow">animate-pulse-glow</div>
   <div class="sb-docs-tile animate-flicker">animate-flicker</div>
   <div class="sb-docs-tile animate-glitch">animate-glitch</div>
-  <div class="sb-docs-tile bg-bloom bg-size-[200%_100%] text-on-primary animate-shimmer">animate-shimmer</div>
+  <div class="sb-docs-tile bg-bloom bg-size-[200%_100%] text-on-primary animate-shimmer">
+    animate-shimmer
+  </div>
 </Demo>
 
 ```html
@@ -115,10 +127,10 @@ The decorative loops, rendered with the animation utilities from the [theme](/ta
 
 ## Variants
 
-| Variant                                        | Applies when                                              |
-| ---------------------------------------------- | --------------------------------------------------------- |
+| Variant                                        | Applies when                                                   |
+| ---------------------------------------------- | -------------------------------------------------------------- |
 | `dark:`, `light:`                              | the element or an ancestor has `data-theme="dark"` / `"light"` |
-| `dusk:`, `midnight:`, `blackout:`, `daybreak:` | the element or an ancestor has that `data-flavor`          |
+| `dusk:`, `midnight:`, `blackout:`, `daybreak:` | the element or an ancestor has that `data-flavor`              |
 
 The line below shows one sentence per flavor, and only the current one is visible. Switch the flavor in the header:
 

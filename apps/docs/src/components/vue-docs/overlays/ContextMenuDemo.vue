@@ -38,7 +38,9 @@ const favorite = ref(false)
             <SbContextMenuSubTrigger>Move to</SbContextMenuSubTrigger>
             <SbContextMenuSubContent>
               <SbContextMenuItem @select="last = 'moved to stash'">Stash</SbContextMenuItem>
-              <SbContextMenuItem @select="last = 'moved to vehicle'">Vehicle trunk</SbContextMenuItem>
+              <SbContextMenuItem @select="last = 'moved to vehicle'"
+                >Vehicle trunk</SbContextMenuItem
+              >
             </SbContextMenuSubContent>
           </SbContextMenuSub>
           <SbContextMenuSeparator />
@@ -47,7 +49,9 @@ const favorite = ref(false)
           <SbContextMenuItem intent="danger" @select="last = 'dropped'">Drop</SbContextMenuItem>
         </SbContextMenuContent>
       </SbContextMenu>
-      <output class="text-sm text-fg-muted">Last action: {{ last }} · favorite: {{ favorite }}</output>
+      <output class="text-sm text-fg-muted"
+        >Last action: {{ last }} · favorite: {{ favorite }}</output
+      >
     </div>
   </SbProvider>
 </template>

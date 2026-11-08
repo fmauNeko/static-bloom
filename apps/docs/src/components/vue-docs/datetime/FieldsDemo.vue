@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SbDateField, SbDateRangeField, SbLabel, SbProvider, SbTimeField, SbTimeRangeField } from '@static-bloom/vue'
+import {
+  SbDateField,
+  SbDateRangeField,
+  SbLabel,
+  SbProvider,
+  SbTimeField,
+  SbTimeRangeField,
+} from '@static-bloom/vue'
 import type { SbDateFieldProps, SbTimeFieldProps } from '@static-bloom/vue'
 
 const birthDate = ref<SbDateFieldProps['modelValue']>()

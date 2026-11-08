@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { SbAccordion, SbAccordionContent, SbAccordionItem, SbAccordionTrigger, SbProvider } from '@static-bloom/vue'
+import {
+  SbAccordion,
+  SbAccordionContent,
+  SbAccordionItem,
+  SbAccordionTrigger,
+  SbProvider,
+} from '@static-bloom/vue'
 </script>
 
 <template>

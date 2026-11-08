@@ -22,12 +22,17 @@ const vehicles = ref(3)
     <div class="flex flex-wrap items-center gap-4">
       <SbAlertDialog>
         <SbAlertDialogTrigger as-child>
-          <SbButton intent="danger" variant="outline" :disabled="vehicles === 0">Scrap vehicle</SbButton>
+          <SbButton intent="danger" variant="outline" :disabled="vehicles === 0"
+            >Scrap vehicle</SbButton
+          >
         </SbAlertDialogTrigger>
         <SbAlertDialogContent intent="danger">
           <SbAlertDialogHeader>
             <SbAlertDialogTitle>Scrap this vehicle?</SbAlertDialogTitle>
-            <SbAlertDialogDescription>Its upgrades are lost and the garage slot is freed. This cannot be undone.</SbAlertDialogDescription>
+            <SbAlertDialogDescription
+              >Its upgrades are lost and the garage slot is freed. This cannot be
+              undone.</SbAlertDialogDescription
+            >
           </SbAlertDialogHeader>
           <SbAlertDialogFooter>
             <SbAlertDialogCancel>Keep it</SbAlertDialogCancel>

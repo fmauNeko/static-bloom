@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { SbButton, SbCard, SbCardHeader, SbCardTitle, SbCardDescription, SbCardContent, SbCardFooter, SbProvider } from '@static-bloom/vue'
+import {
+  SbButton,
+  SbCard,
+  SbCardHeader,
+  SbCardTitle,
+  SbCardDescription,
+  SbCardContent,
+  SbCardFooter,
+  SbProvider,
+} from '@static-bloom/vue'
 </script>
 
 <template>

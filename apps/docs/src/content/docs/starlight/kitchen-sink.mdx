@@ -48,10 +48,11 @@ This page renders every Starlight building block with the Static Bloom plugin: *
 <Aside type="danger">
   Never use native `<select>` popups inside in-game CEF pages; use the Vue `SbSelect`.
 
-  | Surface | Native select |
-  | ------- | ------------- |
-  | Website | allowed       |
-  | In-game | forbidden     |
+| Surface | Native select |
+| ------- | ------------- |
+| Website | allowed       |
+| In-game | forbidden     |
+
 </Aside>
 
 :::note[Markdown directive]
@@ -60,9 +61,13 @@ Asides also come from the `:::note` directive syntax.
 
 ## Badges
 
-<Badge text="Default" /> <Badge text="Note" variant="note" /> <Badge text="Tip" variant="tip" /> <Badge text="Success" variant="success" /> <Badge text="Caution" variant="caution" /> <Badge text="Danger" variant="danger" />
+<Badge text="Default" /> <Badge text="Note" variant="note" /> <Badge text="Tip" variant="tip" />
+<Badge text="Success" variant="success" /> <Badge text="Caution" variant="caution" />
+<Badge text="Danger" variant="danger" />
 
-<Badge text="Small" size="small" variant="note" /> <Badge text="Medium" size="medium" variant="success" /> <Badge text="Large" size="large" variant="danger" />
+<Badge text="Small" size="small" variant="note" />
+<Badge text="Medium" size="medium" variant="success" />
+<Badge text="Large" size="large" variant="danger" />
 
 ### Badge in a heading <Badge text="v0.1" variant="tip" />
 
@@ -96,9 +101,15 @@ Asides also come from the `:::note` directive syntax.
 
 ## Link buttons
 
-<LinkButton href="/" icon="right-arrow">Primary action</LinkButton>
-<LinkButton href="/showcase/" variant="secondary" icon="external">Secondary</LinkButton>
-<LinkButton href="#tabs" variant="minimal">Minimal</LinkButton>
+<LinkButton href="/" icon="right-arrow">
+  Primary action
+</LinkButton>
+<LinkButton href="/showcase/" variant="secondary" icon="external">
+  Secondary
+</LinkButton>
+<LinkButton href="#tabs" variant="minimal">
+  Minimal
+</LinkButton>
 
 ## Tabs
 

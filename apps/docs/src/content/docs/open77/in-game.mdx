@@ -80,14 +80,14 @@ interface Window {
 
 A native `<select>` opens a popup that does not render reliably in the CEF compositor, and OPEN//77's own test suite rejects any native select under `resources/*/web` ([UI kit](https://open2077.net/docs/ui-kit)). Static Bloom treats every browser-drawn popup the same way:
 
-| Instead of                         | Use                                                        |
-| ---------------------------------- | ---------------------------------------------------------- |
-| `<select>`                         | `SbSelect`, `SbCombobox` or `SbListbox`                    |
-| `<input type="date">`              | `SbDatePicker` or `SbDateField`                            |
-| `<input type="time">`              | `SbTimeField`                                              |
-| `<input type="color">`             | `SbColorPicker`                                            |
-| `<datalist>`                       | `SbCombobox` or `SbAutocomplete`                           |
-| `title="…"` tooltips               | `SbTooltip`, or visible text with an `aria-label`          |
+| Instead of             | Use                                               |
+| ---------------------- | ------------------------------------------------- |
+| `<select>`             | `SbSelect`, `SbCombobox` or `SbListbox`           |
+| `<input type="date">`  | `SbDatePicker` or `SbDateField`                   |
+| `<input type="time">`  | `SbTimeField`                                     |
+| `<input type="color">` | `SbColorPicker`                                   |
+| `<datalist>`           | `SbCombobox` or `SbAutocomplete`                  |
+| `title="…"` tooltips   | `SbTooltip`, or visible text with an `aria-label` |
 
 The Vue components draw their lists, calendars and tooltips in the page through portals. In the CSS layer, `sb-select` (a styled native select) and `sb-tooltip` are for websites only.
 
@@ -151,7 +151,12 @@ if not page then print("dev page refused: " .. tostring(reason)) end
 `localhost` is the player's own PC: other testers need a reachable host. A page reload injects the bridge again, and the app calls `Open77.ready()` again on load, so the client script can resend its state ([remote pages](https://open2077.net/docs/resource-runtime#remote-pages-external-content-and-hot-reload)).
 
 <Aside type="tip">
-  Start in Blackout (`data-flavor="blackout"`): it has the darkest neutrals and the most contrast over game imagery.
+  Start in Blackout (`data-flavor="blackout"`): it has the darkest neutrals and the most contrast
+  over game imagery.
 </Aside>
 
-<LinkCard title="HUD patterns" href="/open77/hud-patterns/" description="Panels, stat bars, key hints and toasts that stay legible over the game." />
+<LinkCard
+  title="HUD patterns"
+  href="/open77/hud-patterns/"
+  description="Panels, stat bars, key hints and toasts that stay legible over the game."
+/>

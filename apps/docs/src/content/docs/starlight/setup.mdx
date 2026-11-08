@@ -114,7 +114,11 @@ window.staticBloom?.setFlavor('blackout') // persists and applies
 Your own Expressive Code options win: `themes` replace the generated ones, and `styleOverrides` merge over the plugin's, group by group for `frames` and `textMarkers`. The themes are exported for other Expressive Code or Shiki setups:
 
 ```js
-import { createExpressiveCodeTheme, staticBloomDark, staticBloomLight } from '@static-bloom/starlight'
+import {
+  createExpressiveCodeTheme,
+  staticBloomDark,
+  staticBloomLight,
+} from '@static-bloom/starlight'
 
 const blackoutTheme = createExpressiveCodeTheme('blackout')
 ```
@@ -148,7 +152,7 @@ starlight({
 
 Tailwind's preflight is left out because Starlight ships its own reset; the border reset is the one piece Tailwind's border utilities need. Register `@tailwindcss/vite` in `vite.plugins`. `@astrojs/starlight-tailwind` is compatible but not required.
 
-### sb-* demos in content
+### sb-\* demos in content
 
 These docs also render the framework-free [CSS components](/css-components/) inside pages. They import the component and utility layers after the lines above:
 

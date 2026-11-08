@@ -24,7 +24,13 @@ const visible = computed(() => jobs.slice((page.value - 1) * perPage, page.value
       <ul class="m-0 grid list-none gap-1 p-0 text-sm text-fg-muted">
         <li v-for="job in visible" :key="job">{{ job }}</li>
       </ul>
-      <SbPagination v-model:page="page" :total="jobs.length" :items-per-page="perPage" :sibling-count="1" show-edges>
+      <SbPagination
+        v-model:page="page"
+        :total="jobs.length"
+        :items-per-page="perPage"
+        :sibling-count="1"
+        show-edges
+      >
         <SbPaginationList v-slot="{ items }">
           <SbPaginationFirst />
           <SbPaginationPrev />

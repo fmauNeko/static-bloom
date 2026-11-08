@@ -23,8 +23,18 @@ const { flavor, resolvedFlavor, isDark } = useFlavor()
 <template>
   <SbProvider>
     <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-      <SbFlavorSelect class="max-w-full flex-wrap" :show-labels="props.showLabels" :size="props.size" :label="props.label" />
-      <p v-if="props.status" class="m-0 font-mono text-xs text-fg-muted" aria-live="polite" data-flavor-status>
+      <SbFlavorSelect
+        class="max-w-full flex-wrap"
+        :show-labels="props.showLabels"
+        :size="props.size"
+        :label="props.label"
+      />
+      <p
+        v-if="props.status"
+        class="m-0 font-mono text-xs text-fg-muted"
+        aria-live="polite"
+        data-flavor-status
+      >
         <span class="text-fg-subtle">preference</span> {{ flavor }}
         <span class="text-fg-subtle">· resolved</span> {{ resolvedFlavor }}
         <span class="text-fg-subtle">· theme</span> {{ isDark ? 'dark' : 'light' }}

@@ -35,7 +35,9 @@ These components move people between views, sections and steps. Each wraps a Rek
 
 Switches between panels in place, wrapping Reka `Tabs`. Add `SbTabsIndicator` inside the list for the sliding underline or pill.
 
-<Demo label="Tabs demo"><TabsDemo client:visible /></Demo>
+<Demo label="Tabs demo">
+  <TabsDemo client:visible />
+</Demo>
 
 <Code code={tabsSource} lang="vue" title="TabsDemo.vue" />
 
@@ -47,16 +49,16 @@ SbTabs
 └─ SbTabsContent (value)
 ```
 
-| Prop             | Type                           | Default        | Effect                                                    |
-| ---------------- | ------------------------------ | -------------- | --------------------------------------------------------- |
-| `modelValue`     | `string \| number`             | none           | Active tab, `v-model`                                     |
-| `defaultValue`   | `string \| number`             | none           | Uncontrolled initial tab (Reka)                           |
-| `variant`        | `'underline' \| 'pill'`        | `'underline'`  | Underline under the list, or a filled pill                |
-| `size`           | `'sm' \| 'md' \| 'lg'`         | `'md'`         | Trigger height and text size                              |
-| `stretch`        | `boolean`                      | `false`        | Triggers share the list width equally                     |
-| `orientation`    | `'horizontal' \| 'vertical'`   | `'horizontal'` | Vertical tabs put the list beside the panels (Reka)       |
-| `activationMode` | `'automatic' \| 'manual'`      | `'automatic'`  | `manual` waits for Enter or Space before switching (Reka) |
-| `unmountOnHide`  | `boolean`                      | `true`         | Removes hidden panels from the DOM (Reka)                 |
+| Prop             | Type                         | Default        | Effect                                                    |
+| ---------------- | ---------------------------- | -------------- | --------------------------------------------------------- |
+| `modelValue`     | `string \| number`           | none           | Active tab, `v-model`                                     |
+| `defaultValue`   | `string \| number`           | none           | Uncontrolled initial tab (Reka)                           |
+| `variant`        | `'underline' \| 'pill'`      | `'underline'`  | Underline under the list, or a filled pill                |
+| `size`           | `'sm' \| 'md' \| 'lg'`       | `'md'`         | Trigger height and text size                              |
+| `stretch`        | `boolean`                    | `false`        | Triggers share the list width equally                     |
+| `orientation`    | `'horizontal' \| 'vertical'` | `'horizontal'` | Vertical tabs put the list beside the panels (Reka)       |
+| `activationMode` | `'automatic' \| 'manual'`    | `'automatic'`  | `manual` waits for Enter or Space before switching (Reka) |
+| `unmountOnHide`  | `boolean`                    | `true`         | Removes hidden panels from the DOM (Reka)                 |
 
 **Keyboard and accessibility.** The list has the `tablist` role and each trigger is a `tab` linked to its `tabpanel`, with `aria-selected` on the active one. Arrow keys move along the list, skip disabled tabs and, in automatic mode, activate the tab they land on. Name the list with `aria-label`. The indicator is `aria-hidden`.
 
@@ -64,7 +66,9 @@ SbTabs
 
 A stack of sections that expand and collapse, wrapping Reka `Accordion`. Each trigger shows a chevron that turns when its section opens.
 
-<Demo label="Accordion demo"><AccordionDemo client:visible /></Demo>
+<Demo label="Accordion demo">
+  <AccordionDemo client:visible />
+</Demo>
 
 <Code code={accordionSource} lang="vue" title="AccordionDemo.vue" />
 
@@ -75,14 +79,14 @@ SbAccordion
    └─ SbAccordionContent
 ```
 
-| Prop           | Type                                | Default     | Effect                                                     |
-| -------------- | ----------------------------------- | ----------- | ---------------------------------------------------------- |
-| `type`         | `'single' \| 'multiple'`            | none        | One open item at a time, or any number (Reka)              |
-| `modelValue`   | `string \| string[]`                | none        | Open item(s), `v-model`                                    |
-| `defaultValue` | `string \| string[]`                | none        | Uncontrolled open item(s) (Reka)                           |
-| `collapsible`  | `boolean`                           | `false`     | With `type="single"`, lets the open item close (Reka)      |
-| `variant`      | `'default' \| 'boxed' \| 'ghost'`   | `'default'` | Divided rows, separate panels, or no rules                 |
-| `disabled`     | `boolean`                           | `false`     | Disables every item; `SbAccordionItem` takes it too (Reka) |
+| Prop           | Type                              | Default     | Effect                                                     |
+| -------------- | --------------------------------- | ----------- | ---------------------------------------------------------- |
+| `type`         | `'single' \| 'multiple'`          | none        | One open item at a time, or any number (Reka)              |
+| `modelValue`   | `string \| string[]`              | none        | Open item(s), `v-model`                                    |
+| `defaultValue` | `string \| string[]`              | none        | Uncontrolled open item(s) (Reka)                           |
+| `collapsible`  | `boolean`                         | `false`     | With `type="single"`, lets the open item close (Reka)      |
+| `variant`      | `'default' \| 'boxed' \| 'ghost'` | `'default'` | Divided rows, separate panels, or no rules                 |
+| `disabled`     | `boolean`                         | `false`     | Disables every item; `SbAccordionItem` takes it too (Reka) |
 
 **Keyboard.** ArrowDown and ArrowUp move between triggers, Home and End jump to the ends, Space or Enter toggles the focused item. A single accordion closes the open item when another opens.
 
@@ -90,7 +94,9 @@ SbAccordion
 
 One section that shows and hides, wrapping Reka `Collapsible`. Use it for optional details; use `SbAccordion` for a set of sections.
 
-<Demo label="Collapsible demo"><CollapsibleDemo client:visible /></Demo>
+<Demo label="Collapsible demo">
+  <CollapsibleDemo client:visible />
+</Demo>
 
 <Code code={collapsibleSource} lang="vue" title="CollapsibleDemo.vue" />
 
@@ -100,11 +106,11 @@ SbCollapsible
 └─ SbCollapsibleContent
 ```
 
-| Prop          | Type      | Default | Effect                                         |
-| ------------- | --------- | ------- | ---------------------------------------------- |
-| `open`        | `boolean` | none    | Controlled state, `v-model:open` (Reka)        |
-| `defaultOpen` | `boolean` | `false` | Uncontrolled initial state (Reka)              |
-| `disabled`    | `boolean` | `false` | The trigger stops toggling (Reka)              |
+| Prop          | Type      | Default | Effect                                  |
+| ------------- | --------- | ------- | --------------------------------------- |
+| `open`        | `boolean` | none    | Controlled state, `v-model:open` (Reka) |
+| `defaultOpen` | `boolean` | `false` | Uncontrolled initial state (Reka)       |
+| `disabled`    | `boolean` | `false` | The trigger stops toggling (Reka)       |
 
 **Keyboard and accessibility.** The trigger is a button with `aria-expanded` and `aria-controls`; Enter or Space toggles it.
 
@@ -112,7 +118,9 @@ SbCollapsible
 
 Site navigation with dropdown panels, wrapping Reka `NavigationMenu`. Triggers open their content on hover or click; `SbNavigationMenuViewport` hosts the open panel and `SbNavigationMenuIndicator` points at its trigger. `SbNavigationMenuSub` nests a second level inside a panel.
 
-<Demo label="Navigation menu demo"><NavigationMenuDemo client:visible /></Demo>
+<Demo label="Navigation menu demo">
+  <NavigationMenuDemo client:visible />
+</Demo>
 
 <Code code={navigationMenuSource} lang="vue" title="NavigationMenuDemo.vue" />
 
@@ -136,7 +144,9 @@ SbNavigationMenu
 
 Page controls for a long list, wrapping Reka `Pagination`. The list's slot provides the page items, including ellipses, so you render numbers and gaps yourself.
 
-<Demo label="Pagination demo"><PaginationDemo client:visible /></Demo>
+<Demo label="Pagination demo">
+  <PaginationDemo client:visible />
+</Demo>
 
 <Code code={paginationSource} lang="vue" title="PaginationDemo.vue" />
 
@@ -150,20 +160,20 @@ SbPagination
    └─ SbPaginationLast
 ```
 
-| Part                   | Prop           | Type                   | Default           | Effect                                            |
-| ---------------------- | -------------- | ---------------------- | ----------------- | ------------------------------------------------- |
-| `SbPagination`         | `itemsPerPage` | `number`               | required          | Items on one page (Reka)                          |
-|                        | `total`        | `number`               | `0`               | Number of items (Reka)                            |
-|                        | `page`         | `number`               | none              | Current page, `v-model:page` (Reka)               |
-|                        | `defaultPage`  | `number`               | `1`               | Uncontrolled initial page (Reka)                  |
-|                        | `siblingCount` | `number`               | `2`               | Pages shown on each side of the current one (Reka)|
-|                        | `showEdges`    | `boolean`              | `false`           | Always shows the first and last page (Reka)       |
-|                        | `size`         | `'sm' \| 'md' \| 'lg'` | `'md'`            | Size of every button                              |
-|                        | `disabled`     | `boolean`              | `false`           | Disables every control (Reka)                     |
-| `SbPaginationFirst`    | `label`        | `string`               | `'First Page'`    | Accessible name of the icon button                |
-| `SbPaginationPrev`     | `label`        | `string`               | `'Previous Page'` | Accessible name of the icon button                |
-| `SbPaginationNext`     | `label`        | `string`               | `'Next Page'`     | Accessible name of the icon button                |
-| `SbPaginationLast`     | `label`        | `string`               | `'Last Page'`     | Accessible name of the icon button                |
+| Part                | Prop           | Type                   | Default           | Effect                                             |
+| ------------------- | -------------- | ---------------------- | ----------------- | -------------------------------------------------- |
+| `SbPagination`      | `itemsPerPage` | `number`               | required          | Items on one page (Reka)                           |
+|                     | `total`        | `number`               | `0`               | Number of items (Reka)                             |
+|                     | `page`         | `number`               | none              | Current page, `v-model:page` (Reka)                |
+|                     | `defaultPage`  | `number`               | `1`               | Uncontrolled initial page (Reka)                   |
+|                     | `siblingCount` | `number`               | `2`               | Pages shown on each side of the current one (Reka) |
+|                     | `showEdges`    | `boolean`              | `false`           | Always shows the first and last page (Reka)        |
+|                     | `size`         | `'sm' \| 'md' \| 'lg'` | `'md'`            | Size of every button                               |
+|                     | `disabled`     | `boolean`              | `false`           | Disables every control (Reka)                      |
+| `SbPaginationFirst` | `label`        | `string`               | `'First Page'`    | Accessible name of the icon button                 |
+| `SbPaginationPrev`  | `label`        | `string`               | `'Previous Page'` | Accessible name of the icon button                 |
+| `SbPaginationNext`  | `label`        | `string`               | `'Next Page'`     | Accessible name of the icon button                 |
+| `SbPaginationLast`  | `label`        | `string`               | `'Last Page'`     | Accessible name of the icon button                 |
 
 **Accessibility.** The root renders a `<nav>` named "Pagination"; pass `aria-label` to name it after its list when a page has several. The current page carries `aria-current="page"`, and First and Previous are disabled on page 1 (Next and Last on the final page).
 
@@ -171,7 +181,9 @@ SbPagination
 
 The path from the top of a hierarchy to the current page. It is plain markup on Reka's `Primitive`, with no state.
 
-<Demo label="Breadcrumb demo"><BreadcrumbDemo client:visible /></Demo>
+<Demo label="Breadcrumb demo">
+  <BreadcrumbDemo client:visible />
+</Demo>
 
 <Code code={breadcrumbSource} lang="vue" title="BreadcrumbDemo.vue" />
 
@@ -183,11 +195,11 @@ SbBreadcrumb (nav)
    └─ SbBreadcrumbSeparator (li)
 ```
 
-| Part                   | Prop    | Type     | Default        | Effect                                        |
-| ---------------------- | ------- | -------- | -------------- | --------------------------------------------- |
-| `SbBreadcrumb`         | `label` | `string` | `'Breadcrumb'` | `aria-label` of the navigation landmark       |
-| `SbBreadcrumbLink`     | `href`  | `string` | none           | Link target                                   |
-| `SbBreadcrumbEllipsis` | `label` | `string` | `'More pages'` | Screen-reader text for the collapsed segment  |
+| Part                   | Prop    | Type     | Default        | Effect                                       |
+| ---------------------- | ------- | -------- | -------------- | -------------------------------------------- |
+| `SbBreadcrumb`         | `label` | `string` | `'Breadcrumb'` | `aria-label` of the navigation landmark      |
+| `SbBreadcrumbLink`     | `href`  | `string` | none           | Link target                                  |
+| `SbBreadcrumbEllipsis` | `label` | `string` | `'More pages'` | Screen-reader text for the collapsed segment |
 
 Each part takes `as` and `as-child`, with the defaults shown in the anatomy. `SbBreadcrumbPage` sets `aria-current="page"`; separators default to a chevron, are `aria-hidden`, and accept your own icon in their slot.
 
@@ -195,7 +207,9 @@ Each part takes `as` and `as-child`, with the defaults shown in the anatomy. `Sb
 
 Progress through ordered steps, wrapping Reka `Stepper`. The root's slot exposes `nextStep`, `prevStep`, `isFirstStep` and `isLastStep`; each item's slot exposes its `state`.
 
-<Demo label="Stepper demo"><StepperDemo client:visible /></Demo>
+<Demo label="Stepper demo">
+  <StepperDemo client:visible />
+</Demo>
 
 <Code code={stepperSource} lang="vue" title="StepperDemo.vue" />
 
@@ -209,12 +223,12 @@ SbStepper
    └─ SbStepperSeparator
 ```
 
-| Prop           | Type                         | Default        | Effect                                                   |
-| -------------- | ---------------------------- | -------------- | -------------------------------------------------------- |
-| `modelValue`   | `number`                     | none           | Active step, `v-model` (Reka)                            |
-| `defaultValue` | `number`                     | `1`            | Uncontrolled initial step (Reka)                         |
-| `orientation`  | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout and arrow-key axis (Reka)                         |
-| `linear`       | `boolean`                    | `true`         | Steps must be completed in order (Reka)                  |
+| Prop           | Type                         | Default        | Effect                                  |
+| -------------- | ---------------------------- | -------------- | --------------------------------------- |
+| `modelValue`   | `number`                     | none           | Active step, `v-model` (Reka)           |
+| `defaultValue` | `number`                     | `1`            | Uncontrolled initial step (Reka)        |
+| `orientation`  | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout and arrow-key axis (Reka)        |
+| `linear`       | `boolean`                    | `true`         | Steps must be completed in order (Reka) |
 
 `SbStepperItem` takes `step` (required) and `disabled`.
 
@@ -224,7 +238,9 @@ SbStepper
 
 A hierarchical list, wrapping Reka `Tree`. The root flattens your items and hands them to its slot; render one `SbTreeItem` per entry. `SbTreeItem` draws a chevron when you pass `has-children` and indents by level.
 
-<Demo label="Tree demo"><TreeDemo client:visible /></Demo>
+<Demo label="Tree demo">
+  <TreeDemo client:visible />
+</Demo>
 
 <Code code={treeSource} lang="vue" title="TreeDemo.vue" />
 
@@ -233,16 +249,16 @@ SbTree (slot: { flattenItems })
 └─ SbTreeItem v-for item in flattenItems (v-bind="item.bind", has-children)
 ```
 
-| Part         | Prop          | Type                           | Default  | Effect                                                    |
-| ------------ | ------------- | ------------------------------ | -------- | --------------------------------------------------------- |
-| `SbTree`     | `items`       | `T[]`                          | none     | Top-level items (Reka)                                    |
-|              | `getKey`      | `(item: T) => string`          | required | Unique key of an item (Reka)                              |
-|              | `getChildren` | `(item: T) => T[] \| undefined`| none     | Children of an item; Reka reads `children` without it      |
-|              | `modelValue`  | `T \| T[]`                     | none     | Selection, `v-model` (Reka)                               |
-|              | `expanded`    | `string[]`                     | none     | Keys of open branches, `v-model:expanded` (Reka)          |
-|              | `multiple`    | `boolean`                      | `false`  | Multiple selection (Reka)                                 |
-|              | `disabled`    | `boolean`                      | `false`  | Disables the whole tree (Reka)                            |
-| `SbTreeItem` | `hasChildren` | `boolean`                      | `false`  | Shows the expand chevron, or a spacer when false          |
+| Part         | Prop          | Type                            | Default  | Effect                                                |
+| ------------ | ------------- | ------------------------------- | -------- | ----------------------------------------------------- |
+| `SbTree`     | `items`       | `T[]`                           | none     | Top-level items (Reka)                                |
+|              | `getKey`      | `(item: T) => string`           | required | Unique key of an item (Reka)                          |
+|              | `getChildren` | `(item: T) => T[] \| undefined` | none     | Children of an item; Reka reads `children` without it |
+|              | `modelValue`  | `T \| T[]`                      | none     | Selection, `v-model` (Reka)                           |
+|              | `expanded`    | `string[]`                      | none     | Keys of open branches, `v-model:expanded` (Reka)      |
+|              | `multiple`    | `boolean`                       | `false`  | Multiple selection (Reka)                             |
+|              | `disabled`    | `boolean`                       | `false`  | Disables the whole tree (Reka)                        |
+| `SbTreeItem` | `hasChildren` | `boolean`                       | `false`  | Shows the expand chevron, or a spacer when false      |
 
 `SbTree` and `SbTreeItem` are generic over your item type. The other Reka `TreeRoot` and `TreeItem` props and emits pass through.
 
@@ -252,7 +268,9 @@ SbTree (slot: { flattenItems })
 
 A scroll container with themed, overlay scrollbars, wrapping Reka `ScrollArea`. You place the viewport and each scrollbar yourself.
 
-<Demo label="Scroll area demo"><ScrollAreaDemo client:visible /></Demo>
+<Demo label="Scroll area demo">
+  <ScrollAreaDemo client:visible />
+</Demo>
 
 <Code code={scrollAreaSource} lang="vue" title="ScrollAreaDemo.vue" />
 
@@ -264,9 +282,9 @@ SbScrollArea
 └─ SbScrollAreaCorner (when both scrollbars show)
 ```
 
-| Prop              | Type                                                     | Default   | Effect                                              |
-| ----------------- | -------------------------------------------------------- | --------- | --------------------------------------------------- |
-| `type`            | `'auto' \| 'always' \| 'scroll' \| 'hover' \| 'glimpse'` | `'hover'` | When the scrollbars are visible (Reka)              |
+| Prop              | Type                                                     | Default   | Effect                                                   |
+| ----------------- | -------------------------------------------------------- | --------- | -------------------------------------------------------- |
+| `type`            | `'auto' \| 'always' \| 'scroll' \| 'hover' \| 'glimpse'` | `'hover'` | When the scrollbars are visible (Reka)                   |
 | `scrollHideDelay` | `number`                                                 | `600`     | Delay in ms before `scroll` and `hover` bars hide (Reka) |
 
 `SbScrollAreaScrollbar` takes Reka's `orientation` (`'vertical'` by default).
@@ -277,7 +295,9 @@ SbScrollArea
 
 Resizable panels, wrapping Reka `Splitter`. Sizes are percentages of the group unless a panel sets `size-unit="px"`. The handle shows a grip and is a focusable separator.
 
-<Demo label="Splitter demo"><SplitterDemo client:visible /></Demo>
+<Demo label="Splitter demo">
+  <SplitterDemo client:visible />
+</Demo>
 
 <Code code={splitterSource} lang="vue" title="SplitterDemo.vue" />
 
@@ -288,16 +308,16 @@ SbSplitterGroup (direction)
 └─ SbSplitterPanel
 ```
 
-| Part                     | Prop               | Type                         | Default           | Effect                                           |
-| ------------------------ | ------------------ | ---------------------------- | ----------------- | ------------------------------------------------ |
-| `SbSplitterGroup`        | `direction`        | `'horizontal' \| 'vertical'` | required          | Panels side by side or stacked (Reka)            |
-|                          | `keyboardResizeBy` | `number \| null`             | `10`              | Arrow-key step (Reka)                            |
-|                          | `autoSaveId`       | `string \| null`             | `null`            | Saves the layout in `localStorage` (Reka)        |
-| `SbSplitterPanel`        | `defaultSize`      | `number`                     | none              | Initial size (Reka)                              |
-|                          | `minSize`          | `number`                     | `10`              | Smallest size (Reka)                             |
-|                          | `maxSize`          | `number`                     | `100`             | Largest size (Reka)                              |
+| Part                     | Prop               | Type                         | Default           | Effect                                              |
+| ------------------------ | ------------------ | ---------------------------- | ----------------- | --------------------------------------------------- |
+| `SbSplitterGroup`        | `direction`        | `'horizontal' \| 'vertical'` | required          | Panels side by side or stacked (Reka)               |
+|                          | `keyboardResizeBy` | `number \| null`             | `10`              | Arrow-key step (Reka)                               |
+|                          | `autoSaveId`       | `string \| null`             | `null`            | Saves the layout in `localStorage` (Reka)           |
+| `SbSplitterPanel`        | `defaultSize`      | `number`                     | none              | Initial size (Reka)                                 |
+|                          | `minSize`          | `number`                     | `10`              | Smallest size (Reka)                                |
+|                          | `maxSize`          | `number`                     | `100`             | Largest size (Reka)                                 |
 |                          | `collapsible`      | `boolean`                    | `false`           | Collapses below `minSize` to `collapsedSize` (Reka) |
-| `SbSplitterResizeHandle` | `label`            | `string`                     | `'Resize panels'` | `aria-label` of the separator                    |
+| `SbSplitterResizeHandle` | `label`            | `string`                     | `'Resize panels'` | `aria-label` of the separator                       |
 
 The group and panel emits (`@layout`, `@resize`, `@collapse`, `@expand`) pass through.
 

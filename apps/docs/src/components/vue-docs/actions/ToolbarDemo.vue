@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { SbProvider, SbToolbar, SbToolbarButton, SbToolbarLink, SbToolbarSeparator, SbToolbarToggleGroup, SbToolbarToggleItem } from '@static-bloom/vue'
+import {
+  SbProvider,
+  SbToolbar,
+  SbToolbarButton,
+  SbToolbarLink,
+  SbToolbarSeparator,
+  SbToolbarToggleGroup,
+  SbToolbarToggleItem,
+} from '@static-bloom/vue'
 </script>
 
 <template>

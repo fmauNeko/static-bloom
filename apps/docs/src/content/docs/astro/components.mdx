@@ -28,14 +28,14 @@ A complete HTML document for pages outside Starlight. The body gets the canvas b
 </Layout>
 ```
 
-| Prop          | Default          | Effect                                                     |
-| ------------- | ---------------- | ---------------------------------------------------------- |
-| `title`       | `'Static Bloom'` | The `<title>`                                              |
-| `description` | none             | A `<meta name="description">`                              |
-| `lang`        | `'en'`           | `lang` on `<html>`                                         |
-| `flavor`      | none             | Initial `data-flavor` and `data-theme` in the server HTML  |
-| `accent`      | none             | Initial `data-accent` in the server HTML                   |
-| `class`       | none             | Classes on `<body>`                                        |
+| Prop          | Default          | Effect                                                    |
+| ------------- | ---------------- | --------------------------------------------------------- |
+| `title`       | `'Static Bloom'` | The `<title>`                                             |
+| `description` | none             | A `<meta name="description">`                             |
+| `lang`        | `'en'`           | `lang` on `<html>`                                        |
+| `flavor`      | none             | Initial `data-flavor` and `data-theme` in the server HTML |
+| `accent`      | none             | Initial `data-accent` in the server HTML                  |
+| `class`       | none             | Classes on `<body>`                                       |
 
 The default slot is the page; the `head` slot adds elements to `<head>`.
 
@@ -55,10 +55,10 @@ A labelled native `<select>` with Auto and the four flavors, wrapped in an `<sb-
 <FlavorSelect label="Color flavor" class="settings-flavor" />
 ```
 
-| Prop    | Default          | Effect                              |
-| ------- | ---------------- | ----------------------------------- |
-| `label` | `'Color flavor'` | Visible label and accessible name   |
-| `class` | none             | Classes on the custom element       |
+| Prop    | Default          | Effect                            |
+| ------- | ---------------- | --------------------------------- |
+| `label` | `'Color flavor'` | Visible label and accessible name |
+| `class` | none             | Classes on the custom element     |
 
 The control stays disabled until a runtime is available, including when JavaScript is off. It is styled with `sb-label` and `sb-select`, so pages that do not load the full CSS need `@static-bloom/css/components.css`.
 

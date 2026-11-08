@@ -9,12 +9,12 @@ import FlavorSelectDemo from '../../../components/demos/FlavorSelectDemo.vue'
 
 A flavor is a complete palette: neutrals from the deepest background to body text, plus twelve accents. Static Bloom has four, one night in the city from dusk to dawn.
 
-| Flavor     | Theme | Character                           | Use for                    |
-| ---------- | ----- | ----------------------------------- | -------------------------- |
-| `dusk`     | dark  | Plum ink, the lightest dark base    | Long reading               |
-| `midnight` | dark  | Saturated midnight indigo           | Websites and docs, default |
-| `blackout` | dark  | Near-black steel, highest contrast  | In-game HUDs               |
-| `daybreak` | light | Pale dawn lavender, deeper accents  | Light mode                 |
+| Flavor     | Theme | Character                          | Use for                    |
+| ---------- | ----- | ---------------------------------- | -------------------------- |
+| `dusk`     | dark  | Plum ink, the lightest dark base   | Long reading               |
+| `midnight` | dark  | Saturated midnight indigo          | Websites and docs, default |
+| `blackout` | dark  | Near-black steel, highest contrast | In-game HUDs               |
+| `daybreak` | light | Pale dawn lavender, deeper accents | Light mode                 |
 
 The three dark flavors share the exact same accent values; only their neutrals change.
 
@@ -28,14 +28,14 @@ This is the Vue `SbFlavorSelect` from `@static-bloom/vue`. It shares one runtime
 
 ## Three attributes
 
-| Attribute     | Values                                         | Effect                                                                              |
-| ------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `data-flavor` | `dusk`, `midnight`, `blackout`, `daybreak`     | Selects the palette for the element and its descendants                             |
-| `data-theme`  | `dark`, `light`                                | Set with the flavor; drives the Tailwind `dark:` and `light:` variants and Starlight |
-| `data-accent` | one of the [12 accents](/foundations/color-roles/#accents) | Re-points `--sb-primary`, and with it links, focus rings and glow      |
+| Attribute     | Values                                                     | Effect                                                                               |
+| ------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `data-flavor` | `dusk`, `midnight`, `blackout`, `daybreak`                 | Selects the palette for the element and its descendants                              |
+| `data-theme`  | `dark`, `light`                                            | Set with the flavor; drives the Tailwind `dark:` and `light:` variants and Starlight |
+| `data-accent` | one of the [12 accents](/foundations/color-roles/#accents) | Re-points `--sb-primary`, and with it links, focus rings and glow                    |
 
 ```html
-<html data-flavor="midnight" data-theme="dark" data-accent="plasma">
+<html data-flavor="midnight" data-theme="dark" data-accent="plasma"></html>
 ```
 
 With no `data-flavor` on the root, Midnight applies, or Daybreak when the system prefers a light color scheme. An explicit attribute always wins over that fallback.
@@ -55,17 +55,23 @@ Every semantic token is re-declared on each `[data-flavor]` and `[data-accent]` 
 
 <Demo flavor="daybreak" layout="stack" label="Nested flavor scopes">
   <div class="sb-cluster">
-    <button type="button" class="sb-btn">Daybreak</button>
+    <button type="button" class="sb-btn">
+      Daybreak
+    </button>
     <span class="sb-badge sb-badge-dot sb-badge-success">online</span>
   </div>
   <Demo flavor="blackout" accent="acid" class="nested-scope">
-    <button type="button" class="sb-btn">Blackout, acid accent</button>
+    <button type="button" class="sb-btn">
+      Blackout, acid accent
+    </button>
     <span class="sb-badge sb-badge-dot sb-badge-success">online</span>
   </Demo>
 </Demo>
 
 <Aside>
-  The Tailwind `dark:` and `light:` variants match an attribute on the element or any ancestor, so inside a light scope on a dark page both match. Prefer semantic utilities such as `bg-canvas` and `text-fg`, which follow the nearest scope, over theme variants.
+  The Tailwind `dark:` and `light:` variants match an attribute on the element or any ancestor, so
+  inside a light scope on a dark page both match. Prefer semantic utilities such as `bg-canvas` and
+  `text-fg`, which follow the nearest scope, over theme variants.
 </Aside>
 
 ## Accents
@@ -73,12 +79,36 @@ Every semantic token is re-declared on each `[data-flavor]` and `[data-accent]` 
 `data-accent` swaps the primary intent for one subtree. Everything derived from it follows: solid buttons, links, focus rings and glow.
 
 <Demo label="Accent scopes">
-  <span data-accent="plasma"><button type="button" class="sb-btn">plasma</button></span>
-  <span data-accent="ion"><button type="button" class="sb-btn">ion</button></span>
-  <span data-accent="acid"><button type="button" class="sb-btn">acid</button></span>
-  <span data-accent="sodium"><button type="button" class="sb-btn">sodium</button></span>
-  <span data-accent="orchid"><button type="button" class="sb-btn">orchid</button></span>
-  <span data-accent="chrome"><button type="button" class="sb-btn">chrome</button></span>
+  <span data-accent="plasma">
+    <button type="button" class="sb-btn">
+      plasma
+    </button>
+  </span>
+  <span data-accent="ion">
+    <button type="button" class="sb-btn">
+      ion
+    </button>
+  </span>
+  <span data-accent="acid">
+    <button type="button" class="sb-btn">
+      acid
+    </button>
+  </span>
+  <span data-accent="sodium">
+    <button type="button" class="sb-btn">
+      sodium
+    </button>
+  </span>
+  <span data-accent="orchid">
+    <button type="button" class="sb-btn">
+      orchid
+    </button>
+  </span>
+  <span data-accent="chrome">
+    <button type="button" class="sb-btn">
+      chrome
+    </button>
+  </span>
 </Demo>
 
 An inner `data-accent` beats an outer one, and an accent set on an ancestor carries into nested flavor scopes. Avoid nesting more than two accent scopes; past that, CSS cannot pick the nearest one.

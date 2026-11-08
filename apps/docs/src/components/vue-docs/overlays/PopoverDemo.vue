@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { SbButton, SbPopover, SbPopoverClose, SbPopoverContent, SbPopoverTrigger, SbProvider } from '@static-bloom/vue'
+import {
+  SbButton,
+  SbPopover,
+  SbPopoverClose,
+  SbPopoverContent,
+  SbPopoverTrigger,
+  SbProvider,
+} from '@static-bloom/vue'
 </script>
 
 <template>

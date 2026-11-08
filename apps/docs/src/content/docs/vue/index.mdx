@@ -74,7 +74,7 @@ This is `SbFlavorSelect`, hydrated as an Astro island. It is a Reka toggle group
    ```
 
    ```html title="index.html"
-   <html lang="en" data-flavor="midnight" data-theme="dark">
+   <html lang="en" data-flavor="midnight" data-theme="dark"></html>
    ```
 
 </Steps>
@@ -83,20 +83,20 @@ This is `SbFlavorSelect`, hydrated as an Astro island. It is a Reka toggle group
 
 `SbProvider` wraps Reka's `ConfigProvider`, `TooltipProvider` and `ToastProvider`. Put one at the root of every Vue app, and one in every Astro island, since each island is its own app.
 
-| Prop                  | Default          | Effect                                                                            |
-| --------------------- | ---------------- | --------------------------------------------------------------------------------- |
+| Prop                  | Default          | Effect                                                                                        |
+| --------------------- | ---------------- | --------------------------------------------------------------------------------------------- |
 | `flavor`              | none             | Scopes a flavor to the subtree: a wrapper with `data-flavor`, `data-theme` and `color-scheme` |
-| `accent`              | none             | Scopes an accent to the subtree with `data-accent`                                |
-| `dir`                 | `'ltr'`          | Reading direction for every Reka primitive                                        |
-| `locale`              | `'en'`           | Locale for every Reka primitive, dates included                                   |
-| `teleportTo`          | `body`           | Where portalled content (menus, dialogs, toasts) is mounted                       |
-| `tooltipDelay`        | `300`            | Tooltip open delay in ms                                                          |
-| `tooltipSkipDelay`    | `200`            | Window in ms to open the next tooltip without delay                               |
-| `toastDuration`       | `5000`           | How long a toast stays visible, in ms                                             |
-| `toastSwipeDirection` | `'right'`        | Swipe direction that dismisses a toast                                            |
-| `toastLabel`          | `'Notification'` | Screen-reader label of the toast region                                           |
-| `toastLimit`          | none             | Maximum number of toasts shown at once                                            |
-| `tooltip`             | none             | Other Reka `TooltipProvider` props, passed as-is                                  |
+| `accent`              | none             | Scopes an accent to the subtree with `data-accent`                                            |
+| `dir`                 | `'ltr'`          | Reading direction for every Reka primitive                                                    |
+| `locale`              | `'en'`           | Locale for every Reka primitive, dates included                                               |
+| `teleportTo`          | `body`           | Where portalled content (menus, dialogs, toasts) is mounted                                   |
+| `tooltipDelay`        | `300`            | Tooltip open delay in ms                                                                      |
+| `tooltipSkipDelay`    | `200`            | Window in ms to open the next tooltip without delay                                           |
+| `toastDuration`       | `5000`           | How long a toast stays visible, in ms                                                         |
+| `toastSwipeDirection` | `'right'`        | Swipe direction that dismisses a toast                                                        |
+| `toastLabel`          | `'Notification'` | Screen-reader label of the toast region                                                       |
+| `toastLimit`          | none             | Maximum number of toasts shown at once                                                        |
+| `tooltip`             | none             | Other Reka `TooltipProvider` props, passed as-is                                              |
 
 It also hands Vue's `useId` to Reka, so generated ids match between the server render and hydration.
 
@@ -105,7 +105,13 @@ It also hands Vue's `useId` to Reka, so generated ids match between the server r
 Import components where you use them. The package ships one ES module per component and marks only its CSS as a side effect, so a bundler keeps just what you import:
 
 ```ts
-import { SbSelect, SbSelectContent, SbSelectItem, SbSelectTrigger, SbSelectValue } from '@static-bloom/vue'
+import {
+  SbSelect,
+  SbSelectContent,
+  SbSelectItem,
+  SbSelectTrigger,
+  SbSelectValue,
+} from '@static-bloom/vue'
 ```
 
 `StaticBloomPlugin` registers every `Sb*` component globally instead. It suits prototypes; it also pulls every component into the bundle.
@@ -123,12 +129,12 @@ createApp(App).use(StaticBloomPlugin).mount('#app')
 
 `useFlavor()` reads and sets the flavor, and `SbFlavorSelect` is its picker. They share the `static-bloom:flavor` storage key and the page runtime with every other package; [Flavors & theming](/foundations/flavors/#vue-useflavor) covers the composable and its options.
 
-| `SbFlavorSelect` prop | Default    | Effect                                       |
-| --------------------- | ---------- | -------------------------------------------- |
-| `show-labels`         | `false`    | Shows the flavor names next to the icons     |
-| `size`                | `'md'`     | `'sm'` or `'md'`                             |
-| `label`               | `'Flavor'` | Accessible name of the group                 |
-| `disabled`            | `false`    | Disables every option                        |
+| `SbFlavorSelect` prop | Default    | Effect                                   |
+| --------------------- | ---------- | ---------------------------------------- |
+| `show-labels`         | `false`    | Shows the flavor names next to the icons |
+| `size`                | `'md'`     | `'sm'` or `'md'`                         |
+| `label`               | `'Flavor'` | Accessible name of the group             |
+| `disabled`            | `false`    | Disables every option                    |
 
 The package also exports `cn` and `tv`, configured for the theme: see [Class merging](/tailwind/merging/#in-vue).
 
@@ -148,15 +154,15 @@ The components render on the server. `useFlavor` touches neither `window` nor `d
 
 ## Component families
 
-| Family         | Components                                                                                                                                                                 |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Foundations](/vue/composables/) | `SbProvider`, `SbFlavorSelect`, `useFlavor`, `StaticBloomPlugin`, `cn`, `tv`                                                                                              |
-| [Actions & HUD](/vue/actions/) | `SbButton`, `SbButtonGroup`, `SbToggle`, `SbToggleGroup`, `SbToolbar`, `SbBadge`, `SbKbd`, `SbKeyHint`, `SbCard`, `SbSeparator`, `SbAvatar`, `SbAspectRatio`, `SbSkeleton`, `SbSpinner`, `SbAlert`, `SbLink`, `SbProgress`, `SbRating`, `SbTable`, `SbHudPanel`, `SbStatBar`, `SbNeonText` |
-| [Forms](/vue/forms/) | `SbLabel`, `SbInput`, `SbInputGroup`, `SbTextarea`, `SbField`, `SbForm`, `SbCheckbox`, `SbCheckboxGroup`, `SbRadioGroup`, `SbSwitch`, `SbSlider`, `SbNumberField`, `SbPinInput`, `SbTagsInput`, `SbEditable`, `SbTagGroup` |
-| [Selection](/vue/selection/) | `SbSelect`, `SbCombobox`, `SbAutocomplete`, `SbListbox`                                                                                                                    |
-| [Date and time](/vue/datetime/) | `SbCalendar`, `SbRangeCalendar`, `SbDateField`, `SbDateRangeField`, `SbTimeField`, `SbTimeRangeField`, `SbDatePicker`, `SbDateRangePicker`, `SbMonthPicker`, `SbMonthRangePicker`, `SbYearPicker`, `SbYearRangePicker` |
-| [Color](/vue/color/) | `SbColorArea`, `SbColorField`, `SbColorSlider`, `SbColorSwatch`, `SbColorSwatchPicker`, `SbColorPicker`                                                                   |
-| [Overlays](/vue/overlays/) | `SbDialog`, `SbAlertDialog`, `SbSheet`, `SbDrawer`, `SbPopover`, `SbTooltip`, `SbHoverCard`, `SbDropdownMenu`, `SbContextMenu`, `SbMenubar`, `SbToast`, `SbToaster`        |
-| [Navigation](/vue/navigation/) | `SbTabs`, `SbAccordion`, `SbCollapsible`, `SbNavigationMenu`, `SbPagination`, `SbBreadcrumb`, `SbStepper`, `SbTree`, `SbScrollArea`, `SbSplitterGroup`                    |
+| Family                           | Components                                                                                                                                                                                                                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Foundations](/vue/composables/) | `SbProvider`, `SbFlavorSelect`, `useFlavor`, `StaticBloomPlugin`, `cn`, `tv`                                                                                                                                                                                                               |
+| [Actions & HUD](/vue/actions/)   | `SbButton`, `SbButtonGroup`, `SbToggle`, `SbToggleGroup`, `SbToolbar`, `SbBadge`, `SbKbd`, `SbKeyHint`, `SbCard`, `SbSeparator`, `SbAvatar`, `SbAspectRatio`, `SbSkeleton`, `SbSpinner`, `SbAlert`, `SbLink`, `SbProgress`, `SbRating`, `SbTable`, `SbHudPanel`, `SbStatBar`, `SbNeonText` |
+| [Forms](/vue/forms/)             | `SbLabel`, `SbInput`, `SbInputGroup`, `SbTextarea`, `SbField`, `SbForm`, `SbCheckbox`, `SbCheckboxGroup`, `SbRadioGroup`, `SbSwitch`, `SbSlider`, `SbNumberField`, `SbPinInput`, `SbTagsInput`, `SbEditable`, `SbTagGroup`                                                                 |
+| [Selection](/vue/selection/)     | `SbSelect`, `SbCombobox`, `SbAutocomplete`, `SbListbox`                                                                                                                                                                                                                                    |
+| [Date and time](/vue/datetime/)  | `SbCalendar`, `SbRangeCalendar`, `SbDateField`, `SbDateRangeField`, `SbTimeField`, `SbTimeRangeField`, `SbDatePicker`, `SbDateRangePicker`, `SbMonthPicker`, `SbMonthRangePicker`, `SbYearPicker`, `SbYearRangePicker`                                                                     |
+| [Color](/vue/color/)             | `SbColorArea`, `SbColorField`, `SbColorSlider`, `SbColorSwatch`, `SbColorSwatchPicker`, `SbColorPicker`                                                                                                                                                                                    |
+| [Overlays](/vue/overlays/)       | `SbDialog`, `SbAlertDialog`, `SbSheet`, `SbDrawer`, `SbPopover`, `SbTooltip`, `SbHoverCard`, `SbDropdownMenu`, `SbContextMenu`, `SbMenubar`, `SbToast`, `SbToaster`                                                                                                                        |
+| [Navigation](/vue/navigation/)   | `SbTabs`, `SbAccordion`, `SbCollapsible`, `SbNavigationMenu`, `SbPagination`, `SbBreadcrumb`, `SbStepper`, `SbTree`, `SbScrollArea`, `SbSplitterGroup`                                                                                                                                     |
 
 Each family also exports the compound parts of its components, such as `SbTabsList`, `SbTabsTrigger` and `SbTabsContent`.

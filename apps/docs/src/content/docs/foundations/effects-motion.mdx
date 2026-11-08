@@ -13,9 +13,15 @@ The effects are the identity: a neon tube glow called bloom, static grain, scanl
 Glow is a colored shadow built from `--sb-glow-color`, which defaults to the primary intent. Its strength is `--sb-glow-strength`: 1 on dark flavors, 0.35 on Daybreak, where a full glow would smudge.
 
 <Demo layout="grid" label="Glow sizes and colors">
-  <div class="sb-docs-tile sb-docs-tile-neon sb-glow-sm">sb-glow-sm <code>--sb-glow-sm</code></div>
-  <div class="sb-docs-tile sb-docs-tile-neon sb-glow">sb-glow <code>--sb-glow-md</code></div>
-  <div class="sb-docs-tile sb-docs-tile-neon sb-glow-lg">sb-glow-lg <code>--sb-glow-lg</code></div>
+  <div class="sb-docs-tile sb-docs-tile-neon sb-glow-sm">
+    sb-glow-sm <code>--sb-glow-sm</code>
+  </div>
+  <div class="sb-docs-tile sb-docs-tile-neon sb-glow">
+    sb-glow <code>--sb-glow-md</code>
+  </div>
+  <div class="sb-docs-tile sb-docs-tile-neon sb-glow-lg">
+    sb-glow-lg <code>--sb-glow-lg</code>
+  </div>
   <div class="sb-docs-tile sb-docs-tile-neon sb-glow sb-glow-ion">sb-glow-ion</div>
   <div class="sb-docs-tile sb-docs-tile-neon sb-glow sb-glow-acid">sb-glow-acid</div>
   <div class="sb-docs-tile sb-docs-tile-neon sb-glow sb-glow-danger">sb-glow-danger</div>
@@ -24,8 +30,12 @@ Glow is a colored shadow built from `--sb-glow-color`, which defaults to the pri
 Pick a color with `.sb-glow-<accent>` (all twelve) or `.sb-glow-<intent>` (`primary`, `secondary`, `info`, `success`, `warning`, `danger`), or set `--sb-glow-color` yourself. The glow tokens are declared on every element, so changing the color on an element rebuilds its own glow. Components already glow on hover and focus in their intent color.
 
 <Demo layout="stack" label="Text glow and gradient">
-  <p class="sb-h3 sb-text-glow" style="color: var(--sb-primary)">Text glow follows the accent</p>
-  <p class="sb-h3 sb-text-glow sb-glow-ion" style="color: var(--sb-ion)">or any color you pick</p>
+  <p class="sb-h3 sb-text-glow" style="color: var(--sb-primary)">
+    Text glow follows the accent
+  </p>
+  <p class="sb-h3 sb-text-glow sb-glow-ion" style="color: var(--sb-ion)">
+    or any color you pick
+  </p>
   <p class="sb-display-sm sb-gradient-text">Static Bloom</p>
 </Demo>
 
@@ -34,16 +44,27 @@ Pick a color with `.sb-glow-<accent>` (all twelve) or `.sb-glow-<intent>` (`prim
 ## Surface effects
 
 <Demo layout="grid" label="Surface effects">
-  <div class="sb-docs-tile sb-static" style="--sb-static-opacity: 0.35">sb-static <code>grain, boosted here</code></div>
-  <div class="sb-docs-tile sb-scanlines">sb-scanlines <code>--sb-scanlines</code></div>
-  <div class="sb-docs-tile sb-brackets">sb-brackets <code>HUD corner ticks</code></div>
-  <div class="sb-docs-tile sb-docs-tile-neon sb-brackets sb-scanlines sb-glow-sm" style="--sb-brackets-color: var(--sb-coolant); --sb-glow-color: var(--sb-coolant)">All three <code>coolant brackets</code></div>
+  <div class="sb-docs-tile sb-static" style="--sb-static-opacity: 0.35">
+    sb-static <code>grain, boosted here</code>
+  </div>
+  <div class="sb-docs-tile sb-scanlines">
+    sb-scanlines <code>--sb-scanlines</code>
+  </div>
+  <div class="sb-docs-tile sb-brackets">
+    sb-brackets <code>HUD corner ticks</code>
+  </div>
+  <div
+    class="sb-docs-tile sb-docs-tile-neon sb-brackets sb-scanlines sb-glow-sm"
+    style="--sb-brackets-color: var(--sb-coolant); --sb-glow-color: var(--sb-coolant)"
+  >
+    All three <code>coolant brackets</code>
+  </div>
 </Demo>
 
-| Class           | Effect                                                     | Tune with                                                                     |
-| --------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `.sb-static`    | Grain from `--sb-noise` (an inline SVG noise), in `::after` | `--sb-static-opacity` (default 0.09 on dark flavors, 0.05 on Daybreak)        |
-| `.sb-scanlines` | Horizontal lines from `--sb-scanlines`, as a background     | the shadow ink and flavor; lines are 3px apart                                 |
+| Class           | Effect                                                      | Tune with                                                                                                |
+| --------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `.sb-static`    | Grain from `--sb-noise` (an inline SVG noise), in `::after` | `--sb-static-opacity` (default 0.09 on dark flavors, 0.05 on Daybreak)                                   |
+| `.sb-scanlines` | Horizontal lines from `--sb-scanlines`, as a background     | the shadow ink and flavor; lines are 3px apart                                                           |
 | `.sb-brackets`  | Four L-shaped corner ticks with a soft glow, in `::before`  | `--sb-brackets-color`, `--sb-brackets-size` (12px), `--sb-brackets-width` (1.5px), `--sb-brackets-inset` |
 
 The three use different slots (`::before`, `::after`, background), so they combine on one element.
@@ -53,8 +74,12 @@ The three use different slots (`::before`, `::after`, background), so they combi
 `.sb-glass` is `--sb-glass` (`base` at 74%) with a 12px backdrop blur and a hairline border. It keeps text readable over arbitrary imagery, which is what in-game panels sit on.
 
 <Demo backdrop="game" label="Glass over a busy backdrop">
-  <div class="sb-docs-tile sb-glass sb-brackets">sb-glass <code>legible over game imagery</code></div>
-  <div class="sb-docs-tile sb-glass">Status <code>no brackets</code></div>
+  <div class="sb-docs-tile sb-glass sb-brackets">
+    sb-glass <code>legible over game imagery</code>
+  </div>
+  <div class="sb-docs-tile sb-glass">
+    Status <code>no brackets</code>
+  </div>
 </Demo>
 
 Blur tokens: `--sb-blur-sm` 4px, `--sb-blur-md` 12px, `--sb-blur-lg` 24px.
@@ -63,21 +88,28 @@ Blur tokens: `--sb-blur-sm` 4px, `--sb-blur-md` 12px, `--sb-blur-lg` 24px.
 
 Motion answers an interaction or a state change. Durations and easings are tokens:
 
-| Duration                 | Value | Easing                   | Curve                              |
-| ------------------------ | ----- | ------------------------ | ---------------------------------- |
-| `--sb-duration-instant`  | 75ms  | `--sb-ease-standard`     | `cubic-bezier(0.2, 0, 0, 1)`       |
-| `--sb-duration-fast`     | 150ms | `--sb-ease-out`          | `cubic-bezier(0.16, 1, 0.3, 1)`    |
-| `--sb-duration-base`     | 220ms | `--sb-ease-in`           | `cubic-bezier(0.7, 0, 0.84, 0)`    |
-| `--sb-duration-slow`     | 350ms | `--sb-ease-emphasized`   | `cubic-bezier(0.3, 0, 0, 1.15)`    |
-| `--sb-duration-slower`   | 500ms |                          |                                    |
+| Duration                | Value | Easing                 | Curve                           |
+| ----------------------- | ----- | ---------------------- | ------------------------------- |
+| `--sb-duration-instant` | 75ms  | `--sb-ease-standard`   | `cubic-bezier(0.2, 0, 0, 1)`    |
+| `--sb-duration-fast`    | 150ms | `--sb-ease-out`        | `cubic-bezier(0.16, 1, 0.3, 1)` |
+| `--sb-duration-base`    | 220ms | `--sb-ease-in`         | `cubic-bezier(0.7, 0, 0.84, 0)` |
+| `--sb-duration-slow`    | 350ms | `--sb-ease-emphasized` | `cubic-bezier(0.3, 0, 0, 1.15)` |
+| `--sb-duration-slower`  | 500ms |                        |                                 |
 
 Hover and color changes use `fast` with `standard`; entrances use `base` with `out`, exits `fast` with `in`. Keyframes ship as `sb-fade-in`, `sb-fade-out`, `sb-zoom-in`, `sb-zoom-out`, `sb-slide-in-from-{top,bottom,left,right}`, `sb-spin`, and the decorative loops `sb-pulse-glow`, `sb-flicker`, `sb-glitch`, `sb-scan` and `sb-shimmer`.
 
 <Demo layout="grid" label="Decorative loops">
-  <div class="sb-docs-tile sb-docs-tile-neon sb-pulse-glow">sb-pulse-glow <code>alarms, live states</code></div>
-  <div class="sb-docs-tile sb-flicker">sb-flicker <code>a failing neon tube</code></div>
+  <div class="sb-docs-tile sb-docs-tile-neon sb-pulse-glow">
+    sb-pulse-glow <code>alarms, live states</code>
+  </div>
+  <div class="sb-docs-tile sb-flicker">
+    sb-flicker <code>a failing neon tube</code>
+  </div>
 </Demo>
 
 <Aside title="Reduced motion">
-  Under `prefers-reduced-motion: reduce`, the duration tokens drop to 0.01ms and every animation and transition jumps to its end state, so `animationend` and `transitionend` still fire. Add `.sb-motion-essential` to an element whose motion carries meaning, such as a spinner for pending work. The Tailwind theme's `animate-*` utilities set `animation: none` under the same query.
+  Under `prefers-reduced-motion: reduce`, the duration tokens drop to 0.01ms and every animation and
+  transition jumps to its end state, so `animationend` and `transitionend` still fire. Add
+  `.sb-motion-essential` to an element whose motion carries meaning, such as a spinner for pending
+  work. The Tailwind theme's `animate-*` utilities set `animation: none` under the same query.
 </Aside>

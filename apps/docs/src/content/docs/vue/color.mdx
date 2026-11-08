@@ -29,7 +29,9 @@ Values are hex strings or Reka `Color` objects (`{ space: 'hsl', h, s, l, alpha 
 
 A complete picker behind one button: a Reka `Popover` holding a saturation and brightness area, hue and opacity sliders, a hex field, and optional presets. The trigger shows a swatch of the current color.
 
-<Demo label="Color picker demo"><ColorPickerDemo client:visible /></Demo>
+<Demo label="Color picker demo">
+  <ColorPickerDemo client:visible />
+</Demo>
 
 <Code code={colorPickerSource} lang="vue" title="ColorPickerDemo.vue" />
 
@@ -45,18 +47,18 @@ SbColorPicker
    └─ SbColorSwatchPicker of presets (when `presets` is set)
 ```
 
-| Prop           | Type                                | Default                | Effect                                                                     |
-| -------------- | ----------------------------------- | ---------------------- | -------------------------------------------------------------------------- |
-| `modelValue`   | `string \| Color`                   | none                   | Current color; `v-model` emits a string in `format`                        |
-| `defaultValue` | `string \| Color`                   | pure red               | Uncontrolled starting color; without it the picker starts at `hsl` 0, 100%, 50% |
-| `format`       | `ColorFormat`                       | `'hex'`                | Format of the emitted string, e.g. `'hex'` or `'hsl'`                      |
-| `label`        | `string`                            | `'Choose color'`       | Trigger text and accessible name, also the popover title                   |
-| `presets`      | `readonly { value; label? }[]`      | none                   | Swatches under the field; `value` is a color string                        |
-| `disabled`     | `boolean`                           | `false`                | Disables the trigger and every control                                     |
-| `open`         | `boolean`                           | none                   | Controlled open state, `v-model:open`                                      |
-| `defaultOpen`  | `boolean`                           | `false`                | Uncontrolled initial open state                                            |
-| `closeLabel`   | `string`                            | `'Close color picker'` | Accessible name of the close button                                        |
-| `class`        | `HTMLAttributes['class']`           | none                   | Merged onto the trigger                                                    |
+| Prop           | Type                           | Default                | Effect                                                                          |
+| -------------- | ------------------------------ | ---------------------- | ------------------------------------------------------------------------------- |
+| `modelValue`   | `string \| Color`              | none                   | Current color; `v-model` emits a string in `format`                             |
+| `defaultValue` | `string \| Color`              | pure red               | Uncontrolled starting color; without it the picker starts at `hsl` 0, 100%, 50% |
+| `format`       | `ColorFormat`                  | `'hex'`                | Format of the emitted string, e.g. `'hex'` or `'hsl'`                           |
+| `label`        | `string`                       | `'Choose color'`       | Trigger text and accessible name, also the popover title                        |
+| `presets`      | `readonly { value; label? }[]` | none                   | Swatches under the field; `value` is a color string                             |
+| `disabled`     | `boolean`                      | `false`                | Disables the trigger and every control                                          |
+| `open`         | `boolean`                      | none                   | Controlled open state, `v-model:open`                                           |
+| `defaultOpen`  | `boolean`                      | `false`                | Uncontrolled initial open state                                                 |
+| `closeLabel`   | `string`                       | `'Close color picker'` | Accessible name of the close button                                             |
+| `class`        | `HTMLAttributes['class']`      | none                   | Merged onto the trigger                                                         |
 
 Emits `update:modelValue` (string) and `update:open` (boolean). Other attributes go to the trigger button.
 
@@ -66,7 +68,9 @@ Emits `update:modelValue` (string) and `update:open` (boolean). Other attributes
 
 A two-dimensional picker over two channels of one color space, wrapping Reka `ColorAreaRoot`, `ColorAreaArea` and `ColorAreaThumb`. The default slot holds the thumb; `SbColorAreaThumb` is rendered when the slot is empty.
 
-<Demo label="Color area demo"><ColorAreaDemo client:visible /></Demo>
+<Demo label="Color area demo">
+  <ColorAreaDemo client:visible />
+</Demo>
 
 <Code code={colorAreaSource} lang="vue" title="ColorAreaDemo.vue" />
 
@@ -75,16 +79,16 @@ SbColorArea
 └─ SbColorAreaThumb (default slot content)
 ```
 
-| Prop           | Type                      | Default        | Effect                                              |
-| -------------- | ------------------------- | -------------- | --------------------------------------------------- |
-| `modelValue`   | `string \| Color`         | none           | Controlled color, `v-model`                         |
-| `defaultValue` | `string \| Color`         | `'#ff0000'`    | Uncontrolled starting color (Reka)                  |
-| `colorSpace`   | `ColorSpace`              | `'hsl'`        | Color space the channels belong to (Reka)           |
-| `xChannel`     | `ColorChannel`            | `'hue'`        | Channel on the horizontal axis (Reka)               |
-| `yChannel`     | `ColorChannel`            | `'saturation'` | Channel on the vertical axis (Reka)                 |
-| `disabled`     | `boolean`                 | `false`        | Blocks interaction and dims the area                |
-| `xName`, `yName` | `string`                | none           | Input names for form submission (Reka)              |
-| `class`        | `HTMLAttributes['class']` | none           | Merged onto the root                                |
+| Prop             | Type                      | Default        | Effect                                    |
+| ---------------- | ------------------------- | -------------- | ----------------------------------------- |
+| `modelValue`     | `string \| Color`         | none           | Controlled color, `v-model`               |
+| `defaultValue`   | `string \| Color`         | `'#ff0000'`    | Uncontrolled starting color (Reka)        |
+| `colorSpace`     | `ColorSpace`              | `'hsl'`        | Color space the channels belong to (Reka) |
+| `xChannel`       | `ColorChannel`            | `'hue'`        | Channel on the horizontal axis (Reka)     |
+| `yChannel`       | `ColorChannel`            | `'saturation'` | Channel on the vertical axis (Reka)       |
+| `disabled`       | `boolean`                 | `false`        | Blocks interaction and dims the area      |
+| `xName`, `yName` | `string`                  | none           | Input names for form submission (Reka)    |
+| `class`          | `HTMLAttributes['class']` | none           | Merged onto the root                      |
 
 The other Reka `ColorAreaRoot` props and emits pass through.
 
@@ -94,22 +98,24 @@ The other Reka `ColorAreaRoot` props and emits pass through.
 
 One channel of a color on a gradient track, wrapping Reka `ColorSliderRoot` and `ColorSliderThumb`. The track paints the channel's gradient over a checkerboard, so alpha is visible.
 
-<Demo label="Color slider demo"><ColorSliderDemo client:visible /></Demo>
+<Demo label="Color slider demo">
+  <ColorSliderDemo client:visible />
+</Demo>
 
 <Code code={colorSliderSource} lang="vue" title="ColorSliderDemo.vue" />
 
-| Prop           | Type                         | Default        | Effect                                                    |
-| -------------- | ---------------------------- | -------------- | --------------------------------------------------------- |
-| `channel`      | `ColorChannel`               | required       | `'hue'`, `'saturation'`, `'lightness'`, `'alpha'`, …      |
-| `modelValue`   | `string \| Color`            | none           | Controlled color, `v-model`                               |
-| `defaultValue` | `string \| Color`            | `'#000000'`    | Uncontrolled starting color (Reka)                        |
-| `colorSpace`   | `ColorSpace`                 | `'hsl'`        | Color space of `channel` (Reka)                           |
-| `orientation`  | `'horizontal' \| 'vertical'` | `'horizontal'` | Vertical sliders are 12rem tall; the gradient follows     |
-| `inverted`     | `boolean`                    | `false`        | Reverses the axis (Reka)                                  |
-| `step`         | `number`                     | channel step   | Keyboard step (Reka)                                      |
-| `label`        | `string`                     | none           | `aria-label` of the thumb, the focusable control          |
-| `disabled`     | `boolean`                    | `false`        | Blocks interaction and dims the slider                    |
-| `class`        | `HTMLAttributes['class']`    | none           | Merged onto the root                                      |
+| Prop           | Type                         | Default        | Effect                                                |
+| -------------- | ---------------------------- | -------------- | ----------------------------------------------------- |
+| `channel`      | `ColorChannel`               | required       | `'hue'`, `'saturation'`, `'lightness'`, `'alpha'`, …  |
+| `modelValue`   | `string \| Color`            | none           | Controlled color, `v-model`                           |
+| `defaultValue` | `string \| Color`            | `'#000000'`    | Uncontrolled starting color (Reka)                    |
+| `colorSpace`   | `ColorSpace`                 | `'hsl'`        | Color space of `channel` (Reka)                       |
+| `orientation`  | `'horizontal' \| 'vertical'` | `'horizontal'` | Vertical sliders are 12rem tall; the gradient follows |
+| `inverted`     | `boolean`                    | `false`        | Reverses the axis (Reka)                              |
+| `step`         | `number`                     | channel step   | Keyboard step (Reka)                                  |
+| `label`        | `string`                     | none           | `aria-label` of the thumb, the focusable control      |
+| `disabled`     | `boolean`                    | `false`        | Blocks interaction and dims the slider                |
+| `class`        | `HTMLAttributes['class']`    | none           | Merged onto the root                                  |
 
 The other Reka `ColorSliderRoot` props and emits pass through. `SbColorSliderTrack` is exported for custom slider layouts.
 
@@ -119,22 +125,24 @@ The other Reka `ColorSliderRoot` props and emits pass through. `SbColorSliderTra
 
 A text input for a color, wrapping Reka `ColorFieldRoot` and `ColorFieldInput`. Without `channel` it edits the hex value; with `channel` it edits one number.
 
-<Demo label="Color field demo"><ColorFieldDemo client:visible /></Demo>
+<Demo label="Color field demo">
+  <ColorFieldDemo client:visible />
+</Demo>
 
 <Code code={colorFieldSource} lang="vue" title="ColorFieldDemo.vue" />
 
-| Prop           | Type                      | Default         | Effect                                                         |
-| -------------- | ------------------------- | --------------- | -------------------------------------------------------------- |
-| `modelValue`   | `string \| Color`         | none            | Controlled color, `v-model`                                    |
-| `channel`      | `ColorChannel`            | none            | Edit one channel instead of the hex value (Reka)               |
-| `colorSpace`   | `ColorSpace`              | `'hsl'`         | Space of `channel` (Reka)                                      |
-| `size`         | `'sm' \| 'md' \| 'lg'`    | `'md'`          | Input height 2rem, 2.5rem or 3rem                              |
-| `label`        | `string`                  | `'Color value'` | `aria-label` of the input                                      |
-| `invalid`      | `boolean`                 | `false`         | Sets `aria-invalid` and the danger border                      |
-| `disabled`     | `boolean`                 | `false`         | Disables the input                                             |
-| `readonly`     | `boolean`                 | `false`         | Read-only input (Reka)                                         |
-| `placeholder`  | `string`                  | none            | Placeholder when empty (Reka)                                  |
-| `class`        | `HTMLAttributes['class']` | none            | Merged onto the input                                          |
+| Prop          | Type                      | Default         | Effect                                           |
+| ------------- | ------------------------- | --------------- | ------------------------------------------------ |
+| `modelValue`  | `string \| Color`         | none            | Controlled color, `v-model`                      |
+| `channel`     | `ColorChannel`            | none            | Edit one channel instead of the hex value (Reka) |
+| `colorSpace`  | `ColorSpace`              | `'hsl'`         | Space of `channel` (Reka)                        |
+| `size`        | `'sm' \| 'md' \| 'lg'`    | `'md'`          | Input height 2rem, 2.5rem or 3rem                |
+| `label`       | `string`                  | `'Color value'` | `aria-label` of the input                        |
+| `invalid`     | `boolean`                 | `false`         | Sets `aria-invalid` and the danger border        |
+| `disabled`    | `boolean`                 | `false`         | Disables the input                               |
+| `readonly`    | `boolean`                 | `false`         | Read-only input (Reka)                           |
+| `placeholder` | `string`                  | none            | Placeholder when empty (Reka)                    |
+| `class`       | `HTMLAttributes['class']` | none            | Merged onto the input                            |
 
 The other Reka `ColorFieldRoot` props and emits pass through; other attributes (such as `id` or `aria-describedby`) go to the input.
 
@@ -144,23 +152,27 @@ The other Reka `ColorFieldRoot` props and emits pass through; other attributes (
 
 A display-only preview of one color over a checkerboard, wrapping Reka `ColorSwatch`. Reka gives it `role="img"` and a name derived from the color unless you pass `label`.
 
-<Demo label="Color swatch demo"><ColorSwatchDemo client:visible /></Demo>
+<Demo label="Color swatch demo">
+  <ColorSwatchDemo client:visible />
+</Demo>
 
 <Code code={colorSwatchSource} lang="vue" title="ColorSwatchDemo.vue" />
 
-| Prop    | Type                      | Default     | Effect                                    |
-| ------- | ------------------------- | ----------- | ----------------------------------------- |
-| `color` | `string \| Color`         | none        | Color to show (Reka)                      |
-| `label` | `string`                  | color name  | Accessible name (Reka)                    |
-| `size`  | `'sm' \| 'md' \| 'lg'`    | `'md'`      | 1.5rem, 2rem or 2.75rem square            |
-| `shape` | `'rounded' \| 'square'`   | `'rounded'` | Corner radius                             |
-| `class` | `HTMLAttributes['class']` | none        | Merged onto the root                      |
+| Prop    | Type                      | Default     | Effect                         |
+| ------- | ------------------------- | ----------- | ------------------------------ |
+| `color` | `string \| Color`         | none        | Color to show (Reka)           |
+| `label` | `string`                  | color name  | Accessible name (Reka)         |
+| `size`  | `'sm' \| 'md' \| 'lg'`    | `'md'`      | 1.5rem, 2rem or 2.75rem square |
+| `shape` | `'rounded' \| 'square'`   | `'rounded'` | Corner radius                  |
+| `class` | `HTMLAttributes['class']` | none        | Merged onto the root           |
 
 ## SbColorSwatchPicker
 
 A grid of preset swatches, one of which is selected, wrapping Reka `ColorSwatchPickerRoot` (a listbox) and `ColorSwatchPickerItem`. Each item is 2.75rem square and shows a check when selected.
 
-<Demo label="Color swatch picker demo"><ColorSwatchPickerDemo client:visible /></Demo>
+<Demo label="Color swatch picker demo">
+  <ColorSwatchPickerDemo client:visible />
+</Demo>
 
 <Code code={colorSwatchPickerSource} lang="vue" title="ColorSwatchPickerDemo.vue" />
 
@@ -169,15 +181,15 @@ SbColorSwatchPicker
 └─ SbColorSwatchPickerItem (one per preset)
 ```
 
-| Part                      | Prop           | Type                      | Default     | Effect                                         |
-| ------------------------- | -------------- | ------------------------- | ----------- | ---------------------------------------------- |
-| `SbColorSwatchPicker`     | `modelValue`   | `string \| string[]`      | none        | Selected color, `v-model`                      |
-|                           | `defaultValue` | `string \| string[]`      | none        | Uncontrolled selection                         |
-|                           | `disabled`     | `boolean`                 | `false`     | Disables every item                            |
-|                           | `class`        | `HTMLAttributes['class']` | none        | Merged onto the grid                           |
-| `SbColorSwatchPickerItem` | `value`        | `string`                  | required    | The color, a hex string                        |
-|                           | `label`        | `string`                  | none        | Accessible name of the option and its swatch   |
-|                           | `shape`        | `'rounded' \| 'square'`   | `'rounded'` | Swatch shape                                   |
+| Part                      | Prop           | Type                      | Default     | Effect                                       |
+| ------------------------- | -------------- | ------------------------- | ----------- | -------------------------------------------- |
+| `SbColorSwatchPicker`     | `modelValue`   | `string \| string[]`      | none        | Selected color, `v-model`                    |
+|                           | `defaultValue` | `string \| string[]`      | none        | Uncontrolled selection                       |
+|                           | `disabled`     | `boolean`                 | `false`     | Disables every item                          |
+|                           | `class`        | `HTMLAttributes['class']` | none        | Merged onto the grid                         |
+| `SbColorSwatchPickerItem` | `value`        | `string`                  | required    | The color, a hex string                      |
+|                           | `label`        | `string`                  | none        | Accessible name of the option and its swatch |
+|                           | `shape`        | `'rounded' \| 'square'`   | `'rounded'` | Swatch shape                                 |
 
 The picker accepts the other Reka listbox props (`multiple`, `orientation`, …) except `by`. The default slot of an item receives `{ selected }` to replace the swatch.
 

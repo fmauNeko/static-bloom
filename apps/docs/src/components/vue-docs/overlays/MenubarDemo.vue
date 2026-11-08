@@ -58,7 +58,9 @@ const units = ref('metric')
           </SbMenubarContent>
         </SbMenubarMenu>
       </SbMenubar>
-      <output class="text-sm text-fg-muted">Last action: {{ last }} · minimap: {{ showMinimap }} · units: {{ units }}</output>
+      <output class="text-sm text-fg-muted"
+        >Last action: {{ last }} · minimap: {{ showMinimap }} · units: {{ units }}</output
+      >
     </div>
   </SbProvider>
 </template>

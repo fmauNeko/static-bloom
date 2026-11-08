@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SbMonthPicker, SbMonthRangePicker, SbProvider, SbYearPicker, SbYearRangePicker } from '@static-bloom/vue'
+import {
+  SbMonthPicker,
+  SbMonthRangePicker,
+  SbProvider,
+  SbYearPicker,
+  SbYearRangePicker,
+} from '@static-bloom/vue'
 import type { SbMonthPickerProps, SbYearPickerProps } from '@static-bloom/vue'
 
 const month = ref<SbMonthPickerProps['modelValue']>()

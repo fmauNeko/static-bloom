@@ -45,7 +45,9 @@ The anatomy blocks show the parts supplied by the wrapper's default slot. They d
 
 `SbCalendar` wraps Reka `CalendarRoot` and supplies a header, weekday row and date grid. Use it when the calendar should stay visible.
 
-<Demo label="Calendar demo"><CalendarDemo client:visible /></Demo>
+<Demo label="Calendar demo">
+  <CalendarDemo client:visible />
+</Demo>
 <Code code={calendarSource} lang="vue" title="CalendarDemo.vue" />
 
 ### Anatomy
@@ -64,17 +66,17 @@ The anatomy blocks show the parts supplied by the wrapper's default slot. They d
 </SbCalendar>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `disableDaysOutsideCurrentView` | `boolean` | `true` | Disables dates outside the displayed month |
-| `modelValue` | `DateValue \| DateValue[] \| null` | unset | Selected date(s) |
-| `defaultValue` | `DateValue` | unset | Initial selection |
-| `multiple` | `boolean` | `false` | Multiple selected dates |
-| `numberOfMonths` | `number` | `1` | Visible months |
-| `calendarLabel` | `string` | unset | Accessible calendar label |
-| `minValue`, `maxValue` | `DateValue` | unset | Selectable bounds |
-| `isDateDisabled`, `isDateUnavailable` | `(date: DateValue) => boolean` | unset | Date restrictions |
-| `disabled`, `readonly`, `initialFocus` | `boolean` | `false` | Interaction lock / read-only / focus on mount |
+| Prop                                   | Type                               | Default | Effect                                        |
+| -------------------------------------- | ---------------------------------- | ------- | --------------------------------------------- |
+| `disableDaysOutsideCurrentView`        | `boolean`                          | `true`  | Disables dates outside the displayed month    |
+| `modelValue`                           | `DateValue \| DateValue[] \| null` | unset   | Selected date(s)                              |
+| `defaultValue`                         | `DateValue`                        | unset   | Initial selection                             |
+| `multiple`                             | `boolean`                          | `false` | Multiple selected dates                       |
+| `numberOfMonths`                       | `number`                           | `1`     | Visible months                                |
+| `calendarLabel`                        | `string`                           | unset   | Accessible calendar label                     |
+| `minValue`, `maxValue`                 | `DateValue`                        | unset   | Selectable bounds                             |
+| `isDateDisabled`, `isDateUnavailable`  | `(date: DateValue) => boolean`     | unset   | Date restrictions                             |
+| `disabled`, `readonly`, `initialFocus` | `boolean`                          | `false` | Interaction lock / read-only / focus on mount |
 
 Remaining `CalendarRootProps` and emits pass through. `placeholder` controls the visible date independently of selection; `defaultPlaceholder` initializes it. The wrapper also exports the uncomposed `SbCalendarRoot`.
 
@@ -84,7 +86,9 @@ ArrowLeft/Right move a day, ArrowUp/Down a week, PageUp/Down a month, and Home/E
 
 `SbRangeCalendar` wraps Reka `RangeCalendarRoot` with the same day-grid composition, selecting start and end dates.
 
-<Demo label="Range calendar demo"><RangeCalendarDemo client:visible /></Demo>
+<Demo label="Range calendar demo">
+  <RangeCalendarDemo client:visible />
+</Demo>
 <Code code={rangeCalendarSource} lang="vue" title="RangeCalendarDemo.vue" />
 
 ### Anatomy
@@ -103,17 +107,17 @@ ArrowLeft/Right move a day, ArrowUp/Down a week, PageUp/Down a month, and Home/E
 </SbRangeCalendar>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `disableDaysOutsideCurrentView` | `boolean` | `true` | Disables outside-month dates |
-| `modelValue` | `DateRange \| null` | uncontrolled | Controlled range |
-| `defaultValue` | `DateRange` | `{ start: undefined, end: undefined }` | Initial range |
-| `numberOfMonths` | `number` | `1` | Visible month count |
-| `calendarLabel` | `string` | unset | Accessible name |
-| `allowNonContiguousRanges` | `boolean` | `false` | Allows ranges containing unavailable dates |
-| `maximumDays` | `number` | unset | Maximum range length |
-| `fixedDate` | `'start' \| 'end'` | unset | Fixed endpoint |
-| `minValue`, `maxValue` | `DateValue` | unset | Selectable bounds |
+| Prop                            | Type                | Default                                | Effect                                     |
+| ------------------------------- | ------------------- | -------------------------------------- | ------------------------------------------ |
+| `disableDaysOutsideCurrentView` | `boolean`           | `true`                                 | Disables outside-month dates               |
+| `modelValue`                    | `DateRange \| null` | uncontrolled                           | Controlled range                           |
+| `defaultValue`                  | `DateRange`         | `{ start: undefined, end: undefined }` | Initial range                              |
+| `numberOfMonths`                | `number`            | `1`                                    | Visible month count                        |
+| `calendarLabel`                 | `string`            | unset                                  | Accessible name                            |
+| `allowNonContiguousRanges`      | `boolean`           | `false`                                | Allows ranges containing unavailable dates |
+| `maximumDays`                   | `number`            | unset                                  | Maximum range length                       |
+| `fixedDate`                     | `'start' \| 'end'`  | unset                                  | Fixed endpoint                             |
+| `minValue`, `maxValue`          | `DateValue`         | unset                                  | Selectable bounds                          |
 
 Remaining `RangeCalendarRootProps` and emits pass through, including date restrictions and disabled/readonly state. The tests verify range endpoint emission and accessible selected-range rendering. The calendar uses Reka's day-grid keyboard navigation; keep its header controls and grid parts together when composing it yourself. In-game pages need WebUI focus before those keys reach the grid.
 
@@ -121,7 +125,9 @@ Remaining `RangeCalendarRootProps` and emits pass through, including date restri
 
 `SbDateField` wraps Reka `DateFieldRoot`, rendering one `SbDateFieldInput` for each locale-ordered segment.
 
-<Demo label="Date field demo"><DateFieldDemo client:visible /></Demo>
+<Demo label="Date field demo">
+  <DateFieldDemo client:visible />
+</Demo>
 <Code code={dateFieldSource} lang="vue" title="DateFieldDemo.vue" />
 
 ### Anatomy
@@ -132,14 +138,14 @@ Remaining `RangeCalendarRootProps` and emits pass through, including date restri
 </SbDateField>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Field dimensions |
-| `invalid` | `boolean` | `false` | Invalid appearance and `aria-invalid` |
-| `modelValue` | `DateValue \| null` | unset | Controlled date |
-| `defaultValue` | `DateValue` | unset | Initial date |
-| `minValue`, `maxValue` | `DateValue` | unset | Valid bounds |
-| `disabled`, `readonly` | `boolean` | `false` | Prevent interaction / editing |
+| Prop                   | Type                   | Default | Effect                                |
+| ---------------------- | ---------------------- | ------- | ------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg'` | `'md'`  | Field dimensions                      |
+| `invalid`              | `boolean`              | `false` | Invalid appearance and `aria-invalid` |
+| `modelValue`           | `DateValue \| null`    | unset   | Controlled date                       |
+| `defaultValue`         | `DateValue`            | unset   | Initial date                          |
+| `minValue`, `maxValue` | `DateValue`            | unset   | Valid bounds                          |
+| `disabled`, `readonly` | `boolean`              | `false` | Prevent interaction / editing         |
 
 Remaining `DateFieldRootProps` and emits pass through. Supply `aria-label` or a connected label. ArrowUp increments the focused segment and numeric typing edits it. Locale changes segment ordering; disabled segments are not editable. It renders editable DOM segments, so no native popup is involved in-game.
 
@@ -147,7 +153,9 @@ Remaining `DateFieldRootProps` and emits pass through. Supply `aria-label` or a 
 
 `SbDateRangeField` wraps Reka `DateRangeFieldRoot` and renders start/end segment sets separated by an en dash.
 
-<Demo label="Date range field demo"><DateRangeFieldDemo client:visible /></Demo>
+<Demo label="Date range field demo">
+  <DateRangeFieldDemo client:visible />
+</Demo>
 <Code code={dateRangeFieldSource} lang="vue" title="DateRangeFieldDemo.vue" />
 
 ### Anatomy
@@ -159,14 +167,14 @@ Remaining `DateFieldRootProps` and emits pass through. Supply `aria-label` or a 
 </SbDateRangeField>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Field dimensions |
-| `invalid` | `boolean` | `false` | Invalid appearance and `aria-invalid` |
-| `modelValue` | `DateRange \| null` | uncontrolled | Controlled endpoints |
-| `defaultValue` | `DateRange` | unset (empty endpoints internally) | Initial range |
-| `minValue`, `maxValue` | `DateValue` | unset | Date bounds |
-| `disabled`, `readonly` | `boolean` | `false` | Interaction / editing lock |
+| Prop                   | Type                   | Default                            | Effect                                |
+| ---------------------- | ---------------------- | ---------------------------------- | ------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg'` | `'md'`                             | Field dimensions                      |
+| `invalid`              | `boolean`              | `false`                            | Invalid appearance and `aria-invalid` |
+| `modelValue`           | `DateRange \| null`    | uncontrolled                       | Controlled endpoints                  |
+| `defaultValue`         | `DateRange`            | unset (empty endpoints internally) | Initial range                         |
+| `minValue`, `maxValue` | `DateValue`            | unset                              | Date bounds                           |
+| `disabled`, `readonly` | `boolean`              | `false`                            | Interaction / editing lock            |
 
 Remaining `DateRangeFieldRootProps` and emits pass through. Each endpoint is independently editable; the tests change the end date while preserving the start. Name the range as a whole, keep endpoint segment types when composing, and let Reka manage segment focus. These are DOM controls in OPEN//77 too.
 
@@ -174,7 +182,9 @@ Remaining `DateRangeFieldRootProps` and emits pass through. Each endpoint is ind
 
 `SbTimeField` wraps Reka `TimeFieldRoot`, rendering `SbTimeFieldInput` parts for the formatted time segments.
 
-<Demo label="Time field demo"><TimeFieldDemo client:visible /></Demo>
+<Demo label="Time field demo">
+  <TimeFieldDemo client:visible />
+</Demo>
 <Code code={timeFieldSource} lang="vue" title="TimeFieldDemo.vue" />
 
 ### Anatomy
@@ -185,16 +195,16 @@ Remaining `DateRangeFieldRootProps` and emits pass through. Each endpoint is ind
 </SbTimeField>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Field dimensions |
-| `invalid` | `boolean` | `false` | Invalid appearance and `aria-invalid` |
-| `modelValue` | `TimeValue \| null` | unset | Controlled time |
-| `defaultValue` | `TimeValue` | unset | Initial time |
-| `hourCycle` | `12 \| 24` | locale preference | Hour display |
-| `granularity` | `'hour' \| 'minute' \| 'second'` | `'minute'` | Last displayed segment |
-| `minValue`, `maxValue` | `TimeValue` | unset | Time bounds |
-| `disabled`, `readonly` | `boolean` | `false` | Interaction / editing lock |
+| Prop                   | Type                             | Default           | Effect                                |
+| ---------------------- | -------------------------------- | ----------------- | ------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg'`           | `'md'`            | Field dimensions                      |
+| `invalid`              | `boolean`                        | `false`           | Invalid appearance and `aria-invalid` |
+| `modelValue`           | `TimeValue \| null`              | unset             | Controlled time                       |
+| `defaultValue`         | `TimeValue`                      | unset             | Initial time                          |
+| `hourCycle`            | `12 \| 24`                       | locale preference | Hour display                          |
+| `granularity`          | `'hour' \| 'minute' \| 'second'` | `'minute'`        | Last displayed segment                |
+| `minValue`, `maxValue` | `TimeValue`                      | unset             | Time bounds                           |
+| `disabled`, `readonly` | `boolean`                        | `false`           | Interaction / editing lock            |
 
 Remaining `TimeFieldRootProps` and emits pass through. Name the field with `aria-label`. ArrowUp increments the focused minute segment, as verified by the tests. The example explicitly uses 24-hour entry. For in-game schedules, define whether values mean server time or local time before persisting them; the component does not decide that policy.
 
@@ -202,7 +212,9 @@ Remaining `TimeFieldRootProps` and emits pass through. Name the field with `aria
 
 `SbTimeRangeField` wraps Reka `TimeRangeFieldRoot` for separate start and end times.
 
-<Demo label="Time range field demo"><TimeRangeFieldDemo client:visible /></Demo>
+<Demo label="Time range field demo">
+  <TimeRangeFieldDemo client:visible />
+</Demo>
 <Code code={timeRangeFieldSource} lang="vue" title="TimeRangeFieldDemo.vue" />
 
 ### Anatomy
@@ -214,15 +226,15 @@ Remaining `TimeFieldRootProps` and emits pass through. Name the field with `aria
 </SbTimeRangeField>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Field dimensions |
-| `invalid` | `boolean` | `false` | Invalid appearance and `aria-invalid` |
-| `modelValue` | `TimeRange \| null` | uncontrolled | Controlled endpoints |
-| `defaultValue` | `TimeRange` | unset | Initial range |
-| `hourCycle` | `12 \| 24` | locale preference | Hour display |
-| `granularity` | `'hour' \| 'minute' \| 'second'` | `'minute'` | Last displayed segment |
-| `disabled`, `readonly` | `boolean` | `false` | Interaction / editing lock |
+| Prop                   | Type                             | Default           | Effect                                |
+| ---------------------- | -------------------------------- | ----------------- | ------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg'`           | `'md'`            | Field dimensions                      |
+| `invalid`              | `boolean`                        | `false`           | Invalid appearance and `aria-invalid` |
+| `modelValue`           | `TimeRange \| null`              | uncontrolled      | Controlled endpoints                  |
+| `defaultValue`         | `TimeRange`                      | unset             | Initial range                         |
+| `hourCycle`            | `12 \| 24`                       | locale preference | Hour display                          |
+| `granularity`          | `'hour' \| 'minute' \| 'second'` | `'minute'`        | Last displayed segment                |
+| `disabled`, `readonly` | `boolean`                        | `false`           | Interaction / editing lock            |
 
 Remaining `TimeRangeFieldRootProps` and emits pass through. The tests decrement an end hour with ArrowDown while preserving the start. Name the whole range and preserve `type="start"`/`type="end"` when composing. It uses editable DOM segments; keep a visible alternative to platform-level shortcuts in-game.
 
@@ -230,7 +242,9 @@ Remaining `TimeRangeFieldRootProps` and emits pass through. The tests decrement 
 
 `SbDatePicker` wraps Reka `DatePickerRoot`, supplying a segmented field, calendar trigger and portalled calendar dialog.
 
-<Demo label="Date picker demo"><DatePickerDemo client:visible /></Demo>
+<Demo label="Date picker demo">
+  <DatePickerDemo client:visible />
+</Demo>
 <Code code={datePickerSource} lang="vue" title="DatePickerDemo.vue" />
 
 ### Anatomy
@@ -257,16 +271,16 @@ Remaining `TimeRangeFieldRootProps` and emits pass through. The tests decrement 
 </SbDatePicker>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Field dimensions |
-| `invalid` | `boolean` | `false` | Field `aria-invalid` and styling |
-| `label` | `string` | `'Date'` | Field and dialog name |
-| `triggerLabel` | `string` | `'Open calendar'` | Trigger name |
-| `modelValue`, `defaultValue` | `DateValue` | unset | Controlled / initial selection |
-| `closeOnSelect` | `boolean` | `false` | Close after selection |
-| `defaultOpen`, `modal` | `boolean` | `false` | Initial popup state / modal behavior |
-| `numberOfMonths` | `number` | `1` | Calendar month count |
+| Prop                         | Type                   | Default           | Effect                               |
+| ---------------------------- | ---------------------- | ----------------- | ------------------------------------ |
+| `size`                       | `'sm' \| 'md' \| 'lg'` | `'md'`            | Field dimensions                     |
+| `invalid`                    | `boolean`              | `false`           | Field `aria-invalid` and styling     |
+| `label`                      | `string`               | `'Date'`          | Field and dialog name                |
+| `triggerLabel`               | `string`               | `'Open calendar'` | Trigger name                         |
+| `modelValue`, `defaultValue` | `DateValue`            | unset             | Controlled / initial selection       |
+| `closeOnSelect`              | `boolean`              | `false`           | Close after selection                |
+| `defaultOpen`, `modal`       | `boolean`              | `false`           | Initial popup state / modal behavior |
+| `numberOfMonths`             | `number`               | `1`               | Calendar month count                 |
 
 Remaining `DatePickerRootProps`/emits pass through, including `v-model:open`, bounds and unavailable-date matchers. The default calendar disables days outside its current view. `SbDatePickerRoot`, `Arrow` and `Close` parts are also exported with the same prefix.
 
@@ -276,7 +290,9 @@ The trigger opens a portalled `dialog`. Escape closes and restores trigger focus
 
 `SbDateRangePicker` wraps Reka `DateRangePickerRoot` with a two-endpoint field and portalled range calendar.
 
-<Demo label="Date range picker demo"><DateRangePickerDemo client:visible /></Demo>
+<Demo label="Date range picker demo">
+  <DateRangePickerDemo client:visible />
+</Demo>
 <Code code={dateRangePickerSource} lang="vue" title="DateRangePickerDemo.vue" />
 
 ### Anatomy
@@ -304,17 +320,17 @@ The trigger opens a portalled `dialog`. Escape closes and restores trigger focus
 </SbDateRangePicker>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Field dimensions |
-| `invalid` | `boolean` | `false` | Field `aria-invalid` and styling |
-| `label` | `string` | `'Date range'` | Field and dialog name |
-| `triggerLabel` | `string` | `'Open calendar'` | Trigger name |
-| `modelValue` | `DateRange` | uncontrolled | Selected endpoints |
-| `defaultValue` | `DateRange` | `{ start: undefined, end: undefined }` | Initial endpoints |
-| `closeOnSelect` | `boolean` | `false` | Close on completed selection |
-| `numberOfMonths` | `number` | `1` | Visible months |
-| `defaultOpen`, `modal` | `boolean` | `false` | Initial popup state / modal behavior |
+| Prop                   | Type                   | Default                                | Effect                               |
+| ---------------------- | ---------------------- | -------------------------------------- | ------------------------------------ |
+| `size`                 | `'sm' \| 'md' \| 'lg'` | `'md'`                                 | Field dimensions                     |
+| `invalid`              | `boolean`              | `false`                                | Field `aria-invalid` and styling     |
+| `label`                | `string`               | `'Date range'`                         | Field and dialog name                |
+| `triggerLabel`         | `string`               | `'Open calendar'`                      | Trigger name                         |
+| `modelValue`           | `DateRange`            | uncontrolled                           | Selected endpoints                   |
+| `defaultValue`         | `DateRange`            | `{ start: undefined, end: undefined }` | Initial endpoints                    |
+| `closeOnSelect`        | `boolean`              | `false`                                | Close on completed selection         |
+| `numberOfMonths`       | `number`               | `1`                                    | Visible months                       |
+| `defaultOpen`, `modal` | `boolean`              | `false`                                | Initial popup state / modal behavior |
 
 Remaining `DateRangePickerRootProps` and emits pass through. The default calendar disables outside-view dates. Tests verify the dialog portal, Escape closure, restored trigger focus and open-popup accessibility. Keep endpoint segment types when composing; `SbDateRangePickerClose` provides an explicit close action for game pages whose Escape key is unavailable. On narrow HUDs, keep the month count at one unless there is room for a wider calendar.
 
@@ -322,7 +338,9 @@ Remaining `DateRangePickerRootProps` and emits pass through. The default calenda
 
 `SbMonthPicker` wraps Reka `MonthPickerRoot`, displaying months in a year with previous/next year navigation.
 
-<Demo label="Month picker demo"><MonthPickerDemo client:visible /></Demo>
+<Demo label="Month picker demo">
+  <MonthPickerDemo client:visible />
+</Demo>
 <Code code={monthPickerSource} lang="vue" title="MonthPickerDemo.vue" />
 
 ### Anatomy
@@ -336,15 +354,15 @@ Remaining `DateRangePickerRootProps` and emits pass through. The default calenda
 </SbMonthPicker>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `modelValue` | `DateValue \| DateValue[] \| null` | unset | Selected month(s) |
-| `defaultValue` | `DateValue` | unset | Initial selection |
-| `calendarLabel` | `string` | unset | Accessible calendar name |
-| `multiple`, `preventDeselect` | `boolean` | `false` | Multiple selection / prevent deselection |
-| `minValue`, `maxValue` | `DateValue` | unset | Selection bounds |
-| `isMonthDisabled`, `isMonthUnavailable` | `(date: DateValue) => boolean` | unset | Month restrictions |
-| `disabled`, `readonly`, `initialFocus` | `boolean` | `false` | Interaction lock / read-only / focus on mount |
+| Prop                                    | Type                               | Default | Effect                                        |
+| --------------------------------------- | ---------------------------------- | ------- | --------------------------------------------- |
+| `modelValue`                            | `DateValue \| DateValue[] \| null` | unset   | Selected month(s)                             |
+| `defaultValue`                          | `DateValue`                        | unset   | Initial selection                             |
+| `calendarLabel`                         | `string`                           | unset   | Accessible calendar name                      |
+| `multiple`, `preventDeselect`           | `boolean`                          | `false` | Multiple selection / prevent deselection      |
+| `minValue`, `maxValue`                  | `DateValue`                        | unset   | Selection bounds                              |
+| `isMonthDisabled`, `isMonthUnavailable` | `(date: DateValue) => boolean`     | unset   | Month restrictions                            |
+| `disabled`, `readonly`, `initialFocus`  | `boolean`                          | `false` | Interaction lock / read-only / focus on mount |
 
 Remaining `MonthPickerRootProps` and emits pass through. Month selection emits a date value, as verified in the tests. Preserve Reka's cell triggers and named navigation controls for keyboard operation; this is a persistent grid, so it has no popup Escape behavior. It renders in the document for in-game use.
 
@@ -352,7 +370,9 @@ Remaining `MonthPickerRootProps` and emits pass through. Month selection emits a
 
 `SbMonthRangePicker` wraps Reka `MonthRangePickerRoot` for a start and end month.
 
-<Demo label="Month range picker demo"><MonthRangePickerDemo client:visible /></Demo>
+<Demo label="Month range picker demo">
+  <MonthRangePickerDemo client:visible />
+</Demo>
 <Code code={monthRangePickerSource} lang="vue" title="MonthRangePickerDemo.vue" />
 
 ### Anatomy
@@ -366,15 +386,15 @@ Remaining `MonthPickerRootProps` and emits pass through. Month selection emits a
 </SbMonthRangePicker>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `modelValue` | `DateRange \| null` | uncontrolled | Selected month endpoints |
-| `defaultValue` | `DateRange` | `{ start: undefined, end: undefined }` | Initial endpoints |
-| `calendarLabel` | `string` | unset | Accessible name |
-| `maximumMonths` | `number` | unset | Range length limit |
-| `allowNonContiguousRanges`, `preventDeselect` | `boolean` | `false` | Unavailable-month ranges / deselection policy |
-| `fixedDate` | `'start' \| 'end'` | unset | Fixed endpoint |
-| `disabled`, `readonly`, `initialFocus` | `boolean` | `false` | Interaction lock / read-only / focus on mount |
+| Prop                                          | Type                | Default                                | Effect                                        |
+| --------------------------------------------- | ------------------- | -------------------------------------- | --------------------------------------------- |
+| `modelValue`                                  | `DateRange \| null` | uncontrolled                           | Selected month endpoints                      |
+| `defaultValue`                                | `DateRange`         | `{ start: undefined, end: undefined }` | Initial endpoints                             |
+| `calendarLabel`                               | `string`            | unset                                  | Accessible name                               |
+| `maximumMonths`                               | `number`            | unset                                  | Range length limit                            |
+| `allowNonContiguousRanges`, `preventDeselect` | `boolean`           | `false`                                | Unavailable-month ranges / deselection policy |
+| `fixedDate`                                   | `'start' \| 'end'`  | unset                                  | Fixed endpoint                                |
+| `disabled`, `readonly`, `initialFocus`        | `boolean`           | `false`                                | Interaction lock / read-only / focus on mount |
 
 Remaining `MonthRangePickerRootProps` and emits pass through, including month matchers and bounds. The tests select two endpoints and verify the emitted range. Keep its focusable Reka cell triggers when customizing; give the calendar a meaningful label. This persistent DOM grid needs no native month popup in-game.
 
@@ -382,7 +402,9 @@ Remaining `MonthRangePickerRootProps` and emits pass through, including month ma
 
 `SbYearPicker` wraps Reka `YearPickerRoot` for archive years or other year-level values.
 
-<Demo label="Year picker demo"><YearPickerDemo client:visible /></Demo>
+<Demo label="Year picker demo">
+  <YearPickerDemo client:visible />
+</Demo>
 <Code code={yearPickerSource} lang="vue" title="YearPickerDemo.vue" />
 
 ### Anatomy
@@ -396,15 +418,15 @@ Remaining `MonthRangePickerRootProps` and emits pass through, including month ma
 </SbYearPicker>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `modelValue` | `DateValue \| DateValue[] \| null` | unset | Selected year(s) |
-| `defaultValue` | `DateValue` | unset | Initial selection |
-| `yearsPerPage` | `number` | `12` | Years in a view |
-| `calendarLabel` | `string` | unset | Accessible name |
-| `multiple`, `preventDeselect` | `boolean` | `false` | Multiple selection / deselection policy |
-| `isYearDisabled`, `isYearUnavailable` | `(date: DateValue) => boolean` | unset | Year restrictions |
-| `disabled`, `readonly`, `initialFocus` | `boolean` | `false` | Interaction lock / read-only / focus on mount |
+| Prop                                   | Type                               | Default | Effect                                        |
+| -------------------------------------- | ---------------------------------- | ------- | --------------------------------------------- |
+| `modelValue`                           | `DateValue \| DateValue[] \| null` | unset   | Selected year(s)                              |
+| `defaultValue`                         | `DateValue`                        | unset   | Initial selection                             |
+| `yearsPerPage`                         | `number`                           | `12`    | Years in a view                               |
+| `calendarLabel`                        | `string`                           | unset   | Accessible name                               |
+| `multiple`, `preventDeselect`          | `boolean`                          | `false` | Multiple selection / deselection policy       |
+| `isYearDisabled`, `isYearUnavailable`  | `(date: DateValue) => boolean`     | unset   | Year restrictions                             |
+| `disabled`, `readonly`, `initialFocus` | `boolean`                          | `false` | Interaction lock / read-only / focus on mount |
 
 Remaining `YearPickerRootProps` and emits pass through, including date bounds. The tests verify that choosing a year emits a date value. Keep the provided Reka triggers for focus and keyboard handling; previous/next controls have accessible names. The DOM grid works in the game compositor.
 
@@ -412,7 +434,9 @@ Remaining `YearPickerRootProps` and emits pass through, including date bounds. T
 
 `SbYearRangePicker` wraps Reka `YearRangePickerRoot` for a pair of year endpoints.
 
-<Demo label="Year range picker demo"><YearRangePickerDemo client:visible /></Demo>
+<Demo label="Year range picker demo">
+  <YearRangePickerDemo client:visible />
+</Demo>
 <Code code={yearRangePickerSource} lang="vue" title="YearRangePickerDemo.vue" />
 
 ### Anatomy
@@ -426,16 +450,16 @@ Remaining `YearPickerRootProps` and emits pass through, including date bounds. T
 </SbYearRangePicker>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `modelValue` | `DateRange \| null` | uncontrolled | Selected year endpoints |
-| `defaultValue` | `DateRange` | `{ start: undefined, end: undefined }` | Initial endpoints |
-| `yearsPerPage` | `number` | `12` | Years per view |
-| `maximumYears` | `number` | unset | Range length limit |
-| `calendarLabel` | `string` | unset | Accessible name |
-| `allowNonContiguousRanges`, `preventDeselect` | `boolean` | `false` | Unavailable-year ranges / deselection policy |
-| `fixedDate` | `'start' \| 'end'` | unset | Fixed endpoint |
-| `disabled`, `readonly`, `initialFocus` | `boolean` | `false` | Interaction lock / read-only / focus on mount |
+| Prop                                          | Type                | Default                                | Effect                                        |
+| --------------------------------------------- | ------------------- | -------------------------------------- | --------------------------------------------- |
+| `modelValue`                                  | `DateRange \| null` | uncontrolled                           | Selected year endpoints                       |
+| `defaultValue`                                | `DateRange`         | `{ start: undefined, end: undefined }` | Initial endpoints                             |
+| `yearsPerPage`                                | `number`            | `12`                                   | Years per view                                |
+| `maximumYears`                                | `number`            | unset                                  | Range length limit                            |
+| `calendarLabel`                               | `string`            | unset                                  | Accessible name                               |
+| `allowNonContiguousRanges`, `preventDeselect` | `boolean`           | `false`                                | Unavailable-year ranges / deselection policy  |
+| `fixedDate`                                   | `'start' \| 'end'`  | unset                                  | Fixed endpoint                                |
+| `disabled`, `readonly`, `initialFocus`        | `boolean`           | `false`                                | Interaction lock / read-only / focus on mount |
 
 Remaining `YearRangePickerRootProps` and emits pass through, including year matchers and bounds. The tests verify selecting and emitting both endpoints. Preserve the cell trigger semantics for keyboard access and keep the calendar named. A game HUD can place this inline without opening a native control.
 

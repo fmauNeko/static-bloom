@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SbProvider, SbTagsInput, SbTagsInputItem, SbTagsInputItemText, SbTagsInputItemDelete, SbTagsInputInput, SbTagsInputClear } from '@static-bloom/vue'
+import {
+  SbProvider,
+  SbTagsInput,
+  SbTagsInputItem,
+  SbTagsInputItemText,
+  SbTagsInputItemDelete,
+  SbTagsInputInput,
+  SbTagsInputClear,
+} from '@static-bloom/vue'
 const skills = ref(['Driving', 'Repair'])
 </script>
 

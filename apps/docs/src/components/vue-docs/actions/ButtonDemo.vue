@@ -12,7 +12,9 @@ const accepted = ref(false)
         <SbButton variant="outline">Preview</SbButton>
         <SbButton variant="outline" disabled>Archive</SbButton>
       </SbButtonGroup>
-      <span role="status" class="text-sm text-fg-muted">{{ accepted ? 'Job accepted' : 'No active job' }}</span>
+      <span role="status" class="text-sm text-fg-muted">{{
+        accepted ? 'Job accepted' : 'No active job'
+      }}</span>
     </div>
   </SbProvider>
 </template>

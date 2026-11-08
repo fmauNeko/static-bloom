@@ -28,10 +28,14 @@ const answer = ref('No answer yet')
         <SbDialogContent>
           <SbDialogHeader>
             <SbDialogTitle>Courier run: Harbor district</SbDialogTitle>
-            <SbDialogDescription>Deliver a sealed case to the dockside depot before dawn.</SbDialogDescription>
+            <SbDialogDescription
+              >Deliver a sealed case to the dockside depot before dawn.</SbDialogDescription
+            >
           </SbDialogHeader>
           <SbDialogBody>
-            <p class="text-fg-muted">Payout 4,800. The route crosses two checkpoints; a clean vehicle is advised.</p>
+            <p class="text-fg-muted">
+              Payout 4,800. The route crosses two checkpoints; a clean vehicle is advised.
+            </p>
           </SbDialogBody>
           <SbDialogFooter>
             <SbDialogClose as-child>

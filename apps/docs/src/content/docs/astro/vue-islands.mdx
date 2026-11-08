@@ -70,12 +70,12 @@ import CommsPanel from '../components/CommsPanel.vue'
 <CommsPanel client:visible />
 ```
 
-| Directive        | Hydrates                           | Use for                                          |
-| ---------------- | ---------------------------------- | ------------------------------------------------ |
-| none             | never: static HTML                 | Components that only display                     |
-| `client:visible` | when it scrolls into view          | Most interactive components                      |
-| `client:idle`    | when the browser is idle           | Below-the-fold widgets that should be ready soon |
-| `client:load`    | immediately                        | Controls the visitor uses first, above the fold  |
+| Directive        | Hydrates                  | Use for                                          |
+| ---------------- | ------------------------- | ------------------------------------------------ |
+| none             | never: static HTML        | Components that only display                     |
+| `client:visible` | when it scrolls into view | Most interactive components                      |
+| `client:idle`    | when the browser is idle  | Below-the-fold widgets that should be ready soon |
+| `client:load`    | immediately               | Controls the visitor uses first, above the fold  |
 
 Islands do not share Vue state. Pass data through props, or keep shared state outside Vue, such as the flavor runtime.
 

@@ -225,23 +225,23 @@ The demos on this page use one delegated script: `data-open="#id"` on a button c
 
 Always name the dialog with `aria-labelledby` (pointing at the title) or `aria-label`. Put `autofocus` on the safest control of a destructive dialog, as the danger example does.
 
-| Class                             | Effect                                                              |
-| --------------------------------- | ------------------------------------------------------------------- |
-| `sb-dialog`                       | The panel (medium by default): canvas fill, hairline, radius xl, a gradient bloom hairline on top, enter animation. |
-| `sb-dialog-sm`, `-md`, `-lg`, `-xl`, `-full` | Width 24rem, 32rem (default), 48rem and 64rem, and full-viewport with no radius. |
-| `sb-dialog-header`                | Header part.                                                        |
-| `sb-dialog-eyebrow`               | Small uppercase caption above the title.                            |
-| `sb-dialog-title`                 | Title; use a heading element.                                       |
-| `sb-dialog-description`           | Supporting text under the title.                                    |
-| `sb-dialog-close`                 | Close button in the header corner; needs an `aria-label`.           |
-| `sb-dialog-body`                  | Scrolling content area.                                             |
-| `sb-dialog-footer`                | Action row, pinned to the bottom.                                   |
-| `sb-dialog-footer-start`          | Pushes a footer item to the start (for a note beside the actions).  |
-| `sb-dialog-danger`                | The top hairline turns danger, for destructive flows.               |
-| `sb-dialog-drawer`                | Slides in from a viewport edge (inline-end by default).             |
-| `sb-dialog-drawer-left`, `-top`, `-bottom` | Edge for a drawer.                                         |
-| `[open]`                          | The visible state; the enter animation plays when it is set.        |
-| `::backdrop`                      | Dimmed, blurred scrim using `--sb-backdrop`.                        |
+| Class                                        | Effect                                                                                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `sb-dialog`                                  | The panel (medium by default): canvas fill, hairline, radius xl, a gradient bloom hairline on top, enter animation. |
+| `sb-dialog-sm`, `-md`, `-lg`, `-xl`, `-full` | Width 24rem, 32rem (default), 48rem and 64rem, and full-viewport with no radius.                                    |
+| `sb-dialog-header`                           | Header part.                                                                                                        |
+| `sb-dialog-eyebrow`                          | Small uppercase caption above the title.                                                                            |
+| `sb-dialog-title`                            | Title; use a heading element.                                                                                       |
+| `sb-dialog-description`                      | Supporting text under the title.                                                                                    |
+| `sb-dialog-close`                            | Close button in the header corner; needs an `aria-label`.                                                           |
+| `sb-dialog-body`                             | Scrolling content area.                                                                                             |
+| `sb-dialog-footer`                           | Action row, pinned to the bottom.                                                                                   |
+| `sb-dialog-footer-start`                     | Pushes a footer item to the start (for a note beside the actions).                                                  |
+| `sb-dialog-danger`                           | The top hairline turns danger, for destructive flows.                                                               |
+| `sb-dialog-drawer`                           | Slides in from a viewport edge (inline-end by default).                                                             |
+| `sb-dialog-drawer-left`, `-top`, `-bottom`   | Edge for a drawer.                                                                                                  |
+| `[open]`                                     | The visible state; the enter animation plays when it is set.                                                        |
+| `::backdrop`                                 | Dimmed, blurred scrim using `--sb-backdrop`.                                                                        |
 
 ## .sb-popover
 
@@ -251,19 +251,19 @@ The browser centers an unpositioned popover in the viewport, so these demos open
 
 <CssDemo label="Popovers" code={popovers} />
 
-| Class                           | Effect                                                              |
-| ------------------------------- | ------------------------------------------------------------------- |
-| `sb-popover`                    | Panel fill, hairline, radius md, overlay shadow, enter animation on `:popover-open`. |
-| `sb-popover-sm`, `-md`, `-lg`   | Width presets: 12rem, 16rem (default) and 22rem (up to 32rem).      |
-| `sb-popover-glass`              | Glass fill for HUD overlays over game imagery.                      |
-| `sb-popover-header`, `-title`, `-description` | Header, title (use a heading) and supporting text.       |
-| `sb-popover-body`, `-footer`    | Content and action row.                                             |
-| `sb-popover-close`              | Corner close button; needs an `aria-label`.                         |
-| `sb-popover-arrow`              | An 8px rotated square for a pointer; position it yourself.          |
-| `[popover]`                     | Hidden until open.                                                  |
-| `:popover-open`                 | Open state: enter animation.                                        |
-| `[data-state="open"]`, `[data-state="closed"]` | Enter and leave motion for a popover positioned by script (no `popover` attribute). |
-| `[data-side="top"]`, `"left"`, `"right"`       | Motion direction and arrow side for a script-positioned popover. |
+| Class                                          | Effect                                                                               |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `sb-popover`                                   | Panel fill, hairline, radius md, overlay shadow, enter animation on `:popover-open`. |
+| `sb-popover-sm`, `-md`, `-lg`                  | Width presets: 12rem, 16rem (default) and 22rem (up to 32rem).                       |
+| `sb-popover-glass`                             | Glass fill for HUD overlays over game imagery.                                       |
+| `sb-popover-header`, `-title`, `-description`  | Header, title (use a heading) and supporting text.                                   |
+| `sb-popover-body`, `-footer`                   | Content and action row.                                                              |
+| `sb-popover-close`                             | Corner close button; needs an `aria-label`.                                          |
+| `sb-popover-arrow`                             | An 8px rotated square for a pointer; position it yourself.                           |
+| `[popover]`                                    | Hidden until open.                                                                   |
+| `:popover-open`                                | Open state: enter animation.                                                         |
+| `[data-state="open"]`, `[data-state="closed"]` | Enter and leave motion for a popover positioned by script (no `popover` attribute).  |
+| `[data-side="top"]`, `"left"`, `"right"`       | Motion direction and arrow side for a script-positioned popover.                     |
 
 `sb-popover` also works as a plain box with no `popover` attribute, driven by `data-state` and `data-side`, which is how a positioning library renders it:
 
@@ -283,26 +283,26 @@ Highlight is a primary wash plus a 2px bar on the inline-start edge. It shows on
 
 <CssDemo label="Glass menu over game imagery" code={menuGlass} backdrop="game" />
 
-| Class / selector                    | Effect                                                              |
-| ----------------------------------- | ------------------------------------------------------------------- |
-| `sb-menu`                           | The panel. As `[popover]` it is hidden until open, with the `:popover-open` enter animation. |
-| `sb-menu-sm`, `sb-menu-lg`          | Compact and roomy items.                                            |
-| `sb-menu-glass`                     | Glass fill for HUD context menus.                                   |
-| `sb-menu-label`                     | Non-interactive section heading.                                    |
-| `sb-menu-separator`                 | Divider line; give it `role="separator"`.                           |
-| `sb-menu-group`                     | Wrapper for related items (`role="group"`).                         |
-| `sb-menu-item`                      | A row. Use a `<button>`.                                            |
-| `sb-menu-item-text`                 | The label cell.                                                     |
-| `sb-menu-item-description`          | Secondary line inside the text cell.                                |
-| `sb-menu-icon`                      | Leading icon slot; mark it `aria-hidden`.                           |
-| `sb-menu-shortcut`                  | Trailing key hint, in mono.                                         |
-| `sb-menu-item-danger`               | Danger ink.                                                         |
-| `sb-menubar`                        | Horizontal row of triggers (`role="menubar"`).                      |
-| `[aria-checked="true"]`, `[aria-checked="mixed"]`, `[data-state="checked"]` | Draws the check or dash mark on an item. |
-| `[aria-haspopup]`, `[aria-expanded="true"]` | A submenu trigger: chevron, and the highlight stays while open. |
-| `:disabled`, `[aria-disabled="true"]`, `[data-disabled]` | Disabled item.                                  |
-| `[data-highlighted]`                | Keyboard-active item.                                               |
-| `[data-state="open"]`, `[data-state="closed"]` | Enter and leave motion for a script-rendered menu.          |
+| Class / selector                                                            | Effect                                                                                       |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `sb-menu`                                                                   | The panel. As `[popover]` it is hidden until open, with the `:popover-open` enter animation. |
+| `sb-menu-sm`, `sb-menu-lg`                                                  | Compact and roomy items.                                                                     |
+| `sb-menu-glass`                                                             | Glass fill for HUD context menus.                                                            |
+| `sb-menu-label`                                                             | Non-interactive section heading.                                                             |
+| `sb-menu-separator`                                                         | Divider line; give it `role="separator"`.                                                    |
+| `sb-menu-group`                                                             | Wrapper for related items (`role="group"`).                                                  |
+| `sb-menu-item`                                                              | A row. Use a `<button>`.                                                                     |
+| `sb-menu-item-text`                                                         | The label cell.                                                                              |
+| `sb-menu-item-description`                                                  | Secondary line inside the text cell.                                                         |
+| `sb-menu-icon`                                                              | Leading icon slot; mark it `aria-hidden`.                                                    |
+| `sb-menu-shortcut`                                                          | Trailing key hint, in mono.                                                                  |
+| `sb-menu-item-danger`                                                       | Danger ink.                                                                                  |
+| `sb-menubar`                                                                | Horizontal row of triggers (`role="menubar"`).                                               |
+| `[aria-checked="true"]`, `[aria-checked="mixed"]`, `[data-state="checked"]` | Draws the check or dash mark on an item.                                                     |
+| `[aria-haspopup]`, `[aria-expanded="true"]`                                 | A submenu trigger: chevron, and the highlight stays while open.                              |
+| `:disabled`, `[aria-disabled="true"]`, `[data-disabled]`                    | Disabled item.                                                                               |
+| `[data-highlighted]`                                                        | Keyboard-active item.                                                                        |
+| `[data-state="open"]`, `[data-state="closed"]`                              | Enter and leave motion for a script-rendered menu.                                           |
 
 ## .sb-tooltip
 
@@ -316,15 +316,15 @@ There are two tooltips, for two environments.
 
 <CssDemo label="Tooltip boxes" code={tooltipBoxes} />
 
-| Class / attribute                     | Effect                                                         |
-| ------------------------------------- | -------------------------------------------------------------- |
-| `[data-tooltip]`                      | Adds a CSS-only tooltip from the attribute value (websites only). |
-| `[data-tooltip-placement]`            | `top` (default), `bottom`, `left` or `right`.                  |
-| `sb-tooltip`                          | The tooltip box: panel fill, strong hairline, small type, max 18rem, no pointer events. |
-| `sb-tooltip-arrow`                    | Styles an `<svg>` arrow with the box's fill and stroke.        |
-| `sb-tooltip-kbd`                      | Trailing key hint inside the box.                              |
-| `[data-state="open"]`, `[data-state="closed"]` | Enter and leave animation.                            |
-| `[data-side="top"]`, `"bottom"`, `"left"`, `"right"` | Motion direction.                               |
+| Class / attribute                                    | Effect                                                                                  |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `[data-tooltip]`                                     | Adds a CSS-only tooltip from the attribute value (websites only).                       |
+| `[data-tooltip-placement]`                           | `top` (default), `bottom`, `left` or `right`.                                           |
+| `sb-tooltip`                                         | The tooltip box: panel fill, strong hairline, small type, max 18rem, no pointer events. |
+| `sb-tooltip-arrow`                                   | Styles an `<svg>` arrow with the box's fill and stroke.                                 |
+| `sb-tooltip-kbd`                                     | Trailing key hint inside the box.                                                       |
+| `[data-state="open"]`, `[data-state="closed"]`       | Enter and leave animation.                                                              |
+| `[data-side="top"]`, `"bottom"`, `"left"`, `"right"` | Motion direction.                                                                       |
 
 ## .sb-toast
 
@@ -334,17 +334,17 @@ Use `role="status"` for routine messages and `role="alert"` for errors. Do not p
 
 <CssDemo label="Toasts" code={toasts} backdrop="game" layout="stack" />
 
-| Class / attribute                     | Effect                                                              |
-| ------------------------------------- | ------------------------------------------------------------------- |
-| `sb-toast-region`                     | Fixed stack container (`role="region"` with an `aria-label`). Bottom-right by default. Top regions reverse the stacking order. |
-| `sb-toast-region-top-left`, `-top-center`, `-top-right`, `-bottom-left`, `-bottom-center`, `-bottom-right` | Region position. |
-| `sb-toast`                            | The toast: glass fill, hairline, an accent bar on the inline-start edge with a bloom, slide-in animation. Accent is primary by default. |
-| `sb-toast-info`, `-success`, `-warning`, `-danger`, `-neutral` | Accent color. |
-| `sb-toast-solid`                      | Opaque panel for pages without a backdrop.                          |
-| `sb-toast-icon`                       | Leading icon; mark it `aria-hidden`. Without it the title column starts at the accent bar. |
-| `sb-toast-title`, `sb-toast-description` | Text parts.                                                      |
-| `sb-toast-action`                     | An action button (combine with `sb-btn`).                           |
-| `sb-toast-close`                      | Dismiss button; needs an `aria-label`.                              |
-| `sb-toast-timer`                      | Optional countdown bar. Set `--sb-toast-progress` from 0 to 1.      |
-| `[data-state="open"]`, `[data-state="closed"]` | Enter and leave motion.                                    |
-| `[data-swipe="move"]`, `"cancel"`, `"end"` | Swipe-to-dismiss states, mirroring Reka UI's Toast.            |
+| Class / attribute                                                                                          | Effect                                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `sb-toast-region`                                                                                          | Fixed stack container (`role="region"` with an `aria-label`). Bottom-right by default. Top regions reverse the stacking order.          |
+| `sb-toast-region-top-left`, `-top-center`, `-top-right`, `-bottom-left`, `-bottom-center`, `-bottom-right` | Region position.                                                                                                                        |
+| `sb-toast`                                                                                                 | The toast: glass fill, hairline, an accent bar on the inline-start edge with a bloom, slide-in animation. Accent is primary by default. |
+| `sb-toast-info`, `-success`, `-warning`, `-danger`, `-neutral`                                             | Accent color.                                                                                                                           |
+| `sb-toast-solid`                                                                                           | Opaque panel for pages without a backdrop.                                                                                              |
+| `sb-toast-icon`                                                                                            | Leading icon; mark it `aria-hidden`. Without it the title column starts at the accent bar.                                              |
+| `sb-toast-title`, `sb-toast-description`                                                                   | Text parts.                                                                                                                             |
+| `sb-toast-action`                                                                                          | An action button (combine with `sb-btn`).                                                                                               |
+| `sb-toast-close`                                                                                           | Dismiss button; needs an `aria-label`.                                                                                                  |
+| `sb-toast-timer`                                                                                           | Optional countdown bar. Set `--sb-toast-progress` from 0 to 1.                                                                          |
+| `[data-state="open"]`, `[data-state="closed"]`                                                             | Enter and leave motion.                                                                                                                 |
+| `[data-swipe="move"]`, `"cancel"`, `"end"`                                                                 | Swipe-to-dismiss states, mirroring Reka UI's Toast.                                                                                     |

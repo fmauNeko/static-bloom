@@ -25,7 +25,9 @@ The tables list wrapper props and overrides. Roots add only `class` to their nam
 
 `SbSelect` wraps Reka `SelectRoot`. Its trigger displays a value, and content includes a portal, viewport and scroll buttons. Named values are submitted through hidden inputs; the wrapper suppresses Reka's native select path for the in-game compositor.
 
-<Demo label="Select demo"><SelectDemo client:visible /></Demo>
+<Demo label="Select demo">
+  <SelectDemo client:visible />
+</Demo>
 <Code code={selectSource} lang="vue" title="SelectDemo.vue" />
 
 ### Anatomy
@@ -46,14 +48,14 @@ The tables list wrapper props and overrides. Roots add only `class` to their nam
 
 `SbSelectScrollUpButton` and `SbSelectScrollDownButton` are supplied by content and are also exported.
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Root `class` | `HTMLAttributes['class']` | unset | Accepted by the interface; root is renderless, so style its parts |
-| Trigger `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Trigger dimensions |
-| Trigger `invalid` | `boolean` | `false` | Invalid border and `aria-invalid` |
-| Content `position` | `SelectContentProps['position']` | `'popper'` | `'popper'` or `'item-aligned'` positioning |
-| Content `sideOffset` | `number` | `4` | Distance from anchor in popper mode |
-| Content `portalProps` | `SelectPortalProps` | unset | Portal configuration, including destination |
+| Component / prop      | Type                             | Default    | Effect                                                            |
+| --------------------- | -------------------------------- | ---------- | ----------------------------------------------------------------- |
+| Root `class`          | `HTMLAttributes['class']`        | unset      | Accepted by the interface; root is renderless, so style its parts |
+| Trigger `size`        | `'sm' \| 'md' \| 'lg'`           | `'md'`     | Trigger dimensions                                                |
+| Trigger `invalid`     | `boolean`                        | `false`    | Invalid border and `aria-invalid`                                 |
+| Content `position`    | `SelectContentProps['position']` | `'popper'` | `'popper'` or `'item-aligned'` positioning                        |
+| Content `sideOffset`  | `number`                         | `4`        | Distance from anchor in popper mode                               |
+| Content `portalProps` | `SelectPortalProps`              | unset      | Portal configuration, including destination                       |
 
 The root's `name` falls back to its surrounding field's name. Give `SbSelectTrigger` a label via an associated label or `aria-label`; the value's placeholder is not its accessible name. Disabled and invalid states reach the trigger.
 
@@ -65,7 +67,9 @@ For OPEN//77, these options are DOM content rather than a browser popup. Portal 
 
 `SbCombobox` wraps Reka `ComboboxRoot` for choosing a value by searching item text. Its model is the selected item or selected items; the input's search text is separate.
 
-<Demo label="Combobox demo"><ComboboxDemo client:visible /></Demo>
+<Demo label="Combobox demo">
+  <ComboboxDemo client:visible />
+</Demo>
 <Code code={comboboxSource} lang="vue" title="ComboboxDemo.vue" />
 
 ### Anatomy
@@ -88,17 +92,17 @@ For OPEN//77, these options are DOM content rather than a browser popup. Portal 
 </SbCombobox>
 ```
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Root `class` | `HTMLAttributes['class']` | unset | Merged root styling; other props are `ComboboxRootProps` |
-| Input `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input dimensions |
-| Input `invalid` | `boolean` | `false` | Invalid styling and `aria-invalid` |
-| Trigger `label` | `string` | `'Show options'` | Trigger accessible name |
-| Cancel `label` | `string` | `'Clear selection'` | Clear button accessible name |
-| Content `position` | `ComboboxContentProps['position']` | `'popper'` | Popup positioning mode |
-| Content `sideOffset` | `number` | `4` | Anchor distance |
-| Content `align` | `ComboboxContentProps['align']` | `'start'` | Popup alignment |
-| Content `portalProps` | `ComboboxPortalProps` | unset | Portal configuration |
+| Component / prop      | Type                               | Default             | Effect                                                   |
+| --------------------- | ---------------------------------- | ------------------- | -------------------------------------------------------- |
+| Root `class`          | `HTMLAttributes['class']`          | unset               | Merged root styling; other props are `ComboboxRootProps` |
+| Input `size`          | `'sm' \| 'md' \| 'lg'`             | `'md'`              | Input dimensions                                         |
+| Input `invalid`       | `boolean`                          | `false`             | Invalid styling and `aria-invalid`                       |
+| Trigger `label`       | `string`                           | `'Show options'`    | Trigger accessible name                                  |
+| Cancel `label`        | `string`                           | `'Clear selection'` | Clear button accessible name                             |
+| Content `position`    | `ComboboxContentProps['position']` | `'popper'`          | Popup positioning mode                                   |
+| Content `sideOffset`  | `number`                           | `4`                 | Anchor distance                                          |
+| Content `align`       | `ComboboxContentProps['align']`    | `'start'`           | Popup alignment                                          |
+| Content `portalProps` | `ComboboxPortalProps`              | unset               | Portal configuration                                     |
 
 The remaining Reka props/emits pass through. Use the root's `multiple` mode and an array model for multiple selections. Filtering matches item text; include `SbComboboxEmpty` for no matches. Give the input a label and keep clear/show button names specific when several comboboxes share a page.
 
@@ -108,7 +112,9 @@ ArrowDown opens and navigates; Enter selects the highlighted item. Escape closes
 
 `SbAutocomplete` wraps Reka `AutocompleteRoot`. Its `v-model` is the typed string, including text absent from the suggestions; selecting a suggestion fills that text value.
 
-<Demo label="Autocomplete demo"><AutocompleteDemo client:visible /></Demo>
+<Demo label="Autocomplete demo">
+  <AutocompleteDemo client:visible />
+</Demo>
 <Code code={autocompleteSource} lang="vue" title="AutocompleteDemo.vue" />
 
 ### Anatomy
@@ -131,17 +137,17 @@ ArrowDown opens and navigates; Enter selects the highlighted item. Escape closes
 </SbAutocomplete>
 ```
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Root `class` | `HTMLAttributes['class']` | unset | Root styling; remaining props/emits are `AutocompleteRootProps`/emits |
-| Input `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input dimensions |
-| Input `invalid` | `boolean` | `false` | Invalid appearance and `aria-invalid` |
-| Trigger `label` | `string` | `'Show options'` | Accessible trigger name |
-| Cancel `label` | `string` | `'Clear selection'` | Accessible clear name |
-| Content `position` | `ComboboxContentProps['position']` | `'popper'` | Positioning mode |
-| Content `sideOffset` | `number` | `4` | Anchor distance |
-| Content `align` | `ComboboxContentProps['align']` | `'start'` | Alignment |
-| Content `portalProps` | `ComboboxPortalProps` | unset | Portal destination and options |
+| Component / prop      | Type                               | Default             | Effect                                                                |
+| --------------------- | ---------------------------------- | ------------------- | --------------------------------------------------------------------- |
+| Root `class`          | `HTMLAttributes['class']`          | unset               | Root styling; remaining props/emits are `AutocompleteRootProps`/emits |
+| Input `size`          | `'sm' \| 'md' \| 'lg'`             | `'md'`              | Input dimensions                                                      |
+| Input `invalid`       | `boolean`                          | `false`             | Invalid appearance and `aria-invalid`                                 |
+| Trigger `label`       | `string`                           | `'Show options'`    | Accessible trigger name                                               |
+| Cancel `label`        | `string`                           | `'Clear selection'` | Accessible clear name                                                 |
+| Content `position`    | `ComboboxContentProps['position']` | `'popper'`          | Positioning mode                                                      |
+| Content `sideOffset`  | `number`                           | `4`                 | Anchor distance                                                       |
+| Content `align`       | `ComboboxContentProps['align']`    | `'start'`           | Alignment                                                             |
+| Content `portalProps` | `ComboboxPortalProps`              | unset               | Portal destination and options                                        |
 
 Autocomplete supports free text rather than multiple selected values. Typed text survives Escape. ArrowDown and Enter choose a suggestion; Cancel clears the text and returns focus. `SbAutocompleteEmpty` explains the empty state without preventing a custom value. Label the input and use a placeholder only as an entry hint.
 
@@ -151,7 +157,9 @@ Suggestions remain DOM-rendered in OPEN//77. If destinations must resolve to ser
 
 `SbListbox` wraps Reka `ListboxRoot` for a persistent collection. `SbListboxFilter` exposes text state; the consumer filters its array, as this example does.
 
-<Demo label="Listbox demo"><ListboxDemo client:visible /></Demo>
+<Demo label="Listbox demo">
+  <ListboxDemo client:visible />
+</Demo>
 <Code code={listboxSource} lang="vue" title="ListboxDemo.vue" />
 
 ### Anatomy
@@ -168,11 +176,11 @@ Suggestions remain DOM-rendered in OPEN//77. If destinations must resolve to ser
 </SbListbox>
 ```
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Root `class` | `HTMLAttributes['class']` | unset | Root styling; other props/emits are `ListboxRootProps`/emits |
-| Filter `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Filter dimensions |
-| Filter `invalid` | `boolean` | `false` | Invalid appearance and `aria-invalid` |
+| Component / prop | Type                      | Default | Effect                                                       |
+| ---------------- | ------------------------- | ------- | ------------------------------------------------------------ |
+| Root `class`     | `HTMLAttributes['class']` | unset   | Root styling; other props/emits are `ListboxRootProps`/emits |
+| Filter `size`    | `'sm' \| 'md' \| 'lg'`    | `'md'`  | Filter dimensions                                            |
+| Filter `invalid` | `boolean`                 | `false` | Invalid appearance and `aria-invalid`                        |
 
 Use the root's `v-model` for selected values, and a separate filter `v-model` for the query. With `multiple`, the root model is a collection and the listbox exposes `aria-multiselectable`. Selection toggles options; disabled roots block selection. ArrowDown and Enter navigate and select; typeahead skips disabled items.
 

@@ -16,7 +16,12 @@ const presets = [
   <SbProvider>
     <div class="grid w-full max-w-xs gap-3">
       <SbColorSwatchPicker v-model="crewColor" aria-label="Crew color">
-        <SbColorSwatchPickerItem v-for="preset in presets" :key="preset.value" :value="preset.value" :label="preset.label" />
+        <SbColorSwatchPickerItem
+          v-for="preset in presets"
+          :key="preset.value"
+          :value="preset.value"
+          :label="preset.label"
+        />
       </SbColorSwatchPicker>
       <output class="font-mono text-sm text-fg-muted">{{ crewColor }}</output>
     </div>

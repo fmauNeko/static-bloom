@@ -29,7 +29,12 @@ const objectives = [
       aria-label="Job objectives"
       class="w-full flex-wrap"
     >
-      <SbStepperItem v-for="(objective, index) in objectives" :key="objective.title" v-slot="{ state }" :step="index + 1">
+      <SbStepperItem
+        v-for="(objective, index) in objectives"
+        :key="objective.title"
+        v-slot="{ state }"
+        :step="index + 1"
+      >
         <SbStepperTrigger>
           <SbStepperIndicator>
             <Check v-if="state === 'completed'" class="size-4" aria-hidden="true" />

@@ -8,7 +8,13 @@ import { Crosshair, HeartPulse, MapIcon, Radio, Zap } from '@lucide/vue'
   <div class="flex flex-wrap items-center gap-4">
     <button type="button" class="sb-btn"><Zap />Overclock</button>
     <button type="button" class="sb-btn sb-btn-soft sb-btn-secondary"><Radio />Radio</button>
-    <button type="button" class="sb-btn sb-btn-ghost sb-btn-neutral sb-btn-icon" aria-label="Open map"><MapIcon /></button>
+    <button
+      type="button"
+      class="sb-btn sb-btn-ghost sb-btn-neutral sb-btn-icon"
+      aria-label="Open map"
+    >
+      <MapIcon />
+    </button>
     <span class="sb-badge sb-badge-success"><HeartPulse />Stable</span>
     <span class="flex items-center gap-3 text-fg-muted">
       <Crosshair :size="16" />

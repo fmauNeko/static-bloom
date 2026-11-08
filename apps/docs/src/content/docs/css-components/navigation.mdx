@@ -175,28 +175,28 @@ Tabs follow the WAI-ARIA tabs pattern: a `role="tablist"` of `role="tab"` button
 
 <CssDemo label="Tabs" code={tabs} />
 
-| Selector / class        | Effect                                                                        |
-| ----------------------- | ----------------------------------------------------------------------------- |
-| `sb-tabs`               | Wrapper. Underline variant by default; the active tab gets a 2px primary indicator with a bloom. |
-| `[role="tablist"]`      | The row (or column, when vertical) of tabs.                                   |
-| `[role="tab"]`          | A tab button.                                                                 |
-| `[aria-selected="true"]` | The active tab.                                                              |
-| `[role="tabpanel"]`     | A panel. Hidden when it has the `hidden` attribute.                           |
-| `:disabled`, `[aria-disabled="true"]` | Dimmed, not clickable.                                          |
-| `:focus-visible`        | Focus ring on the tab or panel.                                               |
-| `sb-tab-count`          | Small count chip inside a tab.                                                |
-| `sb-tab-icon`           | Leading icon slot inside a tab; mark it `aria-hidden`.                        |
+| Selector / class                      | Effect                                                                                           |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `sb-tabs`                             | Wrapper. Underline variant by default; the active tab gets a 2px primary indicator with a bloom. |
+| `[role="tablist"]`                    | The row (or column, when vertical) of tabs.                                                      |
+| `[role="tab"]`                        | A tab button.                                                                                    |
+| `[aria-selected="true"]`              | The active tab.                                                                                  |
+| `[role="tabpanel"]`                   | A panel. Hidden when it has the `hidden` attribute.                                              |
+| `:disabled`, `[aria-disabled="true"]` | Dimmed, not clickable.                                                                           |
+| `:focus-visible`                      | Focus ring on the tab or panel.                                                                  |
+| `sb-tab-count`                        | Small count chip inside a tab.                                                                   |
+| `sb-tab-icon`                         | Leading icon slot inside a tab; mark it `aria-hidden`.                                           |
 
 ### Variants and sizes
 
 <CssDemo label="Tab variants" code={tabVariants} layout="grid" />
 
-| Class               | Effect                                                         |
-| ------------------- | -------------------------------------------------------------- |
-| `sb-tabs-pill`      | Segmented control on a sunken track; the active tab is a filled pill instead of an underline. |
-| `sb-tabs-vertical`  | Tablist as a column beside the panel. Set `aria-orientation="vertical"` on the tablist too. |
-| `sb-tabs-stretch`   | Tabs share the available width.                                |
-| `sb-tabs-sm`, `sb-tabs-lg` | Smaller and larger tabs.                                |
+| Class                      | Effect                                                                                        |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| `sb-tabs-pill`             | Segmented control on a sunken track; the active tab is a filled pill instead of an underline. |
+| `sb-tabs-vertical`         | Tablist as a column beside the panel. Set `aria-orientation="vertical"` on the tablist too.   |
+| `sb-tabs-stretch`          | Tabs share the available width.                                                               |
+| `sb-tabs-sm`, `sb-tabs-lg` | Smaller and larger tabs.                                                                      |
 
 ### Link-based tabs
 
@@ -204,12 +204,12 @@ The same look works for navigation between pages. `sb-tablist` is a plain contai
 
 <CssDemo label="Link tabs" code={linkTabs} />
 
-| Class           | Effect                                                              |
-| --------------- | ------------------------------------------------------------------- |
-| `sb-tablist`    | Tab row for non-ARIA markup.                                        |
-| `sb-tab`        | A tab item for non-ARIA markup.                                     |
-| `sb-tab-active` | Active item.                                                        |
-| `sb-tabpanel`   | Panel for non-ARIA markup.                                          |
+| Class           | Effect                          |
+| --------------- | ------------------------------- |
+| `sb-tablist`    | Tab row for non-ARIA markup.    |
+| `sb-tab`        | A tab item for non-ARIA markup. |
+| `sb-tab-active` | Active item.                    |
+| `sb-tabpanel`   | Panel for non-ARIA markup.      |
 
 ### Tab behavior script
 
@@ -223,18 +223,18 @@ Breadcrumbs are a `<nav aria-label="Breadcrumb">` around an ordered list. The se
 
 <CssDemo label="Breadcrumbs" code={breadcrumbs} layout="stack" />
 
-| Class / selector              | Effect                                                              |
-| ----------------------------- | ------------------------------------------------------------------- |
-| `sb-breadcrumbs`              | The nav wrapper; slash separators.                                  |
-| `sb-breadcrumbs-chevron`      | Chevron separators.                                                 |
-| `sb-breadcrumbs-dot`          | Dot separators.                                                     |
-| `sb-breadcrumbs-sm`, `-lg`    | Smaller and larger type.                                            |
-| `sb-breadcrumbs-eyebrow`      | Uppercase mono, for use as a section eyebrow.                       |
-| `sb-breadcrumbs-icon`         | Icon slot inside a link; mark it `aria-hidden`.                     |
-| `sb-breadcrumbs-ellipsis`     | Truncation marker for collapsed levels; give it an `aria-label`.    |
-| `sb-breadcrumbs-separator`    | An `<li>` that renders its own separator. When present, the automatic one is turned off. Mark it `aria-hidden="true"`. |
-| `[aria-current="page"]`       | The current item.                                                   |
-| `:focus-visible`              | Focus ring on links.                                                |
+| Class / selector           | Effect                                                                                                                 |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `sb-breadcrumbs`           | The nav wrapper; slash separators.                                                                                     |
+| `sb-breadcrumbs-chevron`   | Chevron separators.                                                                                                    |
+| `sb-breadcrumbs-dot`       | Dot separators.                                                                                                        |
+| `sb-breadcrumbs-sm`, `-lg` | Smaller and larger type.                                                                                               |
+| `sb-breadcrumbs-eyebrow`   | Uppercase mono, for use as a section eyebrow.                                                                          |
+| `sb-breadcrumbs-icon`      | Icon slot inside a link; mark it `aria-hidden`.                                                                        |
+| `sb-breadcrumbs-ellipsis`  | Truncation marker for collapsed levels; give it an `aria-label`.                                                       |
+| `sb-breadcrumbs-separator` | An `<li>` that renders its own separator. When present, the automatic one is turned off. Mark it `aria-hidden="true"`. |
+| `[aria-current="page"]`    | The current item.                                                                                                      |
+| `:focus-visible`           | Focus ring on links.                                                                                                   |
 
 ## .sb-pagination
 
@@ -242,23 +242,23 @@ Pagination is a `<nav aria-label="Pagination">` around a list. Items are links f
 
 <CssDemo label="Pagination" code={pagination} layout="stack" />
 
-| Class / selector              | Effect                                                              |
-| ----------------------------- | ------------------------------------------------------------------- |
-| `sb-pagination`               | The nav wrapper (a flex row of its list).                           |
-| `sb-pagination-list`          | Optional class for the list; a bare `<ul>` inside works too.        |
-| `sb-pagination-item`          | A page, previous or next control (`<a>` or `<button>`).             |
-| `sb-pagination-prev`, `-next`, `-first`, `-last` | Edge controls. Icon-only ones need an `aria-label`. |
-| `sb-pagination-ellipsis`      | Gap marker between page numbers.                                    |
-| `sb-pagination-summary`       | A text caption such as "21-40 of 212".                              |
-| `sb-pagination-outline`       | Outlined items.                                                     |
-| `sb-pagination-solid`         | The current item is filled.                                         |
-| `sb-pagination-pill`          | Fully rounded items.                                                |
-| `sb-pagination-sm`, `-lg`     | Smaller and larger items.                                           |
-| `sb-pagination-between`       | Spreads the summary and the list to opposite ends.                  |
-| `sb-pagination-center`, `-end` | Aligns the list.                                                   |
-| `[aria-current="page"]`, `[data-selected]` | The current page.                                      |
-| `:disabled`, `[aria-disabled="true"]` | Disabled item.                                              |
-| `:focus-visible`              | Focus ring.                                                         |
+| Class / selector                                 | Effect                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------ |
+| `sb-pagination`                                  | The nav wrapper (a flex row of its list).                    |
+| `sb-pagination-list`                             | Optional class for the list; a bare `<ul>` inside works too. |
+| `sb-pagination-item`                             | A page, previous or next control (`<a>` or `<button>`).      |
+| `sb-pagination-prev`, `-next`, `-first`, `-last` | Edge controls. Icon-only ones need an `aria-label`.          |
+| `sb-pagination-ellipsis`                         | Gap marker between page numbers.                             |
+| `sb-pagination-summary`                          | A text caption such as "21-40 of 212".                       |
+| `sb-pagination-outline`                          | Outlined items.                                              |
+| `sb-pagination-solid`                            | The current item is filled.                                  |
+| `sb-pagination-pill`                             | Fully rounded items.                                         |
+| `sb-pagination-sm`, `-lg`                        | Smaller and larger items.                                    |
+| `sb-pagination-between`                          | Spreads the summary and the list to opposite ends.           |
+| `sb-pagination-center`, `-end`                   | Aligns the list.                                             |
+| `[aria-current="page"]`, `[data-selected]`       | The current page.                                            |
+| `:disabled`, `[aria-disabled="true"]`            | Disabled item.                                               |
+| `:focus-visible`                                 | Focus ring.                                                  |
 
 ## .sb-link
 
@@ -266,14 +266,14 @@ Pagination is a `<nav aria-label="Pagination">` around a list. Items are links f
 
 <CssDemo label="Links" code={links} />
 
-| Class                | Effect                                                                      |
-| -------------------- | --------------------------------------------------------------------------- |
-| `sb-link`            | Primary ink with a soft underline that brightens, with a text glow, on hover. |
-| `sb-link-muted`      | Muted ink that turns primary on hover.                                      |
-| `sb-link-subtle`     | No underline until hover.                                                   |
-| `sb-link-inherit`    | Keeps the surrounding ink.                                                  |
-| `sb-link-external`   | Appends an arrow glyph. To use your own icon, put an `<svg class="sb-link-icon">` inside instead. |
-| `sb-link-icon`       | Sizes an inline `<svg>` to the link text.                                   |
+| Class                                        | Effect                                                                                                |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `sb-link`                                    | Primary ink with a soft underline that brightens, with a text glow, on hover.                         |
+| `sb-link-muted`                              | Muted ink that turns primary on hover.                                                                |
+| `sb-link-subtle`                             | No underline until hover.                                                                             |
+| `sb-link-inherit`                            | Keeps the surrounding ink.                                                                            |
+| `sb-link-external`                           | Appends an arrow glyph. To use your own icon, put an `<svg class="sb-link-icon">` inside instead.     |
+| `sb-link-icon`                               | Sizes an inline `<svg>` to the link text.                                                             |
 | `sb-link-disabled`, `[aria-disabled="true"]` | Dimmed, no pointer events. Also remove `href` or handle the click so keyboard users cannot follow it. |
 
 ### Navigation links

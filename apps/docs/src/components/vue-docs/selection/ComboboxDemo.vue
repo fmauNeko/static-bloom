@@ -1,5 +1,17 @@
 <script setup lang="ts">
-import { SbCombobox, SbComboboxAnchor, SbComboboxInput, SbComboboxTrigger, SbComboboxCancel, SbComboboxContent, SbComboboxGroup, SbComboboxLabel, SbComboboxItem, SbComboboxEmpty, SbProvider } from '@static-bloom/vue'
+import {
+  SbCombobox,
+  SbComboboxAnchor,
+  SbComboboxInput,
+  SbComboboxTrigger,
+  SbComboboxCancel,
+  SbComboboxContent,
+  SbComboboxGroup,
+  SbComboboxLabel,
+  SbComboboxItem,
+  SbComboboxEmpty,
+  SbProvider,
+} from '@static-bloom/vue'
 const contacts = ['Alex Morgan', 'Ren Brooks', 'Sam Vale'] as const
 </script>
 
@@ -13,7 +25,9 @@ const contacts = ['Alex Morgan', 'Ren Brooks', 'Sam Vale'] as const
       <SbComboboxContent aria-label="Contacts">
         <SbComboboxGroup>
           <SbComboboxLabel>Available crew</SbComboboxLabel>
-          <SbComboboxItem v-for="contact in contacts" :key="contact" :value="contact">{{ contact }}</SbComboboxItem>
+          <SbComboboxItem v-for="contact in contacts" :key="contact" :value="contact">{{
+            contact
+          }}</SbComboboxItem>
         </SbComboboxGroup>
         <SbComboboxEmpty>No matching contacts.</SbComboboxEmpty>
       </SbComboboxContent>

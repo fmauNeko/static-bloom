@@ -56,10 +56,14 @@ const priority = ref('normal')
             <SbDropdownMenuRadioItem value="urgent">Urgent</SbDropdownMenuRadioItem>
           </SbDropdownMenuRadioGroup>
           <SbDropdownMenuSeparator />
-          <SbDropdownMenuItem intent="danger" @select="last = 'abandoned'">Abandon</SbDropdownMenuItem>
+          <SbDropdownMenuItem intent="danger" @select="last = 'abandoned'"
+            >Abandon</SbDropdownMenuItem
+          >
         </SbDropdownMenuContent>
       </SbDropdownMenu>
-      <output class="text-sm text-fg-muted">Last action: {{ last }} · tracked: {{ tracked }} · priority: {{ priority }}</output>
+      <output class="text-sm text-fg-muted"
+        >Last action: {{ last }} · tracked: {{ tracked }} · priority: {{ priority }}</output
+      >
     </div>
   </SbProvider>
 </template>

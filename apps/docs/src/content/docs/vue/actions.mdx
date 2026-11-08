@@ -51,7 +51,9 @@ Here, **Intent** means `'primary' | 'secondary' | 'neutral' | 'info' | 'success'
 
 `SbButton` renders Reka `Primitive` as a native button by default. `SbButtonGroup` is a labelled `div` with `role="group"`, joining adjacent buttons without introducing roving focus.
 
-<Demo label="Button demo"><ButtonDemo client:visible /></Demo>
+<Demo label="Button demo">
+  <ButtonDemo client:visible />
+</Demo>
 <Code code={buttonSource} lang="vue" title="ButtonDemo.vue" />
 
 ### Anatomy
@@ -63,18 +65,18 @@ Here, **Intent** means `'primary' | 'secondary' | 'neutral' | 'info' | 'success'
 </SbButtonGroup>
 ```
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Button `variant` | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'link'` | `'solid'` | Surface treatment |
-| Button `intent` | Intent | `'primary'` | Semantic color |
-| Button `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Control height |
-| Button `icon`, `block` | `boolean` | `false` | Square icon control / full width |
-| Button `loading` | `boolean` | `false` | Disables, sets `aria-busy`, overlays a spinner while retaining the label |
-| Button `disabled` | `boolean` | `false` | Native disabled state; `aria-disabled` for other elements |
-| Button `as` | `PrimitiveProps['as']` | `'button'` | Rendered element |
-| Button `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type |
-| Group `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Attached-button direction |
-| Group `label` | `string` | unset | Accessible group name |
+| Component / prop       | Type                                                  | Default        | Effect                                                                   |
+| ---------------------- | ----------------------------------------------------- | -------------- | ------------------------------------------------------------------------ |
+| Button `variant`       | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'link'` | `'solid'`      | Surface treatment                                                        |
+| Button `intent`        | Intent                                                | `'primary'`    | Semantic color                                                           |
+| Button `size`          | `'xs' \| 'sm' \| 'md' \| 'lg'`                        | `'md'`         | Control height                                                           |
+| Button `icon`, `block` | `boolean`                                             | `false`        | Square icon control / full width                                         |
+| Button `loading`       | `boolean`                                             | `false`        | Disables, sets `aria-busy`, overlays a spinner while retaining the label |
+| Button `disabled`      | `boolean`                                             | `false`        | Native disabled state; `aria-disabled` for other elements                |
+| Button `as`            | `PrimitiveProps['as']`                                | `'button'`     | Rendered element                                                         |
+| Button `type`          | `'button' \| 'submit' \| 'reset'`                     | `'button'`     | Native button type                                                       |
+| Group `orientation`    | `'horizontal' \| 'vertical'`                          | `'horizontal'` | Attached-button direction                                                |
+| Group `label`          | `string`                                              | unset          | Accessible group name                                                    |
 
 Tab reaches each enabled button; Enter and Space activate native buttons. Icon-only buttons need an accessible name. With `as="a"` or `as-child`, preserve the child's semantics and handle disabled activation in consumer code; `aria-disabled` alone is not native disabling.
 
@@ -82,7 +84,9 @@ Tab reaches each enabled button; Enter and Space activate native buttons. Icon-o
 
 `SbToggle` wraps Reka `Toggle` for a pressed state. `SbToggleGroup` wraps `ToggleGroupRoot`; its items inherit the group's style and size.
 
-<Demo label="Toggle demo"><ToggleDemo client:visible /></Demo>
+<Demo label="Toggle demo">
+  <ToggleDemo client:visible />
+</Demo>
 <Code code={toggleSource} lang="vue" title="ToggleDemo.vue" />
 
 ### Anatomy
@@ -94,13 +98,13 @@ Tab reaches each enabled button; Enter and Space activate native buttons. Icon-o
 </SbToggleGroup>
 ```
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Toggle / Group `variant` | `'default' \| 'outline'` | `'default'` | Toggle surface |
-| Toggle / Group `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Item dimensions |
-| Toggle `modelValue` | `boolean \| null` | unset | `v-model`; emits `update:modelValue` |
-| Group `type` | `'single' \| 'multiple'` | inferred from value, otherwise `'single'` | Selection mode; set explicitly for an initially empty group |
-| Group `modelValue` | `ToggleGroupRootProps['modelValue']` | uncontrolled; initialized from `defaultValue` | Selected item value(s); emits `update:modelValue` |
+| Component / prop         | Type                                 | Default                                       | Effect                                                      |
+| ------------------------ | ------------------------------------ | --------------------------------------------- | ----------------------------------------------------------- |
+| Toggle / Group `variant` | `'default' \| 'outline'`             | `'default'`                                   | Toggle surface                                              |
+| Toggle / Group `size`    | `'sm' \| 'md' \| 'lg'`               | `'md'`                                        | Item dimensions                                             |
+| Toggle `modelValue`      | `boolean \| null`                    | unset                                         | `v-model`; emits `update:modelValue`                        |
+| Group `type`             | `'single' \| 'multiple'`             | inferred from value, otherwise `'single'`     | Selection mode; set explicitly for an initially empty group |
+| Group `modelValue`       | `ToggleGroupRootProps['modelValue']` | uncontrolled; initialized from `defaultValue` | Selected item value(s); emits `update:modelValue`           |
 
 Space toggles `aria-pressed`; disabled items do not activate. Group arrow keys move roving focus between items. Give the group an accessible name and each item visible text or `aria-label`.
 
@@ -108,7 +112,9 @@ Space toggles `aria-pressed`; disabled items do not activate. Group arrow keys m
 
 `SbToolbar` wraps Reka `ToolbarRoot` to group related commands into one tab stop. Use its own button, link and toggle parts so arrow navigation can find them.
 
-<Demo label="Toolbar demo"><ToolbarDemo client:visible /></Demo>
+<Demo label="Toolbar demo">
+  <ToolbarDemo client:visible />
+</Demo>
 <Code code={toolbarSource} lang="vue" title="ToolbarDemo.vue" />
 
 ### Anatomy
@@ -124,12 +130,12 @@ Space toggles `aria-pressed`; disabled items do not activate. Group arrow keys m
 </SbToolbar>
 ```
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Toolbar `class` | `HTMLAttributes['class']` | unset | Merged root styling; other props are `ToolbarRootProps` |
-| ToolbarButton `variant`, `intent`, `size` | Button variants above | `'ghost'`, `'neutral'`, `'sm'` | Command appearance |
-| ToolbarButton `icon` | `boolean` | `false` | Square command |
-| ToolbarToggleGroup `variant`, `size` | Toggle variants above | `'default'`, `'sm'` | Inherited toggle appearance |
+| Component / prop                          | Type                      | Default                        | Effect                                                  |
+| ----------------------------------------- | ------------------------- | ------------------------------ | ------------------------------------------------------- |
+| Toolbar `class`                           | `HTMLAttributes['class']` | unset                          | Merged root styling; other props are `ToolbarRootProps` |
+| ToolbarButton `variant`, `intent`, `size` | Button variants above     | `'ghost'`, `'neutral'`, `'sm'` | Command appearance                                      |
+| ToolbarButton `icon`                      | `boolean`                 | `false`                        | Square command                                          |
+| ToolbarToggleGroup `variant`, `size`      | Toggle variants above     | `'default'`, `'sm'`            | Inherited toggle appearance                             |
 
 The root exposes `role="toolbar"`. Tab enters its roving focus group; arrows move between commands, and Enter activates a button. Separators orient across the toolbar's flow. Set `aria-label` on the toolbar.
 
@@ -137,17 +143,19 @@ The root exposes `role="toolbar"`. Tab enters its roving focus group; arrows mov
 
 `SbBadge` uses Reka `Primitive` as a `span` for a status or category. It has no interaction or live announcement by itself.
 
-<Demo label="Badge demo"><BadgeDemo client:visible /></Demo>
+<Demo label="Badge demo">
+  <BadgeDemo client:visible />
+</Demo>
 <Code code={badgeSource} lang="vue" title="BadgeDemo.vue" />
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `variant` | `'solid' \| 'soft' \| 'outline'` | `'soft'` | Surface |
-| `intent` | Intent | `'primary'` | Semantic tone |
-| `accent` | `'plasma' \| 'laser' \| 'ember' \| 'sodium' \| 'halogen' \| 'acid' \| 'coolant' \| 'frost' \| 'ion' \| 'ultraviolet' \| 'orchid' \| 'chrome'` | unset | Overrides intent |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Badge size |
-| `dot` | `boolean` | `false` | Leading color dot |
-| `as` | `PrimitiveProps['as']` | `'span'` | Rendered element |
+| Prop      | Type                                                                                                                                          | Default     | Effect            |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------- |
+| `variant` | `'solid' \| 'soft' \| 'outline'`                                                                                                              | `'soft'`    | Surface           |
+| `intent`  | Intent                                                                                                                                        | `'primary'` | Semantic tone     |
+| `accent`  | `'plasma' \| 'laser' \| 'ember' \| 'sodium' \| 'halogen' \| 'acid' \| 'coolant' \| 'frost' \| 'ion' \| 'ultraviolet' \| 'orchid' \| 'chrome'` | unset       | Overrides intent  |
+| `size`    | `'sm' \| 'md' \| 'lg'`                                                                                                                        | `'md'`      | Badge size        |
+| `dot`     | `boolean`                                                                                                                                     | `false`     | Leading color dot |
+| `as`      | `PrimitiveProps['as']`                                                                                                                        | `'span'`    | Rendered element  |
 
 Keep the status in text; the dot alone does not convey its meaning to a screen reader.
 
@@ -155,16 +163,18 @@ Keep the status in text; the dot alone does not convey its meaning to a screen r
 
 `SbKbd` is a native `kbd`. `SbKeyHint` composes keycaps and an action label in a `span`; neither registers a shortcut or wraps an interactive Reka primitive.
 
-<Demo label="Keyboard hint demo"><KeyHintDemo client:visible /></Demo>
+<Demo label="Keyboard hint demo">
+  <KeyHintDemo client:visible />
+</Demo>
 <Code code={keyHintSource} lang="vue" title="KeyHintDemo.vue" />
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Both `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Keycap dimensions |
-| Both `highlight` | `boolean` | `false` | Active key treatment |
-| KeyHint `keys` | `readonly string[]` | required | Key combination |
-| KeyHint `label` | `string` | unset | Action text; default slot can replace it |
-| KeyHint `disabled` | `boolean` | `false` | Muted state and `aria-disabled` |
+| Component / prop   | Type                   | Default  | Effect                                   |
+| ------------------ | ---------------------- | -------- | ---------------------------------------- |
+| Both `size`        | `'sm' \| 'md' \| 'lg'` | `'md'`   | Keycap dimensions                        |
+| Both `highlight`   | `boolean`              | `false`  | Active key treatment                     |
+| KeyHint `keys`     | `readonly string[]`    | required | Key combination                          |
+| KeyHint `label`    | `string`               | unset    | Action text; default slot can replace it |
+| KeyHint `disabled` | `boolean`              | `false`  | Muted state and `aria-disabled`          |
 
 Bind the actual shortcut in the app. In OPEN//77, Escape may be consumed by the platform unless keep-input is enabled; do not promise an Escape action without checking that page's input configuration.
 
@@ -172,7 +182,9 @@ Bind the actual shortcut in the app. In OPEN//77, Escape may be consumed by the 
 
 `SbCard` and its parts use Reka `Primitive` for a composed content surface. The default card is a `div`, not a button.
 
-<Demo label="Card demo"><CardDemo client:visible /></Demo>
+<Demo label="Card demo">
+  <CardDemo client:visible />
+</Demo>
 <Code code={cardSource} lang="vue" title="CardDemo.vue" />
 
 ### Anatomy
@@ -188,11 +200,11 @@ Bind the actual shortcut in the app. In OPEN//77, Escape may be consumed by the 
 </SbCard>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `variant` | `'default' \| 'flat' \| 'glass' \| 'interactive'` | `'default'` | Surface and interaction styling |
-| `selected` | `boolean` | `false` | Selected appearance and `data-selected` |
-| `as` | `PrimitiveProps['as']` | `'div'` | Root element |
+| Prop       | Type                                              | Default     | Effect                                  |
+| ---------- | ------------------------------------------------- | ----------- | --------------------------------------- |
+| `variant`  | `'default' \| 'flat' \| 'glass' \| 'interactive'` | `'default'` | Surface and interaction styling         |
+| `selected` | `boolean`                                         | `false`     | Selected appearance and `data-selected` |
+| `as`       | `PrimitiveProps['as']`                            | `'div'`     | Root element                            |
 
 `SbCardTitle` defaults to `h3`; choose `as` to fit the document outline. `variant="interactive"` only changes styling: use a real button or link when the whole card is actionable, and avoid nested interactive controls in that case.
 
@@ -200,13 +212,15 @@ Bind the actual shortcut in the app. In OPEN//77, Escape may be consumed by the 
 
 `SbSeparator` wraps Reka `Separator` for horizontal or vertical division, optionally with a centered label.
 
-<Demo label="Separator demo"><SeparatorDemo client:visible /></Demo>
+<Demo label="Separator demo">
+  <SeparatorDemo client:visible />
+</Demo>
 <Code code={separatorSource} lang="vue" title="SeparatorDemo.vue" />
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `label` | `string` | unset | Text in a horizontal separator |
-| `neon` | `boolean` | `false` | Gradient tube treatment |
+| Prop    | Type      | Default | Effect                         |
+| ------- | --------- | ------- | ------------------------------ |
+| `label` | `string`  | unset   | Text in a horizontal separator |
+| `neon`  | `boolean` | `false` | Gradient tube treatment        |
 
 Reka's remaining separator props pass through. It is decorative by default; set `:decorative="false"` when the separator needs a semantic role. A vertical separator needs a parent with height.
 
@@ -214,7 +228,9 @@ Reka's remaining separator props pass through. It is decorative by default; set 
 
 `SbAvatar` wraps Reka `AvatarRoot`, with image and fallback parts. `SbAvatarGroup` is a labelled native group that caps visible children and adds a `+N` overflow avatar.
 
-<Demo label="Avatar demo"><AvatarDemo client:visible /></Demo>
+<Demo label="Avatar demo">
+  <AvatarDemo client:visible />
+</Demo>
 <Code code={avatarSource} lang="vue" title="AvatarDemo.vue" />
 
 ### Anatomy
@@ -228,13 +244,13 @@ Reka's remaining separator props pass through. It is decorative by default; set 
 </SbAvatarGroup>
 ```
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Avatar / Group `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'` | Group size is inherited unless overridden |
-| Avatar `square` | `boolean` | `false` | Rounded square |
-| Avatar `status` | `'online' \| 'away' \| 'busy' \| 'offline'` | unset | Status dot and screen-reader status text |
-| Group `max` | `number` | unset | Maximum avatars before overflow count |
-| Group `label` | `string` | unset | Accessible group name |
+| Component / prop      | Type                                            | Default | Effect                                    |
+| --------------------- | ----------------------------------------------- | ------- | ----------------------------------------- |
+| Avatar / Group `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | Group size is inherited unless overridden |
+| Avatar `square`       | `boolean`                                       | `false` | Rounded square                            |
+| Avatar `status`       | `'online' \| 'away' \| 'busy' \| 'offline'`     | unset   | Status dot and screen-reader status text  |
+| Group `max`           | `number`                                        | unset   | Maximum avatars before overflow count     |
+| Group `label`         | `string`                                        | unset   | Accessible group name                     |
 
 The fallback displays when the image cannot load. Supply meaningful `alt` to `SbAvatarImage` (its default is empty) and accessible fallback text. For offline game pages, bundle images locally; a group count does not expose hidden members' names.
 
@@ -242,12 +258,14 @@ The fallback displays when the image cannot load. Supply meaningful `alt` to `Sb
 
 `SbAspectRatio` wraps Reka `AspectRatio` to reserve media space. It adds only the shared `class` prop; `ratio` and the remaining props pass through to Reka.
 
-<Demo label="Aspect ratio demo"><AspectRatioDemo client:visible /></Demo>
+<Demo label="Aspect ratio demo">
+  <AspectRatioDemo client:visible />
+</Demo>
 <Code code={aspectRatioSource} lang="vue" title="AspectRatioDemo.vue" />
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `class` | `HTMLAttributes['class']` | unset | Merged surface styling |
+| Prop    | Type                      | Default | Effect                 |
+| ------- | ------------------------- | ------- | ---------------------- |
+| `class` | `HTMLAttributes['class']` | unset   | Merged surface styling |
 
 Set `ratio` explicitly, as the example does. The wrapper does not replace an image's alt text and adds no keyboard stop.
 
@@ -255,18 +273,20 @@ Set `ratio` explicitly, as the example does. The wrapper does not replace an ima
 
 `SbSkeleton` uses Reka `Primitive` for an `aria-hidden` placeholder. `SbSpinner` uses a native `span` with a status label, or a decorative span when another control owns the announcement.
 
-<Demo label="Loading demo"><LoadingDemo client:visible /></Demo>
+<Demo label="Loading demo">
+  <LoadingDemo client:visible />
+</Demo>
 <Code code={loadingSource} lang="vue" title="LoadingDemo.vue" />
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Skeleton `shape` | `'block' \| 'text' \| 'circle' \| 'rect'` | `'block'` | Placeholder shape |
-| Skeleton `static` | `boolean` | `false` | Disables shimmer |
-| Skeleton `as` | `PrimitiveProps['as']` | `'div'` | Placeholder element |
-| Spinner `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Spinner dimensions |
-| Spinner `intent` | Intent or `'current'` | `'current'` | Spinner color |
-| Spinner `label` | `string` | `'Loading'` | Screen-reader status text |
-| Spinner `decorative` | `boolean` | `false` | Removes status role and hides from assistive technology |
+| Component / prop     | Type                                      | Default     | Effect                                                  |
+| -------------------- | ----------------------------------------- | ----------- | ------------------------------------------------------- |
+| Skeleton `shape`     | `'block' \| 'text' \| 'circle' \| 'rect'` | `'block'`   | Placeholder shape                                       |
+| Skeleton `static`    | `boolean`                                 | `false`     | Disables shimmer                                        |
+| Skeleton `as`        | `PrimitiveProps['as']`                    | `'div'`     | Placeholder element                                     |
+| Spinner `size`       | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`    | `'md'`      | Spinner dimensions                                      |
+| Spinner `intent`     | Intent or `'current'`                     | `'current'` | Spinner color                                           |
+| Spinner `label`      | `string`                                  | `'Loading'` | Screen-reader status text                               |
+| Spinner `decorative` | `boolean`                                 | `false`     | Removes status role and hides from assistive technology |
 
 Neither takes focus. Keep placeholders close to the eventual content dimensions; name the operation on a non-decorative spinner rather than adding multiple identical status announcements.
 
@@ -274,7 +294,9 @@ Neither takes focus. Keep placeholders close to the eventual content dimensions;
 
 `SbAlert` is a native feedback surface, with title and description parts. It selects `role="alert"` for warning/danger and `role="status"` for other intents; it does not wrap a Reka alert dialog.
 
-<Demo label="Alert demo"><AlertDemo client:visible /></Demo>
+<Demo label="Alert demo">
+  <AlertDemo client:visible />
+</Demo>
 <Code code={alertSource} lang="vue" title="AlertDemo.vue" />
 
 ### Anatomy
@@ -286,13 +308,13 @@ Neither takes focus. Keep placeholders close to the eventual content dimensions;
 </SbAlert>
 ```
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `variant` | `'soft' \| 'solid' \| 'outline'` | `'soft'` | Surface |
-| `intent` | Intent | `'info'` | Tone, icon and announcement role |
-| `hideIcon` | `boolean` | `false` | Hides the default leading icon |
-| `dismissible` | `boolean` | `false` | Adds a native dismiss button |
-| `dismissLabel` | `string` | `'Dismiss'` | Dismiss button name |
+| Prop           | Type                             | Default     | Effect                           |
+| -------------- | -------------------------------- | ----------- | -------------------------------- |
+| `variant`      | `'soft' \| 'solid' \| 'outline'` | `'soft'`    | Surface                          |
+| `intent`       | Intent                           | `'info'`    | Tone, icon and announcement role |
+| `hideIcon`     | `boolean`                        | `false`     | Hides the default leading icon   |
+| `dismissible`  | `boolean`                        | `false`     | Adds a native dismiss button     |
+| `dismissLabel` | `string`                         | `'Dismiss'` | Dismiss button name              |
 
 The dismiss button emits `dismiss` without removing the alert; the consumer controls visibility. Tab and Enter/Space operate that button. An alert does not trap focus or replace a confirmation dialog.
 
@@ -300,17 +322,19 @@ The dismiss button emits `dismiss` without removing the alert; the consumer cont
 
 `SbLink` uses Reka `Primitive` as an anchor. External links add an arrow, a screen-reader hint and safe new-tab attributes.
 
-<Demo label="Link demo"><LinkDemo client:visible /></Demo>
+<Demo label="Link demo">
+  <LinkDemo client:visible />
+</Demo>
 <Code code={linkSource} lang="vue" title="LinkDemo.vue" />
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `variant` | `'default' \| 'muted' \| 'subtle'` | `'default'` | Link appearance |
-| `href` | `string` | unset | Destination |
-| `external` | `boolean` | `false` | `_blank` plus `noopener noreferrer` |
-| `externalLabel` | `string` | `'(opens in a new tab)'` | Hidden external-link hint |
-| `disabled` | `boolean` | `false` | Removes href, adds `aria-disabled` |
-| `as` | `PrimitiveProps['as']` | `'a'` | Rendered element |
+| Prop            | Type                               | Default                  | Effect                              |
+| --------------- | ---------------------------------- | ------------------------ | ----------------------------------- |
+| `variant`       | `'default' \| 'muted' \| 'subtle'` | `'default'`              | Link appearance                     |
+| `href`          | `string`                           | unset                    | Destination                         |
+| `external`      | `boolean`                          | `false`                  | `_blank` plus `noopener noreferrer` |
+| `externalLabel` | `string`                           | `'(opens in a new tab)'` | Hidden external-link hint           |
+| `disabled`      | `boolean`                          | `false`                  | Removes href, adds `aria-disabled`  |
+| `as`            | `PrimitiveProps['as']`             | `'a'`                    | Rendered element                    |
 
 Native links activate with Enter. In-game pages should use app navigation or an explicit bridge action when a browser tab is not meaningful. With `as-child`, the child owns its content and external hint.
 
@@ -318,15 +342,17 @@ Native links activate with Enter. In-game pages should use app navigation or an 
 
 `SbProgress` wraps Reka `ProgressRoot` and supplies `ProgressIndicator`. Pass `null` or omit `modelValue` for an indeterminate operation.
 
-<Demo label="Progress demo"><ProgressDemo client:visible /></Demo>
+<Demo label="Progress demo">
+  <ProgressDemo client:visible />
+</Demo>
 <Code code={progressSource} lang="vue" title="ProgressDemo.vue" />
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `intent` | Intent | `'primary'` | Indicator tone |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Track height |
-| `glow` | `boolean` | `false` | Track bloom |
-| `label` | `string` | unset | `aria-label` |
+| Prop     | Type                           | Default     | Effect         |
+| -------- | ------------------------------ | ----------- | -------------- |
+| `intent` | Intent                         | `'primary'` | Indicator tone |
+| `size`   | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'`      | Track height   |
+| `glow`   | `boolean`                      | `false`     | Track bloom    |
+| `label`  | `string`                       | unset       | `aria-label`   |
 
 The remaining `ProgressRootProps` and emits pass through. The indicator uses `max` or 100 for its visual scale. Determinate progress exposes `aria-valuenow`; indeterminate progress omits it. This display takes no keyboard input.
 
@@ -334,16 +360,18 @@ The remaining `ProgressRootProps` and emits pass through. The indicator uses `ma
 
 `SbRating` composes Reka `RatingRoot`, `RatingItem` and `RatingItemIndicator`. Readonly mode instead renders a single labelled image role and allows fractional display values.
 
-<Demo label="Rating demo"><RatingDemo client:visible /></Demo>
+<Demo label="Rating demo">
+  <RatingDemo client:visible />
+</Demo>
 <Code code={ratingSource} lang="vue" title="RatingDemo.vue" />
 
-| Prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Star dimensions |
-| `readonly` | `boolean` | `false` | Display-only `role="img"` |
-| `label` | `string` | unset (interactive fallback `'Rating'`) | Accessible name |
-| `length` | `number` | `5` | Number of stars |
-| `step` | `RatingRootProps['step']` | `1` | Selection step |
+| Prop       | Type                      | Default                                 | Effect                    |
+| ---------- | ------------------------- | --------------------------------------- | ------------------------- |
+| `size`     | `'sm' \| 'md' \| 'lg'`    | `'md'`                                  | Star dimensions           |
+| `readonly` | `boolean`                 | `false`                                 | Display-only `role="img"` |
+| `label`    | `string`                  | unset (interactive fallback `'Rating'`) | Accessible name           |
+| `length`   | `number`                  | `5`                                     | Number of stars           |
+| `step`     | `RatingRootProps['step']` | `1`                                     | Selection step            |
 
 Remaining Reka rating props/emits pass through, except `as` and `asChild`. `v-model` receives `update:modelValue`. Arrow keys move between ratings and Space selects; readonly mode has no interactive star stops. Supply a label describing what is rated.
 
@@ -351,7 +379,9 @@ Remaining Reka rating props/emits pass through, except `as` and `asChild`. `v-mo
 
 `SbTable` and its parts use Reka `Primitive` with native table elements. The root supplies a horizontal scroll wrapper, not a grid keyboard model or a sorting engine.
 
-<Demo label="Table demo" layout="stack"><TableDemo client:visible /></Demo>
+<Demo label="Table demo" layout="stack">
+  <TableDemo client:visible />
+</Demo>
 <Code code={tableSource} lang="vue" title="TableDemo.vue" />
 
 ### Anatomy
@@ -365,12 +395,12 @@ Remaining Reka rating props/emits pass through, except `as` and `asChild`. `v-mo
 </SbTable>
 ```
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| Table `striped`, `hover`, `compact` | `boolean` | `false` | Alternate rows, hover fill, reduced padding |
-| Table `as` | `PrimitiveProps['as']` | `'table'` | Table element |
-| TableHead `sort` | `'ascending' \| 'descending' \| 'none'` | unset | `aria-sort` and direction icon |
-| TableRow `selected` | `boolean` | `false` | Selected styling and `aria-selected` |
+| Component / prop                    | Type                                    | Default   | Effect                                      |
+| ----------------------------------- | --------------------------------------- | --------- | ------------------------------------------- |
+| Table `striped`, `hover`, `compact` | `boolean`                               | `false`   | Alternate rows, hover fill, reduced padding |
+| Table `as`                          | `PrimitiveProps['as']`                  | `'table'` | Table element                               |
+| TableHead `sort`                    | `'ascending' \| 'descending' \| 'none'` | unset     | `aria-sort` and direction icon              |
+| TableRow `selected`                 | `boolean`                               | `false`   | Selected styling and `aria-selected`        |
 
 Keep a caption and column headings. Sorting and row selection require consumer state and keyboard-accessible controls; `sort` only describes the direction. Avoid turning a clickable row into the only way to open a record.
 
@@ -378,7 +408,9 @@ Keep a caption and column headings. Sorting and row selection require consumer s
 
 `SbHudPanel` uses Reka `Primitive` as a `section`; `SbNeonText` uses it as a `span`. `SbStatBar` is a native, labelled `role="meter"` display with segmented fill. This demo uses the game backdrop to check panel legibility.
 
-<Demo label="HUD demo" backdrop="game"><HudDemo client:visible /></Demo>
+<Demo label="HUD demo" backdrop="game">
+  <HudDemo client:visible />
+</Demo>
 <Code code={hudSource} lang="vue" title="HudDemo.vue" />
 
 ### Anatomy
@@ -394,24 +426,24 @@ Keep a caption and column headings. Sorting and row selection require consumer s
 
 For HudPanel and StatBar, **HUD intent** is Intent as defined above. NeonText accepts the same values except `'neutral'`.
 
-| Component / prop | Type | Default | Effect |
-| --- | --- | --- | --- |
-| HudPanel `intent` | HUD intent | `'primary'` | Header and frame tone |
-| HudPanel `as` | `PrimitiveProps['as']` | `'section'` | Root element |
-| HudPanel `title` | `string` | unset | Optional header title |
-| HudPanel `titleAs` | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'span'` | `'h3'` | Title element |
-| HudPanel `status` | `boolean` | `false` | Decorative status dot |
-| HudPanel `brackets` | `boolean` | `true` | Corner brackets |
-| HudPanel `scanlines`, `solid` | `boolean` | `false` | Scanlines / opaque sunken surface instead of glass |
-| StatBar `label`, `value` | `string`, `number` | required | Meter name and current value |
-| StatBar `max`, `segments` | `number` | `100`, `10` | Maximum value and segment count |
-| StatBar `intent`, `size` | HUD intent, `'sm' \| 'md' \| 'lg'` | `'primary'`, `'md'` | Tone and dimensions |
-| StatBar `glow`, `critical`, `hideValue` | `boolean` | `false` | Numeric glow, critical pulse, hidden numeric readout |
-| StatBar `valueText` | `string` | unset | `aria-valuetext` |
-| NeonText `intent` | HUD intent | unset | Intent ink and glow |
-| NeonText `glow` | `'text' \| 'bloom' \| 'none'` | `'text'` | Glow treatment |
-| NeonText `gradient`, `flicker` | `boolean` | `false` | Bloom gradient / tube flicker |
-| NeonText `as` | `PrimitiveProps['as']` | `'span'` | Text element |
+| Component / prop                        | Type                                                    | Default             | Effect                                               |
+| --------------------------------------- | ------------------------------------------------------- | ------------------- | ---------------------------------------------------- |
+| HudPanel `intent`                       | HUD intent                                              | `'primary'`         | Header and frame tone                                |
+| HudPanel `as`                           | `PrimitiveProps['as']`                                  | `'section'`         | Root element                                         |
+| HudPanel `title`                        | `string`                                                | unset               | Optional header title                                |
+| HudPanel `titleAs`                      | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'span'` | `'h3'`              | Title element                                        |
+| HudPanel `status`                       | `boolean`                                               | `false`             | Decorative status dot                                |
+| HudPanel `brackets`                     | `boolean`                                               | `true`              | Corner brackets                                      |
+| HudPanel `scanlines`, `solid`           | `boolean`                                               | `false`             | Scanlines / opaque sunken surface instead of glass   |
+| StatBar `label`, `value`                | `string`, `number`                                      | required            | Meter name and current value                         |
+| StatBar `max`, `segments`               | `number`                                                | `100`, `10`         | Maximum value and segment count                      |
+| StatBar `intent`, `size`                | HUD intent, `'sm' \| 'md' \| 'lg'`                      | `'primary'`, `'md'` | Tone and dimensions                                  |
+| StatBar `glow`, `critical`, `hideValue` | `boolean`                                               | `false`             | Numeric glow, critical pulse, hidden numeric readout |
+| StatBar `valueText`                     | `string`                                                | unset               | `aria-valuetext`                                     |
+| NeonText `intent`                       | HUD intent                                              | unset               | Intent ink and glow                                  |
+| NeonText `glow`                         | `'text' \| 'bloom' \| 'none'`                           | `'text'`            | Glow treatment                                       |
+| NeonText `gradient`, `flicker`          | `boolean`                                               | `false`             | Bloom gradient / tube flicker                        |
+| NeonText `as`                           | `PrimitiveProps['as']`                                  | `'span'`            | Text element                                         |
 
 The meter clamps `value` between zero and `max`, and exposes its minimum, maximum and current value. These displays do not take focus or announce every telemetry update. The panel's status dot is decorative; include status text when it matters.
 

@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SbProvider, SbTabs, SbTabsContent, SbTabsIndicator, SbTabsList, SbTabsTrigger } from '@static-bloom/vue'
+import {
+  SbProvider,
+  SbTabs,
+  SbTabsContent,
+  SbTabsIndicator,
+  SbTabsList,
+  SbTabsTrigger,
+} from '@static-bloom/vue'
 
 const app = ref('messages')
 </script>

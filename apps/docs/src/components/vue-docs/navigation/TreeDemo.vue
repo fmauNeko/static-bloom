@@ -28,7 +28,12 @@ const expanded = ref(['Driving'])
         aria-label="Perk tree"
         class="m-0 list-none p-0"
       >
-        <SbTreeItem v-for="item in flattenItems" :key="item._id" v-bind="item.bind" :has-children="item.hasChildren">
+        <SbTreeItem
+          v-for="item in flattenItems"
+          :key="item._id"
+          v-bind="item.bind"
+          :has-children="item.hasChildren"
+        >
           {{ item.value.name }}
         </SbTreeItem>
       </SbTree>

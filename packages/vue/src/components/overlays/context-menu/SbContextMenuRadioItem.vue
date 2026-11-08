@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { ContextMenuItemIndicator, ContextMenuRadioItem, useForwardPropsEmits, type ContextMenuRadioItemEmits, type ContextMenuRadioItemProps } from 'reka-ui'
+import {
+  ContextMenuItemIndicator,
+  ContextMenuRadioItem,
+  useForwardPropsEmits,
+  type ContextMenuRadioItemEmits,
+  type ContextMenuRadioItemProps,
+} from 'reka-ui'
 import { menu } from '../../../theme/menu'
 import { cn } from '../../../utils'
 

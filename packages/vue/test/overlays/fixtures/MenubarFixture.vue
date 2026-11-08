@@ -28,7 +28,9 @@ const flavor = ref<AcceptableValue>('midnight')
     <SbMenubarMenu value="file">
       <SbMenubarTrigger>File</SbMenubarTrigger>
       <SbMenubarContent>
-        <SbMenubarItem @select="selected = 'new'">New loadout<SbMenubarShortcut>Ctrl+N</SbMenubarShortcut></SbMenubarItem>
+        <SbMenubarItem @select="selected = 'new'"
+          >New loadout<SbMenubarShortcut>Ctrl+N</SbMenubarShortcut></SbMenubarItem
+        >
         <SbMenubarItem @select="selected = 'open'">Open loadout</SbMenubarItem>
         <SbMenubarSub>
           <SbMenubarSubTrigger>Recent</SbMenubarSubTrigger>

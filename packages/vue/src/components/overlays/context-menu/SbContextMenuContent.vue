@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { ContextMenuContent, ContextMenuPortal, useForwardPropsEmits, type ContextMenuContentEmits, type ContextMenuContentProps } from 'reka-ui'
+import {
+  ContextMenuContent,
+  ContextMenuPortal,
+  useForwardPropsEmits,
+  type ContextMenuContentEmits,
+  type ContextMenuContentProps,
+} from 'reka-ui'
 import { menu, type MenuVariants } from '../../../theme/menu'
 import { cn } from '../../../utils'
 

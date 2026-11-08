@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { DropdownMenuRoot, useForwardPropsEmits, type DropdownMenuRootEmits, type DropdownMenuRootProps } from 'reka-ui'
+import {
+  DropdownMenuRoot,
+  useForwardPropsEmits,
+  type DropdownMenuRootEmits,
+  type DropdownMenuRootProps,
+} from 'reka-ui'
 
 /**
  * `modal` defaults to `false`: a modal Reka menu hides the rest of the page with `aria-hidden` while

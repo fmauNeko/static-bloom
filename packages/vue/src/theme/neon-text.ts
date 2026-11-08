@@ -24,4 +24,3 @@ export const neonText = tv({
 })
 
 export type NeonTextVariants = VariantProps<typeof neonText>
-

@@ -24,7 +24,9 @@ test('Escape closes a keyboard-opened dialog, syncs v-model and returns focus to
   await userEvent.keyboard('{Escape}')
   await expect.element(dialog()).not.toBeInTheDocument()
   await expect.element(trigger()).toHaveFocus()
-  await expect.element(page.getByRole('status', { name: 'Dialog state' })).toHaveTextContent('closed')
+  await expect
+    .element(page.getByRole('status', { name: 'Dialog state' }))
+    .toHaveTextContent('closed')
 })
 
 test('Tab and Shift+Tab stay trapped inside the open dialog', async () => {

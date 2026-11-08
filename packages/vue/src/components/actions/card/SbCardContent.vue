@@ -18,5 +18,7 @@ const classes = computed(() => cn(card().content(), props.class))
 </script>
 
 <template>
-  <Primitive :as="as" :as-child="asChild" :class="classes" data-slot="card-content"><slot /></Primitive>
+  <Primitive :as="as" :as-child="asChild" :class="classes" data-slot="card-content"
+    ><slot
+  /></Primitive>
 </template>

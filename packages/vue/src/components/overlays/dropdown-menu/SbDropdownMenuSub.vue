@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { DropdownMenuSub, useForwardPropsEmits, type DropdownMenuSubEmits, type DropdownMenuSubProps } from 'reka-ui'
+import {
+  DropdownMenuSub,
+  useForwardPropsEmits,
+  type DropdownMenuSubEmits,
+  type DropdownMenuSubProps,
+} from 'reka-ui'
 
 /** Wraps a SbDropdownMenuSubTrigger and its SbDropdownMenuSubContent. */
 export type SbDropdownMenuSubProps = DropdownMenuSubProps

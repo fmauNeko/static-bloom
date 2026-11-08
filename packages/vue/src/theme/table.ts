@@ -22,4 +22,3 @@ export const table = tv({
 })
 
 export type TableVariants = VariantProps<typeof table>
-

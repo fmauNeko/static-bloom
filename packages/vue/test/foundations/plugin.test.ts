@@ -20,7 +20,10 @@ test('globally registered components render through a real app', () => {
   document.body.append(host)
   const app = createApp(
     defineComponent({
-      render: () => h(resolveComponent('SbProvider'), { accent: 'ion' }, () => h(resolveComponent('SbFlavorSelect'))),
+      render: () =>
+        h(resolveComponent('SbProvider'), { accent: 'ion' }, () =>
+          h(resolveComponent('SbFlavorSelect')),
+        ),
     }),
   )
   app.use(StaticBloomPlugin)

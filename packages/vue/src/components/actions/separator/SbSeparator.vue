@@ -20,7 +20,9 @@ import { separator } from '../../../theme/separator'
 
 const props = defineProps<SbSeparatorProps>()
 const forwarded = useForwardProps(reactiveOmit(props, 'class', 'label', 'neon'))
-const ui = computed(() => separator({ orientation: props.orientation, labelled: !!props.label, neon: props.neon }))
+const ui = computed(() =>
+  separator({ orientation: props.orientation, labelled: !!props.label, neon: props.neon }),
+)
 </script>
 
 <template>

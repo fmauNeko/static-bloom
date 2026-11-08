@@ -2,7 +2,10 @@
 import type { FormRootProps } from 'reka-ui'
 import { normalizeClass, type HTMLAttributes } from 'vue'
 import type { FormVariants } from '../../../theme/form'
-export interface SbFormProps extends FormRootProps { readonly class?: HTMLAttributes['class']; readonly layout?: FormVariants['layout'] }
+export interface SbFormProps extends FormRootProps {
+  readonly class?: HTMLAttributes['class']
+  readonly layout?: FormVariants['layout']
+}
 </script>
 <script setup lang="ts">
 import { getCurrentInstance } from 'vue'
@@ -15,4 +18,12 @@ const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'layout'), e
 const { forwardRef } = useForwardExpose()
 const instance = getCurrentInstance()
 </script>
-<template><FormRoot :ref="forwardRef" v-bind="forwarded" :on-form-submit="instance?.vnode.props?.['onFormSubmit'] ? forwarded.onFormSubmit : undefined" :class="form({ layout, class: normalizeClass(props.class) })"><slot /></FormRoot></template>
+<template>
+  <FormRoot
+    :ref="forwardRef"
+    v-bind="forwarded"
+    :on-form-submit="instance?.vnode.props?.['onFormSubmit'] ? forwarded.onFormSubmit : undefined"
+    :class="form({ layout, class: normalizeClass(props.class) })"
+    ><slot
+  /></FormRoot>
+</template>

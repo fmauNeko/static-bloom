@@ -7,5 +7,8 @@ export { default as SbComboboxContent, type SbComboboxContentProps } from './SbC
 export { default as SbComboboxItem, type SbComboboxItemProps } from './SbComboboxItem.vue'
 export { default as SbComboboxGroup, type SbComboboxGroupProps } from './SbComboboxGroup.vue'
 export { default as SbComboboxLabel, type SbComboboxLabelProps } from './SbComboboxLabel.vue'
-export { default as SbComboboxSeparator, type SbComboboxSeparatorProps } from './SbComboboxSeparator.vue'
+export {
+  default as SbComboboxSeparator,
+  type SbComboboxSeparatorProps,
+} from './SbComboboxSeparator.vue'
 export { default as SbComboboxEmpty, type SbComboboxEmptyProps } from './SbComboboxEmpty.vue'

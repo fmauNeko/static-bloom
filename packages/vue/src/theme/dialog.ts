@@ -23,10 +23,12 @@ export const modalSurface = [
 
 export const modalParts = {
   header: 'relative grid gap-1 border-b border-line px-(--sb-dialog-px) pt-(--sb-dialog-py) pb-4',
-  title: 'font-display text-xl leading-(--sb-leading-tight) font-semibold tracking-(--sb-tracking-tight) text-fg',
+  title:
+    'font-display text-xl leading-(--sb-leading-tight) font-semibold tracking-(--sb-tracking-tight) text-fg',
   description: 'text-sm text-fg-muted',
   body: 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-(--sb-dialog-px) py-4 [scrollbar-color:var(--sb-line-strong)_transparent] [scrollbar-width:thin] first:pt-(--sb-dialog-py) last:pb-(--sb-dialog-py)',
-  footer: 'mt-auto flex flex-wrap items-center justify-end gap-2 border-t border-line bg-canvas-sunken/40 px-(--sb-dialog-px) pt-4 pb-(--sb-dialog-py)',
+  footer:
+    'mt-auto flex flex-wrap items-center justify-end gap-2 border-t border-line bg-canvas-sunken/40 px-(--sb-dialog-px) pt-4 pb-(--sb-dialog-py)',
   close: [
     'absolute end-[calc(var(--sb-dialog-px)-var(--sb-space-2))] top-[calc(var(--sb-dialog-py)-var(--sb-space-1))] z-20',
     'inline-flex size-9 items-center justify-center rounded-md text-fg-subtle transition-colors duration-150 ease-standard',
@@ -57,7 +59,9 @@ export const dialog = tv({
   },
   variants: {
     size: {
-      sm: { content: 'max-w-sm [--sb-dialog-px:var(--sb-space-5)] [--sb-dialog-py:var(--sb-space-4)]' },
+      sm: {
+        content: 'max-w-sm [--sb-dialog-px:var(--sb-space-5)] [--sb-dialog-py:var(--sb-space-4)]',
+      },
       md: { content: 'max-w-lg' },
       lg: { content: 'max-w-3xl' },
       xl: { content: 'max-w-5xl' },

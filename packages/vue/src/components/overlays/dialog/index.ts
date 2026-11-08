@@ -5,6 +5,9 @@ export { default as SbDialogHeader, type SbDialogHeaderProps } from './SbDialogH
 export { default as SbDialogBody, type SbDialogBodyProps } from './SbDialogBody.vue'
 export { default as SbDialogFooter, type SbDialogFooterProps } from './SbDialogFooter.vue'
 export { default as SbDialogTitle, type SbDialogTitleProps } from './SbDialogTitle.vue'
-export { default as SbDialogDescription, type SbDialogDescriptionProps } from './SbDialogDescription.vue'
+export {
+  default as SbDialogDescription,
+  type SbDialogDescriptionProps,
+} from './SbDialogDescription.vue'
 export { default as SbDialogClose, type SbDialogCloseProps } from './SbDialogClose.vue'
 export type { DialogVariants } from '../../../theme/dialog'

@@ -1,18 +1,30 @@
 import { expect, test } from 'vitest'
 import { defineComponent, h } from 'vue'
 import {
-  SbAspectRatio, SbBadge, SbCard, SbCardContent, SbCardDescription, SbCardFooter, SbCardHeader, SbCardTitle,
-  SbKbd, SbKeyHint, SbLink, SbSeparator, SbSkeleton,
+  SbAspectRatio,
+  SbBadge,
+  SbCard,
+  SbCardContent,
+  SbCardDescription,
+  SbCardFooter,
+  SbCardHeader,
+  SbCardTitle,
+  SbKbd,
+  SbKeyHint,
+  SbLink,
+  SbSeparator,
+  SbSkeleton,
 } from '../../src/components/actions'
 import { expectNoAxeViolations, renderWithProvider } from '../helpers'
 
 test('SbBadge renders intent and accent variants and stays accessible', async () => {
   const Harness = defineComponent({
-    setup: () => () => h('div', [
-      h(SbBadge, { intent: 'success', dot: true }, () => 'Online'),
-      h(SbBadge, { accent: 'orchid', variant: 'outline', size: 'lg' }, () => 'Orchid'),
-      h(SbBadge, { variant: 'solid', intent: 'danger', size: 'sm' }, () => 'Down'),
-    ]),
+    setup: () => () =>
+      h('div', [
+        h(SbBadge, { intent: 'success', dot: true }, () => 'Online'),
+        h(SbBadge, { accent: 'orchid', variant: 'outline', size: 'lg' }, () => 'Orchid'),
+        h(SbBadge, { variant: 'solid', intent: 'danger', size: 'sm' }, () => 'Down'),
+      ]),
   })
   const screen = await renderWithProvider(Harness)
   await expect.element(screen.getByText('Online')).toBeVisible()
@@ -23,26 +35,33 @@ test('SbBadge renders intent and accent variants and stays accessible', async ()
 
 test('SbKbd and SbKeyHint render each key in a kbd element with a label', async () => {
   const Harness = defineComponent({
-    setup: () => () => h('div', [
-      h(SbKbd, null, () => 'Esc'),
-      h(SbKeyHint, { keys: ['Ctrl', 'K'], label: 'Search' }),
-      h(SbKeyHint, { keys: ['Enter'], label: 'Confirm', disabled: true }),
-    ]),
+    setup: () => () =>
+      h('div', [
+        h(SbKbd, null, () => 'Esc'),
+        h(SbKeyHint, { keys: ['Ctrl', 'K'], label: 'Search' }),
+        h(SbKeyHint, { keys: ['Enter'], label: 'Confirm', disabled: true }),
+      ]),
   })
   const screen = await renderWithProvider(Harness)
   expect(screen.container.querySelectorAll('kbd')).toHaveLength(4)
   await expect.element(screen.getByText('Search')).toBeVisible()
-  expect(screen.getByText('Confirm').element().parentElement?.getAttribute('aria-disabled')).toBe('true')
+  expect(screen.getByText('Confirm').element().parentElement?.getAttribute('aria-disabled')).toBe(
+    'true',
+  )
   await expectNoAxeViolations(screen.container, { disableRules: ['color-contrast'] })
 })
 
 test('SbCard composes its parts and reflects the selected state', async () => {
   const Harness = defineComponent({
-    setup: () => () => h(SbCard, { variant: 'interactive', selected: true, 'data-testid': 'card' }, () => [
-      h(SbCardHeader, null, () => [h(SbCardTitle, { as: 'h2' }, () => 'Reactor'), h(SbCardDescription, null, () => 'Core status')]),
-      h(SbCardContent, null, () => 'Stable'),
-      h(SbCardFooter, null, () => 'Updated now'),
-    ]),
+    setup: () => () =>
+      h(SbCard, { variant: 'interactive', selected: true, 'data-testid': 'card' }, () => [
+        h(SbCardHeader, null, () => [
+          h(SbCardTitle, { as: 'h2' }, () => 'Reactor'),
+          h(SbCardDescription, null, () => 'Core status'),
+        ]),
+        h(SbCardContent, null, () => 'Stable'),
+        h(SbCardFooter, null, () => 'Updated now'),
+      ]),
   })
   const screen = await renderWithProvider(Harness)
   const card = screen.getByTestId('card').element()
@@ -54,11 +73,12 @@ test('SbCard composes its parts and reflects the selected state', async () => {
 
 test('SbSeparator is decorative by default and exposes orientation and label', async () => {
   const Harness = defineComponent({
-    setup: () => () => h('div', [
-      h(SbSeparator, { decorative: true, 'data-testid': 'plain' }),
-      h(SbSeparator, { label: 'Section', neon: true, 'data-testid': 'labelled' }),
-      h(SbSeparator, { orientation: 'vertical', decorative: false, 'data-testid': 'vertical' }),
-    ]),
+    setup: () => () =>
+      h('div', [
+        h(SbSeparator, { decorative: true, 'data-testid': 'plain' }),
+        h(SbSeparator, { label: 'Section', neon: true, 'data-testid': 'labelled' }),
+        h(SbSeparator, { orientation: 'vertical', decorative: false, 'data-testid': 'vertical' }),
+      ]),
   })
   const screen = await renderWithProvider(Harness)
   expect(screen.getByTestId('plain').element().getAttribute('role')).toBe('none')
@@ -71,10 +91,11 @@ test('SbSeparator is decorative by default and exposes orientation and label', a
 
 test('SbSkeleton hides from assistive tech and SbAspectRatio keeps its ratio', async () => {
   const Harness = defineComponent({
-    setup: () => () => h('div', { style: 'width:200px' }, [
-      h(SbSkeleton, { shape: 'circle', 'data-testid': 'sk' }),
-      h(SbAspectRatio, { ratio: 2, 'data-testid': 'ratio' }, () => h('span', 'wide')),
-    ]),
+    setup: () => () =>
+      h('div', { style: 'width:200px' }, [
+        h(SbSkeleton, { shape: 'circle', 'data-testid': 'sk' }),
+        h(SbAspectRatio, { ratio: 2, 'data-testid': 'ratio' }, () => h('span', 'wide')),
+      ]),
   })
   const screen = await renderWithProvider(Harness)
   expect(screen.getByTestId('sk').element().getAttribute('aria-hidden')).toBe('true')
@@ -85,10 +106,11 @@ test('SbSkeleton hides from assistive tech and SbAspectRatio keeps its ratio', a
 
 test('SbLink adds rel, target and an accessible hint when external and drops href when disabled', async () => {
   const Harness = defineComponent({
-    setup: () => () => h('div', [
-      h(SbLink, { href: 'https://example.com', external: true }, () => 'Docs'),
-      h(SbLink, { href: '/local', variant: 'muted', disabled: true }, () => 'Locked'),
-    ]),
+    setup: () => () =>
+      h('div', [
+        h(SbLink, { href: 'https://example.com', external: true }, () => 'Docs'),
+        h(SbLink, { href: '/local', variant: 'muted', disabled: true }, () => 'Locked'),
+      ]),
   })
   const screen = await renderWithProvider(Harness)
   const external = screen.getByRole('link', { name: /Docs/ }).element()

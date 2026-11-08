@@ -8,7 +8,8 @@ export const badge = tv({
     variant: {
       soft: 'border-[color:color-mix(in_oklab,var(--_i)_24%,transparent)] bg-[color:color-mix(in_oklab,var(--_i)_16%,transparent)] text-(color:--_i)',
       solid: 'bg-(color:--_i) font-semibold text-(color:--_on)',
-      outline: 'border-[color:color-mix(in_oklab,var(--_i)_60%,transparent)] bg-transparent text-(color:--_i)',
+      outline:
+        'border-[color:color-mix(in_oklab,var(--_i)_60%,transparent)] bg-transparent text-(color:--_i)',
     },
     intent: toneVars,
     accent: accentVars,
@@ -17,10 +18,18 @@ export const badge = tv({
       md: 'h-[1.375rem] gap-[0.3125rem] px-2 text-xs',
       lg: 'h-7 gap-1.5 px-3 text-sm',
     },
-    dot: { true: 'before:size-1.5 before:shrink-0 before:rounded-full before:bg-current before:content-[""]', false: '' },
+    dot: {
+      true: 'before:size-1.5 before:shrink-0 before:rounded-full before:bg-current before:content-[""]',
+      false: '',
+    },
   },
   compoundVariants: [
-    { dot: true, variant: ['soft', 'outline'], class: 'before:shadow-[0_0_6px_color-mix(in_oklab,currentColor_calc(80%*var(--sb-glow-strength)),transparent)]' },
+    {
+      dot: true,
+      variant: ['soft', 'outline'],
+      class:
+        'before:shadow-[0_0_6px_color-mix(in_oklab,currentColor_calc(80%*var(--sb-glow-strength)),transparent)]',
+    },
   ],
   defaultVariants: { variant: 'soft', intent: 'primary', size: 'md', dot: false },
 })

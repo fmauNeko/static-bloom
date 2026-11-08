@@ -11,7 +11,15 @@ export default defineConfig({
   ...(cacheDir ? { cacheDir: resolve(cacheDir) } : {}),
   resolve: { dedupe: ['vue'] },
   optimizeDeps: {
-    include: ['vue', 'reka-ui', 'vitest-browser-vue', '@lucide/vue', 'axe-core', 'tailwind-merge', 'tailwind-variants/config'],
+    include: [
+      'vue',
+      'reka-ui',
+      'vitest-browser-vue',
+      '@lucide/vue',
+      'axe-core',
+      'tailwind-merge',
+      'tailwind-variants/config',
+    ],
   },
   test: {
     api: { port: 0, strictPort: false },

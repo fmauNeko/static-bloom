@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { MenubarSub, useForwardPropsEmits, type MenubarSubEmits, type MenubarSubProps } from 'reka-ui'
+import {
+  MenubarSub,
+  useForwardPropsEmits,
+  type MenubarSubEmits,
+  type MenubarSubProps,
+} from 'reka-ui'
 
 /** Wraps a SbMenubarSubTrigger and its SbMenubarSubContent. */
 export type SbMenubarSubProps = MenubarSubProps

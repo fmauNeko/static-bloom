@@ -18,9 +18,13 @@ import { Primitive } from 'reka-ui'
 import { skeleton } from '../../../theme/skeleton'
 
 const props = withDefaults(defineProps<SbSkeletonProps>(), { as: 'div' })
-const classes = computed(() => cn(skeleton({ shape: props.shape, animated: !props.static }), props.class))
+const classes = computed(() =>
+  cn(skeleton({ shape: props.shape, animated: !props.static }), props.class),
+)
 </script>
 
 <template>
-  <Primitive :as="as" :as-child="asChild" :class="classes" aria-hidden="true" data-slot="skeleton"><slot /></Primitive>
+  <Primitive :as="as" :as-child="asChild" :class="classes" aria-hidden="true" data-slot="skeleton"
+    ><slot
+  /></Primitive>
 </template>

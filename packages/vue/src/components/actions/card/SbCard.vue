@@ -17,10 +17,18 @@ import { Primitive } from 'reka-ui'
 import { card } from '../../../theme/card'
 
 const props = withDefaults(defineProps<SbCardProps>(), { as: 'div' })
-const classes = computed(() => cn(card({ variant: props.variant, selected: props.selected }).root(), props.class))
+const classes = computed(() =>
+  cn(card({ variant: props.variant, selected: props.selected }).root(), props.class),
+)
 </script>
 
 <template>
-  <Primitive :as="as" :as-child="asChild" :class="classes" :data-selected="selected ? '' : undefined" data-slot="card"><slot /></Primitive>
+  <Primitive
+    :as="as"
+    :as-child="asChild"
+    :class="classes"
+    :data-selected="selected ? '' : undefined"
+    data-slot="card"
+    ><slot
+  /></Primitive>
 </template>
-

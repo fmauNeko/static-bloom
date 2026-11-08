@@ -1,7 +1,19 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { AcceptableValue } from 'reka-ui'
-import { SbCombobox, SbComboboxAnchor, SbComboboxInput, SbComboboxTrigger, SbComboboxCancel, SbComboboxContent, SbComboboxItem, SbComboboxGroup, SbComboboxLabel, SbComboboxSeparator, SbComboboxEmpty } from '../../../src/components/selection'
+import {
+  SbCombobox,
+  SbComboboxAnchor,
+  SbComboboxInput,
+  SbComboboxTrigger,
+  SbComboboxCancel,
+  SbComboboxContent,
+  SbComboboxItem,
+  SbComboboxGroup,
+  SbComboboxLabel,
+  SbComboboxSeparator,
+  SbComboboxEmpty,
+} from '../../../src/components/selection'
 const props = defineProps<{ multiple?: boolean; disabled?: boolean }>()
 const value = ref<AcceptableValue | AcceptableValue[]>(props.multiple ? [] : null)
 </script>
@@ -14,7 +26,8 @@ const value = ref<AcceptableValue | AcceptableValue[]>(props.multiple ? [] : nul
         <SbComboboxTrigger />
       </SbComboboxAnchor>
       <SbComboboxContent aria-label="Contacts">
-        <SbComboboxGroup><SbComboboxLabel>Fixers</SbComboboxLabel>
+        <SbComboboxGroup
+          ><SbComboboxLabel>Fixers</SbComboboxLabel>
           <SbComboboxItem value="Judy">Judy</SbComboboxItem>
           <SbComboboxItem value="Rogue" disabled>Rogue</SbComboboxItem>
         </SbComboboxGroup>

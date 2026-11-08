@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { TooltipRoot, useForwardPropsEmits, type TooltipRootEmits, type TooltipRootProps } from 'reka-ui'
+import {
+  TooltipRoot,
+  useForwardPropsEmits,
+  type TooltipRootEmits,
+  type TooltipRootProps,
+} from 'reka-ui'
 
 /** Needs the TooltipProvider that SbProvider already mounts; never add another provider. */
 export type SbTooltipProps = TooltipRootProps

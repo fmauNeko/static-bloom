@@ -26,9 +26,20 @@ import { Primitive } from 'reka-ui'
 import { hudPanel } from '../../../theme/hud-panel'
 import { cn } from '../../../utils'
 
-const props = withDefaults(defineProps<SbHudPanelProps>(), { as: 'section', titleAs: 'h3', brackets: true })
+const props = withDefaults(defineProps<SbHudPanelProps>(), {
+  as: 'section',
+  titleAs: 'h3',
+  brackets: true,
+})
 const slots = useSlots()
-const ui = computed(() => hudPanel({ intent: props.intent, brackets: props.brackets, scanlines: props.scanlines, solid: props.solid }))
+const ui = computed(() =>
+  hudPanel({
+    intent: props.intent,
+    brackets: props.brackets,
+    scanlines: props.scanlines,
+    solid: props.solid,
+  }),
+)
 const hasHeader = computed(() => !!props.title || !!slots['header'] || !!slots['actions'])
 </script>
 
@@ -36,7 +47,9 @@ const hasHeader = computed(() => !!props.title || !!slots['header'] || !!slots['
   <Primitive :as="as" :as-child="asChild" :class="cn(ui.root(), props.class)" data-slot="hud-panel">
     <header v-if="hasHeader" :class="ui.header()">
       <slot name="header">
-        <component :is="titleAs" v-if="title" :class="ui.title()"><span v-if="status" :class="ui.dot()" aria-hidden="true" />{{ title }}</component>
+        <component :is="titleAs" v-if="title" :class="ui.title()"
+          ><span v-if="status" :class="ui.dot()" aria-hidden="true" />{{ title }}</component
+        >
       </slot>
       <div v-if="$slots['actions']" :class="ui.actions()"><slot name="actions" /></div>
     </header>

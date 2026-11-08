@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { ContextMenuRadioGroup, useForwardPropsEmits, type ContextMenuRadioGroupEmits, type ContextMenuRadioGroupProps } from 'reka-ui'
+import {
+  ContextMenuRadioGroup,
+  useForwardPropsEmits,
+  type ContextMenuRadioGroupEmits,
+  type ContextMenuRadioGroupProps,
+} from 'reka-ui'
 
 /** Single-choice group; bind the selected item value with `v-model`. */
 export type SbContextMenuRadioGroupProps = ContextMenuRadioGroupProps

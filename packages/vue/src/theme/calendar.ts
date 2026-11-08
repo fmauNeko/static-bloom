@@ -12,9 +12,11 @@ export const calendar = tv({
     gridHead: '',
     gridBody: '',
     gridRow: '',
-    headCell: 'h-8 w-9 text-center font-mono text-xs font-normal uppercase tracking-wider text-fg-subtle',
+    headCell:
+      'h-8 w-9 text-center font-mono text-xs font-normal uppercase tracking-wider text-fg-subtle',
     cell: 'p-0 text-center',
-    cellTrigger: 'relative flex size-9 cursor-pointer items-center justify-center rounded-sm tabular-nums text-fg hover:bg-panel-hover active:bg-panel-active data-outside-view:text-fg-faint data-disabled:pointer-events-none data-disabled:text-fg-disabled data-unavailable:text-fg-disabled data-unavailable:line-through data-[today]:outline data-[today]:outline-1 data-[today]:outline-primary data-[today]:-outline-offset-2 data-selected:bg-primary data-selected:text-on-primary data-selected:glow-sm focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
+    cellTrigger:
+      'relative flex size-9 cursor-pointer items-center justify-center rounded-sm tabular-nums text-fg hover:bg-panel-hover active:bg-panel-active data-outside-view:text-fg-faint data-disabled:pointer-events-none data-disabled:text-fg-disabled data-unavailable:text-fg-disabled data-unavailable:line-through data-[today]:outline data-[today]:outline-1 data-[today]:outline-primary data-[today]:-outline-offset-2 data-selected:bg-primary data-selected:text-on-primary data-selected:glow-sm focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
   },
 })
 export type CalendarVariants = VariantProps<typeof calendar>

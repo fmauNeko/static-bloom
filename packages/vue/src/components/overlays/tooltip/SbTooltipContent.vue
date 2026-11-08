@@ -21,7 +21,11 @@ export interface SbTooltipContentProps extends TooltipContentProps {
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<SbTooltipContentProps>(), { sideOffset: 6, arrowPadding: 6, arrow: true })
+const props = withDefaults(defineProps<SbTooltipContentProps>(), {
+  sideOffset: 6,
+  arrowPadding: 6,
+  arrow: true,
+})
 const emits = defineEmits<TooltipContentEmits>()
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'arrow'), emits)
 const ui = tooltip()

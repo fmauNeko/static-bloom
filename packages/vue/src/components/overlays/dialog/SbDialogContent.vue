@@ -26,9 +26,15 @@ export interface SbDialogContentProps extends DialogContentProps {
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<SbDialogContentProps>(), { showClose: true, closeLabel: 'Close' })
+const props = withDefaults(defineProps<SbDialogContentProps>(), {
+  showClose: true,
+  closeLabel: 'Close',
+})
 const emits = defineEmits<DialogContentEmits>()
-const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'size', 'showClose', 'closeLabel'), emits)
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, 'class', 'size', 'showClose', 'closeLabel'),
+  emits,
+)
 const ui = computed(() => dialog({ size: props.size }))
 </script>
 

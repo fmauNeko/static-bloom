@@ -16,7 +16,9 @@ test('drawer opens from the keyboard as a described dialog; Escape closes it and
   await userEvent.keyboard('{Escape}')
   await expect.element(drawer()).not.toBeInTheDocument()
   await expect.element(trigger()).toHaveFocus()
-  await expect.element(page.getByRole('status', { name: 'Drawer state' })).toHaveTextContent('closed')
+  await expect
+    .element(page.getByRole('status', { name: 'Drawer state' }))
+    .toHaveTextContent('closed')
 })
 
 test('the drawer close part closes the drawer', async () => {
@@ -31,13 +33,16 @@ test.each([
   ['up', 'top', 0],
   ['left', 'left', 0],
   ['right', 'right', 1280],
-] as const)('swipeDirection %s attaches the drawer to the %s edge', async (swipeDirection, edge, position) => {
-  await page.viewport(1280, 900)
-  await renderWithProvider(DrawerFixture, { props: { swipeDirection } })
-  await userEvent.click(trigger())
-  await expect.element(drawer()).toBeVisible()
-  await expect.poll(() => box(drawer().element())[edge]).toBe(position)
-})
+] as const)(
+  'swipeDirection %s attaches the drawer to the %s edge',
+  async (swipeDirection, edge, position) => {
+    await page.viewport(1280, 900)
+    await renderWithProvider(DrawerFixture, { props: { swipeDirection } })
+    await userEvent.click(trigger())
+    await expect.element(drawer()).toBeVisible()
+    await expect.poll(() => box(drawer().element())[edge]).toBe(position)
+  },
+)
 
 test('open drawer has no axe violations', async () => {
   await renderWithProvider(DrawerFixture)

@@ -15,7 +15,16 @@ function isComponent(value: unknown): value is Component {
 
 export const StaticBloomPlugin: Plugin = {
   install(app) {
-    for (const family of [foundations, actions, forms, selection, datetime, color, overlays, navigation]) {
+    for (const family of [
+      foundations,
+      actions,
+      forms,
+      selection,
+      datetime,
+      color,
+      overlays,
+      navigation,
+    ]) {
       for (const [name, component] of Object.entries(family)) {
         if (name.startsWith('Sb') && isComponent(component)) {
           app.component(name, component)

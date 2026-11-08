@@ -1,17 +1,42 @@
 import { defineComponent, h, ref } from 'vue'
 import { expect, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
-import { SbStepper, SbStepperItem, SbStepperTrigger, SbStepperIndicator, SbStepperTitle, SbStepperDescription, SbStepperSeparator } from '../../src/components/navigation'
+import {
+  SbStepper,
+  SbStepperItem,
+  SbStepperTrigger,
+  SbStepperIndicator,
+  SbStepperTitle,
+  SbStepperDescription,
+  SbStepperSeparator,
+} from '../../src/components/navigation'
 import { renderWithProvider, expectNoAxeViolations } from '../helpers'
-const Fixture = defineComponent({ setup() {
-  const step = ref<number | undefined>(1)
-  return () => h(SbStepper, { modelValue: step.value, 'onUpdate:modelValue': (value: number | undefined) => { step.value = value } }, () => ['Meet fixer', 'Collect shard', 'Extract'].map((title, index) =>
-    h(SbStepperItem, { step: index + 1, 'data-testid': `step-${index + 1}` }, () => [
-      h(SbStepperTrigger, {}, () => [h(SbStepperIndicator, {}, () => String(index + 1)), h(SbStepperTitle, { as: 'span' }, () => title)]),
-      h(SbStepperDescription, {}, () => `Mission stage ${index + 1}`),
-      ...(index < 2 ? [h(SbStepperSeparator)] : []),
-    ])))
-} })
+const Fixture = defineComponent({
+  setup() {
+    const step = ref<number | undefined>(1)
+    return () =>
+      h(
+        SbStepper,
+        {
+          modelValue: step.value,
+          'onUpdate:modelValue': (value: number | undefined) => {
+            step.value = value
+          },
+        },
+        () =>
+          ['Meet fixer', 'Collect shard', 'Extract'].map((title, index) =>
+            h(SbStepperItem, { step: index + 1, 'data-testid': `step-${index + 1}` }, () => [
+              h(SbStepperTrigger, {}, () => [
+                h(SbStepperIndicator, {}, () => String(index + 1)),
+                h(SbStepperTitle, { as: 'span' }, () => title),
+              ]),
+              h(SbStepperDescription, {}, () => `Mission stage ${index + 1}`),
+              ...(index < 2 ? [h(SbStepperSeparator)] : []),
+            ]),
+          ),
+      )
+  },
+})
 test('linear stepper prevents skipping to the third stage', async () => {
   await renderWithProvider(Fixture)
   await expect.element(page.getByRole('button', { name: '3 Extract' })).toBeDisabled()

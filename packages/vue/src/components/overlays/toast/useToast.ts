@@ -35,7 +35,9 @@ let nextId = 0
 let mountedToasters = 0
 
 function patch(id: string | undefined, change: Partial<SbToastItem>): void {
-  queue.value = queue.value.map((item) => (id === undefined || item.id === id ? { ...item, ...change } : item))
+  queue.value = queue.value.map((item) =>
+    id === undefined || item.id === id ? { ...item, ...change } : item,
+  )
 }
 
 function scheduleRemoval(ids: readonly string[]): void {
@@ -50,7 +52,9 @@ function setOpen(id: string, open: boolean): void {
 }
 
 function dismiss(id?: string): void {
-  const closing = queue.value.filter((item) => item.open && (id === undefined || item.id === id)).map((item) => item.id)
+  const closing = queue.value
+    .filter((item) => item.open && (id === undefined || item.id === id))
+    .map((item) => item.id)
   if (closing.length === 0) return
   for (const closingId of closing) patch(closingId, { open: false })
   scheduleRemoval(closing)

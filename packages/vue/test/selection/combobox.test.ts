@@ -31,7 +31,9 @@ test('combobox supports multiple v-model selections and selected ARIA', async ()
   await userEvent.click(page.getByRole('option', { name: 'Judy' }))
   await userEvent.click(page.getByRole('option', { name: 'Panam' }))
   await expect.element(page.getByRole('status')).toHaveTextContent('["Judy","Panam"]')
-  await expect.element(page.getByRole('option', { name: 'Judy' })).toHaveAttribute('aria-selected', 'true')
+  await expect
+    .element(page.getByRole('option', { name: 'Judy' }))
+    .toHaveAttribute('aria-selected', 'true')
 })
 
 test('combobox Escape closes with focus on input', async () => {
@@ -46,8 +48,15 @@ test('combobox disabled item and open portal are accessible', async () => {
   await renderWithProvider(Fixture)
   await userEvent.click(page.getByRole('button', { name: 'Show options' }))
   await expect.element(page.getByRole('option', { name: 'Rogue' })).toHaveAttribute('data-disabled')
-  await expect.element(page.getByRole('option', { name: 'Rogue' })).toHaveAttribute('aria-disabled', 'true')
-  await expect.poll(() => document.getAnimations().filter(animation => animation.playState === 'running').length).toBe(0)
+  await expect
+    .element(page.getByRole('option', { name: 'Rogue' }))
+    .toHaveAttribute('aria-disabled', 'true')
+  await expect
+    .poll(
+      () =>
+        document.getAnimations().filter((animation) => animation.playState === 'running').length,
+    )
+    .toBe(0)
   // 'region': portalled popups sit outside the harness's landmarks; real apps render inside <main>.
   await expectNoAxeViolations(document.body, { disableRules: ['region'] })
 })

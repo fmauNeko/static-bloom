@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { HoverCardArrow, HoverCardContent, HoverCardPortal, useForwardProps, type HoverCardContentProps } from 'reka-ui'
+import {
+  HoverCardArrow,
+  HoverCardContent,
+  HoverCardPortal,
+  useForwardProps,
+  type HoverCardContentProps,
+} from 'reka-ui'
 import { hoverCard, type HoverCardVariants } from '../../../theme/hover-card'
 import { cn } from '../../../utils'
 
@@ -16,7 +22,11 @@ export interface SbHoverCardContentProps extends HoverCardContentProps {
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<SbHoverCardContentProps>(), { sideOffset: 8, arrowPadding: 8, arrow: false })
+const props = withDefaults(defineProps<SbHoverCardContentProps>(), {
+  sideOffset: 8,
+  arrowPadding: 8,
+  arrow: false,
+})
 const forwarded = useForwardProps(reactiveOmit(props, 'class', 'variant', 'arrow'))
 const ui = computed(() => hoverCard({ variant: props.variant }))
 </script>

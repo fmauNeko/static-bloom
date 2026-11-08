@@ -20,7 +20,10 @@ import { isFlavorPreference } from './flavors'
 import { useFlavor } from './useFlavor'
 
 const props = withDefaults(defineProps<SbFlavorSelectProps>(), {
-  size: 'md', showLabels: false, disabled: false, label: 'Flavor',
+  size: 'md',
+  showLabels: false,
+  disabled: false,
+  label: 'Flavor',
 })
 const { flavor, setFlavor } = useFlavor()
 const ui = computed(() => flavorSelect({ size: props.size }))

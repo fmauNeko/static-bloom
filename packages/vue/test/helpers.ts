@@ -39,7 +39,9 @@ import { type ComponentRenderOptions, render, type RenderResult } from 'vitest-b
 import SbProvider from '../src/foundations/SbProvider.vue'
 import type { SbProviderProps } from '../src/foundations/SbProvider.vue'
 
-type ComponentProps<C> = C extends new (...args: never[]) => { $props: infer P } ? NonNullable<P> : Record<string, unknown>
+type ComponentProps<C> = C extends new (...args: never[]) => { $props: infer P }
+  ? NonNullable<P>
+  : Record<string, unknown>
 /** Slot and global options do not depend on the component type in @vue/test-utils. */
 type MountOptions = ComponentRenderOptions<Component, Record<string, unknown>>
 
@@ -96,7 +98,9 @@ export interface AxeOptions {
 async function settleAnimations(element: Element): Promise<void> {
   const finite = element
     .getAnimations({ subtree: true })
-    .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime ?? Number.POSITIVE_INFINITY))
+    .filter((animation) =>
+      Number.isFinite(animation.effect?.getComputedTiming().endTime ?? Number.POSITIVE_INFINITY),
+    )
   await Promise.all(
     finite.map((animation) =>
       animation.finished.then(
@@ -110,7 +114,10 @@ async function settleAnimations(element: Element): Promise<void> {
 }
 
 /** Run axe-core on `element` once its animations settle and fail listing every violation's rule id and targets. */
-export async function expectNoAxeViolations(element: Element, options: AxeOptions = {}): Promise<void> {
+export async function expectNoAxeViolations(
+  element: Element,
+  options: AxeOptions = {},
+): Promise<void> {
   await settleAnimations(element)
   const rules: Record<string, { enabled: boolean }> = {}
   for (const id of options.disableRules ?? []) rules[id] = { enabled: false }

@@ -54,7 +54,10 @@ test('every toast has a labelled close button that dismisses it', async () => {
 test('a new toast is announced through a polite live region', async () => {
   await renderWithProvider(ToastFixture)
   await userEvent.click(button('Save loadout'))
-  const announcement = { element: () => document.querySelectorAll('[role=alert]')[0] ?? expect.unreachable('no live region yet') }
+  const announcement = {
+    element: () =>
+      document.querySelectorAll('[role=alert]')[0] ?? expect.unreachable('no live region yet'),
+  }
   await expect.poll(() => announcement.element().textContent).toMatch(/Loadout saved/)
   await expect.poll(() => announcement.element().textContent).toMatch(/Stored in slot 3\./)
   await expect.poll(() => announcement.element().getAttribute('aria-live')).toBe('polite')
@@ -63,9 +66,14 @@ test('a new toast is announced through a polite live region', async () => {
 test('a danger toast is announced assertively', async () => {
   await renderWithProvider(ToastFixture)
   await userEvent.click(button('Disconnect'))
-  const announcement = { element: () => document.querySelectorAll('[role=alert]')[0] ?? expect.unreachable('no live region yet') }
+  const announcement = {
+    element: () =>
+      document.querySelectorAll('[role=alert]')[0] ?? expect.unreachable('no live region yet'),
+  }
   await expect.poll(() => announcement.element().textContent).toMatch(/Connection lost/)
-  await expect.poll(() => announcement.element().textContent).toMatch(/Reconnecting to the server\./)
+  await expect
+    .poll(() => announcement.element().textContent)
+    .toMatch(/Reconnecting to the server\./)
   await expect.poll(() => announcement.element().getAttribute('aria-live')).toBe('assertive')
 })
 
@@ -79,15 +87,22 @@ test('a toast closes by itself once its duration has elapsed', async () => {
 test.each([
   ['top-left', (toast: ReturnType<typeof box>) => toast.top === 16 && toast.left === 16],
   ['bottom-right', (toast: ReturnType<typeof box>) => toast.bottom === 884 && toast.right === 1264],
-  ['bottom-center', (toast: ReturnType<typeof box>) => toast.bottom === 884 && Math.abs(toast.left + toast.width / 2 - 640) <= 1],
-] as const)('position %s anchors toasts to that part of the viewport', async (position, isAnchored) => {
-  await page.viewport(1280, 900)
-  await renderWithProvider(ToastFixture, { props: { position } })
-  await userEvent.click(button('Save loadout'))
-  const toast = region().getByRole('listitem')
-  await expect.element(toast).toBeVisible()
-  await expect.poll(() => isAnchored(box(toast.element()))).toBe(true)
-})
+  [
+    'bottom-center',
+    (toast: ReturnType<typeof box>) =>
+      toast.bottom === 884 && Math.abs(toast.left + toast.width / 2 - 640) <= 1,
+  ],
+] as const)(
+  'position %s anchors toasts to that part of the viewport',
+  async (position, isAnchored) => {
+    await page.viewport(1280, 900)
+    await renderWithProvider(ToastFixture, { props: { position } })
+    await userEvent.click(button('Save loadout'))
+    const toast = region().getByRole('listitem')
+    await expect.element(toast).toBeVisible()
+    await expect.poll(() => isAnchored(box(toast.element()))).toBe(true)
+  },
+)
 
 test('open toasts have no axe violations', async () => {
   await renderWithProvider(ToastFixture)

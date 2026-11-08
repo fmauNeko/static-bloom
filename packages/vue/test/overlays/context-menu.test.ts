@@ -34,7 +34,9 @@ test('ArrowDown focuses the first item and Enter selects it', async () => {
   await expect.element(item(/^Equip/)).toHaveFocus()
   await userEvent.keyboard('{Enter}')
   await expect.element(menu()).not.toBeInTheDocument()
-  await expect.element(page.getByRole('status', { name: 'Selected action' })).toHaveTextContent('equip')
+  await expect
+    .element(page.getByRole('status', { name: 'Selected action' }))
+    .toHaveTextContent('equip')
 })
 
 test('ArrowRight opens the Move to submenu and ArrowLeft closes it again', async () => {

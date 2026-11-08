@@ -11,7 +11,9 @@ test('alert dialog exposes the alertdialog role with a description and focuses C
   await renderWithProvider(AlertDialogFixture)
   await userEvent.click(trigger())
   await expect.element(alertDialog()).toBeVisible()
-  await expect.element(alertDialog()).toHaveAccessibleDescription('Slot 3 and its 41 hours of progress are erased.')
+  await expect
+    .element(alertDialog())
+    .toHaveAccessibleDescription('Slot 3 and its 41 hours of progress are erased.')
   await expect.element(page.getByRole('button', { name: 'Keep save' })).toHaveFocus()
 })
 
@@ -31,7 +33,9 @@ test('the action runs its handler and closes the alert dialog', async () => {
   await userEvent.click(trigger())
   await userEvent.click(page.getByRole('button', { name: 'Delete', exact: true }))
   await expect.element(alertDialog()).not.toBeInTheDocument()
-  await expect.element(page.getByRole('status', { name: 'Save state' })).toHaveTextContent('deleted')
+  await expect
+    .element(page.getByRole('status', { name: 'Save state' }))
+    .toHaveTextContent('deleted')
 })
 
 test('open alert dialog has no axe violations', async () => {

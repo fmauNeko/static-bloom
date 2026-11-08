@@ -43,7 +43,9 @@ const forwarded = useForwardPropsEmits(
   reactiveOmit(props, 'class', 'size', 'variant', 'arrow', 'showClose', 'closeLabel'),
   emits,
 )
-const ui = computed(() => popover({ size: props.size, variant: props.variant, showClose: props.showClose }))
+const ui = computed(() =>
+  popover({ size: props.size, variant: props.variant, showClose: props.showClose }),
+)
 </script>
 
 <template>

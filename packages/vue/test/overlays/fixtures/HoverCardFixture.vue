@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { SbHoverCard, SbHoverCardContent, SbHoverCardTrigger } from '../../../src/components/overlays'
+import {
+  SbHoverCard,
+  SbHoverCardContent,
+  SbHoverCardTrigger,
+} from '../../../src/components/overlays'
 </script>
 
 <template>

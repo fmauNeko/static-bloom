@@ -29,7 +29,9 @@ const sort = ref<AcceptableValue>('name')
     </SbContextMenuTrigger>
     <SbContextMenuContent>
       <SbContextMenuLabel>Mantis blades</SbContextMenuLabel>
-      <SbContextMenuItem @select="selected = 'equip'">Equip<SbContextMenuShortcut>E</SbContextMenuShortcut></SbContextMenuItem>
+      <SbContextMenuItem @select="selected = 'equip'"
+        >Equip<SbContextMenuShortcut>E</SbContextMenuShortcut></SbContextMenuItem
+      >
       <SbContextMenuItem @select="selected = 'inspect'">Inspect</SbContextMenuItem>
       <SbContextMenuSub>
         <SbContextMenuSubTrigger>Move to</SbContextMenuSubTrigger>

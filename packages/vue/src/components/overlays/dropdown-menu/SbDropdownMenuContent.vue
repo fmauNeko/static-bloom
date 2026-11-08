@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { DropdownMenuContent, DropdownMenuPortal, useForwardPropsEmits, type DropdownMenuContentEmits, type DropdownMenuContentProps } from 'reka-ui'
+import {
+  DropdownMenuContent,
+  DropdownMenuPortal,
+  useForwardPropsEmits,
+  type DropdownMenuContentEmits,
+  type DropdownMenuContentProps,
+} from 'reka-ui'
 import { menu, type MenuVariants } from '../../../theme/menu'
 import { cn } from '../../../utils'
 
@@ -22,7 +28,10 @@ const ui = computed(() => menu({ variant: props.variant }))
 
 <template>
   <DropdownMenuPortal>
-    <DropdownMenuContent v-bind="{ ...$attrs, ...forwarded }" :class="cn(ui.content(), props.class)">
+    <DropdownMenuContent
+      v-bind="{ ...$attrs, ...forwarded }"
+      :class="cn(ui.content(), props.class)"
+    >
       <slot />
     </DropdownMenuContent>
   </DropdownMenuPortal>

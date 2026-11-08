@@ -9,7 +9,10 @@ export const kbd = tv({
       md: 'h-6 min-w-6 text-xs',
       lg: 'h-8 min-w-8 text-sm',
     },
-    highlight: { true: 'border-[color:color-mix(in_oklab,var(--sb-primary)_55%,var(--sb-line-strong))] text-primary glow-sm', false: '' },
+    highlight: {
+      true: 'border-[color:color-mix(in_oklab,var(--sb-primary)_55%,var(--sb-line-strong))] text-primary glow-sm',
+      false: '',
+    },
   },
   defaultVariants: { size: 'md', highlight: false },
 })

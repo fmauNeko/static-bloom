@@ -50,10 +50,14 @@ defineSlots<{ default(): unknown }>()
 const scoped = computed(() => props.flavor !== undefined || props.accent !== undefined)
 const scopeAttrs = computed(() => ({
   'data-flavor': props.flavor,
-  'data-theme': props.flavor === undefined ? undefined : isDarkFlavor(props.flavor) ? 'dark' : 'light',
+  'data-theme':
+    props.flavor === undefined ? undefined : isDarkFlavor(props.flavor) ? 'dark' : 'light',
   'data-accent': props.accent,
   dir: props.dir === 'rtl' ? 'rtl' : undefined,
-  style: props.flavor === undefined ? undefined : { colorScheme: isDarkFlavor(props.flavor) ? 'dark' : 'light' },
+  style:
+    props.flavor === undefined
+      ? undefined
+      : { colorScheme: isDarkFlavor(props.flavor) ? 'dark' : 'light' },
 }))
 </script>
 

@@ -15,10 +15,15 @@ import { cn } from '../../../utils'
 import { TABLE_UI } from './context'
 
 const props = withDefaults(defineProps<SbTableCaptionProps>(), { as: 'caption' })
-const ui = inject(TABLE_UI, computed(() => table()))
+const ui = inject(
+  TABLE_UI,
+  computed(() => table()),
+)
 const classes = computed(() => cn(ui.value.caption(), props.class))
 </script>
 
 <template>
-  <Primitive :as="as" :as-child="asChild" :class="classes" data-slot="table-caption"><slot /></Primitive>
+  <Primitive :as="as" :as-child="asChild" :class="classes" data-slot="table-caption"
+    ><slot
+  /></Primitive>
 </template>

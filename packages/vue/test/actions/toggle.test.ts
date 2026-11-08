@@ -23,27 +23,52 @@ test('SbToggle toggles aria-pressed and data-state and emits update:modelValue',
 test('SbToggle supports v-model round trips', async () => {
   const model = ref(false)
   const Harness = defineComponent({
-    setup: () => () => h(SbToggle, { modelValue: model.value, 'onUpdate:modelValue': (v: boolean) => (model.value = v), 'aria-label': 'Mute' }, () => 'M'),
+    setup: () => () =>
+      h(
+        SbToggle,
+        {
+          modelValue: model.value,
+          'onUpdate:modelValue': (v: boolean) => (model.value = v),
+          'aria-label': 'Mute',
+        },
+        () => 'M',
+      ),
   })
   const screen = await renderWithProvider(Harness)
   await userEvent.click(screen.getByRole('button', { name: 'Mute' }))
   expect(model.value).toBe(true)
-  await expect.element(screen.getByRole('button', { name: 'Mute' })).toHaveAttribute('data-state', 'on')
+  await expect
+    .element(screen.getByRole('button', { name: 'Mute' }))
+    .toHaveAttribute('data-state', 'on')
 })
 
 test('SbToggle disabled blocks interaction', async () => {
-  const screen = await renderWithProvider(SbToggle, { props: { disabled: true, 'aria-label': 'Off' }, slots: { default: 'X' } })
+  const screen = await renderWithProvider(SbToggle, {
+    props: { disabled: true, 'aria-label': 'Off' },
+    slots: { default: 'X' },
+  })
   await expect.element(screen.getByRole('button', { name: 'Off' })).toBeDisabled()
 })
 
 test('SbToggleGroup single selection uses roving focus with arrow keys', async () => {
   const model = ref<string | undefined>('left')
   const Harness = defineComponent({
-    setup: () => () => h(
-      SbToggleGroup,
-      { type: 'single', variant: 'outline', modelValue: model.value, 'onUpdate:modelValue': (v: unknown) => (model.value = typeof v === 'string' ? v : undefined), 'aria-label': 'Alignment' },
-      () => ['left', 'center', 'right'].map((value) => h(SbToggleGroupItem, { value, 'aria-label': value }, () => value[0])),
-    ),
+    setup: () => () =>
+      h(
+        SbToggleGroup,
+        {
+          type: 'single',
+          variant: 'outline',
+          modelValue: model.value,
+          'onUpdate:modelValue': (v: unknown) =>
+            (model.value = typeof v === 'string' ? v : undefined),
+          'aria-label': 'Alignment',
+        },
+        () =>
+          ['left', 'center', 'right'].map((value) =>
+            h(SbToggleGroupItem, { value, 'aria-label': value }, () => value[0]),
+          ),
+      ),
   })
   const screen = await renderWithProvider(Harness)
   await expect.element(screen.getByRole('group', { name: 'Alignment' })).toBeVisible()
@@ -57,15 +82,26 @@ test('SbToggleGroup single selection uses roving focus with arrow keys', async (
 test('SbToggleGroup multiple selection keeps several items pressed', async () => {
   const model = ref<string[]>([])
   const Harness = defineComponent({
-    setup: () => () => h(
-      SbToggleGroup,
-      { type: 'multiple', modelValue: model.value, 'onUpdate:modelValue': (v: unknown) => (model.value = Array.isArray(v) ? v.filter((item): item is string => typeof item === 'string') : []), 'aria-label': 'Format' },
-      () => ['bold', 'italic'].map((value) => h(SbToggleGroupItem, { value, size: 'sm' }, () => value)),
-    ),
+    setup: () => () =>
+      h(
+        SbToggleGroup,
+        {
+          type: 'multiple',
+          modelValue: model.value,
+          'onUpdate:modelValue': (v: unknown) =>
+            (model.value = Array.isArray(v)
+              ? v.filter((item): item is string => typeof item === 'string')
+              : []),
+          'aria-label': 'Format',
+        },
+        () =>
+          ['bold', 'italic'].map((value) =>
+            h(SbToggleGroupItem, { value, size: 'sm' }, () => value),
+          ),
+      ),
   })
   const screen = await renderWithProvider(Harness)
   await userEvent.click(screen.getByRole('button', { name: 'bold' }))
   await userEvent.click(screen.getByRole('button', { name: 'italic' }))
   expect(model.value).toEqual(['bold', 'italic'])
 })
-

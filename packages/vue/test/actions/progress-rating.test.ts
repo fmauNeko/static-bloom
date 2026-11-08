@@ -6,10 +6,11 @@ import { expectNoAxeViolations, renderWithProvider } from '../helpers'
 
 test('SbProgress exposes progressbar values and an indeterminate state', async () => {
   const Harness = defineComponent({
-    setup: () => () => h('div', [
-      h(SbProgress, { modelValue: 40, label: 'Upload', glow: true, intent: 'success' }),
-      h(SbProgress, { modelValue: null, label: 'Syncing', size: 'lg' }),
-    ]),
+    setup: () => () =>
+      h('div', [
+        h(SbProgress, { modelValue: 40, label: 'Upload', glow: true, intent: 'success' }),
+        h(SbProgress, { modelValue: null, label: 'Syncing', size: 'lg' }),
+      ]),
   })
   const screen = await renderWithProvider(Harness)
   const determinate = screen.getByRole('progressbar', { name: 'Upload' }).element()
@@ -24,7 +25,12 @@ test('SbProgress exposes progressbar values and an indeterminate state', async (
 test('SbRating selects with the pointer and the keyboard and emits the value', async () => {
   const model = ref(2)
   const Harness = defineComponent({
-    setup: () => () => h(SbRating, { modelValue: model.value, 'onUpdate:modelValue': (v: number) => (model.value = v), label: 'Quality' }),
+    setup: () => () =>
+      h(SbRating, {
+        modelValue: model.value,
+        'onUpdate:modelValue': (v: number) => (model.value = v),
+        label: 'Quality',
+      }),
   })
   const screen = await renderWithProvider(Harness)
   await expect.element(screen.getByRole('radiogroup', { name: 'Quality' })).toBeVisible()
@@ -39,11 +45,17 @@ test('SbRating selects with the pointer and the keyboard and emits the value', a
 
 test('SbRating respects disabled and readonly display mode', async () => {
   const onUpdate = vi.fn()
-  const disabled = await renderWithProvider(SbRating, { props: { modelValue: 1, disabled: true, 'onUpdate:modelValue': onUpdate } })
+  const disabled = await renderWithProvider(SbRating, {
+    props: { modelValue: 1, disabled: true, 'onUpdate:modelValue': onUpdate },
+  })
   await expect.element(disabled.getByRole('radio', { name: '3 stars' })).toBeDisabled()
   disabled.unmount()
-  const readonly = await renderWithProvider(SbRating, { props: { modelValue: 3.5, readonly: true, label: 'Score', size: 'sm' } })
-  await expect.element(readonly.getByRole('img', { name: 'Score: 3.5 out of 5 stars' })).toBeVisible()
+  const readonly = await renderWithProvider(SbRating, {
+    props: { modelValue: 3.5, readonly: true, label: 'Score', size: 'sm' },
+  })
+  await expect
+    .element(readonly.getByRole('img', { name: 'Score: 3.5 out of 5 stars' }))
+    .toBeVisible()
   expect(readonly.container.querySelectorAll('button')).toHaveLength(0)
   await expectNoAxeViolations(readonly.container)
 })

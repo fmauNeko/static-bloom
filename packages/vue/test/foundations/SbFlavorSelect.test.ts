@@ -24,14 +24,20 @@ test('renders a labelled group with 5 pressable options and accessible names', a
     await expect.element(screen.getByRole('button', { name })).toBeVisible()
   }
   expect(screen.container.querySelector('select')).toBeNull()
-  await expect.element(screen.getByRole('button', { name: 'Auto' })).toHaveAttribute('aria-pressed', 'true')
+  await expect
+    .element(screen.getByRole('button', { name: 'Auto' }))
+    .toHaveAttribute('aria-pressed', 'true')
 })
 
 test('clicking an option sets the flavor on <html>', async () => {
   const screen = await renderWithProvider(SbFlavorSelect)
   await userEvent.click(screen.getByRole('button', { name: 'Blackout' }))
-  await expect.element(screen.getByRole('button', { name: 'Blackout' })).toHaveAttribute('aria-pressed', 'true')
-  await expect.element(screen.getByRole('button', { name: 'Auto' })).toHaveAttribute('aria-pressed', 'false')
+  await expect
+    .element(screen.getByRole('button', { name: 'Blackout' }))
+    .toHaveAttribute('aria-pressed', 'true')
+  await expect
+    .element(screen.getByRole('button', { name: 'Auto' }))
+    .toHaveAttribute('aria-pressed', 'false')
   expect(html.dataset['flavor']).toBe('blackout')
   expect(html.dataset['theme']).toBe('dark')
   expect(localStorage.getItem(STORAGE_KEY)).toBe('blackout')
@@ -41,9 +47,13 @@ test('Space selects an option and pressing it again never clears the selection',
   const screen = await renderWithProvider(SbFlavorSelect)
   await userEvent.click(screen.getByRole('button', { name: 'Auto' }))
   await userEvent.keyboard('{ArrowRight} ')
-  await expect.element(screen.getByRole('button', { name: 'Dusk' })).toHaveAttribute('aria-pressed', 'true')
+  await expect
+    .element(screen.getByRole('button', { name: 'Dusk' }))
+    .toHaveAttribute('aria-pressed', 'true')
   await userEvent.keyboard(' ')
-  await expect.element(screen.getByRole('button', { name: 'Dusk' })).toHaveAttribute('aria-pressed', 'true')
+  await expect
+    .element(screen.getByRole('button', { name: 'Dusk' }))
+    .toHaveAttribute('aria-pressed', 'true')
   expect(html.dataset['flavor']).toBe('dusk')
 })
 
@@ -56,13 +66,17 @@ test('arrow keys move focus (roving) and Enter selects the focused flavor', asyn
   await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}')
   await expect.element(screen.getByRole('button', { name: 'Daybreak' })).toHaveFocus()
   await userEvent.keyboard('{Enter}')
-  await expect.element(screen.getByRole('button', { name: 'Daybreak' })).toHaveAttribute('aria-pressed', 'true')
+  await expect
+    .element(screen.getByRole('button', { name: 'Daybreak' }))
+    .toHaveAttribute('aria-pressed', 'true')
   expect(html.dataset['flavor']).toBe('daybreak')
   expect(html.dataset['theme']).toBe('light')
 })
 
 test('showLabels renders visible text labels; sizes change the root data-size', async () => {
-  const screen = await renderWithProvider(SbFlavorSelect, { props: { showLabels: true, size: 'sm' } })
+  const screen = await renderWithProvider(SbFlavorSelect, {
+    props: { showLabels: true, size: 'sm' },
+  })
   await expect.element(screen.getByText('Midnight', { exact: true })).toBeVisible()
   const group = screen.getByRole('group', { name: 'Flavor' })
   await expect.element(group).toHaveAttribute('data-size', 'sm')
@@ -70,11 +84,14 @@ test('showLabels renders visible text labels; sizes change the root data-size', 
   await expect.element(group).toHaveAttribute('data-size', 'md')
 })
 
-test.each(['dusk', 'midnight', 'blackout', 'daybreak'])('passes axe with and without labels in %s', async (flavor) => {
-  localStorage.setItem(STORAGE_KEY, flavor)
-  const compact = await renderWithProvider(SbFlavorSelect)
-  await expectNoAxeViolations(compact.container)
-  await compact.unmount()
-  const labelled = await renderWithProvider(SbFlavorSelect, { props: { showLabels: true } })
-  await expectNoAxeViolations(labelled.container)
-})
+test.each(['dusk', 'midnight', 'blackout', 'daybreak'])(
+  'passes axe with and without labels in %s',
+  async (flavor) => {
+    localStorage.setItem(STORAGE_KEY, flavor)
+    const compact = await renderWithProvider(SbFlavorSelect)
+    await expectNoAxeViolations(compact.container)
+    await compact.unmount()
+    const labelled = await renderWithProvider(SbFlavorSelect, { props: { showLabels: true } })
+    await expectNoAxeViolations(labelled.container)
+  },
+)

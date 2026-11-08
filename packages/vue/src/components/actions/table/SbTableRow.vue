@@ -16,10 +16,21 @@ import { cn } from '../../../utils'
 import { TABLE_UI } from './context'
 
 const props = withDefaults(defineProps<SbTableRowProps>(), { as: 'tr' })
-const ui = inject(TABLE_UI, computed(() => table()))
+const ui = inject(
+  TABLE_UI,
+  computed(() => table()),
+)
 const classes = computed(() => cn(ui.value.row(), props.class))
 </script>
 
 <template>
-  <Primitive :as="as" :as-child="asChild" :class="classes" :data-selected="selected ? '' : undefined" :aria-selected="selected ? true : undefined" data-slot="table-row"><slot /></Primitive>
+  <Primitive
+    :as="as"
+    :as-child="asChild"
+    :class="classes"
+    :data-selected="selected ? '' : undefined"
+    :aria-selected="selected ? true : undefined"
+    data-slot="table-row"
+    ><slot
+  /></Primitive>
 </template>

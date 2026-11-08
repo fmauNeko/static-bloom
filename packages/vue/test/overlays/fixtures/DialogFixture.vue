@@ -34,7 +34,7 @@ const open = ref(false)
         <SbDialogDescription>Regina needs a netrunner in Watson.</SbDialogDescription>
       </SbDialogHeader>
       <SbDialogBody>
-        <label>Callsign <input type="text" name="callsign"></label>
+        <label>Callsign <input type="text" name="callsign" /></label>
       </SbDialogBody>
       <SbDialogFooter>
         <SbDialogClose>Decline</SbDialogClose>

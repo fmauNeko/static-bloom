@@ -21,11 +21,15 @@ const result = ref('kept')
     <SbAlertDialogContent intent="danger">
       <SbAlertDialogHeader>
         <SbAlertDialogTitle>Delete save slot?</SbAlertDialogTitle>
-        <SbAlertDialogDescription>Slot 3 and its 41 hours of progress are erased.</SbAlertDialogDescription>
+        <SbAlertDialogDescription
+          >Slot 3 and its 41 hours of progress are erased.</SbAlertDialogDescription
+        >
       </SbAlertDialogHeader>
       <SbAlertDialogFooter>
         <SbAlertDialogCancel>Keep save</SbAlertDialogCancel>
-        <SbAlertDialogAction intent="danger" @click="result = 'deleted'">Delete</SbAlertDialogAction>
+        <SbAlertDialogAction intent="danger" @click="result = 'deleted'"
+          >Delete</SbAlertDialogAction
+        >
       </SbAlertDialogFooter>
     </SbAlertDialogContent>
   </SbAlertDialog>

@@ -48,7 +48,8 @@ test('SbProvider + SbFlavorSelect render to a string on the server', async () =>
 test('ids are deterministic across renders and distinct within one render', async () => {
   const first = await renderToString(createPage())
   const second = await renderToString(createPage())
-  const ids = (html: string) => [...html.matchAll(/<output>([^<]+)<\/output>/g)].map((match) => match[1])
+  const ids = (html: string) =>
+    [...html.matchAll(/<output>([^<]+)<\/output>/g)].map((match) => match[1])
   expect(ids(first)).toHaveLength(2)
   expect(new Set(ids(first)).size).toBe(2)
   expect(ids(first)).toEqual(ids(second))

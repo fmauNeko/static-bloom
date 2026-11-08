@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { DropdownMenuRadioGroup, useForwardPropsEmits, type DropdownMenuRadioGroupEmits, type DropdownMenuRadioGroupProps } from 'reka-ui'
+import {
+  DropdownMenuRadioGroup,
+  useForwardPropsEmits,
+  type DropdownMenuRadioGroupEmits,
+  type DropdownMenuRadioGroupProps,
+} from 'reka-ui'
 
 /** Single-choice group; bind the selected item value with `v-model`. */
 export type SbDropdownMenuRadioGroupProps = DropdownMenuRadioGroupProps

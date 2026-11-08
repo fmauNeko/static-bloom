@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { PopoverRoot, useForwardPropsEmits, type PopoverRootEmits, type PopoverRootProps } from 'reka-ui'
+import {
+  PopoverRoot,
+  useForwardPropsEmits,
+  type PopoverRootEmits,
+  type PopoverRootProps,
+} from 'reka-ui'
 
 export type SbPopoverProps = PopoverRootProps
 

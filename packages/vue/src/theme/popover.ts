@@ -19,7 +19,10 @@ export const floatingArrow = '-translate-y-px fill-panel stroke-line'
 
 export const popover = tv({
   slots: {
-    content: [floatingSurface, 'relative w-max min-w-64 max-w-[min(24rem,calc(100vw-2rem))] px-4 py-3'],
+    content: [
+      floatingSurface,
+      'relative w-max min-w-64 max-w-[min(24rem,calc(100vw-2rem))] px-4 py-3',
+    ],
     arrow: floatingArrow,
     close: [
       'absolute end-2 top-2 inline-flex size-7 items-center justify-center rounded-sm text-fg-subtle transition-colors duration-150 ease-standard',

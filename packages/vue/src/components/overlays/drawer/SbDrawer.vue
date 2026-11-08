@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { DrawerRoot, useForwardPropsEmits, type DrawerRootEmits, type DrawerRootProps } from 'reka-ui'
+import {
+  DrawerRoot,
+  useForwardPropsEmits,
+  type DrawerRootEmits,
+  type DrawerRootProps,
+} from 'reka-ui'
 
 /**
  * Swipeable drawer (Reka Drawer). `swipeDirection` picks the edge: `down` (default, bottom sheet),

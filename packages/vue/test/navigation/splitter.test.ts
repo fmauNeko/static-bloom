@@ -1,12 +1,24 @@
 import { defineComponent, h } from 'vue'
 import { expect, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
-import { SbSplitterGroup, SbSplitterPanel, SbSplitterResizeHandle } from '../../src/components/navigation'
+import {
+  SbSplitterGroup,
+  SbSplitterPanel,
+  SbSplitterResizeHandle,
+} from '../../src/components/navigation'
 import { renderWithProvider, expectNoAxeViolations } from '../helpers'
-const Fixture = defineComponent({ setup: () => () => h(SbSplitterGroup, { direction: 'horizontal', class: 'h-48 w-96', keyboardResizeBy: 10 }, () => [
-  h(SbSplitterPanel, { defaultSize: 50, minSize: 20, 'data-testid': 'left' }, () => 'Intel'),
-  h(SbSplitterResizeHandle), h(SbSplitterPanel, { defaultSize: 50, minSize: 20 }, () => 'Map'),
-]) })
+const Fixture = defineComponent({
+  setup: () => () =>
+    h(
+      SbSplitterGroup,
+      { direction: 'horizontal', class: 'h-48 w-96', keyboardResizeBy: 10 },
+      () => [
+        h(SbSplitterPanel, { defaultSize: 50, minSize: 20, 'data-testid': 'left' }, () => 'Intel'),
+        h(SbSplitterResizeHandle),
+        h(SbSplitterPanel, { defaultSize: 50, minSize: 20 }, () => 'Map'),
+      ],
+    ),
+})
 test('splitter separator is keyboard focusable with an accessible name', async () => {
   await renderWithProvider(Fixture)
   await userEvent.tab()

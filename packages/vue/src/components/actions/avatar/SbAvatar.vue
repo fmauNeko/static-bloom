@@ -25,8 +25,15 @@ import { AVATAR_GROUP_SIZE } from './context'
 const props = defineProps<SbAvatarProps>()
 const forwarded = useForwardProps(reactiveOmit(props, 'class', 'size', 'square', 'status'))
 const groupSize = inject(AVATAR_GROUP_SIZE, null)
-const ui = computed(() => avatar({ size: props.size ?? groupSize?.value, square: props.square, statusTone: props.status }))
-const statusText: Record<SbAvatarStatus, string> = { online: 'Online', away: 'Away', busy: 'Busy', offline: 'Offline' }
+const ui = computed(() =>
+  avatar({ size: props.size ?? groupSize?.value, square: props.square, statusTone: props.status }),
+)
+const statusText: Record<SbAvatarStatus, string> = {
+  online: 'Online',
+  away: 'Away',
+  busy: 'Busy',
+  offline: 'Offline',
+}
 </script>
 
 <template>

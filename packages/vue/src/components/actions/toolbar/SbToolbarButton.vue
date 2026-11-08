@@ -19,9 +19,18 @@ import { reactiveOmit } from '@vueuse/core'
 import { ToolbarButton, useForwardProps } from 'reka-ui'
 import { button } from '../../../theme/button'
 
-const props = withDefaults(defineProps<SbToolbarButtonProps>(), { variant: 'ghost', intent: 'neutral', size: 'sm' })
+const props = withDefaults(defineProps<SbToolbarButtonProps>(), {
+  variant: 'ghost',
+  intent: 'neutral',
+  size: 'sm',
+})
 const forwarded = useForwardProps(reactiveOmit(props, 'class', 'variant', 'intent', 'size', 'icon'))
-const classes = computed(() => cn(button({ variant: props.variant, intent: props.intent, size: props.size, icon: props.icon }), props.class))
+const classes = computed(() =>
+  cn(
+    button({ variant: props.variant, intent: props.intent, size: props.size, icon: props.icon }),
+    props.class,
+  ),
+)
 </script>
 
 <template>

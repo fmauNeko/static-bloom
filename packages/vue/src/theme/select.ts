@@ -12,16 +12,22 @@ export const selectionInput = tv({
 
 export const select = tv({
   slots: {
-    trigger: 'flex items-center justify-between gap-2 text-start data-placeholder:text-fg-subtle [&>span]:min-w-0 [&>span]:truncate',
+    trigger:
+      'flex items-center justify-between gap-2 text-start data-placeholder:text-fg-subtle [&>span]:min-w-0 [&>span]:truncate',
     value: 'min-w-0 truncate',
-    content: 'z-(--sb-z-popover) min-w-48 max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-line bg-panel font-sans text-sm text-fg shadow-overlay outline-none data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out motion-reduce:animate-none motion-reduce:transition-none',
-    viewport: 'max-h-72 p-1 [scrollbar-width:thin] [scrollbar-color:var(--sb-line-strong)_transparent]',
-    item: "relative flex min-h-9 cursor-pointer select-none items-center gap-2 rounded-sm py-1 ps-3 pe-9 text-sm text-fg-muted outline-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 data-highlighted:bg-primary/14 data-highlighted:text-fg data-highlighted:before:opacity-100 active:bg-primary/22 data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:text-fg-disabled motion-reduce:transition-none",
-    indicator: 'absolute end-3 inline-flex size-4 items-center justify-center text-primary [&>svg]:size-4',
+    content:
+      'z-(--sb-z-popover) min-w-48 max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-line bg-panel font-sans text-sm text-fg shadow-overlay outline-none data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out motion-reduce:animate-none motion-reduce:transition-none',
+    viewport:
+      'max-h-72 p-1 [scrollbar-width:thin] [scrollbar-color:var(--sb-line-strong)_transparent]',
+    item: 'relative flex min-h-9 cursor-pointer select-none items-center gap-2 rounded-sm py-1 ps-3 pe-9 text-sm text-fg-muted outline-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 data-highlighted:bg-primary/14 data-highlighted:text-fg data-highlighted:before:opacity-100 active:bg-primary/22 data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:text-fg-disabled motion-reduce:transition-none',
+    indicator:
+      'absolute end-3 inline-flex size-4 items-center justify-center text-primary [&>svg]:size-4',
     group: 'flex flex-col',
-    label: 'select-none px-3 pt-2 pb-1 font-mono text-(length:--sb-text-2xs) font-medium tracking-(--sb-tracking-widest) text-fg-subtle uppercase',
+    label:
+      'select-none px-3 pt-2 pb-1 font-mono text-(length:--sb-text-2xs) font-medium tracking-(--sb-tracking-widest) text-fg-subtle uppercase',
     separator: 'my-1 h-px bg-line',
-    scrollButton: 'flex h-6 cursor-default items-center justify-center bg-panel text-fg-subtle [&>svg]:size-4',
+    scrollButton:
+      'flex h-6 cursor-default items-center justify-center bg-panel text-fg-subtle [&>svg]:size-4',
     icon: 'size-4 shrink-0 text-fg-subtle',
   },
 })

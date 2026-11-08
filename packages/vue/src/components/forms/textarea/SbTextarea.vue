@@ -18,7 +18,10 @@ import { textarea } from '../../../theme/textarea'
 defineOptions({ inheritAttrs: false })
 const props = defineProps<SbTextareaProps>()
 const emit = defineEmits<{ 'update:modelValue': [value: string | number] }>()
-const model = useVModel(props, 'modelValue', emit, { passive: true, defaultValue: props.defaultValue ?? '' })
+const model = useVModel(props, 'modelValue', emit, {
+  passive: true,
+  defaultValue: props.defaultValue ?? '',
+})
 const field = injectFieldRootContext(null)
 const { forwardRef, currentElement } = useForwardExpose()
 function resize() {
@@ -36,5 +39,14 @@ onMounted(resize)
 watch([model, () => props.autoResize], resize, { flush: 'post' })
 </script>
 <template>
-  <component :is="field ? FieldControl : Primitive" :ref="forwardRef" v-bind="{ ...$attrs, ...(field ? { modelValue: model } : { value: model }) }" as="textarea" :aria-invalid="invalid || $attrs['aria-invalid'] || undefined" :class="textarea({ size, autoResize, class: normalizeClass(props.class) })" @input="onInput" @update:model-value="model = $event" />
+  <component
+    :is="field ? FieldControl : Primitive"
+    :ref="forwardRef"
+    v-bind="{ ...$attrs, ...(field ? { modelValue: model } : { value: model }) }"
+    as="textarea"
+    :aria-invalid="invalid || $attrs['aria-invalid'] || undefined"
+    :class="textarea({ size, autoResize, class: normalizeClass(props.class) })"
+    @input="onInput"
+    @update:model-value="model = $event"
+  />
 </template>

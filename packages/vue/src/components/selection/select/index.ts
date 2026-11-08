@@ -6,5 +6,11 @@ export { default as SbSelectItem, type SbSelectItemProps } from './SbSelectItem.
 export { default as SbSelectGroup, type SbSelectGroupProps } from './SbSelectGroup.vue'
 export { default as SbSelectLabel, type SbSelectLabelProps } from './SbSelectLabel.vue'
 export { default as SbSelectSeparator, type SbSelectSeparatorProps } from './SbSelectSeparator.vue'
-export { default as SbSelectScrollUpButton, type SbSelectScrollUpButtonProps } from './SbSelectScrollUpButton.vue'
-export { default as SbSelectScrollDownButton, type SbSelectScrollDownButtonProps } from './SbSelectScrollDownButton.vue'
+export {
+  default as SbSelectScrollUpButton,
+  type SbSelectScrollUpButtonProps,
+} from './SbSelectScrollUpButton.vue'
+export {
+  default as SbSelectScrollDownButton,
+  type SbSelectScrollDownButtonProps,
+} from './SbSelectScrollDownButton.vue'

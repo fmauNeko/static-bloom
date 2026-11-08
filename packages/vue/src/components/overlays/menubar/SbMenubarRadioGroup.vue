@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { MenubarRadioGroup, useForwardPropsEmits, type MenubarRadioGroupEmits, type MenubarRadioGroupProps } from 'reka-ui'
+import {
+  MenubarRadioGroup,
+  useForwardPropsEmits,
+  type MenubarRadioGroupEmits,
+  type MenubarRadioGroupProps,
+} from 'reka-ui'
 
 /** Single-choice group; bind the selected item value with `v-model`. */
 export type SbMenubarRadioGroupProps = MenubarRadioGroupProps

@@ -24,5 +24,7 @@ const classes = computed(() => cn(spinner({ size: props.size, intent: props.inte
 
 <template>
   <span v-if="decorative" :class="classes" aria-hidden="true" />
-  <span v-else :class="classes" role="status"><span class="sr-only">{{ label }}</span></span>
+  <span v-else :class="classes" role="status"
+    ><span class="sr-only">{{ label }}</span></span
+  >
 </template>

@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { ContextMenuPortal, ContextMenuSubContent, useForwardPropsEmits, type ContextMenuSubContentEmits, type ContextMenuSubContentProps } from 'reka-ui'
+import {
+  ContextMenuPortal,
+  ContextMenuSubContent,
+  useForwardPropsEmits,
+  type ContextMenuSubContentEmits,
+  type ContextMenuSubContentProps,
+} from 'reka-ui'
 import { menu, type MenuVariants } from '../../../theme/menu'
 import { cn } from '../../../utils'
 
@@ -14,7 +20,10 @@ export interface SbContextMenuSubContentProps extends ContextMenuSubContentProps
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<SbContextMenuSubContentProps>(), { sideOffset: 4, alignOffset: -5 })
+const props = withDefaults(defineProps<SbContextMenuSubContentProps>(), {
+  sideOffset: 4,
+  alignOffset: -5,
+})
 const emits = defineEmits<ContextMenuSubContentEmits>()
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'variant'), emits)
 const ui = computed(() => menu({ variant: props.variant }))
@@ -22,7 +31,10 @@ const ui = computed(() => menu({ variant: props.variant }))
 
 <template>
   <ContextMenuPortal>
-    <ContextMenuSubContent v-bind="{ ...$attrs, ...forwarded }" :class="cn(ui.content(), props.class)">
+    <ContextMenuSubContent
+      v-bind="{ ...$attrs, ...forwarded }"
+      :class="cn(ui.content(), props.class)"
+    >
       <slot />
     </ContextMenuSubContent>
   </ContextMenuPortal>

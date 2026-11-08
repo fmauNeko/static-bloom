@@ -22,7 +22,10 @@ import { ArrowUpRight } from '@lucide/vue'
 import { Primitive } from 'reka-ui'
 import { link } from '../../../theme/link'
 
-const props = withDefaults(defineProps<SbLinkProps>(), { as: 'a', externalLabel: '(opens in a new tab)' })
+const props = withDefaults(defineProps<SbLinkProps>(), {
+  as: 'a',
+  externalLabel: '(opens in a new tab)',
+})
 const classes = computed(() => cn(link({ variant: props.variant }), props.class))
 </script>
 

@@ -8,7 +8,9 @@ test('listbox keyboard selects into single v-model', async () => {
   await userEvent.tab()
   await userEvent.keyboard('{ArrowDown}{Enter}')
   await expect.element(page.getByRole('status')).toHaveTextContent('"Silencer"')
-  await expect.element(page.getByRole('option', { name: 'Silencer' })).toHaveAttribute('aria-selected', 'true')
+  await expect
+    .element(page.getByRole('option', { name: 'Silencer' }))
+    .toHaveAttribute('aria-selected', 'true')
 })
 
 test('listbox supports multiple selection and toggles selected options', async () => {
@@ -44,6 +46,8 @@ test('listbox disabled root blocks selection', async () => {
 test('listbox groups and disabled options are accessible', async () => {
   await renderWithProvider(Fixture)
   await expect.element(page.getByRole('group', { name: 'Attachments' })).toBeVisible()
-  await expect.element(page.getByRole('option', { name: 'Barrel' })).toHaveAttribute('data-disabled')
+  await expect
+    .element(page.getByRole('option', { name: 'Barrel' }))
+    .toHaveAttribute('data-disabled')
   await expectNoAxeViolations(document.body)
 })

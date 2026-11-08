@@ -9,7 +9,8 @@ import { tv } from '../utils'
  */
 export const toast = tv({
   slots: {
-    viewport: 'group/toaster pointer-events-none fixed z-(--sb-z-toast) m-0 flex max-h-dvh w-[min(24rem,calc(100vw-2rem))] list-none flex-col gap-2 p-0 outline-none',
+    viewport:
+      'group/toaster pointer-events-none fixed z-(--sb-z-toast) m-0 flex max-h-dvh w-[min(24rem,calc(100vw-2rem))] list-none flex-col gap-2 p-0 outline-none',
     root: [
       'pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg border border-line py-3 ps-4 pe-3',
       'font-sans text-sm leading-(--sb-leading-snug) text-fg shadow-lg',

@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { DropdownMenuItemIndicator, DropdownMenuRadioItem, useForwardPropsEmits, type DropdownMenuRadioItemEmits, type DropdownMenuRadioItemProps } from 'reka-ui'
+import {
+  DropdownMenuItemIndicator,
+  DropdownMenuRadioItem,
+  useForwardPropsEmits,
+  type DropdownMenuRadioItemEmits,
+  type DropdownMenuRadioItemProps,
+} from 'reka-ui'
 import { menu } from '../../../theme/menu'
 import { cn } from '../../../utils'
 

@@ -24,7 +24,11 @@ const ui = menu({ inset: true })
 </script>
 
 <template>
-  <ContextMenuCheckboxItem v-slot="slotProps" v-bind="forwarded" :class="cn(ui.item(), props.class)">
+  <ContextMenuCheckboxItem
+    v-slot="slotProps"
+    v-bind="forwarded"
+    :class="cn(ui.item(), props.class)"
+  >
     <span :class="ui.indicator()">
       <ContextMenuItemIndicator>
         <Minus v-if="slotProps.modelValue === 'indeterminate'" aria-hidden="true" />

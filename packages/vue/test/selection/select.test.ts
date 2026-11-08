@@ -20,7 +20,9 @@ test('select skips disabled options and updates its model using keyboard', async
   await userEvent.keyboard('{ArrowDown}')
   await expect.element(page.getByRole('option', { name: 'Westbrook' })).toHaveFocus()
   await userEvent.keyboard('{Enter}')
-  await expect.element(page.getByRole('status', { name: 'Selected district' })).toHaveTextContent('westbrook')
+  await expect
+    .element(page.getByRole('status', { name: 'Selected district' }))
+    .toHaveTextContent('westbrook')
 })
 
 test('select typeahead selects a matching district', async () => {
@@ -31,7 +33,9 @@ test('select typeahead selects a matching district', async () => {
   await userEvent.keyboard('b')
   await expect.element(page.getByRole('option', { name: 'Badlands' })).toHaveFocus()
   await userEvent.keyboard('{Enter}')
-  await expect.element(page.getByRole('status', { name: 'Selected district' })).toHaveTextContent('badlands')
+  await expect
+    .element(page.getByRole('status', { name: 'Selected district' }))
+    .toHaveTextContent('badlands')
 })
 
 test('select Escape returns focus to its trigger', async () => {
@@ -57,12 +61,22 @@ test('select forwards invalid and disabled states', async () => {
   await expect.element(page.getByRole('combobox')).toHaveAttribute('aria-invalid', 'true')
 })
 
-test.each(['popper', 'item-aligned'] as const)('select %s open portal is accessible', async (position) => {
-  await renderWithProvider(Fixture, { props: { position } })
-  await userEvent.click(page.getByRole('combobox'))
-  await expect.element(page.getByRole('option', { name: 'Watson' })).toHaveFocus()
-  await expect.element(page.getByRole('option', { name: 'Watson' })).toHaveAttribute('aria-selected', 'true')
-  await expect.poll(() => document.getAnimations().filter(animation => animation.playState === 'running').length).toBe(0)
-  // 'region': portalled popups sit outside the harness's landmarks; real apps render inside <main>.
-  await expectNoAxeViolations(document.body, { disableRules: ['region'] })
-})
+test.each(['popper', 'item-aligned'] as const)(
+  'select %s open portal is accessible',
+  async (position) => {
+    await renderWithProvider(Fixture, { props: { position } })
+    await userEvent.click(page.getByRole('combobox'))
+    await expect.element(page.getByRole('option', { name: 'Watson' })).toHaveFocus()
+    await expect
+      .element(page.getByRole('option', { name: 'Watson' }))
+      .toHaveAttribute('aria-selected', 'true')
+    await expect
+      .poll(
+        () =>
+          document.getAnimations().filter((animation) => animation.playState === 'running').length,
+      )
+      .toBe(0)
+    // 'region': portalled popups sit outside the harness's landmarks; real apps render inside <main>.
+    await expectNoAxeViolations(document.body, { disableRules: ['region'] })
+  },
+)

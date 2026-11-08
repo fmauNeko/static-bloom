@@ -13,15 +13,16 @@ import { expectNoAxeViolations, renderWithProvider } from '../helpers'
 
 function toolbarHarness(onCut: () => void) {
   return defineComponent({
-    setup: () => () => h(SbToolbar, { 'aria-label': 'Editor tools' }, () => [
-      h(SbToolbarButton, { onClick: onCut }, () => 'Cut'),
-      h(SbToolbarSeparator),
-      h(SbToolbarToggleGroup, { type: 'single', 'aria-label': 'Align' }, () => [
-        h(SbToolbarToggleItem, { value: 'left' }, () => 'Left'),
-        h(SbToolbarToggleItem, { value: 'right' }, () => 'Right'),
+    setup: () => () =>
+      h(SbToolbar, { 'aria-label': 'Editor tools' }, () => [
+        h(SbToolbarButton, { onClick: onCut }, () => 'Cut'),
+        h(SbToolbarSeparator),
+        h(SbToolbarToggleGroup, { type: 'single', 'aria-label': 'Align' }, () => [
+          h(SbToolbarToggleItem, { value: 'left' }, () => 'Left'),
+          h(SbToolbarToggleItem, { value: 'right' }, () => 'Right'),
+        ]),
+        h(SbToolbarLink, { href: '#share' }, () => 'Share'),
       ]),
-      h(SbToolbarLink, { href: '#share' }, () => 'Share'),
-    ]),
   })
 }
 
@@ -58,5 +59,3 @@ test('SbToolbarSeparator is a vertical divider inside a horizontal toolbar', asy
   expect(rect.width).toBeLessThanOrEqual(2)
   expect(rect.height).toBeGreaterThan(10)
 })
-
-

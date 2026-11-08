@@ -27,7 +27,14 @@ test('picker commits field edits in the requested Reka format', async () => {
 })
 
 test('open picker with presets has no axe violations', async () => {
-  const screen = await renderWithProvider(SbColorPicker, { props: { presets: [{ value: '#ff0000', label: 'Red' }, { value: '#00ff00', label: 'Green' }] } })
+  const screen = await renderWithProvider(SbColorPicker, {
+    props: {
+      presets: [
+        { value: '#ff0000', label: 'Red' },
+        { value: '#00ff00', label: 'Green' },
+      ],
+    },
+  })
   await userEvent.click(screen.getByRole('button'))
   await expect.element(page.getByRole('dialog')).toBeVisible()
   await expectNoAxeViolations(document.body)
@@ -37,11 +44,26 @@ test('picker round-trips controlled alpha values and follows parent replacement'
   const Harness = defineComponent({
     setup() {
       const value = ref('#ff000080')
-      return () => h('div', [
-        h(SbColorPicker, { modelValue: value.value, 'onUpdate:modelValue': (next: string) => { value.value = next }, label: 'Paint' }),
-        h('output', { 'aria-label': 'Saved color' }, value.value),
-        h('button', { onClick: () => { value.value = '#0000ff40' } }, 'Load blue'),
-      ])
+      return () =>
+        h('div', [
+          h(SbColorPicker, {
+            modelValue: value.value,
+            'onUpdate:modelValue': (next: string) => {
+              value.value = next
+            },
+            label: 'Paint',
+          }),
+          h('output', { 'aria-label': 'Saved color' }, value.value),
+          h(
+            'button',
+            {
+              onClick: () => {
+                value.value = '#0000ff40'
+              },
+            },
+            'Load blue',
+          ),
+        ])
     },
   })
   const screen = await renderWithProvider(Harness)
@@ -54,5 +76,7 @@ test('picker round-trips controlled alpha values and follows parent replacement'
   await userEvent.click(screen.getByRole('button', { name: 'Load blue' }))
   await userEvent.click(screen.getByRole('button', { name: 'Paint' }))
   await expect.element(page.getByRole('textbox')).toHaveValue('#0000ff40')
-  await expect.element(page.getByRole('slider', { name: 'Alpha' })).toHaveAttribute('aria-valuetext', '25%')
+  await expect
+    .element(page.getByRole('slider', { name: 'Alpha' }))
+    .toHaveAttribute('aria-valuetext', '25%')
 })

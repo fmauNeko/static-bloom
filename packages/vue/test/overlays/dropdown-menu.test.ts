@@ -30,7 +30,9 @@ test('arrow keys skip disabled items and Enter selects the focused item', async 
   await userEvent.keyboard('{ArrowUp}{Enter}')
   await expect.element(menu()).not.toBeInTheDocument()
   await expect.element(trigger()).toHaveFocus()
-  await expect.element(page.getByRole('status', { name: 'Selected action' })).toHaveTextContent('track')
+  await expect
+    .element(page.getByRole('status', { name: 'Selected action' }))
+    .toHaveTextContent('track')
 })
 
 test('ArrowRight opens the submenu on its first item and ArrowLeft returns to the sub trigger', async () => {
@@ -50,7 +52,9 @@ test('a checkbox item toggles its v-model', async () => {
   await userEvent.click(page.getByRole('menuitemcheckbox', { name: 'Notify on update' }))
   await expect.element(page.getByRole('status', { name: 'Notify' })).toHaveTextContent('true')
   await userEvent.click(trigger())
-  await expect.element(page.getByRole('menuitemcheckbox', { name: 'Notify on update' })).toHaveAttribute('aria-checked', 'true')
+  await expect
+    .element(page.getByRole('menuitemcheckbox', { name: 'Notify on update' }))
+    .toHaveAttribute('aria-checked', 'true')
 })
 
 test('radio items update the radio group v-model', async () => {
@@ -59,15 +63,22 @@ test('radio items update the radio group v-model', async () => {
   await userEvent.click(page.getByRole('menuitemradio', { name: 'Hard' }))
   await expect.element(page.getByRole('status', { name: 'Difficulty' })).toHaveTextContent('hard')
   await userEvent.click(trigger())
-  await expect.element(page.getByRole('menuitemradio', { name: 'Hard' })).toHaveAttribute('aria-checked', 'true')
-  await expect.element(page.getByRole('menuitemradio', { name: 'Easy' })).toHaveAttribute('aria-checked', 'false')
+  await expect
+    .element(page.getByRole('menuitemradio', { name: 'Hard' }))
+    .toHaveAttribute('aria-checked', 'true')
+  await expect
+    .element(page.getByRole('menuitemradio', { name: 'Easy' }))
+    .toHaveAttribute('aria-checked', 'false')
 })
 
 test('pointer down outside closes a pointer-opened menu', async () => {
   await renderWithProvider(DropdownMenuFixture)
   await userEvent.click(trigger())
   await expect.element(menu()).toBeVisible()
-  await userEvent.click(page.elementLocator(document.body), { position: { x: 4, y: 4 }, force: true })
+  await userEvent.click(page.elementLocator(document.body), {
+    position: { x: 4, y: 4 },
+    force: true,
+  })
   await expect.element(menu()).not.toBeInTheDocument()
 })
 

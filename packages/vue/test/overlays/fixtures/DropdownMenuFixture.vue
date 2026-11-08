@@ -29,7 +29,9 @@ const difficulty = ref<AcceptableValue>('easy')
     <SbDropdownMenuContent>
       <SbDropdownMenuLabel>Job</SbDropdownMenuLabel>
       <SbDropdownMenuGroup>
-        <SbDropdownMenuItem @select="selected = 'accept'">Accept<SbDropdownMenuShortcut>Enter</SbDropdownMenuShortcut></SbDropdownMenuItem>
+        <SbDropdownMenuItem @select="selected = 'accept'"
+          >Accept<SbDropdownMenuShortcut>Enter</SbDropdownMenuShortcut></SbDropdownMenuItem
+        >
         <SbDropdownMenuItem @select="selected = 'track'">Track on map</SbDropdownMenuItem>
         <SbDropdownMenuItem disabled>Hack terminal</SbDropdownMenuItem>
         <SbDropdownMenuSub>
@@ -49,7 +51,9 @@ const difficulty = ref<AcceptableValue>('easy')
         <SbDropdownMenuRadioItem value="hard">Hard</SbDropdownMenuRadioItem>
       </SbDropdownMenuRadioGroup>
       <SbDropdownMenuSeparator />
-      <SbDropdownMenuItem intent="danger" @select="selected = 'abandon'">Abandon</SbDropdownMenuItem>
+      <SbDropdownMenuItem intent="danger" @select="selected = 'abandon'"
+        >Abandon</SbDropdownMenuItem
+      >
     </SbDropdownMenuContent>
   </SbDropdownMenu>
   <output aria-label="Selected action">{{ selected }}</output>

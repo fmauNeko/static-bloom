@@ -1,12 +1,20 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { ColorAreaRoot, ColorAreaArea, useForwardPropsEmits, type ColorAreaRootProps, type ColorAreaRootEmits } from 'reka-ui'
+import {
+  ColorAreaRoot,
+  ColorAreaArea,
+  useForwardPropsEmits,
+  type ColorAreaRootProps,
+  type ColorAreaRootEmits,
+} from 'reka-ui'
 import { colorArea } from '../../../theme/color-area'
 import { cn } from '../../../utils'
 import SbColorAreaThumb from './SbColorAreaThumb.vue'
 
-export interface SbColorAreaProps extends ColorAreaRootProps { class?: HTMLAttributes['class'] }
+export interface SbColorAreaProps extends ColorAreaRootProps {
+  class?: HTMLAttributes['class']
+}
 const props = defineProps<SbColorAreaProps>()
 const emits = defineEmits<ColorAreaRootEmits>()
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits)

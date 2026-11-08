@@ -6,7 +6,8 @@ export const toggle = tv({
   variants: {
     variant: {
       default: 'bg-transparent',
-      outline: 'border-line-strong bg-transparent hover:border-line-bright data-[state=on]:border-primary',
+      outline:
+        'border-line-strong bg-transparent hover:border-line-bright data-[state=on]:border-primary',
     },
     size: {
       sm: 'h-8 min-w-8 px-2.5 text-sm',

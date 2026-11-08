@@ -22,8 +22,24 @@ function dismissFirst(): void {
   <SbToaster :position="position" />
   <button type="button" @click="save('Loadout saved')">Save loadout</button>
   <button type="button" @click="save('Ammo restocked')">Restock</button>
-  <button type="button" @click="toast({ title: 'Connection lost', description: 'Reconnecting to the server.', intent: 'danger' })">Disconnect</button>
-  <button type="button" @click="toast({ title: 'Item sold', action: { label: 'Undo', onClick: () => undoCount++ } })">Sell</button>
+  <button
+    type="button"
+    @click="
+      toast({
+        title: 'Connection lost',
+        description: 'Reconnecting to the server.',
+        intent: 'danger',
+      })
+    "
+  >
+    Disconnect
+  </button>
+  <button
+    type="button"
+    @click="toast({ title: 'Item sold', action: { label: 'Undo', onClick: () => undoCount++ } })"
+  >
+    Sell
+  </button>
   <button type="button" @click="toast({ title: 'Quick ping', duration: 120 })">Ping</button>
   <button type="button" @click="dismissFirst">Dismiss first</button>
   <button type="button" @click="dismiss()">Dismiss all</button>

@@ -4,6 +4,9 @@ import { input } from './input'
 export const textarea = tv({
   extend: input,
   base: 'h-auto resize-y py-2.5 leading-normal',
-  variants: { size: { sm: 'min-h-20', md: 'min-h-25', lg: 'min-h-30' }, autoResize: { true: 'resize-none overflow-hidden' } },
+  variants: {
+    size: { sm: 'min-h-20', md: 'min-h-25', lg: 'min-h-30' },
+    autoResize: { true: 'resize-none overflow-hidden' },
+  },
 })
 export type TextareaVariants = VariantProps<typeof textarea>

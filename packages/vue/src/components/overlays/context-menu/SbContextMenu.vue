@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { ContextMenuRoot, useForwardPropsEmits, type ContextMenuRootEmits, type ContextMenuRootProps } from 'reka-ui'
+import {
+  ContextMenuRoot,
+  useForwardPropsEmits,
+  type ContextMenuRootEmits,
+  type ContextMenuRootProps,
+} from 'reka-ui'
 
 /**
  * `modal` defaults to `false`: a modal Reka menu hides the rest of the page with `aria-hidden` while

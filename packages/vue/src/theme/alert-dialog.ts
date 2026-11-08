@@ -33,17 +33,21 @@ export const alertDialog = tv({
   },
   variants: {
     size: {
-      sm: { content: 'max-w-sm [--sb-dialog-px:var(--sb-space-5)] [--sb-dialog-py:var(--sb-space-4)]' },
+      sm: {
+        content: 'max-w-sm [--sb-dialog-px:var(--sb-space-5)] [--sb-dialog-py:var(--sb-space-4)]',
+      },
       md: { content: 'max-w-lg' },
       lg: { content: 'max-w-3xl' },
     },
     intent: {
       primary: {
-        action: 'bg-primary text-on-primary glow-primary hover:bg-[color-mix(in_oklab,var(--sb-primary)_86%,var(--sb-fg))]',
+        action:
+          'bg-primary text-on-primary glow-primary hover:bg-[color-mix(in_oklab,var(--sb-primary)_86%,var(--sb-fg))]',
       },
       secondary: {
         content: 'before:bg-none before:bg-secondary before:glow-secondary',
-        action: 'bg-secondary text-on-secondary glow-secondary hover:bg-[color-mix(in_oklab,var(--sb-secondary)_86%,var(--sb-fg))]',
+        action:
+          'bg-secondary text-on-secondary glow-secondary hover:bg-[color-mix(in_oklab,var(--sb-secondary)_86%,var(--sb-fg))]',
       },
       neutral: {
         content: 'before:bg-none before:bg-line-bright before:shadow-none',
@@ -51,19 +55,23 @@ export const alertDialog = tv({
       },
       info: {
         content: 'before:bg-none before:bg-info before:glow-info',
-        action: 'bg-info text-on-info glow-info hover:bg-[color-mix(in_oklab,var(--sb-info)_86%,var(--sb-fg))]',
+        action:
+          'bg-info text-on-info glow-info hover:bg-[color-mix(in_oklab,var(--sb-info)_86%,var(--sb-fg))]',
       },
       success: {
         content: 'before:bg-none before:bg-success before:glow-success',
-        action: 'bg-success text-on-success glow-success hover:bg-[color-mix(in_oklab,var(--sb-success)_86%,var(--sb-fg))]',
+        action:
+          'bg-success text-on-success glow-success hover:bg-[color-mix(in_oklab,var(--sb-success)_86%,var(--sb-fg))]',
       },
       warning: {
         content: 'before:bg-none before:bg-warning before:glow-warning',
-        action: 'bg-warning text-on-warning glow-warning hover:bg-[color-mix(in_oklab,var(--sb-warning)_86%,var(--sb-fg))]',
+        action:
+          'bg-warning text-on-warning glow-warning hover:bg-[color-mix(in_oklab,var(--sb-warning)_86%,var(--sb-fg))]',
       },
       danger: {
         content: 'before:bg-none before:bg-danger before:glow-danger',
-        action: 'bg-danger text-on-danger glow-danger hover:bg-[color-mix(in_oklab,var(--sb-danger)_86%,var(--sb-fg))]',
+        action:
+          'bg-danger text-on-danger glow-danger hover:bg-[color-mix(in_oklab,var(--sb-danger)_86%,var(--sb-fg))]',
       },
     },
   },

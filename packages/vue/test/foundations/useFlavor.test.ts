@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-vue'
 import { defineComponent, h, nextTick } from 'vue'
-import { useFlavor, type UseFlavorOptions, type UseFlavorReturn } from '../../src/foundations/useFlavor'
+import {
+  useFlavor,
+  type UseFlavorOptions,
+  type UseFlavorReturn,
+} from '../../src/foundations/useFlavor'
 
 const STORAGE_KEY = 'static-bloom:flavor'
 
@@ -78,12 +82,18 @@ test('setFlavor updates attributes and persists under static-bloom:flavor', asyn
 
 test('restores the persisted flavor on mount and ignores garbage values', async () => {
   localStorage.setItem(STORAGE_KEY, 'blackout')
-  const first = await mountFlavor({ target: makeTarget(), matchMedia: () => new FakeMediaQuery(false) })
+  const first = await mountFlavor({
+    target: makeTarget(),
+    matchMedia: () => new FakeMediaQuery(false),
+  })
   expect(first.api.flavor.value).toBe('blackout')
   await first.screen.unmount()
 
   localStorage.setItem(STORAGE_KEY, 'not-a-flavor')
-  const second = await mountFlavor({ target: makeTarget(), matchMedia: () => new FakeMediaQuery(false) })
+  const second = await mountFlavor({
+    target: makeTarget(),
+    matchMedia: () => new FakeMediaQuery(false),
+  })
   expect(second.api.flavor.value).toBe('auto')
 })
 
@@ -145,9 +155,16 @@ test('state is shared between calls inside the same app', async () => {
 })
 
 test('exposes flavor metadata and readonly refs', async () => {
-  const { api } = await mountFlavor({ target: makeTarget(), matchMedia: () => new FakeMediaQuery(false) })
+  const { api } = await mountFlavor({
+    target: makeTarget(),
+    matchMedia: () => new FakeMediaQuery(false),
+  })
   expect(api.flavors.map((meta) => meta.id)).toEqual(['dusk', 'midnight', 'blackout', 'daybreak'])
-  expect(api.flavors.filter((meta) => meta.dark).map((meta) => meta.id)).toEqual(['dusk', 'midnight', 'blackout'])
+  expect(api.flavors.filter((meta) => meta.dark).map((meta) => meta.id)).toEqual([
+    'dusk',
+    'midnight',
+    'blackout',
+  ])
   const mutable: { value: string } = api.flavor
   expect(() => {
     mutable.value = 'daybreak'
@@ -157,9 +174,11 @@ test('exposes flavor metadata and readonly refs', async () => {
 
 test('mirrors document flavor events from the page selector', async () => {
   const { api } = await mountFlavor({ target: makeTarget(), storage: null })
-  document.dispatchEvent(new CustomEvent('static-bloom:flavor-change', {
-    detail: { flavor: 'auto', resolved: 'dusk', theme: 'dark' },
-  }))
+  document.dispatchEvent(
+    new CustomEvent('static-bloom:flavor-change', {
+      detail: { flavor: 'auto', resolved: 'dusk', theme: 'dark' },
+    }),
+  )
   await nextTick()
   expect(api.flavor.value).toBe('auto')
   expect(api.resolvedFlavor.value).toBe('dusk')
@@ -175,9 +194,11 @@ test('delegates website changes to window.staticBloom and mirrors its resolved d
     setFlavor(value: string) {
       preference = value
       resolved = value
-      document.dispatchEvent(new CustomEvent('static-bloom:flavor-change', {
-        detail: { flavor: value, resolved: value, theme: 'light' },
-      }))
+      document.dispatchEvent(
+        new CustomEvent('static-bloom:flavor-change', {
+          detail: { flavor: value, resolved: value, theme: 'light' },
+        }),
+      )
     },
   })
   const target = makeTarget()

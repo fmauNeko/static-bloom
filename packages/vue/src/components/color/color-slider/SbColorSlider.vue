@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { ColorSliderRoot, ColorSliderThumb, useForwardPropsEmits, type ColorSliderRootProps, type ColorSliderRootEmits } from 'reka-ui'
+import {
+  ColorSliderRoot,
+  ColorSliderThumb,
+  useForwardPropsEmits,
+  type ColorSliderRootProps,
+  type ColorSliderRootEmits,
+} from 'reka-ui'
 import { colorSlider } from '../../../theme/color-slider'
 import { cn } from '../../../utils'
 import SbColorSliderTrack from './SbColorSliderTrack.vue'

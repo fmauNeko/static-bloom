@@ -18,12 +18,22 @@ import { cn } from '../../../utils'
 import { TABLE_UI } from './context'
 
 const props = withDefaults(defineProps<SbTableHeadProps>(), { as: 'th' })
-const ui = inject(TABLE_UI, computed(() => table()))
+const ui = inject(
+  TABLE_UI,
+  computed(() => table()),
+)
 const classes = computed(() => cn(ui.value.head(), props.class))
 </script>
 
 <template>
-  <Primitive :as="as" :as-child="asChild" scope="col" :aria-sort="sort" :class="classes" data-slot="table-head">
+  <Primitive
+    :as="as"
+    :as-child="asChild"
+    scope="col"
+    :aria-sort="sort"
+    :class="classes"
+    data-slot="table-head"
+  >
     <span v-if="sort" class="inline-flex items-center gap-1.5">
       <slot />
       <ArrowUp v-if="sort === 'ascending'" class="size-3.5" aria-hidden="true" />

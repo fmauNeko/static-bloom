@@ -20,7 +20,12 @@ const classes = computed(() => cn(buttonGroup({ orientation: props.orientation }
 </script>
 
 <template>
-  <div role="group" :aria-label="label" :data-orientation="orientation ?? 'horizontal'" :class="classes">
+  <div
+    role="group"
+    :aria-label="label"
+    :data-orientation="orientation ?? 'horizontal'"
+    :class="classes"
+  >
     <slot />
   </div>
 </template>

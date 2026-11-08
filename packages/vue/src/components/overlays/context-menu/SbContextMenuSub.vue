@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { ContextMenuSub, useForwardPropsEmits, type ContextMenuSubEmits, type ContextMenuSubProps } from 'reka-ui'
+import {
+  ContextMenuSub,
+  useForwardPropsEmits,
+  type ContextMenuSubEmits,
+  type ContextMenuSubProps,
+} from 'reka-ui'
 
 /** Wraps a SbContextMenuSubTrigger and its SbContextMenuSubContent. */
 export type SbContextMenuSubProps = ContextMenuSubProps

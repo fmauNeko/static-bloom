@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { MenubarItemIndicator, MenubarRadioItem, useForwardPropsEmits, type MenubarRadioItemEmits, type MenubarRadioItemProps } from 'reka-ui'
+import {
+  MenubarItemIndicator,
+  MenubarRadioItem,
+  useForwardPropsEmits,
+  type MenubarRadioItemEmits,
+  type MenubarRadioItemProps,
+} from 'reka-ui'
 import { menu } from '../../../theme/menu'
 import { cn } from '../../../utils'
 

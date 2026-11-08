@@ -16,7 +16,9 @@ import { computed } from 'vue'
 import { kbd } from '../../../theme/kbd'
 
 const props = defineProps<SbKbdProps>()
-const classes = computed(() => cn(kbd({ size: props.size, highlight: props.highlight }), props.class))
+const classes = computed(() =>
+  cn(kbd({ size: props.size, highlight: props.highlight }), props.class),
+)
 </script>
 
 <template>

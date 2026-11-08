@@ -22,13 +22,18 @@ import { Primitive } from 'reka-ui'
 import { badge } from '../../../theme/badge'
 
 const props = withDefaults(defineProps<SbBadgeProps>(), { as: 'span' })
-const classes = computed(() => cn(badge({
-  variant: props.variant,
-  intent: props.accent ? undefined : (props.intent ?? 'primary'),
-  accent: props.accent,
-  size: props.size,
-  dot: props.dot,
-}), props.class))
+const classes = computed(() =>
+  cn(
+    badge({
+      variant: props.variant,
+      intent: props.accent ? undefined : (props.intent ?? 'primary'),
+      accent: props.accent,
+      size: props.size,
+      dot: props.dot,
+    }),
+    props.class,
+  ),
+)
 </script>
 
 <template>

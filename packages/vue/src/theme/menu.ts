@@ -25,9 +25,11 @@ export const menu = tv({
       'active:bg-primary/22 data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:text-fg-disabled',
       '[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-fg-faint data-highlighted:[&>svg]:text-primary',
     ],
-    indicator: 'pointer-events-none absolute start-2 flex size-4 items-center justify-center text-primary [&_svg]:size-3.5 [&_svg]:stroke-3',
+    indicator:
+      'pointer-events-none absolute start-2 flex size-4 items-center justify-center text-primary [&_svg]:size-3.5 [&_svg]:stroke-3',
     radioDot: 'size-2 rounded-full bg-primary glow-sm',
-    label: 'px-3 pt-2 pb-1 font-mono text-(length:--sb-text-2xs) font-medium tracking-(--sb-tracking-widest) text-fg-subtle uppercase select-none',
+    label:
+      'px-3 pt-2 pb-1 font-mono text-(length:--sb-text-2xs) font-medium tracking-(--sb-tracking-widest) text-fg-subtle uppercase select-none',
     separator: 'my-1 h-px bg-line',
     group: 'flex flex-col',
     subIcon: 'ms-auto opacity-70 rtl:rotate-180',

@@ -21,7 +21,15 @@ import { TOGGLE_GROUP_STYLE } from '../toggle/context'
 const props = defineProps<SbToolbarToggleItemProps>()
 const forwarded = useForwardProps(reactiveOmit(props, 'class', 'variant', 'size'))
 const group = inject(TOGGLE_GROUP_STYLE, null)
-const classes = computed(() => cn(toggle({ variant: props.variant ?? group?.variant.value, size: props.size ?? group?.size.value ?? 'sm' }), props.class))
+const classes = computed(() =>
+  cn(
+    toggle({
+      variant: props.variant ?? group?.variant.value,
+      size: props.size ?? group?.size.value ?? 'sm',
+    }),
+    props.class,
+  ),
+)
 </script>
 
 <template>

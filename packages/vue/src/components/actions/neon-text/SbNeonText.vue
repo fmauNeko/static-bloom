@@ -21,7 +21,17 @@ import { neonText } from '../../../theme/neon-text'
 import { cn } from '../../../utils'
 
 const props = withDefaults(defineProps<SbNeonTextProps>(), { as: 'span' })
-const classes = computed(() => cn(neonText({ intent: props.gradient ? undefined : props.intent, glow: props.glow, gradient: props.gradient, flicker: props.flicker }), props.class))
+const classes = computed(() =>
+  cn(
+    neonText({
+      intent: props.gradient ? undefined : props.intent,
+      glow: props.glow,
+      gradient: props.gradient,
+      flicker: props.flicker,
+    }),
+    props.class,
+  ),
+)
 </script>
 
 <template>

@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { HoverCardRoot, useForwardPropsEmits, type HoverCardRootEmits, type HoverCardRootProps } from 'reka-ui'
+import {
+  HoverCardRoot,
+  useForwardPropsEmits,
+  type HoverCardRootEmits,
+  type HoverCardRootProps,
+} from 'reka-ui'
 
 export type SbHoverCardProps = HoverCardRootProps
 

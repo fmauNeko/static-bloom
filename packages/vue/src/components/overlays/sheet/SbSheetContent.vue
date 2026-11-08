@@ -26,9 +26,15 @@ export interface SbSheetContentProps extends DialogContentProps {
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<SbSheetContentProps>(), { showClose: true, closeLabel: 'Close' })
+const props = withDefaults(defineProps<SbSheetContentProps>(), {
+  showClose: true,
+  closeLabel: 'Close',
+})
 const emits = defineEmits<DialogContentEmits>()
-const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'side', 'showClose', 'closeLabel'), emits)
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, 'class', 'side', 'showClose', 'closeLabel'),
+  emits,
+)
 const ui = computed(() => sheet({ side: props.side }))
 </script>
 

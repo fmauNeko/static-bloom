@@ -14,11 +14,19 @@ export const portalledPopupAxe: AxeOptions = { disableRules: ['region'] }
  * `fill-mode: both`, so finished animations stay listed; they are settled once `finished`.
  */
 export async function animationsSettled(): Promise<void> {
-  await expect.poll(() => document.getAnimations().every((animation) => animation.playState === 'finished')).toBe(true)
+  await expect
+    .poll(() => document.getAnimations().every((animation) => animation.playState === 'finished'))
+    .toBe(true)
 }
 
 /** Rounded bounding box of an element, for geometry assertions that must not depend on subpixels. */
-export function box(element: Element): { top: number; right: number; bottom: number; left: number; width: number } {
+export function box(element: Element): {
+  top: number
+  right: number
+  bottom: number
+  left: number
+  width: number
+} {
   const rect = element.getBoundingClientRect()
   return {
     top: Math.round(rect.top),

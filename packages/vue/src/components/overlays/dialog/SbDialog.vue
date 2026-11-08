@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { DialogRoot, useForwardPropsEmits, type DialogRootEmits, type DialogRootProps } from 'reka-ui'
+import {
+  DialogRoot,
+  useForwardPropsEmits,
+  type DialogRootEmits,
+  type DialogRootProps,
+} from 'reka-ui'
 
 export type SbDialogProps = DialogRootProps
 

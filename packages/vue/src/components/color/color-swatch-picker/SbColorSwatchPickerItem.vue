@@ -2,7 +2,12 @@
 import type { HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
 import { Check } from '@lucide/vue'
-import { ColorSwatchPickerItem, useForwardPropsEmits, type ColorSwatchPickerItemProps, type ListboxItemEmits } from 'reka-ui'
+import {
+  ColorSwatchPickerItem,
+  useForwardPropsEmits,
+  type ColorSwatchPickerItemProps,
+  type ListboxItemEmits,
+} from 'reka-ui'
 import { colorSwatchPicker } from '../../../theme/color-swatch-picker'
 import { cn } from '../../../utils'
 import { type ColorSwatchVariants } from '../../../theme/color-swatch'
@@ -18,7 +23,11 @@ const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'label', 'sh
 const ui = colorSwatchPicker()
 </script>
 <template>
-  <ColorSwatchPickerItem v-slot="{ selected }" v-bind="{ ...forwarded, ...(label ? { 'aria-label': label } : {}) }" :class="ui.item({ class: cn(props.class) })">
+  <ColorSwatchPickerItem
+    v-slot="{ selected }"
+    v-bind="{ ...forwarded, ...(label ? { 'aria-label': label } : {}) }"
+    :class="ui.item({ class: cn(props.class) })"
+  >
     <slot :selected="selected">
       <SbColorSwatch :color="value" :label="label" :shape="shape" />
       <span v-if="selected" :class="ui.check()"><Check class="size-3" aria-hidden="true" /></span>

@@ -11,7 +11,14 @@ import {
   watch,
 } from 'vue'
 import type { DarkFlavorName, FlavorName, FlavorPreference, LightFlavorName } from '../types'
-import { type FlavorMeta, flavors, isDarkFlavor, isFlavorName, isFlavorPreference, themeOf } from './flavors'
+import {
+  type FlavorMeta,
+  flavors,
+  isDarkFlavor,
+  isFlavorName,
+  isFlavorPreference,
+  themeOf,
+} from './flavors'
 
 /** localStorage key shared with the Astro/Starlight runtime. */
 export const FLAVOR_STORAGE_KEY = 'static-bloom:flavor'
@@ -109,7 +116,11 @@ function readWindowRuntime(): FlavorRuntimeLike | null {
   const getFlavor: unknown = Reflect.get(candidate, 'getFlavor')
   const resolve: unknown = Reflect.get(candidate, 'resolve')
   const setFlavor: unknown = Reflect.get(candidate, 'setFlavor')
-  if (typeof getFlavor !== 'function' || typeof resolve !== 'function' || typeof setFlavor !== 'function') {
+  if (
+    typeof getFlavor !== 'function' ||
+    typeof resolve !== 'function' ||
+    typeof setFlavor !== 'function'
+  ) {
     return null
   }
   return {
@@ -147,8 +158,10 @@ function createFlavorState(options: UseFlavorOptions): FlavorState {
     const flavor = ref<FlavorPreference>(options.defaultFlavor ?? 'auto')
     const systemLight = ref(false)
     const runtimeResolved = ref<FlavorName>()
-    const resolvedFlavor = computed<FlavorName>(() =>
-      runtimeResolved.value ?? (flavor.value === 'auto' ? (systemLight.value ? lightDefault : darkDefault) : flavor.value),
+    const resolvedFlavor = computed<FlavorName>(
+      () =>
+        runtimeResolved.value ??
+        (flavor.value === 'auto' ? (systemLight.value ? lightDefault : darkDefault) : flavor.value),
     )
     const isDark = computed(() => isDarkFlavor(resolvedFlavor.value))
 
@@ -165,7 +178,8 @@ function createFlavorState(options: UseFlavorOptions): FlavorState {
     function syncFrom(preference: FlavorPreference, resolved: FlavorName | undefined): void {
       flavor.value = preference
       runtimeResolved.value = resolved
-      if (preference === 'auto' && resolved !== undefined) systemLight.value = !isDarkFlavor(resolved)
+      if (preference === 'auto' && resolved !== undefined)
+        systemLight.value = !isDarkFlavor(resolved)
     }
 
     const onDocumentChange = (event: Event): void => {
@@ -203,7 +217,10 @@ function createFlavorState(options: UseFlavorOptions): FlavorState {
         // The runtime already owns <html>, storage and the media query.
         const current = runtime.getFlavor()
         const resolved = runtime.resolve()
-        syncFrom(isFlavorPreference(current) ? current : 'auto', isFlavorName(resolved) ? resolved : undefined)
+        syncFrom(
+          isFlavorPreference(current) ? current : 'auto',
+          isFlavorName(resolved) ? resolved : undefined,
+        )
         return
       }
       const storage = options.storage === undefined ? window.localStorage : options.storage
@@ -220,7 +237,9 @@ function createFlavorState(options: UseFlavorOptions): FlavorState {
       scope.run(() => {
         watch([resolvedFlavor, isDark], apply, { immediate: true, flush: 'sync' })
         if (storage) {
-          watch(flavor, (preference) => writeStorage(storage, storageKey, preference), { flush: 'sync' })
+          watch(flavor, (preference) => writeStorage(storage, storageKey, preference), {
+            flush: 'sync',
+          })
         }
       })
     }

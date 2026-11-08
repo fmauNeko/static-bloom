@@ -33,7 +33,10 @@ const props = withDefaults(defineProps<SbDrawerContentProps>(), {
   closeLabel: 'Close',
 })
 const emits = defineEmits<DrawerContentEmits>()
-const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'showHandle', 'showClose', 'closeLabel'), emits)
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, 'class', 'showHandle', 'showClose', 'closeLabel'),
+  emits,
+)
 const ui = drawer()
 </script>
 

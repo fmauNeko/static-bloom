@@ -45,7 +45,11 @@ export const drawer = tv({
       'group-data-[swipe-direction=left]/drawer:absolute group-data-[swipe-direction=left]/drawer:inset-y-0 group-data-[swipe-direction=left]/drawer:right-2 group-data-[swipe-direction=left]/drawer:my-auto group-data-[swipe-direction=left]/drawer:h-12 group-data-[swipe-direction=left]/drawer:w-1.5',
       'group-data-[swipe-direction=right]/drawer:absolute group-data-[swipe-direction=right]/drawer:inset-y-0 group-data-[swipe-direction=right]/drawer:left-2 group-data-[swipe-direction=right]/drawer:my-auto group-data-[swipe-direction=right]/drawer:h-12 group-data-[swipe-direction=right]/drawer:w-1.5',
     ],
-    header: [modalParts.header, modalHeaderCloseGap, 'group-data-[swipe-direction=down]/drawer:pt-1'],
+    header: [
+      modalParts.header,
+      modalHeaderCloseGap,
+      'group-data-[swipe-direction=down]/drawer:pt-1',
+    ],
     title: modalParts.title,
     description: modalParts.description,
     body: modalParts.body,

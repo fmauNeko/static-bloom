@@ -61,7 +61,12 @@ onBeforeUnmount(() => toastStore.detach())
     :duration="item.duration"
     @update:open="toastStore.setOpen(item.id, $event)"
   >
-    <component :is="item.icon ?? intentIcons[item.intent ?? 'primary']" v-if="item.icon ?? intentIcons[item.intent ?? 'primary']" :class="toast({ intent: item.intent }).icon()" aria-hidden="true" />
+    <component
+      :is="item.icon ?? intentIcons[item.intent ?? 'primary']"
+      v-if="item.icon ?? intentIcons[item.intent ?? 'primary']"
+      :class="toast({ intent: item.intent }).icon()"
+      aria-hidden="true"
+    />
     <div :class="toast().content()">
       <SbToastTitle>{{ item.title }}</SbToastTitle>
       <SbToastDescription v-if="item.description">{{ item.description }}</SbToastDescription>
@@ -72,6 +77,10 @@ onBeforeUnmount(() => toastStore.detach())
     <SbToastClose :label="closeLabel" />
   </SbToast>
   <ToastPortal>
-    <ToastViewport :label="label" :data-position="position" :class="cn(ui.viewport(), props.class)" />
+    <ToastViewport
+      :label="label"
+      :data-position="position"
+      :class="cn(ui.viewport(), props.class)"
+    />
   </ToastPortal>
 </template>

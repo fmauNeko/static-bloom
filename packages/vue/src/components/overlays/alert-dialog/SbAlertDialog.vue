@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { AlertDialogRoot, useForwardPropsEmits, type AlertDialogEmits, type AlertDialogProps } from 'reka-ui'
+import {
+  AlertDialogRoot,
+  useForwardPropsEmits,
+  type AlertDialogEmits,
+  type AlertDialogProps,
+} from 'reka-ui'
 
 export type SbAlertDialogProps = AlertDialogProps
 

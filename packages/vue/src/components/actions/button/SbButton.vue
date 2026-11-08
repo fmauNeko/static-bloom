@@ -28,7 +28,18 @@ import { SbSpinner } from '../spinner'
 const props = withDefaults(defineProps<SbButtonProps>(), { as: 'button', type: 'button' })
 const isNative = computed(() => props.as === 'button')
 const isDisabled = computed(() => props.disabled || props.loading)
-const classes = computed(() => cn(button({ variant: props.variant, intent: props.intent, size: props.size, icon: props.icon, block: props.block }), props.class))
+const classes = computed(() =>
+  cn(
+    button({
+      variant: props.variant,
+      intent: props.intent,
+      size: props.size,
+      icon: props.icon,
+      block: props.block,
+    }),
+    props.class,
+  ),
+)
 </script>
 
 <template>
@@ -44,7 +55,11 @@ const classes = computed(() => cn(button({ variant: props.variant, intent: props
   >
     <slot v-if="asChild" />
     <template v-else>
-      <span class="inline-flex items-center justify-center gap-[inherit]" :class="loading ? 'opacity-0' : undefined"><slot /></span>
+      <span
+        class="inline-flex items-center justify-center gap-[inherit]"
+        :class="loading ? 'opacity-0' : undefined"
+        ><slot
+      /></span>
       <span v-if="loading" :class="buttonSpinner()"><SbSpinner decorative size="sm" /></span>
     </template>
   </Primitive>

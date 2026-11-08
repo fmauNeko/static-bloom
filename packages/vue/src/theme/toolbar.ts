@@ -10,10 +10,12 @@ export const toolbar = tv({
   },
   variants: {
     orientation: { horizontal: {}, vertical: { root: 'flex-col items-stretch' } },
-    divider: { vertical: { separator: 'mx-1 w-px self-stretch' }, horizontal: { separator: 'my-1 h-px w-full' } },
+    divider: {
+      vertical: { separator: 'mx-1 w-px self-stretch' },
+      horizontal: { separator: 'my-1 h-px w-full' },
+    },
   },
   defaultVariants: { orientation: 'horizontal' },
 })
 
 export type ToolbarVariants = VariantProps<typeof toolbar>
-

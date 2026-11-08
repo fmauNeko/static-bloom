@@ -40,9 +40,18 @@ test('autocomplete open suggestions have accessible roles', async () => {
   await renderWithProvider(Fixture)
   await userEvent.click(page.getByRole('button', { name: 'Show options' }))
   await expect.element(page.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true')
-  await expect.element(page.getByRole('option', { name: 'Badlands' })).toHaveAttribute('data-disabled')
-  await expect.element(page.getByRole('option', { name: 'Badlands' })).toHaveAttribute('aria-disabled', 'true')
-  await expect.poll(() => document.getAnimations().filter(animation => animation.playState === 'running').length).toBe(0)
+  await expect
+    .element(page.getByRole('option', { name: 'Badlands' }))
+    .toHaveAttribute('data-disabled')
+  await expect
+    .element(page.getByRole('option', { name: 'Badlands' }))
+    .toHaveAttribute('aria-disabled', 'true')
+  await expect
+    .poll(
+      () =>
+        document.getAnimations().filter((animation) => animation.playState === 'running').length,
+    )
+    .toBe(0)
   // 'region': portalled popups sit outside the harness's landmarks; real apps render inside <main>.
   await expectNoAxeViolations(document.body, { disableRules: ['region'] })
 })

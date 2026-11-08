@@ -29,13 +29,19 @@ import { cn } from '../../../utils'
 
 const props = withDefaults(defineProps<SbStatBarProps>(), { max: 100, segments: 10 })
 const labelId = useId()
-const ui = computed(() => statBar({ intent: props.intent, size: props.size, glow: props.glow, critical: props.critical }))
+const ui = computed(() =>
+  statBar({ intent: props.intent, size: props.size, glow: props.glow, critical: props.critical }),
+)
 const clamped = computed(() => Math.min(props.max, Math.max(0, props.value)))
 const percent = computed(() => (props.max > 0 ? (clamped.value / props.max) * 100 : 0))
 </script>
 
 <template>
-  <div :class="cn(ui.root(), props.class)" :data-critical="critical ? '' : undefined" data-slot="stat-bar">
+  <div
+    :class="cn(ui.root(), props.class)"
+    :data-critical="critical ? '' : undefined"
+    data-slot="stat-bar"
+  >
     <span :id="labelId" :class="ui.label()"><slot name="icon" />{{ label }}</span>
     <span
       role="meter"

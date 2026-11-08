@@ -20,7 +20,9 @@ import { toggle } from '../../../theme/toggle'
 const props = defineProps<SbToggleProps>()
 const emits = defineEmits<ToggleEmits>()
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'variant', 'size'), emits)
-const classes = computed(() => cn(toggle({ variant: props.variant, size: props.size }), props.class))
+const classes = computed(() =>
+  cn(toggle({ variant: props.variant, size: props.size }), props.class),
+)
 </script>
 
 <template>

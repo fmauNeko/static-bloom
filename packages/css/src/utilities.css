@@ -162,7 +162,8 @@
   .sb-gradient-text.sb-text-glow {
     text-shadow: none;
     filter: drop-shadow(
-      0 0 10px color-mix(in oklab, var(--sb-glow-color) calc(45% * var(--sb-glow-strength)), transparent)
+      0 0 10px
+        color-mix(in oklab, var(--sb-glow-color) calc(45% * var(--sb-glow-strength)), transparent)
     );
   }
 

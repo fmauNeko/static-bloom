@@ -28,7 +28,8 @@ body {
   padding: var(--sb-space-3) var(--sb-space-6);
   border-width: 0 0 1px;
   border-color: color-mix(in oklab, var(--sb-primary) 35%, var(--sb-line));
-  box-shadow: 0 1px 0 color-mix(in oklab, var(--sb-primary) calc(30% * var(--sb-glow-strength)), transparent);
+  box-shadow: 0 1px 0
+    color-mix(in oklab, var(--sb-primary) calc(30% * var(--sb-glow-strength)), transparent);
 }
 
 .demo-wordmark {

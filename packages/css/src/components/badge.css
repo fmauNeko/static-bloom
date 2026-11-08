@@ -80,7 +80,8 @@
     height: 0.375rem;
     border-radius: var(--sb-radius-full);
     background-color: currentColor;
-    box-shadow: 0 0 6px color-mix(in oklab, currentColor calc(80% * var(--sb-glow-strength)), transparent);
+    box-shadow: 0 0 6px
+      color-mix(in oklab, currentColor calc(80% * var(--sb-glow-strength)), transparent);
   }
   .sb-badge-solid.sb-badge-dot::before {
     box-shadow: none;

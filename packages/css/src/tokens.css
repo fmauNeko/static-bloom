@@ -9,8 +9,7 @@
     --sb-font-display: 'Oxanium Variable', 'Oxanium', ui-sans-serif, system-ui, sans-serif;
     --sb-font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
     --sb-font-mono:
-      'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas,
-      monospace;
+      'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
     /* Type scale */
     --sb-text-2xs: 0.6875rem;
@@ -109,17 +108,23 @@
     );
 
     /* Shadows: black-based on dark flavors, plum-tinted and softer on Daybreak. */
-    --sb-shadow-sm:
-      0 1px 2px color-mix(in oklab, var(--sb-shadow-color) calc(100% * var(--sb-shadow-alpha)), transparent);
+    --sb-shadow-sm: 0 1px 2px
+      color-mix(in oklab, var(--sb-shadow-color) calc(100% * var(--sb-shadow-alpha)), transparent);
     --sb-shadow-md:
-      0 2px 6px -1px color-mix(in oklab, var(--sb-shadow-color) calc(90% * var(--sb-shadow-alpha)), transparent),
-      0 8px 24px -4px color-mix(in oklab, var(--sb-shadow-color) calc(70% * var(--sb-shadow-alpha)), transparent);
+      0 2px 6px -1px
+        color-mix(in oklab, var(--sb-shadow-color) calc(90% * var(--sb-shadow-alpha)), transparent),
+      0 8px 24px -4px
+        color-mix(in oklab, var(--sb-shadow-color) calc(70% * var(--sb-shadow-alpha)), transparent);
     --sb-shadow-lg:
-      0 4px 12px -2px color-mix(in oklab, var(--sb-shadow-color) calc(90% * var(--sb-shadow-alpha)), transparent),
-      0 24px 56px -8px color-mix(in oklab, var(--sb-shadow-color) calc(90% * var(--sb-shadow-alpha)), transparent);
+      0 4px 12px -2px
+        color-mix(in oklab, var(--sb-shadow-color) calc(90% * var(--sb-shadow-alpha)), transparent),
+      0 24px 56px -8px
+        color-mix(in oklab, var(--sb-shadow-color) calc(90% * var(--sb-shadow-alpha)), transparent);
     --sb-shadow-overlay:
-      0 0 0 1px color-mix(in oklab, var(--sb-shadow-color) calc(60% * var(--sb-shadow-alpha)), transparent),
-      0 12px 40px -8px color-mix(in oklab, var(--sb-shadow-color) calc(120% * var(--sb-shadow-alpha)), transparent);
+      0 0 0 1px
+        color-mix(in oklab, var(--sb-shadow-color) calc(60% * var(--sb-shadow-alpha)), transparent),
+      0 12px 40px -8px
+        color-mix(in oklab, var(--sb-shadow-color) calc(120% * var(--sb-shadow-alpha)), transparent);
   }
 
   /* Glow ("bloom"). Declared on every element so that setting --sb-glow-color on an element
@@ -129,17 +134,26 @@
   ::before,
   ::after {
     --sb-glow-sm:
-      0 0 6px color-mix(in oklab, var(--sb-glow-color) calc(45% * var(--sb-glow-strength)), transparent),
-      0 0 14px color-mix(in oklab, var(--sb-glow-color) calc(22% * var(--sb-glow-strength)), transparent);
+      0 0 6px
+        color-mix(in oklab, var(--sb-glow-color) calc(45% * var(--sb-glow-strength)), transparent),
+      0 0 14px
+        color-mix(in oklab, var(--sb-glow-color) calc(22% * var(--sb-glow-strength)), transparent);
     --sb-glow-md:
-      0 0 10px color-mix(in oklab, var(--sb-glow-color) calc(55% * var(--sb-glow-strength)), transparent),
-      0 0 28px color-mix(in oklab, var(--sb-glow-color) calc(30% * var(--sb-glow-strength)), transparent);
+      0 0 10px
+        color-mix(in oklab, var(--sb-glow-color) calc(55% * var(--sb-glow-strength)), transparent),
+      0 0 28px
+        color-mix(in oklab, var(--sb-glow-color) calc(30% * var(--sb-glow-strength)), transparent);
     --sb-glow-lg:
-      0 0 16px color-mix(in oklab, var(--sb-glow-color) calc(60% * var(--sb-glow-strength)), transparent),
-      0 0 44px color-mix(in oklab, var(--sb-glow-color) calc(36% * var(--sb-glow-strength)), transparent),
-      0 0 90px color-mix(in oklab, var(--sb-glow-color) calc(20% * var(--sb-glow-strength)), transparent);
+      0 0 16px
+        color-mix(in oklab, var(--sb-glow-color) calc(60% * var(--sb-glow-strength)), transparent),
+      0 0 44px
+        color-mix(in oklab, var(--sb-glow-color) calc(36% * var(--sb-glow-strength)), transparent),
+      0 0 90px
+        color-mix(in oklab, var(--sb-glow-color) calc(20% * var(--sb-glow-strength)), transparent);
     --sb-text-glow:
-      0 0 6px color-mix(in oklab, var(--sb-glow-color) calc(70% * var(--sb-glow-strength)), transparent),
-      0 0 20px color-mix(in oklab, var(--sb-glow-color) calc(40% * var(--sb-glow-strength)), transparent);
+      0 0 6px
+        color-mix(in oklab, var(--sb-glow-color) calc(70% * var(--sb-glow-strength)), transparent),
+      0 0 20px
+        color-mix(in oklab, var(--sb-glow-color) calc(40% * var(--sb-glow-strength)), transparent);
   }
 }

@@ -40,7 +40,8 @@
       var(--_c)
     );
     border-radius: inherit;
-    box-shadow: 0 0 10px color-mix(in oklab, var(--_c) calc(75% * var(--sb-glow-strength)), transparent);
+    box-shadow: 0 0 10px
+      color-mix(in oklab, var(--_c) calc(75% * var(--sb-glow-strength)), transparent);
     transition: inline-size var(--sb-duration-slow) var(--sb-ease-out);
   }
   .sb-progress::-moz-progress-bar {
@@ -51,7 +52,8 @@
       var(--_c)
     );
     border-radius: inherit;
-    box-shadow: 0 0 10px color-mix(in oklab, var(--_c) calc(75% * var(--sb-glow-strength)), transparent);
+    box-shadow: 0 0 10px
+      color-mix(in oklab, var(--_c) calc(75% * var(--sb-glow-strength)), transparent);
     transition: inline-size var(--sb-duration-slow) var(--sb-ease-out);
   }
 

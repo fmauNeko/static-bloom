@@ -66,7 +66,8 @@
       var(--_c) 45%,
       color-mix(in oklab, var(--_c) 85%, var(--sb-canvas-sunken)) 100%
     );
-    box-shadow: 0 0 8px color-mix(in oklab, var(--_c) calc(80% * var(--sb-glow-strength)), transparent);
+    box-shadow: 0 0 8px
+      color-mix(in oklab, var(--_c) calc(80% * var(--sb-glow-strength)), transparent);
     transition:
       width var(--sb-duration-slow) var(--sb-ease-out),
       background-color var(--sb-duration-base) var(--sb-ease-standard);

@@ -112,21 +112,46 @@
           <kbd class="sb-kbd sb-kbd-lg">Space</kbd>
           <kbd class="sb-kbd sb-kbd-primary">E</kbd>
           <kbd class="sb-kbd" data-pressed>Shift</kbd>
-          <span class="sb-kbd-group"><kbd class="sb-kbd">Ctrl</kbd>+<kbd class="sb-kbd">K</kbd></span>
+          <span class="sb-kbd-group"
+            ><kbd class="sb-kbd">Ctrl</kbd>+<kbd class="sb-kbd">K</kbd></span
+          >
         </div>
         <div class="demo-game">
           <div class="sb-key-hints">
-            <span class="sb-key-hint"><kbd class="sb-kbd">F</kbd><span class="sb-key-hint-label">Interact</span></span>
-            <span class="sb-key-hint" data-active><kbd class="sb-kbd">E</kbd><span class="sb-key-hint-label">Pick up</span></span>
-            <span class="sb-key-hint sb-key-hint-active"><kbd class="sb-kbd">Tab</kbd><span class="sb-key-hint-label">Scanner</span></span>
-            <span class="sb-key-hint" aria-disabled="true"><kbd class="sb-kbd">R</kbd><span class="sb-key-hint-label">Reload</span></span>
-            <span class="sb-key-hint sb-key-hint-disabled"><kbd class="sb-kbd">Q</kbd><span class="sb-key-hint-label">Quickhack</span></span>
-            <span class="sb-key-hint sb-key-hint-sm"><kbd class="sb-kbd sb-kbd-sm">C</kbd><span class="sb-key-hint-label">Crouch</span></span>
-            <span class="sb-key-hint sb-key-hint-lg"><kbd class="sb-kbd sb-kbd-lg">Space</kbd><span class="sb-key-hint-label">Jump</span></span>
+            <span class="sb-key-hint"
+              ><kbd class="sb-kbd">F</kbd><span class="sb-key-hint-label">Interact</span></span
+            >
+            <span class="sb-key-hint" data-active
+              ><kbd class="sb-kbd">E</kbd><span class="sb-key-hint-label">Pick up</span></span
+            >
+            <span class="sb-key-hint sb-key-hint-active"
+              ><kbd class="sb-kbd">Tab</kbd><span class="sb-key-hint-label">Scanner</span></span
+            >
+            <span class="sb-key-hint" aria-disabled="true"
+              ><kbd class="sb-kbd">R</kbd><span class="sb-key-hint-label">Reload</span></span
+            >
+            <span class="sb-key-hint sb-key-hint-disabled"
+              ><kbd class="sb-kbd">Q</kbd><span class="sb-key-hint-label">Quickhack</span></span
+            >
+            <span class="sb-key-hint sb-key-hint-sm"
+              ><kbd class="sb-kbd sb-kbd-sm">C</kbd
+              ><span class="sb-key-hint-label">Crouch</span></span
+            >
+            <span class="sb-key-hint sb-key-hint-lg"
+              ><kbd class="sb-kbd sb-kbd-lg">Space</kbd
+              ><span class="sb-key-hint-label">Jump</span></span
+            >
           </div>
-          <div class="sb-key-hints sb-key-hints-vertical" style="margin-block-start: var(--sb-space-6)">
-            <span class="sb-key-hint"><kbd class="sb-kbd">1</kbd><span class="sb-key-hint-label">Primary</span></span>
-            <span class="sb-key-hint"><kbd class="sb-kbd">2</kbd><span class="sb-key-hint-label">Secondary</span></span>
+          <div
+            class="sb-key-hints sb-key-hints-vertical"
+            style="margin-block-start: var(--sb-space-6)"
+          >
+            <span class="sb-key-hint"
+              ><kbd class="sb-kbd">1</kbd><span class="sb-key-hint-label">Primary</span></span
+            >
+            <span class="sb-key-hint"
+              ><kbd class="sb-kbd">2</kbd><span class="sb-key-hint-label">Secondary</span></span
+            >
           </div>
         </div>
       </section>
@@ -135,87 +160,161 @@
       <section class="demo-section" aria-labelledby="table">
         <h2 id="table">Table</h2>
         <div class="sb-table-wrap">
-        <table class="sb-table sb-table-striped sb-table-hover">
-          <caption>Active jobs on the board. Striped + hover; the selected row carries <code>aria-selected</code>. Wrapped in <code>sb-table-wrap</code> so it scrolls sideways on phones.</caption>
-          <thead>
-            <tr>
-              <th scope="col" aria-sort="ascending">Job</th>
-              <th scope="col">Fixer</th>
-              <th scope="col" aria-sort="none">District</th>
-              <th scope="col" class="sb-table-num">Reward</th>
-              <th scope="col" class="sb-table-center">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Ghost in the wire</th>
-              <td>Dakota</td>
-              <td>Badlands</td>
-              <td class="sb-table-num">12,400</td>
-              <td class="sb-table-center"><span class="sb-badge sb-badge-soft sb-badge-success">Open</span></td>
-            </tr>
-            <tr aria-selected="true">
-              <th scope="row">Static bloom</th>
-              <td>Regina</td>
-              <td>Watson</td>
-              <td class="sb-table-num">8,750</td>
-              <td class="sb-table-center"><span class="sb-badge sb-badge-soft sb-badge-info">Taken</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Cold storage</th>
-              <td>Wakako</td>
-              <td>Westbrook</td>
-              <td class="sb-table-num">21,000</td>
-              <td class="sb-table-center"><span class="sb-badge sb-badge-soft sb-badge-warning">Pending</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Neon requiem</th>
-              <td>Padre</td>
-              <td>Heywood</td>
-              <td class="sb-table-num">4,200</td>
-              <td class="sb-table-center"><span class="sb-badge sb-badge-soft sb-badge-danger">Failed</span></td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row" colspan="3">Total</th>
-              <td class="sb-table-num">46,350</td>
-              <td></td>
-            </tr>
-          </tfoot>
-        </table>
+          <table class="sb-table sb-table-striped sb-table-hover">
+            <caption>
+              Active jobs on the board. Striped + hover; the selected row carries
+              <code>aria-selected</code
+              >. Wrapped in
+              <code>sb-table-wrap</code>
+              so it scrolls sideways on phones.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="ascending">Job</th>
+                <th scope="col">Fixer</th>
+                <th scope="col" aria-sort="none">District</th>
+                <th scope="col" class="sb-table-num">Reward</th>
+                <th scope="col" class="sb-table-center">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Ghost in the wire</th>
+                <td>Dakota</td>
+                <td>Badlands</td>
+                <td class="sb-table-num">12,400</td>
+                <td class="sb-table-center">
+                  <span class="sb-badge sb-badge-soft sb-badge-success">Open</span>
+                </td>
+              </tr>
+              <tr aria-selected="true">
+                <th scope="row">Static bloom</th>
+                <td>Regina</td>
+                <td>Watson</td>
+                <td class="sb-table-num">8,750</td>
+                <td class="sb-table-center">
+                  <span class="sb-badge sb-badge-soft sb-badge-info">Taken</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Cold storage</th>
+                <td>Wakako</td>
+                <td>Westbrook</td>
+                <td class="sb-table-num">21,000</td>
+                <td class="sb-table-center">
+                  <span class="sb-badge sb-badge-soft sb-badge-warning">Pending</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Neon requiem</th>
+                <td>Padre</td>
+                <td>Heywood</td>
+                <td class="sb-table-num">4,200</td>
+                <td class="sb-table-center">
+                  <span class="sb-badge sb-badge-soft sb-badge-danger">Failed</span>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="3">Total</th>
+                <td class="sb-table-num">46,350</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
         </div>
 
         <div class="demo-cols">
           <div class="sb-table-wrap demo-tall">
-            <table class="sb-table sb-table-compact sb-table-bordered sb-table-sticky sb-table-caption-top">
-              <caption>Compact + bordered + sticky header in a wrap</caption>
+            <table
+              class="sb-table sb-table-compact sb-table-bordered sb-table-sticky sb-table-caption-top"
+            >
+              <caption>
+                Compact + bordered + sticky header in a wrap
+              </caption>
               <thead>
-                <tr><th scope="col">Key</th><th scope="col">Value</th><th scope="col" class="sb-table-num">Hex</th></tr>
+                <tr>
+                  <th scope="col">Key</th>
+                  <th scope="col">Value</th>
+                  <th scope="col" class="sb-table-num">Hex</th>
+                </tr>
               </thead>
               <tbody>
-                <tr><td>plasma</td><td>brand primary</td><td class="sb-num">0xFD65B2</td></tr>
-                <tr><td>laser</td><td>danger</td><td class="sb-num">0xFF7379</td></tr>
-                <tr><td>ember</td><td>parameters</td><td class="sb-num">0xF9AC85</td></tr>
-                <tr><td>sodium</td><td>warning</td><td class="sb-num">0xFFA73E</td></tr>
-                <tr><td>halogen</td><td>types</td><td class="sb-num">0xF6E281</td></tr>
-                <tr><td>acid</td><td>success</td><td class="sb-num">0xA1EE54</td></tr>
-                <tr><td>coolant</td><td>operators</td><td class="sb-num">0x66E6BA</td></tr>
-                <tr><td>frost</td><td>properties</td><td class="sb-num">0xA8DCFC</td></tr>
-                <tr><td>ion</td><td>info</td><td class="sb-num">0x59A7FF</td></tr>
-                <tr><td>ultraviolet</td><td>secondary</td><td class="sb-num">0xB580FF</td></tr>
+                <tr>
+                  <td>plasma</td>
+                  <td>brand primary</td>
+                  <td class="sb-num">0xFD65B2</td>
+                </tr>
+                <tr>
+                  <td>laser</td>
+                  <td>danger</td>
+                  <td class="sb-num">0xFF7379</td>
+                </tr>
+                <tr>
+                  <td>ember</td>
+                  <td>parameters</td>
+                  <td class="sb-num">0xF9AC85</td>
+                </tr>
+                <tr>
+                  <td>sodium</td>
+                  <td>warning</td>
+                  <td class="sb-num">0xFFA73E</td>
+                </tr>
+                <tr>
+                  <td>halogen</td>
+                  <td>types</td>
+                  <td class="sb-num">0xF6E281</td>
+                </tr>
+                <tr>
+                  <td>acid</td>
+                  <td>success</td>
+                  <td class="sb-num">0xA1EE54</td>
+                </tr>
+                <tr>
+                  <td>coolant</td>
+                  <td>operators</td>
+                  <td class="sb-num">0x66E6BA</td>
+                </tr>
+                <tr>
+                  <td>frost</td>
+                  <td>properties</td>
+                  <td class="sb-num">0xA8DCFC</td>
+                </tr>
+                <tr>
+                  <td>ion</td>
+                  <td>info</td>
+                  <td class="sb-num">0x59A7FF</td>
+                </tr>
+                <tr>
+                  <td>ultraviolet</td>
+                  <td>secondary</td>
+                  <td class="sb-num">0xB580FF</td>
+                </tr>
               </tbody>
             </table>
           </div>
           <div class="sb-table-wrap">
             <table class="sb-table">
               <thead>
-                <tr><th scope="col">Descending sort</th><th scope="col" aria-sort="descending">Level</th></tr>
+                <tr>
+                  <th scope="col">Descending sort</th>
+                  <th scope="col" aria-sort="descending">Level</th>
+                </tr>
               </thead>
               <tbody>
-                <tr><td>Netrunner</td><td>50</td></tr>
-                <tr data-selected><td>Solo (data-selected)</td><td>42</td></tr>
-                <tr><td>Techie</td><td>31</td></tr>
+                <tr>
+                  <td>Netrunner</td>
+                  <td>50</td>
+                </tr>
+                <tr data-selected>
+                  <td>Solo (data-selected)</td>
+                  <td>42</td>
+                </tr>
+                <tr>
+                  <td>Techie</td>
+                  <td>31</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -225,41 +324,132 @@
       <!-- TABS --------------------------------------------------------------------------- -->
       <section class="demo-section" aria-labelledby="tabs">
         <h2 id="tabs">Tabs</h2>
-        <p class="sb-text-muted">ARIA tablist markup. Arrow keys move the selection, Home/End jump; one tab is disabled.</p>
+        <p class="sb-text-muted">
+          ARIA tablist markup. Arrow keys move the selection, Home/End jump; one tab is disabled.
+        </p>
 
         <div class="sb-tabs" data-tabs>
           <div role="tablist" aria-label="Inventory">
-            <button type="button" role="tab" id="t-weapons" aria-selected="true" aria-controls="p-weapons">Weapons <span class="sb-tab-count">12</span></button>
-            <button type="button" role="tab" id="t-cyber" aria-selected="false" aria-controls="p-cyber" tabindex="-1">Cyberware <span class="sb-tab-count">4</span></button>
-            <button type="button" role="tab" id="t-consum" aria-selected="false" aria-controls="p-consum" tabindex="-1">Consumables</button>
-            <button type="button" role="tab" id="t-locked" aria-selected="false" aria-controls="p-locked" tabindex="-1" disabled>Locked</button>
+            <button
+              type="button"
+              role="tab"
+              id="t-weapons"
+              aria-selected="true"
+              aria-controls="p-weapons"
+            >
+              Weapons <span class="sb-tab-count">12</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="t-cyber"
+              aria-selected="false"
+              aria-controls="p-cyber"
+              tabindex="-1"
+            >
+              Cyberware <span class="sb-tab-count">4</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="t-consum"
+              aria-selected="false"
+              aria-controls="p-consum"
+              tabindex="-1"
+            >
+              Consumables
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="t-locked"
+              aria-selected="false"
+              aria-controls="p-locked"
+              tabindex="-1"
+              disabled
+            >
+              Locked
+            </button>
           </div>
-          <div role="tabpanel" id="p-weapons" aria-labelledby="t-weapons" tabindex="0">Weapons panel: twelve items, sorted by DPS. The active tab carries a 2px primary indicator with bloom.</div>
-          <div role="tabpanel" id="p-cyber" aria-labelledby="t-cyber" tabindex="0" hidden>Cyberware panel: four installed mods.</div>
-          <div role="tabpanel" id="p-consum" aria-labelledby="t-consum" tabindex="0" hidden>Consumables panel.</div>
-          <div role="tabpanel" id="p-locked" aria-labelledby="t-locked" tabindex="0" hidden>Locked.</div>
+          <div role="tabpanel" id="p-weapons" aria-labelledby="t-weapons" tabindex="0">
+            Weapons panel: twelve items, sorted by DPS. The active tab carries a 2px primary
+            indicator with bloom.
+          </div>
+          <div role="tabpanel" id="p-cyber" aria-labelledby="t-cyber" tabindex="0" hidden>
+            Cyberware panel: four installed mods.
+          </div>
+          <div role="tabpanel" id="p-consum" aria-labelledby="t-consum" tabindex="0" hidden>
+            Consumables panel.
+          </div>
+          <div role="tabpanel" id="p-locked" aria-labelledby="t-locked" tabindex="0" hidden>
+            Locked.
+          </div>
         </div>
 
         <div class="demo-cols">
           <div class="sb-tabs sb-tabs-pill sb-tabs-sm" data-tabs>
             <div role="tablist" aria-label="Pill small">
-              <button type="button" role="tab" id="t-p1" aria-selected="true" aria-controls="p-p1">Day</button>
-              <button type="button" role="tab" id="t-p2" aria-selected="false" aria-controls="p-p2" tabindex="-1">Week</button>
-              <button type="button" role="tab" id="t-p3" aria-selected="false" aria-controls="p-p3" tabindex="-1">Month</button>
+              <button type="button" role="tab" id="t-p1" aria-selected="true" aria-controls="p-p1">
+                Day
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="t-p2"
+                aria-selected="false"
+                aria-controls="p-p2"
+                tabindex="-1"
+              >
+                Week
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="t-p3"
+                aria-selected="false"
+                aria-controls="p-p3"
+                tabindex="-1"
+              >
+                Month
+              </button>
             </div>
-            <div role="tabpanel" id="p-p1" aria-labelledby="t-p1" tabindex="0">Pill variant, small size.</div>
+            <div role="tabpanel" id="p-p1" aria-labelledby="t-p1" tabindex="0">
+              Pill variant, small size.
+            </div>
             <div role="tabpanel" id="p-p2" aria-labelledby="t-p2" tabindex="0" hidden>Week.</div>
             <div role="tabpanel" id="p-p3" aria-labelledby="t-p3" tabindex="0" hidden>Month.</div>
           </div>
 
           <div class="sb-tabs sb-tabs-pill sb-tabs-stretch sb-tabs-lg" data-tabs>
             <div role="tablist" aria-label="Pill stretch">
-              <button type="button" role="tab" id="t-s1" aria-selected="false" aria-controls="p-s1" tabindex="-1">Map</button>
-              <button type="button" role="tab" id="t-s2" aria-selected="true" aria-controls="p-s2">Journal</button>
-              <button type="button" role="tab" id="t-s3" aria-selected="false" aria-controls="p-s3" tabindex="-1">Shards</button>
+              <button
+                type="button"
+                role="tab"
+                id="t-s1"
+                aria-selected="false"
+                aria-controls="p-s1"
+                tabindex="-1"
+              >
+                Map
+              </button>
+              <button type="button" role="tab" id="t-s2" aria-selected="true" aria-controls="p-s2">
+                Journal
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="t-s3"
+                aria-selected="false"
+                aria-controls="p-s3"
+                tabindex="-1"
+              >
+                Shards
+              </button>
             </div>
             <div role="tabpanel" id="p-s1" aria-labelledby="t-s1" tabindex="0" hidden>Map.</div>
-            <div role="tabpanel" id="p-s2" aria-labelledby="t-s2" tabindex="0">Pill + stretch + large.</div>
+            <div role="tabpanel" id="p-s2" aria-labelledby="t-s2" tabindex="0">
+              Pill + stretch + large.
+            </div>
             <div role="tabpanel" id="p-s3" aria-labelledby="t-s3" tabindex="0" hidden>Shards.</div>
           </div>
         </div>
@@ -267,32 +457,76 @@
         <div class="demo-cols">
           <div class="sb-tabs sb-tabs-vertical" data-tabs>
             <div role="tablist" aria-label="Vertical" aria-orientation="vertical">
-              <button type="button" role="tab" id="t-v1" aria-selected="true" aria-controls="p-v1">Audio</button>
-              <button type="button" role="tab" id="t-v2" aria-selected="false" aria-controls="p-v2" tabindex="-1">Video</button>
-              <button type="button" role="tab" id="t-v3" aria-selected="false" aria-controls="p-v3" tabindex="-1">Controls</button>
+              <button type="button" role="tab" id="t-v1" aria-selected="true" aria-controls="p-v1">
+                Audio
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="t-v2"
+                aria-selected="false"
+                aria-controls="p-v2"
+                tabindex="-1"
+              >
+                Video
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="t-v3"
+                aria-selected="false"
+                aria-controls="p-v3"
+                tabindex="-1"
+              >
+                Controls
+              </button>
             </div>
-            <div role="tabpanel" id="p-v1" aria-labelledby="t-v1" tabindex="0">Vertical underline: the indicator sits on the inline-end edge of the list.</div>
+            <div role="tabpanel" id="p-v1" aria-labelledby="t-v1" tabindex="0">
+              Vertical underline: the indicator sits on the inline-end edge of the list.
+            </div>
             <div role="tabpanel" id="p-v2" aria-labelledby="t-v2" tabindex="0" hidden>Video.</div>
-            <div role="tabpanel" id="p-v3" aria-labelledby="t-v3" tabindex="0" hidden>Controls.</div>
+            <div role="tabpanel" id="p-v3" aria-labelledby="t-v3" tabindex="0" hidden>
+              Controls.
+            </div>
           </div>
 
           <div class="sb-tabs sb-tabs-vertical sb-tabs-pill" data-tabs>
             <div role="tablist" aria-label="Vertical pill" aria-orientation="vertical">
-              <button type="button" role="tab" id="t-w1" aria-selected="true" aria-controls="p-w1">Profile</button>
-              <button type="button" role="tab" id="t-w2" aria-selected="false" aria-controls="p-w2" tabindex="-1">Security</button>
+              <button type="button" role="tab" id="t-w1" aria-selected="true" aria-controls="p-w1">
+                Profile
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="t-w2"
+                aria-selected="false"
+                aria-controls="p-w2"
+                tabindex="-1"
+              >
+                Security
+              </button>
             </div>
             <div role="tabpanel" id="p-w1" aria-labelledby="t-w1" tabindex="0">Vertical pill.</div>
-            <div role="tabpanel" id="p-w2" aria-labelledby="t-w2" tabindex="0" hidden>Security.</div>
+            <div role="tabpanel" id="p-w2" aria-labelledby="t-w2" tabindex="0" hidden>
+              Security.
+            </div>
           </div>
         </div>
 
         <div class="sb-tabs">
           <nav class="sb-tablist" aria-label="Non-ARIA tabs (links)">
             <a class="sb-tab sb-tab-active" href="#tabs">Overview</a>
-            <a class="sb-tab" href="#tabs"><span class="sb-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span>Specs</a>
+            <a class="sb-tab" href="#tabs"
+              ><span class="sb-tab-icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" /></svg></span
+              >Specs</a
+            >
             <a class="sb-tab" href="#tabs" aria-disabled="true">Changelog</a>
           </nav>
-          <div class="sb-tabpanel">.sb-tab / .sb-tablist / .sb-tabpanel classes for link-based navigation tabs.</div>
+          <div class="sb-tabpanel">
+            .sb-tab / .sb-tablist / .sb-tabpanel classes for link-based navigation tabs.
+          </div>
         </div>
       </section>
 
@@ -304,16 +538,35 @@
             <details name="faq" open>
               <summary>What renders in-game?</summary>
               <div class="sb-accordion-content">
-                <p>Every page is a bundled Chromium overlay. Native <code>&lt;dialog&gt;</code>, <code>[popover]</code> and <code>&lt;details&gt;</code> live in the page DOM and render fine; only OS-level popups (select, date, title tooltips) do not.</p>
+                <p>
+                  Every page is a bundled Chromium overlay. Native <code>&lt;dialog&gt;</code>,
+                  <code>[popover]</code> and <code>&lt;details&gt;</code> live in the page DOM and
+                  render fine; only OS-level popups (select, date, title tooltips) do not.
+                </p>
                 <div class="sb-accordion">
-                  <details><summary>Nested item one</summary><div class="sb-accordion-content">Nested accordions indent and switch to the body face.</div></details>
-                  <details><summary>Nested item two</summary><div class="sb-accordion-content">Second nested item.</div></details>
+                  <details>
+                    <summary>Nested item one</summary>
+                    <div class="sb-accordion-content">
+                      Nested accordions indent and switch to the body face.
+                    </div>
+                  </details>
+                  <details>
+                    <summary>Nested item two</summary>
+                    <div class="sb-accordion-content">Second nested item.</div>
+                  </details>
                 </div>
               </div>
             </details>
             <details name="faq">
-              <summary><span class="sb-accordion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg></span>With an icon and meta<span class="sb-accordion-meta">3 min</span></summary>
-              <div class="sb-accordion-content">Exclusive group via <code>name="faq"</code>: opening one closes the others.</div>
+              <summary>
+                <span class="sb-accordion-icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3v18M3 12h18" /></svg></span
+                >With an icon and meta<span class="sb-accordion-meta">3 min</span>
+              </summary>
+              <div class="sb-accordion-content">
+                Exclusive group via <code>name="faq"</code>: opening one closes the others.
+              </div>
             </details>
             <details name="faq" aria-disabled="true">
               <summary>Disabled item</summary>
@@ -325,7 +578,9 @@
             <div class="sb-accordion sb-accordion-boxed">
               <details open>
                 <summary>Boxed accordion</summary>
-                <div class="sb-accordion-content">Each item is its own panel; the open one borrows a primary tint on its border.</div>
+                <div class="sb-accordion-content">
+                  Each item is its own panel; the open one borrows a primary tint on its border.
+                </div>
               </details>
               <details>
                 <summary>Second panel</summary>
@@ -349,66 +604,155 @@
       <!-- DIALOG ------------------------------------------------------------------------- -->
       <section class="demo-section" aria-labelledby="dialog">
         <h2 id="dialog">Dialog &amp; drawer</h2>
-        <p class="sb-text-muted">Native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code>; Escape closes, the backdrop is <code>--sb-backdrop</code> with blur.</p>
+        <p class="sb-text-muted">
+          Native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code>; Escape closes,
+          the backdrop is <code>--sb-backdrop</code> with blur.
+        </p>
         <div class="demo-row">
-          <button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-open="#dlg-md">Open dialog (md)</button>
-          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" data-open="#dlg-sm">Small</button>
-          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" data-open="#dlg-lg">Large</button>
-          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" data-open="#dlg-xl">XL</button>
-          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" data-open="#dlg-full">Full</button>
-          <button type="button" class="sb-btn sb-btn-soft sb-btn-danger" data-open="#dlg-danger">Danger</button>
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-neutral" data-open="#dlg-body">Body only</button>
+          <button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-open="#dlg-md">
+            Open dialog (md)
+          </button>
+          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" data-open="#dlg-sm">
+            Small
+          </button>
+          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" data-open="#dlg-lg">
+            Large
+          </button>
+          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" data-open="#dlg-xl">
+            XL
+          </button>
+          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" data-open="#dlg-full">
+            Full
+          </button>
+          <button type="button" class="sb-btn sb-btn-soft sb-btn-danger" data-open="#dlg-danger">
+            Danger
+          </button>
+          <button type="button" class="sb-btn sb-btn-outline sb-btn-neutral" data-open="#dlg-body">
+            Body only
+          </button>
         </div>
         <div class="demo-row">
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-secondary" data-open="#drw-right">Drawer right</button>
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-secondary" data-open="#drw-left">Drawer left</button>
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-secondary" data-open="#drw-bottom">Drawer bottom</button>
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-secondary" data-open="#drw-top">Drawer top</button>
+          <button
+            type="button"
+            class="sb-btn sb-btn-outline sb-btn-secondary"
+            data-open="#drw-right"
+          >
+            Drawer right
+          </button>
+          <button
+            type="button"
+            class="sb-btn sb-btn-outline sb-btn-secondary"
+            data-open="#drw-left"
+          >
+            Drawer left
+          </button>
+          <button
+            type="button"
+            class="sb-btn sb-btn-outline sb-btn-secondary"
+            data-open="#drw-bottom"
+          >
+            Drawer bottom
+          </button>
+          <button type="button" class="sb-btn sb-btn-outline sb-btn-secondary" data-open="#drw-top">
+            Drawer top
+          </button>
         </div>
 
         <dialog class="sb-dialog sb-dialog-md" id="dlg-md" aria-labelledby="dlg-md-title">
           <header class="sb-dialog-header">
             <p class="sb-dialog-eyebrow">Confirm transfer</p>
             <h2 class="sb-dialog-title" id="dlg-md-title">Send 8,750 eddies to Regina?</h2>
-            <p class="sb-dialog-description">The transfer settles immediately and cannot be reversed.</p>
-            <button type="button" class="sb-dialog-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <p class="sb-dialog-description">
+              The transfer settles immediately and cannot be reversed.
+            </p>
+            <button type="button" class="sb-dialog-close" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <div class="sb-dialog-body">
-            <p>Dialog content sits on <code>--sb-canvas-subtle</code> with radius xl and a gradient-bloom hairline on top. The body scrolls independently when it overflows.</p>
+            <p>
+              Dialog content sits on <code>--sb-canvas-subtle</code> with radius xl and a
+              gradient-bloom hairline on top. The body scrolls independently when it overflows.
+            </p>
             <p>Header, body and footer are optional parts; the grid keeps the footer pinned.</p>
           </div>
           <footer class="sb-dialog-footer">
             <span class="sb-dialog-footer-start sb-text-subtle">Balance: 46,350</span>
-            <button type="button" class="sb-btn sb-btn-ghost sb-btn-neutral" data-close>Cancel</button>
-            <button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-close>Send</button>
+            <button type="button" class="sb-btn sb-btn-ghost sb-btn-neutral" data-close>
+              Cancel
+            </button>
+            <button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-close>
+              Send
+            </button>
           </footer>
         </dialog>
 
         <dialog class="sb-dialog sb-dialog-sm" id="dlg-sm" aria-labelledby="dlg-sm-title">
           <header class="sb-dialog-header">
             <h2 class="sb-dialog-title" id="dlg-sm-title">Small dialog</h2>
-            <button type="button" class="sb-dialog-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="sb-dialog-close" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <div class="sb-dialog-body">24rem wide, tighter padding.</div>
-          <footer class="sb-dialog-footer"><button type="button" class="sb-btn sb-btn-solid sb-btn-primary sb-btn-sm" data-close>OK</button></footer>
+          <footer class="sb-dialog-footer">
+            <button type="button" class="sb-btn sb-btn-solid sb-btn-primary sb-btn-sm" data-close>
+              OK
+            </button>
+          </footer>
         </dialog>
 
         <dialog class="sb-dialog sb-dialog-lg" id="dlg-lg" aria-labelledby="dlg-lg-title">
           <header class="sb-dialog-header">
             <h2 class="sb-dialog-title" id="dlg-lg-title">Large dialog</h2>
             <p class="sb-dialog-description">48rem wide with a long scrolling body.</p>
-            <button type="button" class="sb-dialog-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="sb-dialog-close" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <div class="sb-dialog-body">
-            <p>Paragraph one of a long body.</p><p>Paragraph two.</p><p>Paragraph three.</p><p>Paragraph four.</p><p>Paragraph five.</p><p>Paragraph six.</p><p>Paragraph seven.</p><p>Paragraph eight.</p><p>Paragraph nine.</p><p>Paragraph ten.</p><p>Paragraph eleven.</p><p>Paragraph twelve.</p><p>Paragraph thirteen.</p><p>Paragraph fourteen.</p><p>Paragraph fifteen.</p><p>Paragraph sixteen.</p><p>Paragraph seventeen.</p><p>Paragraph eighteen.</p><p>Paragraph nineteen.</p><p>Paragraph twenty.</p>
+            <p>Paragraph one of a long body.</p>
+            <p>Paragraph two.</p>
+            <p>Paragraph three.</p>
+            <p>Paragraph four.</p>
+            <p>Paragraph five.</p>
+            <p>Paragraph six.</p>
+            <p>Paragraph seven.</p>
+            <p>Paragraph eight.</p>
+            <p>Paragraph nine.</p>
+            <p>Paragraph ten.</p>
+            <p>Paragraph eleven.</p>
+            <p>Paragraph twelve.</p>
+            <p>Paragraph thirteen.</p>
+            <p>Paragraph fourteen.</p>
+            <p>Paragraph fifteen.</p>
+            <p>Paragraph sixteen.</p>
+            <p>Paragraph seventeen.</p>
+            <p>Paragraph eighteen.</p>
+            <p>Paragraph nineteen.</p>
+            <p>Paragraph twenty.</p>
           </div>
-          <footer class="sb-dialog-footer"><button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-close>Done</button></footer>
+          <footer class="sb-dialog-footer">
+            <button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-close>
+              Done
+            </button>
+          </footer>
         </dialog>
 
         <dialog class="sb-dialog sb-dialog-xl" id="dlg-xl" aria-labelledby="dlg-xl-title">
           <header class="sb-dialog-header">
             <h2 class="sb-dialog-title" id="dlg-xl-title">XL dialog</h2>
-            <button type="button" class="sb-dialog-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="sb-dialog-close" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <div class="sb-dialog-body">64rem wide.</div>
         </dialog>
@@ -416,27 +760,45 @@
         <dialog class="sb-dialog sb-dialog-full" id="dlg-full" aria-labelledby="dlg-full-title">
           <header class="sb-dialog-header">
             <h2 class="sb-dialog-title" id="dlg-full-title">Full-screen dialog</h2>
-            <button type="button" class="sb-dialog-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="sb-dialog-close" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <div class="sb-dialog-body">Covers the viewport; no radius, no border.</div>
-          <footer class="sb-dialog-footer"><button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-close>Close</button></footer>
+          <footer class="sb-dialog-footer">
+            <button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-close>
+              Close
+            </button>
+          </footer>
         </dialog>
 
-        <dialog class="sb-dialog sb-dialog-sm sb-dialog-danger" id="dlg-danger" aria-labelledby="dlg-danger-title">
+        <dialog
+          class="sb-dialog sb-dialog-sm sb-dialog-danger"
+          id="dlg-danger"
+          aria-labelledby="dlg-danger-title"
+        >
           <header class="sb-dialog-header">
             <h2 class="sb-dialog-title" id="dlg-danger-title">Delete save slot?</h2>
             <p class="sb-dialog-description">The top hairline turns laser for destructive flows.</p>
           </header>
           <footer class="sb-dialog-footer">
-            <button type="button" class="sb-btn sb-btn-ghost sb-btn-neutral" data-close autofocus>Keep</button>
-            <button type="button" class="sb-btn sb-btn-solid sb-btn-danger" data-close>Delete</button>
+            <button type="button" class="sb-btn sb-btn-ghost sb-btn-neutral" data-close autofocus>
+              Keep
+            </button>
+            <button type="button" class="sb-btn sb-btn-solid sb-btn-danger" data-close>
+              Delete
+            </button>
           </footer>
         </dialog>
 
         <dialog class="sb-dialog sb-dialog-sm" id="dlg-body" aria-label="Body only">
           <div class="sb-dialog-body">
             <p>A dialog with only a body keeps its vertical padding.</p>
-            <button type="button" class="sb-btn sb-btn-soft sb-btn-primary sb-btn-sm" data-close>Close</button>
+            <button type="button" class="sb-btn sb-btn-soft sb-btn-primary sb-btn-sm" data-close>
+              Close
+            </button>
           </div>
         </dialog>
 
@@ -444,34 +806,66 @@
           <header class="sb-dialog-header">
             <p class="sb-dialog-eyebrow">Inventory</p>
             <h2 class="sb-dialog-title" id="drw-right-title">Right drawer</h2>
-            <button type="button" class="sb-dialog-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="sb-dialog-close" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <div class="sb-dialog-body">
             <p>Slides in from the inline-end edge. The bloom hairline runs down the inner edge.</p>
           </div>
-          <footer class="sb-dialog-footer"><button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-close>Done</button></footer>
+          <footer class="sb-dialog-footer">
+            <button type="button" class="sb-btn sb-btn-solid sb-btn-primary" data-close>
+              Done
+            </button>
+          </footer>
         </dialog>
 
-        <dialog class="sb-dialog sb-dialog-drawer sb-dialog-drawer-left" id="drw-left" aria-labelledby="drw-left-title">
+        <dialog
+          class="sb-dialog sb-dialog-drawer sb-dialog-drawer-left"
+          id="drw-left"
+          aria-labelledby="drw-left-title"
+        >
           <header class="sb-dialog-header">
             <h2 class="sb-dialog-title" id="drw-left-title">Left drawer</h2>
-            <button type="button" class="sb-dialog-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="sb-dialog-close" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <div class="sb-dialog-body">Navigation drawer.</div>
         </dialog>
 
-        <dialog class="sb-dialog sb-dialog-drawer sb-dialog-drawer-bottom" id="drw-bottom" aria-labelledby="drw-bottom-title">
+        <dialog
+          class="sb-dialog sb-dialog-drawer sb-dialog-drawer-bottom"
+          id="drw-bottom"
+          aria-labelledby="drw-bottom-title"
+        >
           <header class="sb-dialog-header">
             <h2 class="sb-dialog-title" id="drw-bottom-title">Bottom sheet</h2>
-            <button type="button" class="sb-dialog-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="sb-dialog-close" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <div class="sb-dialog-body">Rounded top corners, bloom hairline on top.</div>
         </dialog>
 
-        <dialog class="sb-dialog sb-dialog-drawer sb-dialog-drawer-top" id="drw-top" aria-labelledby="drw-top-title">
+        <dialog
+          class="sb-dialog sb-dialog-drawer sb-dialog-drawer-top"
+          id="drw-top"
+          aria-labelledby="drw-top-title"
+        >
           <header class="sb-dialog-header">
             <h2 class="sb-dialog-title" id="drw-top-title">Top drawer</h2>
-            <button type="button" class="sb-dialog-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="sb-dialog-close" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <div class="sb-dialog-body">Notification drawer.</div>
         </dialog>
@@ -480,13 +874,32 @@
       <!-- POPOVER ------------------------------------------------------------------------ -->
       <section class="demo-section" aria-labelledby="popover">
         <h2 id="popover">Popover</h2>
-        <p class="sb-text-muted">Popover API: <code>popovertarget</code> buttons, light-dismiss, <code>:popover-open</code> enter animation. The UA centers an unanchored popover; position with JS in real apps.</p>
+        <p class="sb-text-muted">
+          Popover API: <code>popovertarget</code> buttons, light-dismiss,
+          <code>:popover-open</code> enter animation. The UA centers an unanchored popover; position
+          with JS in real apps.
+        </p>
         <div class="demo-row">
-          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" popovertarget="pop-md">Popover (md)</button>
-          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" popovertarget="pop-sm">Small</button>
-          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" popovertarget="pop-lg">Large</button>
-          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" popovertarget="pop-glass">Glass</button>
-          <button type="button" class="sb-btn sb-btn-solid sb-btn-secondary" popovertarget="menu-pop" aria-haspopup="menu">Open menu</button>
+          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" popovertarget="pop-md">
+            Popover (md)
+          </button>
+          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" popovertarget="pop-sm">
+            Small
+          </button>
+          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" popovertarget="pop-lg">
+            Large
+          </button>
+          <button type="button" class="sb-btn sb-btn-soft sb-btn-primary" popovertarget="pop-glass">
+            Glass
+          </button>
+          <button
+            type="button"
+            class="sb-btn sb-btn-solid sb-btn-secondary"
+            popovertarget="menu-pop"
+            aria-haspopup="menu"
+          >
+            Open menu
+          </button>
         </div>
 
         <div id="pop-md" popover class="sb-popover">
@@ -494,40 +907,103 @@
             <h3 class="sb-popover-title">Netrunner build</h3>
             <p class="sb-popover-description">Intelligence 20 · Cool 15</p>
           </header>
-          <button type="button" class="sb-popover-close" popovertarget="pop-md" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-          <div class="sb-popover-body"><p>Panel bg, hairline border, radius md and <code>--sb-shadow-overlay</code>.</p></div>
+          <button
+            type="button"
+            class="sb-popover-close"
+            popovertarget="pop-md"
+            popovertargetaction="hide"
+            aria-label="Close"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="14"
+              height="14"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+          <div class="sb-popover-body">
+            <p>Panel bg, hairline border, radius md and <code>--sb-shadow-overlay</code>.</p>
+          </div>
           <footer class="sb-popover-footer">
-            <button type="button" class="sb-btn sb-btn-ghost sb-btn-neutral sb-btn-sm" popovertarget="pop-md" popovertargetaction="hide">Close</button>
-            <button type="button" class="sb-btn sb-btn-solid sb-btn-primary sb-btn-sm">Equip</button>
+            <button
+              type="button"
+              class="sb-btn sb-btn-ghost sb-btn-neutral sb-btn-sm"
+              popovertarget="pop-md"
+              popovertargetaction="hide"
+            >
+              Close
+            </button>
+            <button type="button" class="sb-btn sb-btn-solid sb-btn-primary sb-btn-sm">
+              Equip
+            </button>
           </footer>
         </div>
-        <div id="pop-sm" popover class="sb-popover sb-popover-sm">Small popover: 12rem, text-xs.</div>
+        <div id="pop-sm" popover class="sb-popover sb-popover-sm">
+          Small popover: 12rem, text-xs.
+        </div>
         <div id="pop-lg" popover class="sb-popover sb-popover-lg">
           <header class="sb-popover-header"><h3 class="sb-popover-title">Large popover</h3></header>
           <div class="sb-popover-body">22rem minimum width, up to 32rem.</div>
         </div>
-        <div id="pop-glass" popover class="sb-popover sb-popover-glass">Glass popover for HUD overlays over game imagery.</div>
+        <div id="pop-glass" popover class="sb-popover sb-popover-glass">
+          Glass popover for HUD overlays over game imagery.
+        </div>
 
         <div id="menu-pop" popover class="sb-menu" role="menu" aria-label="Actions">
           <div class="sb-menu-label">Job</div>
-          <button type="button" class="sb-menu-item" role="menuitem"><span class="sb-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="sb-menu-item-text">Accept</span><span class="sb-menu-shortcut">Enter</span></button>
-          <button type="button" class="sb-menu-item" role="menuitem"><span class="sb-menu-item-text">Track on map</span><span class="sb-menu-shortcut">T</span></button>
-          <button type="button" class="sb-menu-item" role="menuitem" aria-haspopup="menu" aria-expanded="false"><span class="sb-menu-item-text">Share with</span></button>
+          <button type="button" class="sb-menu-item" role="menuitem">
+            <span class="sb-menu-icon" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" /></svg></span
+            ><span class="sb-menu-item-text">Accept</span
+            ><span class="sb-menu-shortcut">Enter</span>
+          </button>
+          <button type="button" class="sb-menu-item" role="menuitem">
+            <span class="sb-menu-item-text">Track on map</span
+            ><span class="sb-menu-shortcut">T</span>
+          </button>
+          <button
+            type="button"
+            class="sb-menu-item"
+            role="menuitem"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <span class="sb-menu-item-text">Share with</span>
+          </button>
           <div class="sb-menu-separator" role="separator"></div>
-          <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="true"><span class="sb-menu-item-text">Notify on update</span></button>
-          <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="false"><span class="sb-menu-item-text">Pin</span></button>
+          <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="true">
+            <span class="sb-menu-item-text">Notify on update</span>
+          </button>
+          <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="false">
+            <span class="sb-menu-item-text">Pin</span>
+          </button>
           <div class="sb-menu-separator" role="separator"></div>
-          <button type="button" class="sb-menu-item sb-menu-item-danger" role="menuitem"><span class="sb-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span class="sb-menu-item-text">Abandon</span><span class="sb-menu-shortcut">Del</span></button>
+          <button type="button" class="sb-menu-item sb-menu-item-danger" role="menuitem">
+            <span class="sb-menu-icon" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg></span
+            ><span class="sb-menu-item-text">Abandon</span><span class="sb-menu-shortcut">Del</span>
+          </button>
         </div>
 
         <div class="demo-cols">
           <div class="demo-outline">
             <p class="sb-eyebrow demo-label">JS-positioned box (data-state / data-side)</p>
             <div class="demo-row">
-              <div class="sb-popover sb-popover-sm" data-state="open" data-side="bottom">data-state="open"</div>
+              <div class="sb-popover sb-popover-sm" data-state="open" data-side="bottom">
+                data-state="open"
+              </div>
               <div class="sb-popover sb-popover-sm" data-side="top" style="position: relative">
                 data-side="top" with arrow
-                <span class="sb-popover-arrow" style="bottom: -0.3rem; left: 50%; translate: -50% 0"></span>
+                <span
+                  class="sb-popover-arrow"
+                  style="bottom: -0.3rem; left: 50%; translate: -50% 0"
+                ></span>
               </div>
             </div>
           </div>
@@ -537,54 +1013,145 @@
       <!-- MENU --------------------------------------------------------------------------- -->
       <section class="demo-section" aria-labelledby="menu">
         <h2 id="menu">Menu</h2>
-        <p class="sb-text-muted">Static menus (sidebars, JS-rendered context menus). Highlight = primary 14% wash + 2px primary bar on the inline-start edge.</p>
+        <p class="sb-text-muted">
+          Static menus (sidebars, JS-rendered context menus). Highlight = primary 14% wash + 2px
+          primary bar on the inline-start edge.
+        </p>
         <div class="demo-cols">
           <div class="sb-menu demo-static-menu" role="menu" aria-label="Context">
             <div class="sb-menu-label">Character</div>
-            <button type="button" class="sb-menu-item" role="menuitem"><span class="sb-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="sb-menu-item-text">Profile</span><span class="sb-menu-shortcut">P</span></button>
-            <button type="button" class="sb-menu-item" role="menuitem" data-highlighted><span class="sb-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><span class="sb-menu-item-text">Highlighted (data-highlighted)</span><span class="sb-menu-shortcut">I</span></button>
-            <button type="button" class="sb-menu-item" role="menuitem"><span class="sb-menu-item-text">With description<span class="sb-menu-item-description">Secondary line under the label</span></span></button>
-            <button type="button" class="sb-menu-item" role="menuitem" aria-haspopup="menu" aria-expanded="false"><span class="sb-menu-item-text">Submenu trigger</span></button>
-            <button type="button" class="sb-menu-item" role="menuitem" aria-haspopup="menu" aria-expanded="true"><span class="sb-menu-item-text">Submenu open</span></button>
-            <button type="button" class="sb-menu-item" role="menuitem" disabled><span class="sb-menu-item-text">Disabled</span><span class="sb-menu-shortcut">D</span></button>
+            <button type="button" class="sb-menu-item" role="menuitem">
+              <span class="sb-menu-icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21a8 8 0 0 1 16 0" /></svg></span
+              ><span class="sb-menu-item-text">Profile</span><span class="sb-menu-shortcut">P</span>
+            </button>
+            <button type="button" class="sb-menu-item" role="menuitem" data-highlighted>
+              <span class="sb-menu-icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" /></svg></span
+              ><span class="sb-menu-item-text">Highlighted (data-highlighted)</span
+              ><span class="sb-menu-shortcut">I</span>
+            </button>
+            <button type="button" class="sb-menu-item" role="menuitem">
+              <span class="sb-menu-item-text"
+                >With description<span class="sb-menu-item-description"
+                  >Secondary line under the label</span
+                ></span
+              >
+            </button>
+            <button
+              type="button"
+              class="sb-menu-item"
+              role="menuitem"
+              aria-haspopup="menu"
+              aria-expanded="false"
+            >
+              <span class="sb-menu-item-text">Submenu trigger</span>
+            </button>
+            <button
+              type="button"
+              class="sb-menu-item"
+              role="menuitem"
+              aria-haspopup="menu"
+              aria-expanded="true"
+            >
+              <span class="sb-menu-item-text">Submenu open</span>
+            </button>
+            <button type="button" class="sb-menu-item" role="menuitem" disabled>
+              <span class="sb-menu-item-text">Disabled</span><span class="sb-menu-shortcut">D</span>
+            </button>
             <div class="sb-menu-separator" role="separator"></div>
             <div class="sb-menu-label">Toggles</div>
-            <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="true"><span class="sb-menu-item-text">Checked</span></button>
-            <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="false"><span class="sb-menu-item-text">Unchecked</span></button>
-            <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="mixed"><span class="sb-menu-item-text">Mixed</span></button>
+            <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="true">
+              <span class="sb-menu-item-text">Checked</span>
+            </button>
+            <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="false">
+              <span class="sb-menu-item-text">Unchecked</span>
+            </button>
+            <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="mixed">
+              <span class="sb-menu-item-text">Mixed</span>
+            </button>
             <div class="sb-menu-separator" role="separator"></div>
             <div class="sb-menu-group" role="group" aria-label="Difficulty">
-              <button type="button" class="sb-menu-item" role="menuitemradio" aria-checked="false"><span class="sb-menu-item-text">Easy</span></button>
-              <button type="button" class="sb-menu-item" role="menuitemradio" aria-checked="true"><span class="sb-menu-item-text">Hard</span></button>
+              <button type="button" class="sb-menu-item" role="menuitemradio" aria-checked="false">
+                <span class="sb-menu-item-text">Easy</span>
+              </button>
+              <button type="button" class="sb-menu-item" role="menuitemradio" aria-checked="true">
+                <span class="sb-menu-item-text">Hard</span>
+              </button>
             </div>
             <div class="sb-menu-group" role="group">
-              <button type="button" class="sb-menu-item sb-menu-item-danger" role="menuitem"><span class="sb-menu-item-text">Delete character</span><span class="sb-menu-shortcut">Del</span></button>
+              <button type="button" class="sb-menu-item sb-menu-item-danger" role="menuitem">
+                <span class="sb-menu-item-text">Delete character</span
+                ><span class="sb-menu-shortcut">Del</span>
+              </button>
             </div>
           </div>
 
           <div class="sb-stack">
             <div class="sb-menu sb-menu-sm demo-static-menu" role="menu" aria-label="Small">
               <div class="sb-menu-label">sb-menu-sm</div>
-              <button type="button" class="sb-menu-item" role="menuitem"><span class="sb-menu-item-text">Compact item</span><span class="sb-menu-shortcut">1</span></button>
-              <button type="button" class="sb-menu-item" role="menuitemcheckbox" aria-checked="true"><span class="sb-menu-item-text">Checked</span></button>
+              <button type="button" class="sb-menu-item" role="menuitem">
+                <span class="sb-menu-item-text">Compact item</span
+                ><span class="sb-menu-shortcut">1</span>
+              </button>
+              <button
+                type="button"
+                class="sb-menu-item"
+                role="menuitemcheckbox"
+                aria-checked="true"
+              >
+                <span class="sb-menu-item-text">Checked</span>
+              </button>
             </div>
             <div class="sb-menu sb-menu-lg demo-static-menu" role="menu" aria-label="Large">
               <div class="sb-menu-label">sb-menu-lg</div>
-              <button type="button" class="sb-menu-item" role="menuitem"><span class="sb-menu-item-text">Roomy item</span><span class="sb-menu-shortcut">2</span></button>
-              <button type="button" class="sb-menu-item" role="menuitemradio" aria-checked="true"><span class="sb-menu-item-text">Selected</span></button>
+              <button type="button" class="sb-menu-item" role="menuitem">
+                <span class="sb-menu-item-text">Roomy item</span
+                ><span class="sb-menu-shortcut">2</span>
+              </button>
+              <button type="button" class="sb-menu-item" role="menuitemradio" aria-checked="true">
+                <span class="sb-menu-item-text">Selected</span>
+              </button>
             </div>
             <div class="demo-game">
               <div class="sb-menu sb-menu-glass demo-static-menu" role="menu" aria-label="Glass">
                 <div class="sb-menu-label">sb-menu-glass</div>
-                <button type="button" class="sb-menu-item" role="menuitem"><span class="sb-menu-item-text">Over game imagery</span></button>
-                <button type="button" class="sb-menu-item" role="menuitem" data-highlighted><span class="sb-menu-item-text">Highlighted</span></button>
+                <button type="button" class="sb-menu-item" role="menuitem">
+                  <span class="sb-menu-item-text">Over game imagery</span>
+                </button>
+                <button type="button" class="sb-menu-item" role="menuitem" data-highlighted>
+                  <span class="sb-menu-item-text">Highlighted</span>
+                </button>
               </div>
             </div>
             <div class="sb-menubar" role="menubar" aria-label="Menubar">
-              <button type="button" class="sb-menu-item" role="menuitem" aria-haspopup="menu">File</button>
-              <button type="button" class="sb-menu-item" role="menuitem" aria-haspopup="menu" aria-expanded="true">Edit</button>
-              <button type="button" class="sb-menu-item" role="menuitem" aria-haspopup="menu">View</button>
-              <button type="button" class="sb-menu-item" role="menuitem" aria-haspopup="menu" disabled>Help</button>
+              <button type="button" class="sb-menu-item" role="menuitem" aria-haspopup="menu">
+                File
+              </button>
+              <button
+                type="button"
+                class="sb-menu-item"
+                role="menuitem"
+                aria-haspopup="menu"
+                aria-expanded="true"
+              >
+                Edit
+              </button>
+              <button type="button" class="sb-menu-item" role="menuitem" aria-haspopup="menu">
+                View
+              </button>
+              <button
+                type="button"
+                class="sb-menu-item"
+                role="menuitem"
+                aria-haspopup="menu"
+                disabled
+              >
+                Help
+              </button>
             </div>
           </div>
         </div>
@@ -593,21 +1160,63 @@
       <!-- TOOLTIP ------------------------------------------------------------------------ -->
       <section class="demo-section" aria-labelledby="tooltip">
         <h2 id="tooltip">Tooltip</h2>
-        <p class="sb-text-muted">CSS-only <code>[data-tooltip]</code> appears on hover / focus-visible. <strong>Websites only</strong>; in-game pages render a JS-positioned <code>.sb-tooltip</code>.</p>
+        <p class="sb-text-muted">
+          CSS-only <code>[data-tooltip]</code> appears on hover / focus-visible.
+          <strong>Websites only</strong>; in-game pages render a JS-positioned
+          <code>.sb-tooltip</code>.
+        </p>
         <div class="demo-row">
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-neutral" data-tooltip="Default placement: top">Top</button>
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-neutral" data-tooltip="Placement: bottom" data-tooltip-placement="bottom">Bottom</button>
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-neutral" data-tooltip="Placement: left" data-tooltip-placement="left">Left</button>
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-neutral" data-tooltip="Placement: right" data-tooltip-placement="right">Right</button>
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-neutral" data-tooltip="A longer tooltip that wraps onto a second line once it passes eighteen rem of width" data-tooltip-placement="bottom">Long text</button>
-          <button type="button" class="sb-btn sb-btn-outline sb-btn-neutral" data-tooltip="">Empty (hidden)</button>
+          <button
+            type="button"
+            class="sb-btn sb-btn-outline sb-btn-neutral"
+            data-tooltip="Default placement: top"
+          >
+            Top
+          </button>
+          <button
+            type="button"
+            class="sb-btn sb-btn-outline sb-btn-neutral"
+            data-tooltip="Placement: bottom"
+            data-tooltip-placement="bottom"
+          >
+            Bottom
+          </button>
+          <button
+            type="button"
+            class="sb-btn sb-btn-outline sb-btn-neutral"
+            data-tooltip="Placement: left"
+            data-tooltip-placement="left"
+          >
+            Left
+          </button>
+          <button
+            type="button"
+            class="sb-btn sb-btn-outline sb-btn-neutral"
+            data-tooltip="Placement: right"
+            data-tooltip-placement="right"
+          >
+            Right
+          </button>
+          <button
+            type="button"
+            class="sb-btn sb-btn-outline sb-btn-neutral"
+            data-tooltip="A longer tooltip that wraps onto a second line once it passes eighteen rem of width"
+            data-tooltip-placement="bottom"
+          >
+            Long text
+          </button>
+          <button type="button" class="sb-btn sb-btn-outline sb-btn-neutral" data-tooltip="">
+            Empty (hidden)
+          </button>
         </div>
         <div class="demo-outline">
           <p class="sb-eyebrow demo-label">.sb-tooltip box (JS-positioned, shown static)</p>
           <div class="demo-row" style="padding-block-start: var(--sb-space-8)">
             <span class="demo-anchor">
               <button type="button" class="sb-btn sb-btn-soft sb-btn-primary">Anchor</button>
-              <span class="sb-tooltip" role="tooltip" data-state="open" data-side="top">Equip to slot 1<kbd class="sb-tooltip-kbd">1</kbd></span>
+              <span class="sb-tooltip" role="tooltip" data-state="open" data-side="top"
+                >Equip to slot 1<kbd class="sb-tooltip-kbd">1</kbd></span
+              >
             </span>
             <span class="sb-tooltip" role="tooltip" data-side="bottom">data-side="bottom"</span>
             <span class="sb-tooltip" role="tooltip" data-side="left">data-side="left"</span>
@@ -622,7 +1231,14 @@
         <div class="sb-stack sb-stack-3">
           <nav class="sb-breadcrumbs" aria-label="Breadcrumb">
             <ol>
-              <li><a href="#breadcrumbs"><span class="sb-breadcrumbs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10H3z"/></svg></span>Home</a></li>
+              <li>
+                <a href="#breadcrumbs"
+                  ><span class="sb-breadcrumbs-icon" aria-hidden="true"
+                    ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 11l9-8 9 8v10H3z" /></svg></span
+                  >Home</a
+                >
+              </li>
               <li><a href="#breadcrumbs">Docs</a></li>
               <li><a href="#breadcrumbs">Components</a></li>
               <li aria-current="page">Breadcrumbs</li>
@@ -636,19 +1252,33 @@
               <li aria-current="page">Chevron separators</li>
             </ol>
           </nav>
-          <nav class="sb-breadcrumbs sb-breadcrumbs-dot sb-breadcrumbs-sm" aria-label="Breadcrumb (dot, small)">
+          <nav
+            class="sb-breadcrumbs sb-breadcrumbs-dot sb-breadcrumbs-sm"
+            aria-label="Breadcrumb (dot, small)"
+          >
             <ol>
               <li><a href="#breadcrumbs">Home</a></li>
               <li><a href="#breadcrumbs">Dot separators</a></li>
               <li aria-current="page">Small</li>
             </ol>
           </nav>
-          <nav class="sb-breadcrumbs sb-breadcrumbs-lg" aria-label="Breadcrumb (custom separator, large)">
+          <nav
+            class="sb-breadcrumbs sb-breadcrumbs-lg"
+            aria-label="Breadcrumb (custom separator, large)"
+          >
             <ol>
               <li><a href="#breadcrumbs">Home</a></li>
-              <li class="sb-breadcrumbs-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></li>
+              <li class="sb-breadcrumbs-separator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </li>
               <li><a href="#breadcrumbs">Custom svg separator</a></li>
-              <li class="sb-breadcrumbs-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></li>
+              <li class="sb-breadcrumbs-separator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </li>
               <li aria-current="page">Large</li>
             </ol>
           </nav>
@@ -669,39 +1299,124 @@
           <nav class="sb-pagination sb-pagination-between" aria-label="Pagination">
             <span class="sb-pagination-summary">21-40 of 212</span>
             <ul>
-              <li><a class="sb-pagination-item sb-pagination-prev" href="#pagination"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Prev</a></li>
+              <li>
+                <a class="sb-pagination-item sb-pagination-prev" href="#pagination"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 6l-6 6 6 6" /></svg
+                  >Prev</a
+                >
+              </li>
               <li><a class="sb-pagination-item" href="#pagination">1</a></li>
               <li><a class="sb-pagination-item" href="#pagination" aria-current="page">2</a></li>
               <li><a class="sb-pagination-item" href="#pagination">3</a></li>
               <li><span class="sb-pagination-ellipsis" aria-hidden="true">...</span></li>
               <li><a class="sb-pagination-item" href="#pagination">11</a></li>
-              <li><a class="sb-pagination-item sb-pagination-next" href="#pagination">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+              <li>
+                <a class="sb-pagination-item sb-pagination-next" href="#pagination"
+                  >Next<svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 6l6 6-6 6" /></svg
+                ></a>
+              </li>
             </ul>
           </nav>
-          <nav class="sb-pagination sb-pagination-outline sb-pagination-sm" aria-label="Pagination (outline, small)">
+          <nav
+            class="sb-pagination sb-pagination-outline sb-pagination-sm"
+            aria-label="Pagination (outline, small)"
+          >
             <ul>
-              <li><button type="button" class="sb-pagination-item sb-pagination-first" aria-label="First" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button></li>
-              <li><button type="button" class="sb-pagination-item sb-pagination-prev" aria-label="Previous" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button></li>
-              <li><button type="button" class="sb-pagination-item" aria-current="page">1</button></li>
+              <li>
+                <button
+                  type="button"
+                  class="sb-pagination-item sb-pagination-first"
+                  aria-label="First"
+                  disabled
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 6l-6 6 6 6M19 6l-6 6 6 6" />
+                  </svg>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="sb-pagination-item sb-pagination-prev"
+                  aria-label="Previous"
+                  disabled
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 6l-6 6 6 6" />
+                  </svg>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sb-pagination-item" aria-current="page">1</button>
+              </li>
               <li><button type="button" class="sb-pagination-item">2</button></li>
               <li><button type="button" class="sb-pagination-item">3</button></li>
-              <li><button type="button" class="sb-pagination-item sb-pagination-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></li>
-              <li><button type="button" class="sb-pagination-item sb-pagination-last" aria-label="Last"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></li>
+              <li>
+                <button
+                  type="button"
+                  class="sb-pagination-item sb-pagination-next"
+                  aria-label="Next"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="sb-pagination-item sb-pagination-last"
+                  aria-label="Last"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 6l6 6-6 6M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </li>
             </ul>
           </nav>
-          <nav class="sb-pagination sb-pagination-pill sb-pagination-solid sb-pagination-lg sb-pagination-center" aria-label="Pagination (pill, solid, large)">
+          <nav
+            class="sb-pagination sb-pagination-pill sb-pagination-solid sb-pagination-lg sb-pagination-center"
+            aria-label="Pagination (pill, solid, large)"
+          >
             <ul>
-              <li><button type="button" class="sb-pagination-item sb-pagination-prev">Prev</button></li>
+              <li>
+                <button type="button" class="sb-pagination-item sb-pagination-prev">Prev</button>
+              </li>
               <li><button type="button" class="sb-pagination-item">4</button></li>
               <li><button type="button" class="sb-pagination-item" data-selected>5</button></li>
               <li><button type="button" class="sb-pagination-item">6</button></li>
-              <li><button type="button" class="sb-pagination-item sb-pagination-next" aria-disabled="true">Next</button></li>
+              <li>
+                <button
+                  type="button"
+                  class="sb-pagination-item sb-pagination-next"
+                  aria-disabled="true"
+                >
+                  Next
+                </button>
+              </li>
             </ul>
           </nav>
           <nav class="sb-pagination sb-pagination-end" aria-label="Pagination (end)">
             <ul class="sb-pagination-list">
               <li><button type="button" class="sb-pagination-item">8</button></li>
-              <li><button type="button" class="sb-pagination-item" aria-current="page">9</button></li>
+              <li>
+                <button type="button" class="sb-pagination-item" aria-current="page">9</button>
+              </li>
             </ul>
           </nav>
         </div>
@@ -710,60 +1425,157 @@
       <!-- TOAST -------------------------------------------------------------------------- -->
       <section class="demo-section" aria-labelledby="toast">
         <h2 id="toast">Toast</h2>
-        <p class="sb-text-muted">Static toasts rendered inline (the region is normally <code>position: fixed</code>). Glass panel + intent accent bar; use <code>sb-toast-solid</code> on pages without a backdrop.</p>
+        <p class="sb-text-muted">
+          Static toasts rendered inline (the region is normally <code>position: fixed</code>). Glass
+          panel + intent accent bar; use <code>sb-toast-solid</code> on pages without a backdrop.
+        </p>
         <div class="demo-game">
-          <div class="sb-toast-region sb-toast-region-bottom-right demo-toast-static" role="region" aria-label="Notifications">
+          <div
+            class="sb-toast-region sb-toast-region-bottom-right demo-toast-static"
+            role="region"
+            aria-label="Notifications"
+          >
             <div class="sb-toast" role="status">
-              <svg class="sb-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+              <svg
+                class="sb-toast-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v4M12 16h.01" />
+              </svg>
               <div class="sb-toast-title">Default (primary)</div>
-              <div class="sb-toast-description">Job accepted. Dakota will ping you with coordinates.</div>
-              <button type="button" class="sb-toast-action sb-btn sb-btn-ghost sb-btn-primary sb-btn-sm">View</button>
-              <button type="button" class="sb-toast-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              <div class="sb-toast-description">
+                Job accepted. Dakota will ping you with coordinates.
+              </div>
+              <button
+                type="button"
+                class="sb-toast-action sb-btn sb-btn-ghost sb-btn-primary sb-btn-sm"
+              >
+                View
+              </button>
+              <button type="button" class="sb-toast-close" aria-label="Dismiss">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
               <div class="sb-toast-timer" style="--sb-toast-progress: 0.6"></div>
             </div>
             <div class="sb-toast sb-toast-success" role="status">
-              <svg class="sb-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <svg
+                class="sb-toast-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M5 13l4 4L19 7" />
+              </svg>
               <div class="sb-toast-title">Saved</div>
               <div class="sb-toast-description">Loadout stored to slot 2.</div>
-              <button type="button" class="sb-toast-action sb-btn sb-btn-ghost sb-btn-success sb-btn-sm">Undo</button>
-              <button type="button" class="sb-toast-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              <button
+                type="button"
+                class="sb-toast-action sb-btn sb-btn-ghost sb-btn-success sb-btn-sm"
+              >
+                Undo
+              </button>
+              <button type="button" class="sb-toast-close" aria-label="Dismiss">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
             </div>
             <div class="sb-toast sb-toast-info" role="status">
               <div class="sb-toast-title">Info, no icon</div>
               <div class="sb-toast-description">Title column starts at the accent bar.</div>
-              <button type="button" class="sb-toast-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              <button type="button" class="sb-toast-close" aria-label="Dismiss">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
             </div>
             <div class="sb-toast sb-toast-warning" role="alert">
-              <svg class="sb-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v4M12 18h.01"/></svg>
+              <svg
+                class="sb-toast-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M12 3l10 18H2zM12 10v4M12 18h.01" />
+              </svg>
               <div class="sb-toast-title">Low ammo</div>
               <div class="sb-toast-description">Reload before the next wave.</div>
             </div>
             <div class="sb-toast sb-toast-danger" role="alert">
-              <svg class="sb-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+              <svg
+                class="sb-toast-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9 9l6 6M15 9l-6 6" />
+              </svg>
               <div class="sb-toast-title">Connection lost</div>
               <div class="sb-toast-description">Retrying in 5 s.</div>
-              <button type="button" class="sb-toast-action sb-btn sb-btn-soft sb-btn-danger sb-btn-sm">Retry</button>
+              <button
+                type="button"
+                class="sb-toast-action sb-btn sb-btn-soft sb-btn-danger sb-btn-sm"
+              >
+                Retry
+              </button>
             </div>
             <div class="sb-toast sb-toast-neutral sb-toast-solid" role="status">
               <div class="sb-toast-title">Neutral + solid</div>
               <div class="sb-toast-description">Opaque panel, faint accent bar.</div>
-              <button type="button" class="sb-toast-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              <button type="button" class="sb-toast-close" aria-label="Dismiss">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
             </div>
           </div>
         </div>
-        <p class="sb-text-subtle">Regions: <code>sb-toast-region-top-left</code> · <code>-top-center</code> · <code>-top-right</code> · <code>-bottom-left</code> · <code>-bottom-center</code> · <code>-bottom-right</code> (fixed, stacking direction follows the edge).</p>
+        <p class="sb-text-subtle">
+          Regions: <code>sb-toast-region-top-left</code> · <code>-top-center</code> ·
+          <code>-top-right</code> · <code>-bottom-left</code> · <code>-bottom-center</code> ·
+          <code>-bottom-right</code> (fixed, stacking direction follows the edge).
+        </p>
       </section>
 
       <!-- LINK --------------------------------------------------------------------------- -->
       <section class="demo-section" aria-labelledby="link">
         <h2 id="link">Link</h2>
         <p>
-          A <a class="sb-link" href="#link">primary link</a>, a <a class="sb-link sb-link-muted" href="#link">muted link</a>,
-          a <a class="sb-link sb-link-subtle" href="#link">subtle link</a>, an
+          A <a class="sb-link" href="#link">primary link</a>, a
+          <a class="sb-link sb-link-muted" href="#link">muted link</a>, a
+          <a class="sb-link sb-link-subtle" href="#link">subtle link</a>, an
           <a class="sb-link sb-link-external" href="#link">external link</a>, an
           <a class="sb-link sb-link-inherit" href="#link">inherited-ink link</a>, a
-          <a class="sb-link" href="#link"><svg class="sb-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14L21 3M15 3h6v6M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>link with icon</a>, and a
-          <a class="sb-link" href="#link" aria-disabled="true">disabled link</a>. Inline code in a link: <a class="sb-link" href="#link"><code class="sb-code">sb-link</code></a>.
+          <a class="sb-link" href="#link"
+            ><svg
+              class="sb-link-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 14L21 3M15 3h6v6M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"
+              /></svg
+            >link with icon</a
+          >, and a <a class="sb-link" href="#link" aria-disabled="true">disabled link</a>. Inline
+          code in a link: <a class="sb-link" href="#link"><code class="sb-code">sb-link</code></a
+          >.
         </p>
         <nav class="demo-row" aria-label="Nav links">
           <a class="sb-link sb-link-nav" href="#link" aria-current="page">Overview</a>
@@ -777,16 +1589,36 @@
       <section class="demo-section" aria-labelledby="code">
         <h2 id="code">Code</h2>
         <p>
-          Inline <code class="sb-code">sb-code</code>, <code class="sb-code sb-code-primary">sb-code-primary</code>,
-          <code class="sb-code sb-code-secondary">sb-code-secondary</code>, <code class="sb-code sb-code-muted">sb-code-muted</code>
-          and <code class="sb-code sb-code-wrap">sb-code-wrap lets a very long identifier like open77_resource_manifest_version break across lines</code>.
+          Inline <code class="sb-code">sb-code</code>,
+          <code class="sb-code sb-code-primary">sb-code-primary</code>,
+          <code class="sb-code sb-code-secondary">sb-code-secondary</code>,
+          <code class="sb-code sb-code-muted">sb-code-muted</code> and
+          <code class="sb-code sb-code-wrap"
+            >sb-code-wrap lets a very long identifier like open77_resource_manifest_version break
+            across lines</code
+          >.
         </p>
         <div class="demo-cols">
           <figure class="sb-pre sb-pre-lines">
             <div class="sb-pre-header">
-              <span class="sb-pre-filename"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>open77.lua</span>
+              <span class="sb-pre-filename"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                  <path d="M14 3v6h6" /></svg
+                >open77.lua</span
+              >
               <span class="sb-pre-lang">lua</span>
-              <div class="sb-pre-actions"><button type="button" class="sb-btn sb-btn-ghost sb-btn-neutral sb-btn-xs">Copy</button></div>
+              <div class="sb-pre-actions">
+                <button type="button" class="sb-btn sb-btn-ghost sb-btn-neutral sb-btn-xs">
+                  Copy
+                </button>
+              </div>
             </div>
             <pre><code><span class="sb-line">resource "static-bloom-hud"</span>
 <span class="sb-line">version "1.0.0"</span>
@@ -794,7 +1626,9 @@
 <span class="sb-line">web_files { "dist/**" }</span>
 <span class="sb-line sb-line-del">client_script "old.lua"</span>
 <span class="sb-line sb-line-add">client_script "client.lua"</span></code></pre>
-            <figcaption class="sb-pre-caption">Line numbers via counters; highlight / add / del line helpers.</figcaption>
+            <figcaption class="sb-pre-caption">
+              Line numbers via counters; highlight / add / del line helpers.
+            </figcaption>
           </figure>
 
           <div class="sb-stack">
@@ -804,7 +1638,9 @@
 <span class="sb-line">Packages: +3</span>
 <span class="sb-line sb-prompt">pnpm build:css</span></code></pre>
             </figure>
-            <pre class="sb-pre sb-pre-wrap"><code>pre.sb-pre with sb-pre-wrap: a very long line that would otherwise scroll horizontally wraps instead, keeping the whole statement visible on narrow viewports like a 390px phone.</code></pre>
+            <pre
+              class="sb-pre sb-pre-wrap"
+            ><code>pre.sb-pre with sb-pre-wrap: a very long line that would otherwise scroll horizontally wraps instead, keeping the whole statement visible on narrow viewports like a 390px phone.</code></pre>
             <figure class="sb-pre">
               <pre><code><span class="sb-line">function focus() {</span>
 <span class="sb-line sb-line-focus">  return 'sb-line-focus dims the other lines'</span>
@@ -819,45 +1655,100 @@
       <section class="demo-section" aria-labelledby="layout">
         <h2 id="layout">Container &amp; layout</h2>
         <div class="sb-stack sb-stack-2">
-          <div class="sb-container sb-container-sm"><div class="demo-box">sb-container-sm (40rem)</div></div>
-          <div class="sb-container sb-container-md"><div class="demo-box">sb-container-md (48rem)</div></div>
-          <div class="sb-container sb-container-lg"><div class="demo-box">sb-container-lg (64rem)</div></div>
-          <div class="sb-container"><div class="demo-box">sb-container (72rem, responsive padding)</div></div>
-          <div class="sb-container sb-container-xl"><div class="demo-box">sb-container-xl (80rem)</div></div>
-          <div class="sb-container sb-container-prose"><div class="demo-box">sb-container-prose (65ch)</div></div>
-          <div class="sb-container sb-container-fluid sb-container-flush"><div class="demo-box">sb-container-fluid sb-container-flush</div></div>
-          <div class="sb-container sb-container-sm sb-container-start"><div class="demo-box">sb-container-start</div></div>
+          <div class="sb-container sb-container-sm">
+            <div class="demo-box">sb-container-sm (40rem)</div>
+          </div>
+          <div class="sb-container sb-container-md">
+            <div class="demo-box">sb-container-md (48rem)</div>
+          </div>
+          <div class="sb-container sb-container-lg">
+            <div class="demo-box">sb-container-lg (64rem)</div>
+          </div>
+          <div class="sb-container">
+            <div class="demo-box">sb-container (72rem, responsive padding)</div>
+          </div>
+          <div class="sb-container sb-container-xl">
+            <div class="demo-box">sb-container-xl (80rem)</div>
+          </div>
+          <div class="sb-container sb-container-prose">
+            <div class="demo-box">sb-container-prose (65ch)</div>
+          </div>
+          <div class="sb-container sb-container-fluid sb-container-flush">
+            <div class="demo-box">sb-container-fluid sb-container-flush</div>
+          </div>
+          <div class="sb-container sb-container-sm sb-container-start">
+            <div class="demo-box">sb-container-start</div>
+          </div>
         </div>
 
         <div class="demo-cols">
           <div class="demo-outline">
             <p class="sb-eyebrow demo-label">sb-stack / sb-stack-1 / sb-stack-split</p>
             <div class="sb-stack sb-stack-1" style="--sb-stack-gap: var(--sb-space-1)">
-              <div class="demo-box">one</div><div class="demo-box">two</div><div class="demo-box">three</div>
+              <div class="demo-box">one</div>
+              <div class="demo-box">two</div>
+              <div class="demo-box">three</div>
             </div>
-            <div class="sb-stack sb-stack-split" style="min-height: 9rem; margin-block-start: var(--sb-space-4)">
-              <div class="demo-box">top</div><div class="demo-box">pushed to the end</div>
+            <div
+              class="sb-stack sb-stack-split"
+              style="min-height: 9rem; margin-block-start: var(--sb-space-4)"
+            >
+              <div class="demo-box">top</div>
+              <div class="demo-box">pushed to the end</div>
             </div>
           </div>
           <div class="demo-outline">
             <p class="sb-eyebrow demo-label">sb-cluster / -between / -center / -end / -nowrap</p>
             <div class="sb-stack sb-stack-3">
-              <div class="sb-cluster"><span class="sb-badge sb-badge-soft">cluster</span><span class="sb-badge sb-badge-soft">wraps</span><span class="sb-badge sb-badge-soft">by default</span></div>
-              <div class="sb-cluster sb-cluster-between"><span class="sb-badge">start</span><span class="sb-badge">end</span></div>
-              <div class="sb-cluster sb-cluster-center sb-cluster-3"><span class="sb-badge sb-badge-outline">centered</span><span class="sb-badge sb-badge-outline">gap 3</span></div>
-              <div class="sb-cluster sb-cluster-end sb-cluster-1"><span class="sb-badge sb-badge-outline">end</span><span class="sb-badge sb-badge-outline">gap 1</span></div>
-              <div class="sb-cluster sb-cluster-nowrap sb-cluster-baseline"><span class="demo-box">spacer</span><span class="sb-spacer"></span><span class="demo-box">end</span></div>
+              <div class="sb-cluster">
+                <span class="sb-badge sb-badge-soft">cluster</span
+                ><span class="sb-badge sb-badge-soft">wraps</span
+                ><span class="sb-badge sb-badge-soft">by default</span>
+              </div>
+              <div class="sb-cluster sb-cluster-between">
+                <span class="sb-badge">start</span><span class="sb-badge">end</span>
+              </div>
+              <div class="sb-cluster sb-cluster-center sb-cluster-3">
+                <span class="sb-badge sb-badge-outline">centered</span
+                ><span class="sb-badge sb-badge-outline">gap 3</span>
+              </div>
+              <div class="sb-cluster sb-cluster-end sb-cluster-1">
+                <span class="sb-badge sb-badge-outline">end</span
+                ><span class="sb-badge sb-badge-outline">gap 1</span>
+              </div>
+              <div class="sb-cluster sb-cluster-nowrap sb-cluster-baseline">
+                <span class="demo-box">spacer</span><span class="sb-spacer"></span
+                ><span class="demo-box">end</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="demo-outline">
-          <p class="sb-eyebrow demo-label">sb-grid (auto-fit minmax 16rem) · sb-grid-sm · sb-grid-3 · span helpers</p>
+          <p class="sb-eyebrow demo-label">
+            sb-grid (auto-fit minmax 16rem) · sb-grid-sm · sb-grid-3 · span helpers
+          </p>
           <div class="sb-stack">
-            <div class="sb-grid"><div class="demo-box">auto</div><div class="demo-box">fit</div><div class="demo-box">16rem</div><div class="demo-box">min</div></div>
-            <div class="sb-grid sb-grid-sm sb-grid-fill"><div class="demo-box">fill</div><div class="demo-box">10rem</div><div class="demo-box">min</div></div>
-            <div class="sb-grid sb-grid-3"><div class="demo-box sb-grid-span-2">span-2</div><div class="demo-box">1</div><div class="demo-box sb-grid-span-full">span-full</div></div>
-            <div class="sb-grid sb-grid-2 sb-grid-dense sb-grid-lg"><div class="demo-box">2 cols</div><div class="demo-box">dense</div></div>
+            <div class="sb-grid">
+              <div class="demo-box">auto</div>
+              <div class="demo-box">fit</div>
+              <div class="demo-box">16rem</div>
+              <div class="demo-box">min</div>
+            </div>
+            <div class="sb-grid sb-grid-sm sb-grid-fill">
+              <div class="demo-box">fill</div>
+              <div class="demo-box">10rem</div>
+              <div class="demo-box">min</div>
+            </div>
+            <div class="sb-grid sb-grid-3">
+              <div class="demo-box sb-grid-span-2">span-2</div>
+              <div class="demo-box">1</div>
+              <div class="demo-box sb-grid-span-full">span-full</div>
+            </div>
+            <div class="sb-grid sb-grid-2 sb-grid-dense sb-grid-lg">
+              <div class="demo-box">2 cols</div>
+              <div class="demo-box">dense</div>
+            </div>
           </div>
         </div>
 
@@ -865,16 +1756,28 @@
           <div class="demo-outline">
             <p class="sb-eyebrow demo-label">sb-center / -text / -intrinsic / -xy</p>
             <div class="sb-stack sb-stack-3">
-              <div class="sb-center sb-center-text" style="--sb-center-max: 24rem"><div class="demo-box">sb-center 24rem, text centered</div></div>
-              <div class="sb-center sb-center-intrinsic"><span class="sb-badge sb-badge-soft sb-badge-primary">intrinsic</span></div>
-              <div class="sb-center sb-center-xy" style="--sb-center-min-height: 5rem"><span class="demo-box">xy</span></div>
+              <div class="sb-center sb-center-text" style="--sb-center-max: 24rem">
+                <div class="demo-box">sb-center 24rem, text centered</div>
+              </div>
+              <div class="sb-center sb-center-intrinsic">
+                <span class="sb-badge sb-badge-soft sb-badge-primary">intrinsic</span>
+              </div>
+              <div class="sb-center sb-center-xy" style="--sb-center-min-height: 5rem">
+                <span class="demo-box">xy</span>
+              </div>
             </div>
           </div>
           <div class="demo-outline">
             <p class="sb-eyebrow demo-label">sb-sidebar / sb-sidebar-end</p>
             <div class="sb-stack sb-stack-3">
-              <div class="sb-sidebar" style="--sb-sidebar-width: 10rem"><div class="demo-box">side</div><div class="demo-box">main</div></div>
-              <div class="sb-sidebar sb-sidebar-end" style="--sb-sidebar-width: 10rem"><div class="demo-box">main</div><div class="demo-box">side</div></div>
+              <div class="sb-sidebar" style="--sb-sidebar-width: 10rem">
+                <div class="demo-box">side</div>
+                <div class="demo-box">main</div>
+              </div>
+              <div class="sb-sidebar sb-sidebar-end" style="--sb-sidebar-width: 10rem">
+                <div class="demo-box">main</div>
+                <div class="demo-box">side</div>
+              </div>
             </div>
           </div>
         </div>

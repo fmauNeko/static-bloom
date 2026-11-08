@@ -127,7 +127,10 @@
     font-size: var(--sb-text-xs);
     font-weight: 600;
     color: var(--sb-primary);
-    background-color: var(--sb-primary-soft, color-mix(in oklab, var(--sb-primary) 16%, transparent));
+    background-color: var(
+      --sb-primary-soft,
+      color-mix(in oklab, var(--sb-primary) 16%, transparent)
+    );
     border: 0;
     border-radius: var(--sb-radius-sm);
     cursor: pointer;
@@ -170,7 +173,10 @@
     background-color: var(--sb-panel);
   }
   .sb-select option:checked {
-    background-color: var(--sb-primary-soft, color-mix(in oklab, var(--sb-primary) 16%, transparent));
+    background-color: var(
+      --sb-primary-soft,
+      color-mix(in oklab, var(--sb-primary) 16%, transparent)
+    );
   }
 
   .sb-input-sm {

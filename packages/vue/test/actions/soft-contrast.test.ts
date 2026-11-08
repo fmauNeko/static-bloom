@@ -6,7 +6,7 @@ import { renderWithProvider } from '../helpers'
 
 const FLAVORS = ['dusk', 'midnight', 'blackout', 'daybreak'] as const
 const SURFACES = ['canvas', 'canvas-subtle', 'panel', 'canvas-sunken'] as const
-const INTENTS = ['primary', 'secondary', 'info', 'success', 'warning', 'danger'] as const
+const INTENTS = ['primary', 'secondary', 'neutral', 'info', 'success', 'warning', 'danger'] as const
 const ACCENTS = [
   'plasma',
   'laser',

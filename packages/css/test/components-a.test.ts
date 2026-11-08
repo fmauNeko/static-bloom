@@ -220,6 +220,12 @@ describe('group A component classes', () => {
     expect(components).toMatch(/\.sb-input-lg\s*\{\s*--_h:\s*3rem/)
   })
 
+  test('the neutral soft button uses the same 16% tint as the Vue button', () => {
+    expect(components).toMatch(
+      /\.sb-btn-neutral\s*\{[^}]*--_soft:\s*color-mix\(in oklab,\s*var\(--sb-fg\) 16%,\s*transparent\)/,
+    )
+  })
+
   test('each source file ships a prefers-reduced-motion block when it animates', async () => {
     for (const name of GROUP_A_FILES) {
       const css = await readFile(url(`src/components/${name}.css`), 'utf8')

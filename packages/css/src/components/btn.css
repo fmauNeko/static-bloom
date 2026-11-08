@@ -77,7 +77,7 @@
   .sb-btn-neutral {
     --_intent: var(--sb-fg);
     --_on: var(--sb-canvas);
-    --_soft: color-mix(in oklab, var(--sb-fg) 12%, transparent);
+    --_soft: color-mix(in oklab, var(--sb-fg) 16%, transparent);
   }
   .sb-btn-info {
     --_intent: var(--sb-info);

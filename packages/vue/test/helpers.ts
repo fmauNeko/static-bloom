@@ -88,8 +88,30 @@ export interface AxeOptions {
   runOptions?: RunOptions
 }
 
-/** Run axe-core on `element` and fail listing every violation's rule id and targets. */
+/**
+ * axe derives contrast from rendered opacity, so a popup still running its enter animation reads as
+ * low contrast. Wait for every finite animation in the audited subtree; infinite ones (spinners,
+ * shimmer) never settle and are skipped. A cancelled animation rejects with AbortError: that is settled.
+ */
+async function settleAnimations(element: Element): Promise<void> {
+  const finite = element
+    .getAnimations({ subtree: true })
+    .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime ?? Number.POSITIVE_INFINITY))
+  await Promise.all(
+    finite.map((animation) =>
+      animation.finished.then(
+        () => undefined,
+        (error: unknown) => {
+          if (!(error instanceof DOMException && error.name === 'AbortError')) throw error
+        },
+      ),
+    ),
+  )
+}
+
+/** Run axe-core on `element` once its animations settle and fail listing every violation's rule id and targets. */
 export async function expectNoAxeViolations(element: Element, options: AxeOptions = {}): Promise<void> {
+  await settleAnimations(element)
   const rules: Record<string, { enabled: boolean }> = {}
   for (const id of options.disableRules ?? []) rules[id] = { enabled: false }
   const results = await axe.run(element, { rules, ...options.runOptions })

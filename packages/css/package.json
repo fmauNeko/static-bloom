@@ -5,13 +5,17 @@
   "type": "module",
   "files": [
     "dist",
-    "src"
+    "src",
+    "static-bloom.d.ts"
   ],
   "sideEffects": [
     "**/*.css"
   ],
   "exports": {
-    ".": "./dist/static-bloom.css",
+    ".": {
+      "types": "./static-bloom.d.ts",
+      "default": "./dist/static-bloom.css"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css",
     "./base.css": "./dist/base.css",

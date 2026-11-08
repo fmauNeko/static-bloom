@@ -1,12 +1,226 @@
+/* Docs stylesheet, loaded after @static-bloom/starlight/styles.css (contract §6.3 layer order). */
 @layer base, starlight, theme, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 @import '@static-bloom/tailwind';
 @import '@static-bloom/vue/tailwind.css';
+
+/* Live demos use the framework-free classes. Each file below wraps its rules in the components or
+   utilities layer, so `sb-*` classes beat Starlight's layered styles and lose to Tailwind utilities.
+   base.css is left out (Starlight owns the reset); its class-only typography roles and the shared
+   keyframes (sb-spin, sb-pulse-glow, sb-flicker) come from the raw sources instead. motion.css also
+   brings the reduced-motion switch that the full bundle applies. */
+@import '@static-bloom/css/src/motion.css';
+@import '@static-bloom/css/src/typography.css';
+@import '@static-bloom/css/components.css';
+@import '@static-bloom/css/utilities.css';
+
 @layer base {
   *,
   ::before,
   ::after {
     border: 0 solid;
+  }
+}
+
+@layer components {
+  /* Live demo stage. Wraps rendered examples in `not-content` so Starlight's prose rules
+     (margins, heading and link styles) stay out of them. */
+  .sb-docs-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sb-space-3);
+    margin-block: var(--sb-space-6);
+    padding: var(--sb-space-6);
+    color: var(--sb-fg);
+    background-color: var(--sb-canvas-subtle);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
+  }
+
+  .sb-docs-demo-stack {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--sb-space-4);
+  }
+
+  .sb-docs-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    align-items: start;
+    gap: var(--sb-space-5);
+  }
+
+  /* A busy neon stand-in for game imagery: light pools, stripes and a dark-to-accent wash. Glass
+     and HUD demos sit on it to show legibility over arbitrary pictures. */
+  .sb-docs-demo-game {
+    background-color: var(--sb-crust);
+    background-image:
+      repeating-linear-gradient(
+        115deg,
+        transparent 0 2.5rem,
+        color-mix(in oklab, var(--sb-halogen) 30%, transparent) 2.5rem 2.75rem,
+        transparent 2.75rem 6rem
+      ),
+      radial-gradient(28rem 14rem at 15% 110%, var(--sb-plasma), transparent 65%),
+      radial-gradient(26rem 16rem at 85% -10%, var(--sb-ion), transparent 65%),
+      radial-gradient(16rem 10rem at 60% 60%, var(--sb-acid), transparent 70%),
+      linear-gradient(160deg, var(--sb-ultraviolet), var(--sb-crust));
+    border-color: transparent;
+  }
+
+  /* A "screen" for HUD demos: widgets pinned to the corners of a game backdrop. */
+  .sb-docs-hud {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) minmax(0, 16rem);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'vitals . objective'
+      '. . .'
+      'hints hints toast';
+    align-items: start;
+    gap: var(--sb-space-4);
+    min-block-size: 30rem;
+    padding: var(--sb-space-5);
+    overflow: clip;
+  }
+
+  .sb-docs-hud > [data-area='vitals'] {
+    grid-area: vitals;
+  }
+
+  .sb-docs-hud > [data-area='objective'] {
+    grid-area: objective;
+  }
+
+  .sb-docs-hud > [data-area='hints'] {
+    grid-area: hints;
+    align-self: end;
+    justify-self: start;
+  }
+
+  .sb-docs-hud > [data-area='toast'] {
+    grid-area: toast;
+    align-self: end;
+  }
+
+  /* Key hints never sit straight on the game: a glass strip carries them. */
+  .sb-docs-hud-strip {
+    padding: var(--sb-space-2) var(--sb-space-4);
+    border-radius: var(--sb-radius-md);
+  }
+
+  @media (max-width: 50rem) {
+    .sb-docs-hud {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas: 'vitals' 'objective' 'hints' 'toast';
+      min-block-size: 0;
+    }
+  }
+
+  .sb-docs-demo > :is(p, h3, h4, ul),
+  .sb-docs-demo .sb-docs-demo {
+    margin: 0;
+  }
+
+  .sb-docs-demo code {
+    font-family: var(--sb-font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Token tiles (radius, shadow, surface and effect samples). */
+  .sb-docs-tile {
+    display: grid;
+    align-content: end;
+    gap: var(--sb-space-1);
+    min-block-size: 6.5rem;
+    padding: var(--sb-space-4);
+    color: var(--sb-fg);
+    background-color: var(--sb-panel);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-md);
+    font-weight: 600;
+  }
+
+  .sb-docs-tile code {
+    font-size: var(--sb-text-xs);
+    font-weight: 400;
+    color: var(--sb-fg-muted);
+  }
+
+  .sb-docs-tile-neon {
+    border-color: color-mix(in oklab, var(--sb-glow-color) 70%, var(--sb-line));
+  }
+
+  /* Spacing ruler: token name beside a bar of that width. */
+  .sb-docs-ruler {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) 4rem;
+    align-items: center;
+    gap: var(--sb-space-3);
+    inline-size: 100%;
+  }
+
+  .sb-docs-ruler i {
+    display: block;
+    block-size: 0.625rem;
+    inline-size: var(--size);
+    background-image: var(--sb-gradient-bloom);
+    border-radius: var(--sb-radius-xs);
+  }
+
+  .sb-docs-ruler span {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    color: var(--sb-fg-muted);
+    text-align: end;
+  }
+
+  /* sb-table leaves header cells to the browser's centered default; start-align them like their
+     columns. Zero specificity, so .sb-table-num keeps numbers end-aligned. */
+  :where(.sb-table th) {
+    text-align: start;
+  }
+
+  /* Tables that render palette data (sb-table inside sb-table-wrap) keep their own spacing. */
+  .sb-docs-table {
+    margin-block: var(--sb-space-6);
+  }
+
+  .sb-docs-table code {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    color: var(--sb-fg-muted);
+    white-space: nowrap;
+  }
+
+  .sb-docs-table .sb-docs-mono {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Color chip used by every generated table. `--swatch` holds any CSS color. */
+  .sb-docs-swatch {
+    display: inline-block;
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    vertical-align: middle;
+    background-color: var(--swatch);
+    border-radius: var(--sb-radius-sm);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sb-fg) 16%, transparent);
+  }
+
+  .sb-docs-swatch-sm {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
   }
 }

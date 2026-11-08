@@ -1,0 +1,28 @@
+---
+/* One markup string, rendered twice: as the live demo and as the highlighted code beneath it, so
+   the example you see and the example you copy cannot drift apart. The click and keyboard wiring
+   for native dialogs and tab lists ships once per page (see native-behaviors.js). */
+import type { ComponentProps } from 'astro/types'
+import { Code } from '@astrojs/starlight/components'
+import Demo from '../Demo.astro'
+
+type Props = Omit<ComponentProps<typeof Demo>, 'class' | 'label'> & {
+  /** The demo markup. Declared once in the page and passed here. */
+  readonly code: string
+  /** Accessible name of the demo region. */
+  readonly label: string
+  /** Title shown on the code frame. */
+  readonly title?: string
+}
+
+const { code, label, title, ...demo } = Astro.props
+---
+
+<Demo label={label} {...demo}><Fragment set:html={code} /></Demo>
+<Code code={code} lang="html" title={title} />
+
+<script>
+  import { bindNativeBehaviors } from './native-behaviors.js'
+
+  bindNativeBehaviors()
+</script>

@@ -1,0 +1,8 @@
+export { default as SbAvatar } from './SbAvatar.vue'
+export type { SbAvatarProps, SbAvatarStatus } from './SbAvatar.vue'
+export { default as SbAvatarImage } from './SbAvatarImage.vue'
+export type { SbAvatarImageProps } from './SbAvatarImage.vue'
+export { default as SbAvatarFallback } from './SbAvatarFallback.vue'
+export type { SbAvatarFallbackProps } from './SbAvatarFallback.vue'
+export { default as SbAvatarGroup } from './SbAvatarGroup.vue'
+export type { SbAvatarGroupProps } from './SbAvatarGroup.vue'

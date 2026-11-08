@@ -1,0 +1,67 @@
+---
+/* The `chip` recipe from the Class merging page, built with the `tv` that @static-bloom/vue exports
+   (createTV with twMergeConfig) and evaluated at build time: each row renders the chip and shows
+   the class list the recipe produced. Keep the recipe in sync with the code block on that page. */
+import { tv } from '@static-bloom/vue'
+
+const chip = tv({
+  base: 'inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-xs',
+  variants: {
+    intent: {
+      primary: 'bg-primary/15 text-primary',
+      danger: 'bg-danger/15 text-danger',
+    },
+    glowing: { true: 'glow-sm' },
+  },
+  compoundVariants: [{ intent: 'danger', glowing: true, class: 'glow-danger' }],
+  defaultVariants: { intent: 'primary' },
+})
+
+const rows = [
+  { call: 'chip()', classes: chip() },
+  { call: 'chip({ glowing: true })', classes: chip({ glowing: true }) },
+  { call: "chip({ intent: 'danger', glowing: true })", classes: chip({ intent: 'danger', glowing: true }) },
+  { call: "chip({ intent: 'danger', class: 'rounded-full' })", classes: chip({ intent: 'danger', class: 'rounded-full' }) },
+]
+---
+
+<div class="not-content sb-table-wrap sb-docs-table">
+  <table class="sb-table">
+    <caption class="sb-sr-only">Calls of the chip recipe, the rendered chip and the resulting class list</caption>
+    <thead>
+      <tr>
+        <th scope="col">Call</th>
+        <th scope="col">Rendered</th>
+        <th scope="col">Classes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td>
+              <code>{row.call}</code>
+            </td>
+            <td class="sample">
+              <span class={row.classes}>wanted</span>
+            </td>
+            <td>
+              <code class="classes">{row.classes}</code>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .sample {
+    padding-inline: var(--sb-space-5);
+  }
+
+  .classes {
+    color: var(--sb-fg);
+    white-space: normal;
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+/* Mini UI rendered inside one flavor: a nested `data-flavor` + `data-theme` scope built from the
+   CSS component classes. The HUD mock is illustrative; the button switches the site's flavor. */
+import { flavors } from '@static-bloom/palette'
+import type { FlavorName } from '@static-bloom/palette'
+import { themeOf } from '../lib/palette'
+
+interface Props {
+  readonly flavor: FlavorName
+  readonly tagline: string
+}
+
+const flavor = flavors[Astro.props.flavor]
+const theme = themeOf(flavor)
+const intents = ['primary', 'secondary', 'info', 'success', 'warning', 'danger'] as const
+---
+
+<article class="preview" data-flavor={flavor.id} data-theme={theme}>
+  <header class="head">
+    <h3 class="name">{flavor.name}</h3>
+    <span class="sb-badge sb-badge-sm sb-badge-neutral">{theme}</span>
+  </header>
+  <p class="tagline">{Astro.props.tagline}</p>
+  <div class="hud" aria-hidden="true">
+    <div class="sb-stat sb-stat-sm sb-stat-success" style="--sb-value: 72">
+      <span class="sb-stat-label">HP</span>
+      <span class="sb-meter"><span class="sb-meter-fill"></span></span>
+      <span class="sb-stat-value">72</span>
+    </div>
+    <div class="sb-stat sb-stat-sm sb-stat-info" style="--sb-value: 45">
+      <span class="sb-stat-label">STA</span>
+      <span class="sb-meter"><span class="sb-meter-fill"></span></span>
+      <span class="sb-stat-value">45</span>
+    </div>
+    <div class="intents">
+      {intents.map((intent) => <span class="intent" style={`--swatch: var(--sb-${intent})`} />)}
+    </div>
+  </div>
+  <button
+    type="button"
+    class="sb-btn sb-btn-sm sb-btn-soft sb-btn-block use"
+    data-use-flavor={flavor.id}
+    aria-pressed="false"
+  >
+    Use {flavor.name}
+  </button>
+  <code class="attr">data-flavor="{flavor.id}"</code>
+</article>
+
+<style>
+  .preview {
+    display: grid;
+    align-content: start;
+    gap: var(--sb-space-3);
+    min-inline-size: 0;
+    padding: var(--sb-space-5);
+    color: var(--sb-fg);
+    background-color: var(--sb-canvas);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-xl);
+    box-shadow: var(--sb-shadow-md);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sb-space-2);
+  }
+
+  .name {
+    margin: 0;
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-xl);
+    font-weight: 650;
+    letter-spacing: var(--sb-tracking-tight);
+    color: var(--sb-fg);
+  }
+
+  .tagline {
+    margin: 0;
+    min-block-size: 2lh;
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-snug);
+    color: var(--sb-fg-muted);
+  }
+
+  .hud {
+    display: grid;
+    gap: var(--sb-space-2);
+    padding: var(--sb-space-3);
+    background-color: var(--sb-canvas-sunken);
+    border-radius: var(--sb-radius-md);
+  }
+
+  .intents {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--sb-space-1);
+    margin-block-start: var(--sb-space-1);
+  }
+
+  .intent {
+    block-size: 0.5rem;
+    background-color: var(--swatch);
+    border-radius: var(--sb-radius-full);
+  }
+
+  .use[aria-pressed='true'] {
+    color: var(--sb-on-primary);
+    background-color: var(--sb-primary);
+  }
+
+  .attr {
+    font-family: var(--sb-font-mono);
+    font-size: var(--sb-text-xs);
+    color: var(--sb-fg-subtle);
+  }
+</style>

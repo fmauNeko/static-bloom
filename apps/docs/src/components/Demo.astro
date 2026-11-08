@@ -1,0 +1,37 @@
+---
+/* Live demo stage: a `not-content` region (Starlight prose stays out) that can scope a flavor or
+   accent and sit on a stand-in for game imagery. Styles: `.sb-docs-demo*` in global.css. */
+import { flavors } from '@static-bloom/palette'
+import type { AccentName, FlavorName } from '@static-bloom/palette'
+import { themeOf } from '../lib/palette'
+
+interface Props {
+  /** cluster: wrapping row (default) · stack: column · grid: intrinsic columns */
+  readonly layout?: 'cluster' | 'stack' | 'grid'
+  readonly flavor?: FlavorName
+  readonly accent?: AccentName
+  /** `game` paints a busy neon backdrop to test legibility over game imagery. */
+  readonly backdrop?: 'none' | 'game'
+  readonly label?: string
+  readonly class?: string
+}
+
+const { layout = 'cluster', flavor, accent, backdrop = 'none', label, class: className } = Astro.props
+const theme = flavor === undefined ? undefined : themeOf(flavors[flavor])
+---
+
+<div
+  class:list={[
+    'not-content sb-docs-demo',
+    layout !== 'cluster' && `sb-docs-demo-${layout}`,
+    backdrop === 'game' && 'sb-docs-demo-game',
+    className,
+  ]}
+  data-flavor={flavor}
+  data-theme={theme}
+  data-accent={accent}
+  role={label ? 'group' : undefined}
+  aria-label={label}
+>
+  <slot />
+</div>

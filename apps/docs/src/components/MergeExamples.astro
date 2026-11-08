@@ -1,0 +1,55 @@
+---
+/* `cn()` calls evaluated at build time with @static-bloom/tailwind/merge, so every result shown
+   is the real output of the shipped merge configuration. */
+import { cn } from '@static-bloom/tailwind/merge'
+
+const calls: readonly (readonly string[])[] = [
+  ['glow glow-ion', 'glow-lg'],
+  ['shadow-md', 'glow-sm'],
+  ['text-glow text-glow-plasma', 'text-glow-acid'],
+  ['text-sm text-fg', 'text-fg-muted'],
+  ['bg-canvas px-4', 'bg-panel'],
+  ['bg-panel backdrop-blur-sm', 'glass'],
+  ['bg-bloom', 'scanlines'],
+  ['static', 'relative'],
+  ['rounded-md shadow-sm', 'rounded-xl shadow-overlay'],
+  ['font-sans', 'font-display'],
+  ['animate-fade-in', 'animate-pulse-glow'],
+]
+const rows = calls.map((args) => ({
+  call: `cn(${args.map((arg) => `'${arg}'`).join(', ')})`,
+  result: cn(...args),
+}))
+---
+
+<div class="not-content sb-table-wrap sb-docs-table">
+  <table class="sb-table">
+    <caption class="sb-sr-only">cn() calls and their merged class lists</caption>
+    <thead>
+      <tr>
+        <th scope="col">Call</th>
+        <th scope="col">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td>
+              <code>{row.call}</code>
+            </td>
+            <td>
+              <code class="result">'{row.result}'</code>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .result {
+    color: var(--sb-fg);
+  }
+</style>

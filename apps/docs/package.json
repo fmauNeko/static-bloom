@@ -14,22 +14,23 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro sync && tsc --noEmit"
+    "typecheck": "astro check && tsc --noEmit"
   },
   "dependencies": {
-    "astro": "catalog:",
     "@astrojs/starlight": "catalog:",
     "@astrojs/vue": "catalog:",
-    "vue": "catalog:",
-    "@static-bloom/starlight": "workspace:*",
+    "@lucide/vue": "catalog:",
     "@static-bloom/astro": "workspace:*",
     "@static-bloom/css": "workspace:*",
     "@static-bloom/palette": "workspace:*",
+    "@static-bloom/starlight": "workspace:*",
     "@static-bloom/tailwind": "workspace:*",
     "@static-bloom/vue": "workspace:*",
-    "@lucide/vue": "catalog:"
+    "astro": "catalog:",
+    "vue": "catalog:"
   },
   "devDependencies": {
+    "@astrojs/check": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:"

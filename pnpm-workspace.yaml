@@ -26,6 +26,7 @@ catalog:
   '@astrojs/vue': 7.1.2
   '@astrojs/mdx': 8.1.3
   '@astrojs/starlight-tailwind': 5.0.0
+  '@astrojs/check': 0.9.12
   astro-expressive-code: 0.44.3
   '@expressive-code/core': 0.44.3
   '@fontsource-variable/oxanium': 5.3.0
@@ -41,5 +42,9 @@ catalog:
 
 overrides:
   typescript: 6.0.3
+  # @napi-rs/wasm-runtime accepts ^1 || ^2.0.0-alpha for both peers; without a pin pnpm pairs a
+  # 2.0 beta runtime with a 1.x core, which crashes @astrojs/check on import.
+  '@emnapi/core': 1.11.3
+  '@emnapi/runtime': 1.11.3
 
 onlyBuiltDependencies: []

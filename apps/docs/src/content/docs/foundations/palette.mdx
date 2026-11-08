@@ -1,0 +1,93 @@
+---
+title: Palette
+description: Every Static Bloom color in all four flavors, generated from @static-bloom/palette with hex, RGB, OKLCH and contrast against the flavor's base.
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components'
+import PaletteStrip from '../../../components/PaletteStrip.astro'
+import PaletteTable from '../../../components/PaletteTable.astro'
+
+Each flavor has 24 named colors: twelve neutrals and twelve accents. The names are the API; the values are tuned per flavor. Colors were designed in OKLCH, gamut-mapped, and frozen as hex, the canonical form. RGB and OKLCH below are derived from that hex, and every table on this page is generated from the published package at build time.
+
+<PaletteStrip />
+
+**Neutrals**, darkest to lightest on dark flavors: `crust`, `mantle` and `base` are backgrounds; `surface0` to `surface2` are raised fills; `overlay0` to `overlay2` are lines and icons; `subtext0`, `subtext1` and `text` are text. Daybreak runs the background ramp the other way (`crust` darkest, `base` lightest). **Accents** are identical across the three dark flavors; Daybreak has a deeper set that stays readable on light backgrounds.
+
+The last column is the WCAG contrast ratio against the flavor's `base`. Ratios are truncated, never rounded up, and badges mark AAA (7:1), AA (4.5:1) and AA large text or UI (3:1). Backgrounds and hairlines sit below 3:1 by design.
+
+## Dusk
+
+The softest dark: plum ink with the lightest dark base, for long reading sessions.
+
+<PaletteTable flavor="dusk" />
+
+## Midnight
+
+The default dark: saturated midnight indigo. Websites and docs start here.
+
+<PaletteTable flavor="midnight" />
+
+## Blackout
+
+The deepest dark: near-black steel with the highest contrast, and the default for in-game HUDs drawn over game imagery.
+
+<PaletteTable flavor="blackout" />
+
+## Daybreak
+
+The light flavor: pale dawn lavender with a deeper accent set.
+
+<PaletteTable flavor="daybreak" />
+
+## Use the values
+
+<Tabs syncKey="palette-format">
+  <TabItem label="JavaScript">
+
+```ts
+import { flavors, flavorEntries, semanticRoles } from '@static-bloom/palette'
+import type { ColorName, FlavorName } from '@static-bloom/palette'
+
+const midnight = flavors.midnight
+midnight.colors.plasma.hex // '#fd65b2'
+midnight.colors.plasma.oklch // { l, c, h }
+midnight.colors[semanticRoles.primary].rgb // { r: 253, g: 101, b: 178 }
+
+for (const flavor of flavorEntries) console.log(flavor.id, flavor.dark, flavor.onAccent)
+```
+
+Each color carries `name`, `label`, `order`, `accent`, `hex`, `rgb`, `hsl` and `oklch`. Each flavor carries `id`, `name`, `order`, `dark`, `colors` and `onAccent`, the palette color used for text on solid accent fills. The package also exports `colorNames`, `neutralNames`, `accentNames`, `syntaxRoles` and the `FlavorName`, `DarkFlavorName`, `ColorName`, `NeutralName`, `AccentName`, `Flavor` and `ColorFormat` types. No color library is needed at runtime.
+
+  </TabItem>
+  <TabItem label="JSON">
+
+```js
+import palette from '@static-bloom/palette/palette.json' with { type: 'json' }
+
+palette.flavors.daybreak.colors.base.hex // '#f9f5fa'
+```
+
+The JSON holds the same data as the JavaScript exports, role maps included.
+
+  </TabItem>
+  <TabItem label="CSS">
+
+```css
+@import '@static-bloom/palette/css';
+
+body {
+  background: var(--sb-base);
+  color: var(--sb-text);
+}
+```
+
+`palette.css` declares `--sb-<color>` for all 24 colors in `@layer theme`, for Midnight on `:root` and for every `[data-flavor]` value, plus `--sb-on-accent`, `--sb-flavor-dark` (`1` or `0`) and `color-scheme`. Numeric suffixes are hyphenated: `--sb-surface-0`, `--sb-overlay-1`, `--sb-subtext-0`. To pin one flavor on `:root`, import its file instead:
+
+```css
+@import '@static-bloom/palette/css/blackout.css';
+```
+
+For components, prefer the semantic tokens from `@static-bloom/css` ([Color roles](/foundations/color-roles/)) over raw palette variables.
+
+  </TabItem>
+</Tabs>

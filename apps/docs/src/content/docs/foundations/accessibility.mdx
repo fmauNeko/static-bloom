@@ -1,0 +1,70 @@
+---
+title: Accessibility
+description: The palette's contrast gate with live results, focus rings, keyboard support, reduced motion and the extra rules for in-game pages.
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import ContrastGate from '../../../components/ContrastGate.astro'
+import Demo from '../../../components/Demo.astro'
+
+Static Bloom guarantees what a palette can guarantee: every color meant for text is readable on the backgrounds it is meant for, in every flavor. The rest (focus, keyboard, motion, layout) is built into the components and is yours to keep when you compose them.
+
+## Contrast gate
+
+`pnpm check:contrast` runs the palette gate and exits with an error on any failure, so a color that drops below its threshold cannot be released. The table recomputes the WCAG 2.x rules from the published palette when this site is built. Each cell shows the weakest pair the rule covers.
+
+<ContrastGate />
+
+The gate also checks identity: every dark accent must stay at least 0.07 ΔE<sub>OK</sub> from seven Cyberpunk 2077 UI reference colors. It prints APCA Lc values for text roles as information.
+
+What follows from the table:
+
+- `text` is 7:1 (AAA) on every background and 4.5:1 on raised fills; `subtext1` and `subtext0` are body-safe on the page backgrounds.
+- Every accent is AA on `crust`, `mantle`, `base` and `surface0`, so colored text, links and badges stay readable.
+- `on-accent` text is AA on every solid accent fill, which covers solid buttons and badges.
+- `overlay1` (`line-strong`) meets the 3:1 non-text minimum for input borders and control edges; `overlay0` (`line`) is decorative only.
+
+<Aside type="caution">
+  These are solid-color guarantees. Text over imagery, colors at reduced opacity, and new color pairs need checking where you use them. On in-game pages, put text on a glass or solid panel instead of straight on the game.
+</Aside>
+
+## Focus
+
+Every focusable element gets a visible ring on keyboard focus (`:focus-visible`): a 2px outline in `--sb-ring` (the primary intent) at a 2px offset, plus a small glow. Tab through these controls to see it:
+
+<Demo label="Focus rings">
+  <button type="button" class="sb-btn">Solid</button>
+  <button type="button" class="sb-btn sb-btn-outline sb-btn-secondary">Outline</button>
+  <a class="sb-link" href="#focus">Link</a>
+  <input class="sb-input" aria-label="Callsign" placeholder="Callsign" />
+</Demo>
+
+Tokens: `--sb-ring`, `--sb-ring-width` (2px), `--sb-ring-offset` (2px) and `--sb-ring-offset-color` (the canvas). Do not remove the outline; restyle it through the tokens instead.
+
+## Keyboard
+
+- **CSS components** build on native elements (`<button>`, `<a>`, `<details>`, `<dialog>`, the Popover API), so keyboard behavior comes from the browser.
+- **Vue components** wrap [Reka UI](https://reka-ui.com/) primitives: arrow-key roving focus in toolbars and toggle groups, typeahead in lists, Escape to close the topmost overlay, focus trapped inside dialogs and returned to the trigger on close, and the ARIA roles and states each pattern needs.
+- Icon-only buttons need an accessible name: give them `aria-label`, since `title` tooltips are not allowed in game.
+
+## Motion
+
+Decorative animation stops under `prefers-reduced-motion: reduce`: durations collapse, loops run once, and the Tailwind `animate-*` utilities switch off. See [Effects & motion](/foundations/effects-motion/#motion).
+
+## Color is never the only signal
+
+Intent colors always travel with words or icons: alerts have titles, badges have text, stat bars show their value, and form errors are written out under the field with `aria-invalid` set. Keep that pairing when you compose your own components.
+
+## Targets
+
+Button heights are 1.75rem (`xs`), 2rem (`sm`), 2.5rem (`md`, the default) and 3rem (`lg`), above the 24px WCAG 2.2 minimum. Inputs are 2.5rem tall. On touch layouts, prefer `md` or larger.
+
+## In-game pages
+
+OPEN//77 pages are Chromium pages drawn over the game, which adds constraints:
+
+- **No native popups.** `<select>`, date, time and color inputs, `<datalist>` and `title` tooltips open browser-drawn popups that do not render reliably over the game. The Vue components draw every list, popover and tooltip in the page instead.
+- **Legibility over any scene.** Use Blackout, glass or solid panels, and enough size for text; never rely on the scene behind a page being dark.
+- **Focus belongs to the game.** A page that takes keyboard focus stops game input. Release it on every exit path, and give each dialog a visible close button, because the platform handles Escape itself unless the page asks to consume it.
+
+[In-game UIs](/open77/in-game/) has the details and the client API.

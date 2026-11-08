@@ -1,0 +1,45 @@
+---
+title: Color roles
+description: Semantic color tokens, what each accent means, and the syntax highlighting roles, generated from @static-bloom/palette.
+---
+
+import AccentTable from '../../../components/AccentTable.astro'
+import SyntaxTable from '../../../components/SyntaxTable.astro'
+import TokenTable from '../../../components/TokenTable.astro'
+
+Components never reference a raw palette color. They use semantic roles, which resolve to a palette color in the nearest flavor scope. The same names work as CSS variables (`--sb-canvas`) and as Tailwind color keys (`bg-canvas`, `text-fg-muted`, `border-line-strong`).
+
+## Semantic tokens
+
+Generated from `semanticRoles`. The swatches are the token resolved in each flavor.
+
+<TokenTable />
+
+- **Surfaces**: `canvas` is the page; `canvas-subtle` holds sidebars, navigation and inputs; `canvas-sunken` holds app chrome, HUD backdrops and code. `panel` raises cards, menus and popovers, with `panel-hover` and `panel-active` for interaction.
+- **Text**: `fg` for body text, `fg-muted` for secondary text, `fg-subtle` for placeholders, `fg-faint` for icons and comments, `fg-disabled` for disabled controls.
+- **Lines**: `line` for decorative hairlines, `line-strong` for component boundaries such as input borders (3:1 or better), `line-bright` for emphasis.
+- **Intents**: `primary` (or the `data-accent` choice), `secondary`, `info`, `success`, `warning`, `danger`. `ring` and `link` follow `primary`.
+
+## Derived tokens
+
+These are built with `color-mix()` in `@static-bloom/css` and have no palette entry of their own.
+
+| CSS variable                    | Value                                     | Tailwind key   |
+| ------------------------------- | ----------------------------------------- | -------------- |
+| `--sb-on-<intent>`              | `--sb-on-accent`: text on a solid intent fill (`crust` on dark flavors, `base` on Daybreak) | `on-primary`, `on-secondary`, `on-info`, `on-success`, `on-warning`, `on-danger` |
+| `--sb-<intent>-soft`            | intent at 16% over transparent            | none (CSS only) |
+| `--sb-selection`                | `ultraviolet` at 35%                      | none (CSS only) |
+| `--sb-backdrop`                 | `crust` at 72%, behind dialogs            | `backdrop`     |
+| `--sb-glass`                    | `base` at 74%, for panels over imagery    | `glass`        |
+
+## Accents
+
+Every accent passes 4.5:1 on `crust`, `mantle`, `base` and `surface0` in its flavor, so any of them can be used for text. Meanings stay stable across flavors:
+
+<AccentTable />
+
+## Syntax roles
+
+Generated from `syntaxRoles` and used by the [Expressive Code themes](/starlight/setup/#expressive-code) of the Starlight plugin. Code backgrounds are `crust`; dark flavors share the token colors.
+
+<SyntaxTable />

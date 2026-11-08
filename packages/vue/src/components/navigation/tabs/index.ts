@@ -1,0 +1,6 @@
+export { default as SbTabs, type SbTabsProps } from './SbTabs.vue'
+export { default as SbTabsList, type SbTabsListProps } from './SbTabsList.vue'
+export { default as SbTabsTrigger, type SbTabsTriggerProps } from './SbTabsTrigger.vue'
+export { default as SbTabsContent, type SbTabsContentProps } from './SbTabsContent.vue'
+export { default as SbTabsIndicator, type SbTabsIndicatorProps } from './SbTabsIndicator.vue'
+export type { TabsVariants } from '../../../theme/tabs'

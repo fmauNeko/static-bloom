@@ -40,6 +40,28 @@ test('date picker selects CalendarDate and closes when requested', async () => {
 })
 
 test.each<Component>([SbDatePicker, SbDateRangePicker])(
+  'open picker paints above a z-indexed app layer',
+  async (component) => {
+    // In-game pages stack full-screen shells with their own z-index; the portalled calendar must
+    // still be the topmost element where it is drawn.
+    const Harness = defineComponent(
+      () => () =>
+        h('div', { style: 'position: fixed; inset: 0; z-index: 10; pointer-events: auto' }, [
+          h(component, { defaultPlaceholder: date, label: 'Event dates' }),
+        ]),
+    )
+    await renderWithProvider(Harness)
+    await page.getByRole('button', { name: 'Open calendar' }).click()
+    await expect.element(page.getByRole('dialog')).toBeVisible()
+    await Promise.all(document.getAnimations().map((animation) => animation.finished))
+    const dialog = page.getByRole('dialog').element()
+    const box = dialog.getBoundingClientRect()
+    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+    expect(dialog.contains(hit)).toBe(true)
+  },
+)
+
+test.each<Component>([SbDatePicker, SbDateRangePicker])(
   'open picker has no axe violations',
   async (component) => {
     const Harness = defineComponent(

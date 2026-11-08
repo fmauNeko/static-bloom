@@ -15,6 +15,25 @@ test('picker opens a DOM dialog and Escape returns focus to its trigger', async 
   await expect.element(trigger).toHaveFocus()
 })
 
+test('open picker paints above a z-indexed app layer', async () => {
+  // In-game pages stack full-screen shells with their own z-index; the portalled picker must still
+  // be the topmost element where it is drawn.
+  const Harness = defineComponent(
+    () => () =>
+      h('div', { style: 'position: fixed; inset: 0; z-index: 10; pointer-events: auto' }, [
+        h(SbColorPicker, { label: 'Vehicle paint' }),
+      ]),
+  )
+  await renderWithProvider(Harness)
+  await userEvent.click(page.getByRole('button', { name: 'Vehicle paint' }))
+  await expect.element(page.getByRole('dialog', { name: 'Vehicle paint' })).toBeVisible()
+  await Promise.all(document.getAnimations().map((animation) => animation.finished))
+  const dialog = page.getByRole('dialog', { name: 'Vehicle paint' }).element()
+  const box = dialog.getBoundingClientRect()
+  const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+  expect(dialog.contains(hit)).toBe(true)
+})
+
 test('picker commits field edits in the requested Reka format', async () => {
   const update = vi.fn()
   const screen = await renderWithProvider(SbColorPicker, {

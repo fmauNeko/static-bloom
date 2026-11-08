@@ -1,9 +1,77 @@
 ---
 title: Static Bloom
+description: A neon design system for OPEN//77 servers. Four flavors, CSS components, a Tailwind theme, Vue components on Reka UI, and Astro and Starlight themes.
 template: splash
 hero:
   title: Static Bloom
-  tagline: A design system for the city after dark.
+  tagline: A neon design system for OPEN//77 servers
+  image:
+    dark: ../../assets/logo.svg
+    light: ../../assets/logo-light.svg
+  actions:
+    - text: Get started
+      link: /getting-started/introduction/
+      icon: right-arrow
+    - text: Palette
+      link: /foundations/palette/
+      variant: secondary
+    - text: Components
+      link: /css-components/
+      variant: minimal
 ---
 
-The shared package scaffold is ready for implementation.
+import { Card, CardGrid } from '@astrojs/starlight/components'
+import FlavorStrip from '../../components/FlavorStrip.astro'
+
+## One system, every surface
+
+<CardGrid>
+  <Card title="Palette" icon="star">
+    `@static-bloom/palette`: four flavors of 24 colors, frozen as hex with RGB, HSL and OKLCH, shipped as JavaScript, JSON and CSS. A contrast gate checks every color. [Palette](/foundations/palette/)
+  </Card>
+  <Card title="CSS" icon="seti:css">
+    `@static-bloom/css`: tokens, locally bundled fonts, a base layer and framework-free `sb-*` components, from buttons to HUD panels. [CSS components](/css-components/)
+  </Card>
+  <Card title="Tailwind" icon="list-format">
+    `@static-bloom/tailwind`: a CSS-first Tailwind 4 theme with semantic colors, glow, grain and bracket utilities, flavor variants and a merge config. [Tailwind setup](/tailwind/setup/)
+  </Card>
+  <Card title="Vue" icon="seti:vue">
+    `@static-bloom/vue`: `Sb*` components on Reka UI, styled with the Tailwind theme, plus `SbProvider` and `useFlavor`. [Vue](/vue/)
+  </Card>
+  <Card title="Astro & Starlight" icon="astro">
+    `@static-bloom/astro` adds a flash-free flavor runtime and a layout; `@static-bloom/starlight` themes every Starlight surface, this site included. [Astro](/astro/integration/)
+  </Card>
+  <Card title="OPEN//77 in-game" icon="seti:lua">
+    WebUI pages run in a bundled Chromium over the game. Static Bloom bundles its fonts, avoids native popups and keeps HUDs legible. [In-game UIs](/open77/in-game/)
+  </Card>
+</CardGrid>
+
+## Four flavors
+
+Dusk, Midnight and Blackout share one set of neon accents over different neutral ramps; Daybreak carries a deeper accent set for light pages. Each preview is a nested scope, so a single page can mix flavors:
+
+```html
+<article data-flavor="daybreak" data-theme="light">…</article>
+```
+
+<FlavorStrip />
+
+## Install
+
+```sh
+pnpm add @static-bloom/css
+```
+
+```css
+@import '@static-bloom/css';
+```
+
+```html
+<html data-flavor="midnight" data-theme="dark">
+```
+
+The [installation guide](/getting-started/installation/) covers Tailwind, Vue, Astro, Starlight and in-game resources.
+
+## Not the base game's HUD
+
+Static Bloom sits next to Cyberpunk 2077 without imitating it. The palette gate fails the build when any dark accent comes within ΔE<sub>OK</sub> 0.07 of the game's UI reds, yellows and cyans, so plasma pink and ultraviolet lead where the game uses yellow and cyan. Corners stay soft (6px by default) instead of chamfered, and the signatures are bloom glow, static grain and corner brackets. It also stays clear of the OPEN//77 platform kit's cyan accent and chamfered panels.

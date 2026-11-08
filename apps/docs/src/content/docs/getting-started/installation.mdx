@@ -1,0 +1,250 @@
+---
+title: Installation
+description: Install Static Bloom for plain CSS, Tailwind, Vue, Astro, Starlight or an OPEN//77 in-game resource.
+---
+
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components'
+
+Pick the tab that matches your stack. Every setup bundles its fonts locally and reads the same flavor attributes. Commands use pnpm; npm, Yarn and Bun work the same way.
+
+<Tabs syncKey="stack">
+  <TabItem label="CSS only">
+
+<Steps>
+
+1. Install the CSS package.
+
+   ```sh
+   pnpm add @static-bloom/css
+   ```
+
+2. Import the full bundle: tokens, fonts, base styles, components and utilities.
+
+   ```css
+   @import '@static-bloom/css';
+   ```
+
+   To take only some layers, declare the layer order first, then import the entry points you need:
+
+   ```css
+   @layer theme, base, components, utilities;
+   @import '@static-bloom/css/tokens.css';
+   @import '@static-bloom/css/fonts.css';
+   @import '@static-bloom/css/components.css';
+   ```
+
+3. Set a flavor on the document and use the `sb-*` classes.
+
+   ```html
+   <html data-flavor="midnight" data-theme="dark">
+     <body>
+       <button class="sb-btn">Connect</button>
+     </body>
+   </html>
+   ```
+
+</Steps>
+
+Without `data-flavor`, Midnight applies, and a system that prefers light gets Daybreak. To persist a visitor's choice, use the Astro `FlavorScript` or Vue's `useFlavor`.
+
+  </TabItem>
+  <TabItem label="Tailwind">
+
+<Steps>
+
+1. Install Tailwind 4 with its Vite plugin (or CLI) and the theme.
+
+   ```sh
+   pnpm add -D tailwindcss @tailwindcss/vite
+   pnpm add @static-bloom/tailwind
+   ```
+
+2. Import the theme after Tailwind in your stylesheet.
+
+   ```css
+   @import 'tailwindcss';
+   @import '@static-bloom/tailwind';
+   ```
+
+3. Use semantic utilities. They reference CSS variables, so flavors switch at runtime.
+
+   ```html
+   <html data-flavor="midnight" data-theme="dark">
+     <body class="bg-canvas text-fg font-sans">
+       <button class="bg-primary text-on-primary rounded-md glow-sm">Connect</button>
+     </body>
+   </html>
+   ```
+
+</Steps>
+
+See [Tailwind setup](/tailwind/setup/) for the theme-only entry and for opting out of Tailwind's default colors.
+
+  </TabItem>
+  <TabItem label="Vue">
+
+<Steps>
+
+1. Install the components, the theme they are styled with, and Tailwind.
+
+   ```sh
+   pnpm add @static-bloom/vue @static-bloom/tailwind vue
+   pnpm add -D tailwindcss @tailwindcss/vite @vitejs/plugin-vue
+   ```
+
+2. Add the three-line stylesheet. The last line points Tailwind at the component sources.
+
+   ```css title="src/style.css"
+   @import 'tailwindcss';
+   @import '@static-bloom/tailwind';
+   @import '@static-bloom/vue/tailwind.css';
+   ```
+
+3. Register the components (or import them by name) and wrap the app in `SbProvider`.
+
+   ```ts title="src/main.ts"
+   import { createApp } from 'vue'
+   import { StaticBloomPlugin } from '@static-bloom/vue'
+   import App from './App.vue'
+   import './style.css'
+
+   createApp(App).use(StaticBloomPlugin).mount('#app')
+   ```
+
+   ```vue title="src/App.vue"
+   <template>
+     <SbProvider>
+       <SbFlavorSelect />
+     </SbProvider>
+   </template>
+   ```
+
+</Steps>
+
+More in [Vue](/vue/).
+
+  </TabItem>
+  <TabItem label="Astro">
+
+<Steps>
+
+1. Install the integration and the CSS it imports.
+
+   ```sh
+   pnpm add @static-bloom/astro @static-bloom/css
+   ```
+
+2. Register it. It injects the flavor script into every page head and imports the full CSS.
+
+   ```js title="astro.config.mjs"
+   import { defineConfig } from 'astro/config'
+   import staticBloom from '@static-bloom/astro'
+
+   export default defineConfig({
+     integrations: [staticBloom({ flavors: { dark: 'midnight' }, accent: 'plasma' })],
+   })
+   ```
+
+3. Render pages with the layout and offer a flavor picker.
+
+   ```astro title="src/pages/index.astro"
+   ---
+   import Layout from '@static-bloom/astro/components/Layout.astro'
+   import FlavorSelect from '@static-bloom/astro/components/FlavorSelect.astro'
+   ---
+   <Layout title="Home">
+     <main class="sb-container">
+       <h1>Hello, Night City</h1>
+       <FlavorSelect />
+     </main>
+   </Layout>
+   ```
+
+</Steps>
+
+More in [Astro integration](/astro/integration/).
+
+  </TabItem>
+  <TabItem label="Starlight">
+
+<Steps>
+
+1. Install the plugin next to Starlight (peers: `astro` 7, `@astrojs/starlight` 0.42).
+
+   ```sh
+   pnpm add @static-bloom/starlight
+   ```
+
+2. Add it to Starlight's `plugins`.
+
+   ```js title="astro.config.mjs" ins={3,9}
+   import { defineConfig } from 'astro/config'
+   import starlight from '@astrojs/starlight'
+   import staticBloomStarlight from '@static-bloom/starlight'
+
+   export default defineConfig({
+     integrations: [
+       starlight({
+         title: 'My docs',
+         plugins: [staticBloomStarlight()],
+       }),
+     ],
+   })
+   ```
+
+</Steps>
+
+The plugin themes the whole site, swaps the theme picker for a flavor picker and generates code themes. More in [Starlight setup](/starlight/setup/).
+
+  </TabItem>
+  <TabItem label="OPEN//77 in-game">
+
+<Steps>
+
+1. Build the interface as a Vite app (the Vue setup above) with relative asset URLs.
+
+   ```ts title="vite.config.ts"
+   import { defineConfig } from 'vite'
+   import vue from '@vitejs/plugin-vue'
+   import tailwindcss from '@tailwindcss/vite'
+
+   export default defineConfig({ base: './', plugins: [vue(), tailwindcss()] })
+   ```
+
+2. Start in Blackout, the highest-contrast flavor over game imagery.
+
+   ```html title="index.html"
+   <html lang="en" data-flavor="blackout" data-theme="dark">
+   ```
+
+3. Tell the client the page is ready once it has mounted. The bridge only exists in the game, so type it as optional.
+
+   ```ts title="src/open77.d.ts"
+   interface Window {
+     Open77?: { ready(): void }
+   }
+   ```
+
+   ```ts title="src/main.ts"
+   createApp(App).use(StaticBloomPlugin).mount('#app')
+   window.Open77?.ready()
+   ```
+
+4. Ship `dist/` in a resource whose manifest declares the page and its files.
+
+   ```lua title="open77.lua"
+   resource "my_hud"
+   version "1.0.0"
+   web_ui_page "dist/index.html"
+   web_files { "dist/**" }
+   client_script "client.lua"
+   ```
+
+</Steps>
+
+<Aside type="caution">
+  In-game pages must not use native `<select>`, date, time or color inputs, or `title` tooltips: their popups do not render reliably over the game. Use the Vue components instead. [In-game UIs](/open77/in-game/) lists every rule.
+</Aside>
+
+  </TabItem>
+</Tabs>

@@ -1,0 +1,357 @@
+---
+title: Overlays & menus
+description: Dialogs, alert dialogs, sheets, drawers, popovers, tooltips, hover cards, dropdown and context menus, menubars and toasts from @static-bloom/vue, all rendered in the page through Reka portals.
+sidebar:
+  label: Overlays & menus
+  order: 6
+---
+
+import { Code } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import DialogDemo from '../../../components/vue-docs/overlays/DialogDemo.vue'
+import dialogSource from '../../../components/vue-docs/overlays/DialogDemo.vue?raw'
+import AlertDialogDemo from '../../../components/vue-docs/overlays/AlertDialogDemo.vue'
+import alertDialogSource from '../../../components/vue-docs/overlays/AlertDialogDemo.vue?raw'
+import SheetDemo from '../../../components/vue-docs/overlays/SheetDemo.vue'
+import sheetSource from '../../../components/vue-docs/overlays/SheetDemo.vue?raw'
+import DrawerDemo from '../../../components/vue-docs/overlays/DrawerDemo.vue'
+import drawerSource from '../../../components/vue-docs/overlays/DrawerDemo.vue?raw'
+import PopoverDemo from '../../../components/vue-docs/overlays/PopoverDemo.vue'
+import popoverSource from '../../../components/vue-docs/overlays/PopoverDemo.vue?raw'
+import TooltipDemo from '../../../components/vue-docs/overlays/TooltipDemo.vue'
+import tooltipSource from '../../../components/vue-docs/overlays/TooltipDemo.vue?raw'
+import HoverCardDemo from '../../../components/vue-docs/overlays/HoverCardDemo.vue'
+import hoverCardSource from '../../../components/vue-docs/overlays/HoverCardDemo.vue?raw'
+import DropdownMenuDemo from '../../../components/vue-docs/overlays/DropdownMenuDemo.vue'
+import dropdownMenuSource from '../../../components/vue-docs/overlays/DropdownMenuDemo.vue?raw'
+import ContextMenuDemo from '../../../components/vue-docs/overlays/ContextMenuDemo.vue'
+import contextMenuSource from '../../../components/vue-docs/overlays/ContextMenuDemo.vue?raw'
+import MenubarDemo from '../../../components/vue-docs/overlays/MenubarDemo.vue'
+import menubarSource from '../../../components/vue-docs/overlays/MenubarDemo.vue?raw'
+import ToastDemo from '../../../components/vue-docs/overlays/ToastDemo.vue'
+import toastSource from '../../../components/vue-docs/overlays/ToastDemo.vue?raw'
+
+Every overlay in this family is a Reka UI primitive whose content is portalled into `<body>`, or into the element set by `SbProvider`'s `teleport-to`. Nothing uses a browser-drawn popup, a native `<dialog>` or a `title` tooltip, so they all render in OPEN//77's in-game browser.
+
+Root components (`SbDialog`, `SbPopover`, `SbDropdownMenu`, …) forward every Reka root prop and emit, including `v-model:open`. Triggers, closes and anchors accept `as-child`, so you can use an `SbButton` as the trigger.
+
+## SbDialog
+
+A modal window for a focused task, wrapping Reka `Dialog`. `SbDialogContent` renders the portal, a blurred backdrop and the panel, with a close button in the top-end corner.
+
+<Demo label="Dialog demo"><DialogDemo client:visible /></Demo>
+
+<Code code={dialogSource} lang="vue" title="DialogDemo.vue" />
+
+```text title="Anatomy"
+SbDialog
+├─ SbDialogTrigger
+└─ SbDialogContent
+   ├─ SbDialogHeader
+   │  ├─ SbDialogTitle
+   │  └─ SbDialogDescription
+   ├─ SbDialogBody
+   └─ SbDialogFooter
+      └─ SbDialogClose
+```
+
+| `SbDialogContent` prop | Type                                     | Default   | Effect                                                         |
+| ---------------------- | ---------------------------------------- | --------- | -------------------------------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`    | Maximum width 24rem, 32rem, 48rem, 64rem, or the whole viewport |
+| `showClose`            | `boolean`                                | `true`    | Renders the icon close button                                  |
+| `closeLabel`           | `string`                                 | `'Close'` | Accessible name of the close button                            |
+| `class`                | `HTMLAttributes['class']`                | none      | Merged onto the panel                                          |
+
+`SbDialog` takes Reka's `open`, `defaultOpen` and `modal`. The other Reka `DialogContent` props and emits (`@escape-key-down`, `@pointer-down-outside`, …) pass through.
+
+**Keyboard and accessibility.** The panel has `role="dialog"`, labelled by the title and described by the description. Opening focuses the first focusable element; Tab and Shift+Tab stay inside; Escape or a click on the backdrop closes it and returns focus to the trigger.
+
+## SbAlertDialog
+
+A confirmation that interrupts, wrapping Reka `AlertDialog`. It cannot be dismissed by clicking outside, and focus starts on the safe choice.
+
+<Demo label="Alert dialog demo"><AlertDialogDemo client:visible /></Demo>
+
+<Code code={alertDialogSource} lang="vue" title="AlertDialogDemo.vue" />
+
+```text title="Anatomy"
+SbAlertDialog
+├─ SbAlertDialogTrigger
+└─ SbAlertDialogContent
+   ├─ SbAlertDialogHeader
+   │  ├─ SbAlertDialogTitle
+   │  └─ SbAlertDialogDescription
+   └─ SbAlertDialogFooter
+      ├─ SbAlertDialogCancel
+      └─ SbAlertDialogAction
+```
+
+| Part                   | Prop     | Type                                                                                | Default     | Effect                                            |
+| ---------------------- | -------- | ----------------------------------------------------------------------------------- | ----------- | ------------------------------------------------- |
+| `SbAlertDialogContent` | `size`   | `'sm' \| 'md' \| 'lg'`                                                              | `'sm'`      | Maximum width 24rem, 32rem or 48rem               |
+|                        | `intent` | `'primary' \| 'secondary' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'primary'` | Colors the top hairline (`primary` is the bloom gradient) |
+| `SbAlertDialogAction`  | `intent` | same as above                                                                       | `'primary'` | Color of the solid confirming button              |
+| `SbAlertDialogCancel`  | `class`  | `HTMLAttributes['class']`                                                           | none        | A ghost button                                    |
+
+**Keyboard and accessibility.** The panel has `role="alertdialog"` with its description. `SbAlertDialogCancel` receives focus when it opens, so Enter never confirms by accident. Escape closes it and restores focus; a pointer down outside does not. The action runs its click handler, then closes the dialog.
+
+## SbSheet
+
+A dialog docked to an edge of the viewport, for settings and secondary panels. Only `SbSheetContent` differs from the dialog: `SbSheet`, `SbSheetTrigger`, `SbSheetHeader`, `SbSheetBody`, `SbSheetFooter`, `SbSheetTitle`, `SbSheetDescription` and `SbSheetClose` are the dialog parts under sheet names.
+
+<Demo label="Sheet demo"><SheetDemo client:visible /></Demo>
+
+<Code code={sheetSource} lang="vue" title="SheetDemo.vue" />
+
+| `SbSheetContent` prop | Type                                     | Default   | Effect                                                     |
+| --------------------- | ---------------------------------------- | --------- | ---------------------------------------------------------- |
+| `side`                | `'top' \| 'right' \| 'bottom' \| 'left'` | `'right'` | Edge it docks to; side panels are at most 26rem wide       |
+| `showClose`           | `boolean`                                | `true`    | Renders the icon close button                              |
+| `closeLabel`          | `string`                                 | `'Close'` | Accessible name of the close button                        |
+| `class`               | `HTMLAttributes['class']`                | none      | Merged onto the panel                                      |
+
+Keyboard behavior is the dialog's: focus is trapped, and Escape or the close button closes the sheet and returns focus to the trigger.
+
+## SbDrawer
+
+A swipeable panel, wrapping Reka `Drawer`. It slides from the bottom by default and follows the pointer while it is dragged.
+
+<Demo label="Drawer demo"><DrawerDemo client:visible /></Demo>
+
+<Code code={drawerSource} lang="vue" title="DrawerDemo.vue" />
+
+```text title="Anatomy"
+SbDrawer
+├─ SbDrawerTrigger
+└─ SbDrawerContent
+   ├─ SbDrawerHandle (rendered for you unless show-handle is false)
+   ├─ SbDrawerHeader
+   │  ├─ SbDrawerTitle
+   │  └─ SbDrawerDescription
+   ├─ SbDrawerBody
+   └─ SbDrawerFooter
+      └─ SbDrawerClose
+```
+
+| Part              | Prop             | Type                                    | Default   | Effect                                                         |
+| ----------------- | ---------------- | --------------------------------------- | --------- | -------------------------------------------------------------- |
+| `SbDrawer`        | `swipeDirection` | `'down' \| 'up' \| 'left' \| 'right'`   | `'down'`  | Edge and dismiss direction: bottom sheet, top sheet, side panels (Reka) |
+|                   | `modal`          | `boolean \| 'trap-focus'`               | `true`    | `'trap-focus'` keeps focus inside but lets the page take pointer input (Reka) |
+|                   | `snapPoints`     | `(number \| string)[]`                  | none      | Snap positions: fractions, pixels, or CSS lengths (Reka)       |
+| `SbDrawerContent` | `showHandle`     | `boolean`                               | `true`    | Renders the grab bar on the edge facing the page               |
+|                   | `showClose`      | `boolean`                               | `false`   | Renders an icon close button, useful without touch input       |
+|                   | `closeLabel`     | `string`                                | `'Close'` | Accessible name of the close button                            |
+
+The other Reka `DrawerRoot` props (`v-model:open`, `v-model:snapPoint`, `snapToSequentialPoints`) and `DrawerContent` emits pass through. The handle is decorative (`aria-hidden`).
+
+**Keyboard and accessibility.** The drawer opens from its trigger as a described dialog; Escape closes it and restores focus. Swiping is pointer-only, so keep a close control (`show-close` or an `SbDrawerClose`) for keyboard and controller users.
+
+## SbPopover
+
+A non-modal panel anchored to its trigger, wrapping Reka `Popover`. Use it for small forms and details that do not need a dialog.
+
+<Demo label="Popover demo"><PopoverDemo client:visible /></Demo>
+
+<Code code={popoverSource} lang="vue" title="PopoverDemo.vue" />
+
+```text title="Anatomy"
+SbPopover
+├─ SbPopoverAnchor (optional: position against another element)
+├─ SbPopoverTrigger
+└─ SbPopoverContent
+   └─ SbPopoverClose (optional)
+```
+
+| `SbPopoverContent` prop | Type                      | Default   | Effect                                                       |
+| ----------------------- | ------------------------- | --------- | ------------------------------------------------------------ |
+| `size`                  | `'sm' \| 'md' \| 'lg'`    | `'md'`    | Minimum width 12rem, 16rem or 22rem                          |
+| `variant`               | `'solid' \| 'glass'`      | `'solid'` | `glass` blurs what is behind the panel, for HUD overlays     |
+| `arrow`                 | `boolean`                 | `false`   | Draws an arrow pointing at the trigger                       |
+| `showClose`             | `boolean`                 | `false`   | Renders an icon close button in the top-end corner           |
+| `closeLabel`            | `string`                  | `'Close'` | Accessible name of the close button                          |
+| `sideOffset`            | `number`                  | `6`       | Distance from the trigger in px (Reka)                       |
+| `arrowPadding`          | `number`                  | `8`       | Keeps the arrow away from the corners (Reka)                 |
+| `class`                 | `HTMLAttributes['class']` | none      | Merged onto the panel                                        |
+
+`side`, `align`, collision options and the other Reka `PopoverContent` props and emits pass through.
+
+**Keyboard and accessibility.** The trigger toggles `aria-expanded`; opening moves focus into the content, and Escape closes it and returns focus to the trigger. Give the content an `aria-label` or a heading.
+
+## SbTooltip
+
+A short label shown on hover or keyboard focus, wrapping Reka `Tooltip`. It relies on the `TooltipProvider` inside `SbProvider`, whose `tooltip-delay` (300 ms) and `tooltip-skip-delay` (200 ms) set the timing; never add a second provider.
+
+<Demo label="Tooltip demo"><TooltipDemo client:visible /></Demo>
+
+<Code code={tooltipSource} lang="vue" title="TooltipDemo.vue" />
+
+```text title="Anatomy"
+SbTooltip
+├─ SbTooltipTrigger
+└─ SbTooltipContent
+```
+
+| `SbTooltipContent` prop | Type                      | Default | Effect                                  |
+| ----------------------- | ------------------------- | ------- | --------------------------------------- |
+| `arrow`                 | `boolean`                 | `true`  | Draws an arrow pointing at the trigger  |
+| `sideOffset`            | `number`                  | `6`     | Distance from the trigger in px (Reka)  |
+| `arrowPadding`          | `number`                  | `6`     | Keeps the arrow off the corners (Reka)  |
+| `class`                 | `HTMLAttributes['class']` | none    | Merged onto the bubble                  |
+
+`SbTooltip` forwards Reka's root props, such as `delayDuration` and `disabled`.
+
+**Keyboard and accessibility.** Keyboard focus opens the tooltip, and the tooltip describes its trigger. Escape hides it while the trigger keeps focus. Put only a label in a tooltip; an icon-only trigger still needs its own `aria-label`.
+
+## SbHoverCard
+
+A preview card for sighted pointer users, wrapping Reka `HoverCard`: it opens after the pointer rests on the trigger (700 ms) and closes 300 ms after it leaves.
+
+<Demo label="Hover card demo"><HoverCardDemo client:visible /></Demo>
+
+<Code code={hoverCardSource} lang="vue" title="HoverCardDemo.vue" />
+
+```text title="Anatomy"
+SbHoverCard
+├─ SbHoverCardTrigger (renders a link)
+└─ SbHoverCardContent
+```
+
+| `SbHoverCardContent` prop | Type                      | Default   | Effect                                                      |
+| ------------------------- | ------------------------- | --------- | ----------------------------------------------------------- |
+| `variant`                 | `'solid' \| 'glass'`      | `'solid'` | `glass` blurs what is behind the card                       |
+| `arrow`                   | `boolean`                 | `false`   | Draws an arrow pointing at the trigger                      |
+| `sideOffset`              | `number`                  | `8`       | Distance from the trigger in px (Reka)                      |
+| `arrowPadding`            | `number`                  | `8`       | Keeps the arrow off the corners (Reka)                      |
+| `class`                   | `HTMLAttributes['class']` | none      | Merged onto the card                                        |
+
+`SbHoverCard` forwards Reka's `openDelay`, `closeDelay` and the other root props.
+
+**Keyboard and accessibility.** Keyboard focus on the trigger opens the card too. The card is supplementary: put nothing in it that is not reachable elsewhere.
+
+## SbDropdownMenu
+
+A menu of actions opened from a button, wrapping Reka `DropdownMenu`, with items, checkbox and radio items, labels, groups, separators, shortcuts and submenus.
+
+<Demo label="Dropdown menu demo"><DropdownMenuDemo client:visible /></Demo>
+
+<Code code={dropdownMenuSource} lang="vue" title="DropdownMenuDemo.vue" />
+
+```text title="Anatomy"
+SbDropdownMenu
+├─ SbDropdownMenuTrigger
+└─ SbDropdownMenuContent
+   ├─ SbDropdownMenuLabel
+   ├─ SbDropdownMenuGroup
+   │  ├─ SbDropdownMenuItem
+   │  │  └─ SbDropdownMenuShortcut
+   │  └─ SbDropdownMenuSub
+   │     ├─ SbDropdownMenuSubTrigger
+   │     └─ SbDropdownMenuSubContent
+   ├─ SbDropdownMenuSeparator
+   ├─ SbDropdownMenuCheckboxItem
+   └─ SbDropdownMenuRadioGroup
+      └─ SbDropdownMenuRadioItem
+```
+
+| Part                                          | Prop         | Type                     | Default     | Effect                                                         |
+| --------------------------------------------- | ------------ | ------------------------ | ----------- | -------------------------------------------------------------- |
+| `SbDropdownMenu`                              | `modal`      | `boolean`                | `false`     | `true` blocks outside interaction and hides the page from assistive tech |
+| `SbDropdownMenuContent`, `…SubContent`        | `variant`    | `'solid' \| 'glass'`     | `'solid'`   | `glass` blurs what is behind the menu                          |
+|                                               | `sideOffset` | `number`                 | `4`         | Distance from the trigger (Reka)                               |
+| `SbDropdownMenuSubContent`                    | `alignOffset`| `number`                 | `-5`        | Lines the first sub item up with its sub trigger (Reka)        |
+| `SbDropdownMenuItem`                          | `intent`     | `'default' \| 'danger'`  | `'default'` | `danger` paints a destructive item                             |
+| `SbDropdownMenuItem`, `…Label`, `…SubTrigger` | `inset`      | `boolean`                | `false`     | Indents the label to line up with checkbox and radio items     |
+
+Items emit `@select`; `SbDropdownMenuCheckboxItem` binds `v-model` (boolean) and `SbDropdownMenuRadioGroup` binds `v-model` (the selected value). The other Reka props and emits pass through.
+
+`modal` defaults to `false` here, unlike in Reka: a modal menu sets `aria-hidden` on the rest of the page while its focusable trigger stays inside that hidden tree.
+
+**Keyboard.** Enter, Space or ArrowDown on the trigger opens the menu on its first item. Arrow keys move between items and skip disabled ones; Enter selects. ArrowRight opens a submenu on its first item and ArrowLeft returns to the sub trigger. Escape or a pointer down outside closes the menu.
+
+## SbContextMenu
+
+The same menu opened by a right-click (or a long press) on an area, wrapping Reka `ContextMenu`. Its parts mirror the dropdown's under `SbContextMenu*` names, with `SbContextMenuTrigger` as the area.
+
+<Demo label="Context menu demo"><ContextMenuDemo client:visible /></Demo>
+
+<Code code={contextMenuSource} lang="vue" title="ContextMenuDemo.vue" />
+
+```text title="Anatomy"
+SbContextMenu
+├─ SbContextMenuTrigger (the area that listens for right-click)
+└─ SbContextMenuContent
+   └─ same items as SbDropdownMenuContent, prefixed SbContextMenu
+```
+
+The props match the dropdown menu's: `modal` defaults to `false`; content and sub content take `variant`; items take `intent` and `inset`; labels and sub triggers take `inset`; sub content defaults to `sideOffset` 4 and `alignOffset` -5.
+
+**Keyboard.** The menu opens next to the pointer. ArrowDown focuses the first item, Enter selects, ArrowRight and ArrowLeft open and close submenus, Escape closes. A right-click has no keyboard equivalent, so offer every context action somewhere else as well.
+
+## SbMenubar
+
+A horizontal row of menus, as in a desktop application, wrapping Reka `Menubar`. Each `SbMenubarMenu` has a trigger and its content; `v-model` on `SbMenubar` holds the value of the open menu.
+
+<Demo label="Menubar demo"><MenubarDemo client:visible /></Demo>
+
+<Code code={menubarSource} lang="vue" title="MenubarDemo.vue" />
+
+```text title="Anatomy"
+SbMenubar
+└─ SbMenubarMenu (value)
+   ├─ SbMenubarTrigger
+   └─ SbMenubarContent
+      └─ same items as SbDropdownMenuContent, prefixed SbMenubar
+```
+
+| Part                                     | Prop          | Type                    | Default     | Effect                                           |
+| ---------------------------------------- | ------------- | ----------------------- | ----------- | ------------------------------------------------ |
+| `SbMenubar`                              | `class`       | `HTMLAttributes['class']` | none      | Merged onto the bar                              |
+| `SbMenubarContent`                       | `variant`     | `'solid' \| 'glass'`    | `'solid'`   | `glass` blurs what is behind the menu            |
+|                                          | `sideOffset`  | `number`                | `6`         | Distance from the trigger (Reka)                 |
+|                                          | `align`       | `'start' \| 'center' \| 'end'` | `'start'` | Aligns the menu with the trigger's start edge (Reka) |
+| `SbMenubarSubContent`                    | `sideOffset`, `alignOffset` | `number` | `4`, `-5` | Sub menu placement (Reka)                    |
+| `SbMenubarItem`                          | `intent`      | `'default' \| 'danger'` | `'default'` | `danger` paints a destructive item               |
+| `SbMenubarItem`, `…Label`, `…SubTrigger` | `inset`       | `boolean`               | `false`     | Indents the label                                |
+
+**Keyboard and accessibility.** The bar has the `menubar` role, and ArrowLeft and ArrowRight move between its triggers. Enter opens a menu on its first item; with a menu open, ArrowRight moves to the next menu. ArrowRight on a sub trigger opens its submenu, ArrowLeft closes it. Escape closes the open menu and returns focus to its trigger.
+
+## SbToaster and toasts
+
+Short, non-blocking notifications, built on Reka `Toast`. Mount one `SbToaster` inside `SbProvider` (which holds Reka's `ToastProvider`), then queue toasts from anywhere with [`useToast`](/vue/composables/#usetoast).
+
+<Demo label="Toast demo"><ToastDemo client:visible /></Demo>
+
+<Code code={toastSource} lang="vue" title="ToastDemo.vue" />
+
+```text title="Anatomy (SbToaster renders one per queued toast)"
+SbToaster
+├─ SbToast (intent, variant)
+│  ├─ intent icon
+│  ├─ SbToastTitle
+│  ├─ SbToastDescription
+│  ├─ SbToastAction
+│  └─ SbToastClose
+└─ viewport (the notifications region)
+```
+
+| `SbToaster` prop | Type                                                                                       | Default                      | Effect                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------ | ---------------------------- | -------------------------------------------------------------- |
+| `position`       | `'top-right' \| 'top-left' \| 'top-center' \| 'bottom-right' \| 'bottom-left' \| 'bottom-center'` | `'bottom-right'`    | Corner or edge the stack docks to; the newest toast sits nearest the edge |
+| `variant`        | `'glass' \| 'solid'`                                                                       | `'glass'`                    | Surface of every toast                                         |
+| `label`          | `string`                                                                                   | `'Notifications ({hotkey})'` | Name of the region; `{hotkey}` becomes the focus shortcut      |
+| `closeLabel`     | `string`                                                                                   | `'Dismiss notification'`     | Name of every close button                                     |
+| `class`          | `HTMLAttributes['class']`                                                                  | none                         | Merged onto the viewport                                       |
+
+How long a toast stays, its swipe direction and the queue limit are `SbProvider` props: `toast-duration` (5000 ms), `toast-swipe-direction` (`'right'`) and `toast-limit`.
+
+The parts are exported for a custom toaster: `SbToast` takes `intent` (`'primary'`, `'secondary'`, `'neutral'`, `'info'`, `'success'`, `'warning'`, `'danger'`, default `'primary'`) and `variant`, plus Reka's `ToastRoot` props; `SbToastClose` takes `label` (default `'Dismiss notification'`); `SbToastAction` takes Reka's required `alt-text`.
+
+**Accessibility.** Toasts are announced through a live region: `danger` and `warning` toasts interrupt (`foreground`), the others wait (`background`). Every toast has a labelled close button, and an action button runs its callback, then closes the toast. The hotkey in `label` (F8 by default in Reka) moves focus to the region.
+
+## In-game notes
+
+- All of these render in the page; none depends on a browser-drawn popup, a native `<dialog>` or a `title` attribute, which OPEN//77's in-game browser cannot be relied on to show.
+- Portals mount in `<body>` by default. If an `SbProvider` scopes a flavor to a subtree, set its `teleport-to` inside that subtree so menus and dialogs keep the flavor.
+- Menus use the popover layer, so they open above dialogs; toasts use their own `--sb-z-toast` layer.
+- Pick `variant="glass"` for popovers, menus and toasts that sit over game imagery; `solid` keeps maximum contrast.
+- Keep a visible close control on drawers and toasts for controller players, and call `window.Open77?.ready()` only after mounting, as for any in-game page.

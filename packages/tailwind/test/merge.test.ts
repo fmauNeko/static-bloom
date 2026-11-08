@@ -22,8 +22,19 @@ test.each([
 })
 
 test('accepts clsx-like nested arrays objects numbers and falsy inputs', () => {
-  expect(cn('p-2', false, null, undefined, 0, '', ['text-sm', ['text-fg']],
-    { 'p-4': true, hidden: false }, 7)).toBe('text-sm text-fg p-4 7')
+  expect(
+    cn(
+      'p-2',
+      false,
+      null,
+      undefined,
+      0,
+      '',
+      ['text-sm', ['text-fg']],
+      { 'p-4': true, hidden: false },
+      7,
+    ),
+  ).toBe('text-sm text-fg p-4 7')
 })
 
 test('exposes configuration consumable by extendTailwindMerge', () => {

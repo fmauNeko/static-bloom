@@ -46,9 +46,12 @@ test.each([
 })
 
 test.each([
-  ['dark', 'data-theme=dark'], ['light', 'data-theme=light'],
-  ['dusk', 'data-flavor=dusk'], ['midnight', 'data-flavor=midnight'],
-  ['blackout', 'data-flavor=blackout'], ['daybreak', 'data-flavor=daybreak'],
+  ['dark', 'data-theme=dark'],
+  ['light', 'data-theme=light'],
+  ['dusk', 'data-flavor=dusk'],
+  ['midnight', 'data-flavor=midnight'],
+  ['blackout', 'data-flavor=blackout'],
+  ['daybreak', 'data-flavor=daybreak'],
 ])('%s variant matches its scope and descendants', (variant, attribute) => {
   const css = build([`${variant}:bg-sb-crust`])
   expect(css).toContain(`.${variant}\\:bg-sb-crust:where([${attribute}], [${attribute}] *)`)
@@ -60,7 +63,8 @@ test.each([
   ['glow-lg', 'box-shadow: var(--sb-glow-lg)'],
   ['text-glow', 'text-shadow: var(--sb-text-glow)'],
   ['static', 'background-image: var(--sb-noise)'],
-  ['scanlines', 'background-image:'], ['brackets', 'linear-gradient('],
+  ['scanlines', 'background-image:'],
+  ['brackets', 'linear-gradient('],
   ['glass', 'background-color: var(--sb-glass)'],
   ['bg-bloom', 'background-image: var(--sb-gradient-bloom)'],
   ['text-bloom', 'background-clip: text'],
@@ -72,11 +76,27 @@ test.each([
 })
 
 test.each([
-  'flicker', 'scan', 'pulse-glow', 'glitch', 'shimmer', 'fade-in', 'fade-out',
-  'zoom-in', 'zoom-out', 'slide-in-from-top', 'slide-in-from-bottom',
-  'slide-in-from-left', 'slide-in-from-right', 'slide-out-to-top',
-  'slide-out-to-bottom', 'slide-out-to-left', 'slide-out-to-right',
-  'collapsible-down', 'collapsible-up', 'accordion-down', 'accordion-up',
+  'flicker',
+  'scan',
+  'pulse-glow',
+  'glitch',
+  'shimmer',
+  'fade-in',
+  'fade-out',
+  'zoom-in',
+  'zoom-out',
+  'slide-in-from-top',
+  'slide-in-from-bottom',
+  'slide-in-from-left',
+  'slide-in-from-right',
+  'slide-out-to-top',
+  'slide-out-to-bottom',
+  'slide-out-to-left',
+  'slide-out-to-right',
+  'collapsible-down',
+  'collapsible-up',
+  'accordion-down',
+  'accordion-up',
 ])('animate-%s emits animation and keyframes', (name) => {
   const css = build([`animate-${name}`])
   expect(css).toMatch(new RegExp(`animation: sb-${name}\\b`))
@@ -93,10 +113,30 @@ test('default Tailwind colors remain available', () => {
 })
 
 test.each([
-  'crust', 'mantle', 'base', 'surface-0', 'surface-1', 'surface-2',
-  'overlay-0', 'overlay-1', 'overlay-2', 'subtext-0', 'subtext-1', 'text',
-  'plasma', 'laser', 'ember', 'sodium', 'halogen', 'acid', 'coolant', 'frost',
-  'ion', 'ultraviolet', 'orchid', 'chrome',
+  'crust',
+  'mantle',
+  'base',
+  'surface-0',
+  'surface-1',
+  'surface-2',
+  'overlay-0',
+  'overlay-1',
+  'overlay-2',
+  'subtext-0',
+  'subtext-1',
+  'text',
+  'plasma',
+  'laser',
+  'ember',
+  'sodium',
+  'halogen',
+  'acid',
+  'coolant',
+  'frost',
+  'ion',
+  'ultraviolet',
+  'orchid',
+  'chrome',
 ])('raw %s is available only through sb-prefixed color utilities', (name) => {
   const css = build([`bg-sb-${name}`, `bg-${name}`])
   expect(css).toContain(`background-color: var(--sb-${name})`)
@@ -104,11 +144,36 @@ test.each([
 })
 
 test.each([
-  'canvas', 'canvas-subtle', 'canvas-sunken', 'panel', 'panel-hover', 'panel-active',
-  'fg', 'fg-muted', 'fg-subtle', 'fg-faint', 'fg-disabled', 'line', 'line-strong',
-  'line-bright', 'primary', 'on-primary', 'secondary', 'on-secondary', 'info',
-  'on-info', 'success', 'on-success', 'warning', 'on-warning', 'danger', 'on-danger',
-  'ring', 'link', 'backdrop', 'glass',
+  'canvas',
+  'canvas-subtle',
+  'canvas-sunken',
+  'panel',
+  'panel-hover',
+  'panel-active',
+  'fg',
+  'fg-muted',
+  'fg-subtle',
+  'fg-faint',
+  'fg-disabled',
+  'line',
+  'line-strong',
+  'line-bright',
+  'primary',
+  'on-primary',
+  'secondary',
+  'on-secondary',
+  'info',
+  'on-info',
+  'success',
+  'on-success',
+  'warning',
+  'on-warning',
+  'danger',
+  'on-danger',
+  'ring',
+  'link',
+  'backdrop',
+  'glass',
 ])('glow-%s resolves every semantic color', (name) => {
   expect(build([`glow-${name}`])).toContain(`--sb-glow-color: var(--sb-${name})`)
 })
@@ -116,5 +181,7 @@ test.each([
 test('variant animations retain a scoped reduced-motion override', () => {
   const css = build(['hover:animate-pulse-glow'])
   expect(css).toContain('.hover\\:animate-pulse-glow')
-  expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.hover\\:animate-pulse-glow:hover\s*\{\s*animation: none !important;/)
+  expect(css).toMatch(
+    /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.hover\\:animate-pulse-glow:hover\s*\{\s*animation: none !important;/,
+  )
 })

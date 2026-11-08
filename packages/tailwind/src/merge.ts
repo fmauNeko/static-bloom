@@ -1,13 +1,10 @@
 import { extendTailwindMerge, fromTheme } from 'tailwind-merge'
-import type {
-  ConfigExtension,
-  DefaultClassGroupIds,
-  DefaultThemeGroupIds,
-} from 'tailwind-merge'
+import type { ConfigExtension, DefaultClassGroupIds, DefaultThemeGroupIds } from 'tailwind-merge'
 
 export type StaticBloomClassGroupIds = 'sb-glow-color' | 'sb-glass' | 'sb-text-bloom'
 export type ClassDictionary = { readonly [className: string]: unknown }
-export type ClassValue = string | number | bigint | boolean | null | undefined | ClassDictionary | readonly ClassValue[]
+export type ClassValue =
+  string | number | bigint | boolean | null | undefined | ClassDictionary | readonly ClassValue[]
 export type TwMergeConfig = ConfigExtension<
   DefaultClassGroupIds | StaticBloomClassGroupIds,
   DefaultThemeGroupIds
@@ -23,11 +20,27 @@ export const twMergeConfig: TwMergeConfig = {
       radius: ['xs', 'sm', 'md', 'lg', 'xl', '2xl'],
       shadow: ['sm', 'md', 'lg', 'overlay'],
       animate: [
-        'flicker', 'scan', 'pulse-glow', 'glitch', 'shimmer', 'fade-in', 'fade-out',
-        'zoom-in', 'zoom-out', 'slide-in-from-top', 'slide-in-from-bottom',
-        'slide-in-from-left', 'slide-in-from-right', 'slide-out-to-top',
-        'slide-out-to-bottom', 'slide-out-to-left', 'slide-out-to-right',
-        'collapsible-down', 'collapsible-up', 'accordion-down', 'accordion-up',
+        'flicker',
+        'scan',
+        'pulse-glow',
+        'glitch',
+        'shimmer',
+        'fade-in',
+        'fade-out',
+        'zoom-in',
+        'zoom-out',
+        'slide-in-from-top',
+        'slide-in-from-bottom',
+        'slide-in-from-left',
+        'slide-in-from-right',
+        'slide-out-to-top',
+        'slide-out-to-bottom',
+        'slide-out-to-left',
+        'slide-out-to-right',
+        'collapsible-down',
+        'collapsible-up',
+        'accordion-down',
+        'accordion-up',
       ],
     },
     classGroups: {
@@ -51,7 +64,10 @@ function join(input: ClassValue): string {
   }
   if (typeof input === 'boolean') return ''
   if (Array.isArray(input)) return input.map(join).filter(Boolean).join(' ')
-  return Object.entries(input).filter(([, enabled]) => Boolean(enabled)).map(([name]) => name).join(' ')
+  return Object.entries(input)
+    .filter(([, enabled]) => Boolean(enabled))
+    .map(([name]) => name)
+    .join(' ')
 }
 
 export function cn(...inputs: readonly ClassValue[]): string {

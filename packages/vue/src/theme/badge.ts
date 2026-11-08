@@ -14,7 +14,7 @@ export const badge = tv({
     intent: toneVars,
     accent: accentVars,
     size: {
-      sm: 'h-[1.125rem] gap-1 px-1.5 text-2xs',
+      sm: 'h-[1.125rem] gap-1 px-1.5 text-(length:--sb-text-2xs)',
       md: 'h-[1.375rem] gap-[0.3125rem] px-2 text-xs',
       lg: 'h-7 gap-1.5 px-3 text-sm',
     },

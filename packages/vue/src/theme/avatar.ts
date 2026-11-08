@@ -15,7 +15,7 @@ export const avatar = tv({
   },
   variants: {
     size: {
-      xs: { root: 'size-6 text-2xs' },
+      xs: { root: 'size-6 text-(length:--sb-text-2xs)' },
       sm: { root: 'size-8 text-xs' },
       md: { root: 'size-10 text-sm' },
       lg: { root: 'size-12 text-base' },

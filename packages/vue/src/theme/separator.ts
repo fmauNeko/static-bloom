@@ -5,7 +5,7 @@ export const separator = tv({
   slots: {
     root: 'shrink-0 border-0',
     label:
-      'shrink-0 font-mono text-2xs font-medium uppercase leading-none tracking-widest text-fg-subtle',
+      'shrink-0 font-mono text-(length:--sb-text-2xs) font-medium uppercase leading-none tracking-widest text-fg-subtle',
     line: 'flex-1 bg-line',
   },
   variants: {

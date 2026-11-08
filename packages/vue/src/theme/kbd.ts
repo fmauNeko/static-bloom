@@ -5,7 +5,7 @@ export const kbd = tv({
   base: 'box-border inline-flex select-none items-center justify-center whitespace-nowrap rounded-sm border border-b-2 border-line-strong bg-panel px-[0.3em] align-middle font-mono font-medium leading-none tracking-wide text-fg transition-[color,border-color,box-shadow,transform] duration-150 ease-standard motion-reduce:transition-none',
   variants: {
     size: {
-      sm: 'h-5 min-w-5 text-2xs',
+      sm: 'h-5 min-w-5 text-(length:--sb-text-2xs)',
       md: 'h-6 min-w-6 text-xs',
       lg: 'h-8 min-w-8 text-sm',
     },

@@ -17,7 +17,7 @@ export const statBar = tv({
       Object.entries(hudVars).map(([key, value]) => [key, { root: value }]),
     ) as { [K in keyof typeof hudVars]: { root: string } },
     size: {
-      sm: { meter: 'h-1.5', root: 'text-2xs' },
+      sm: { meter: 'h-1.5', root: 'text-(length:--sb-text-2xs)' },
       md: { meter: 'h-2' },
       lg: { meter: 'h-3', root: 'text-sm' },
     },

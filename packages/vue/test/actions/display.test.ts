@@ -2,6 +2,8 @@ import { expect, test } from 'vitest'
 import { defineComponent, h } from 'vue'
 import {
   SbAspectRatio,
+  SbAvatar,
+  SbAvatarFallback,
   SbBadge,
   SbCard,
   SbCardContent,
@@ -14,8 +16,36 @@ import {
   SbLink,
   SbSeparator,
   SbSkeleton,
+  SbStatBar,
 } from '../../src/components/actions'
 import { expectNoAxeViolations, renderWithProvider } from '../helpers'
+
+test('small sizes use the 2xs type step instead of the inherited size', async () => {
+  const Harness = defineComponent({
+    setup: () => () =>
+      h('div', { style: 'font-size: 20px' }, [
+        h('span', { 'data-testid': 'step', style: 'font-size: var(--sb-text-2xs)' }, '2xs'),
+        h(SbAvatar, { size: 'xs', 'data-testid': 'avatar' }, () =>
+          h(SbAvatarFallback, null, () => 'AL'),
+        ),
+        h(SbBadge, { size: 'sm', 'data-testid': 'badge' }, () => 'Down'),
+        h(SbKbd, { size: 'sm', 'data-testid': 'kbd' }, () => 'E'),
+        h(SbSeparator, { label: 'Vitals' }),
+        h(SbStatBar, { size: 'sm', label: 'HP', value: 50, 'data-testid': 'stat' }),
+      ]),
+  })
+  const screen = await renderWithProvider(Harness)
+  const fontSize = (element: Element) => getComputedStyle(element).fontSize
+  const step = fontSize(screen.getByTestId('step').element())
+  expect(step).not.toBe('20px')
+  expect({
+    avatar: fontSize(screen.getByTestId('avatar').element()),
+    badge: fontSize(screen.getByTestId('badge').element()),
+    kbd: fontSize(screen.getByTestId('kbd').element()),
+    separator: fontSize(screen.getByText('Vitals').element()),
+    stat: fontSize(screen.getByTestId('stat').element()),
+  }).toEqual({ avatar: step, badge: step, kbd: step, separator: step, stat: step })
+})
 
 test('SbBadge renders intent and accent variants and stays accessible', async () => {
   const Harness = defineComponent({

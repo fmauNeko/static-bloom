@@ -7,11 +7,3 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 @import '@static-bloom/tailwind/theme.css';
 @import '@static-bloom/vue/tailwind.css';
-
-@layer components {
-  /* sb-table leaves header cells to the browser's centered default; start-align them like their
-     columns. Zero specificity, so .sb-table-num keeps numbers end-aligned. */
-  :where(.sb-table th) {
-    text-align: start;
-  }
-}

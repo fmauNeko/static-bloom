@@ -182,12 +182,6 @@
     text-align: end;
   }
 
-  /* sb-table leaves header cells to the browser's centered default; start-align them like their
-     columns. Zero specificity, so .sb-table-num keeps numbers end-aligned. */
-  :where(.sb-table th) {
-    text-align: start;
-  }
-
   /* Tables that render palette data (sb-table inside sb-table-wrap) keep their own spacing. */
   .sb-docs-table {
     margin-block: var(--sb-space-6);

@@ -58,11 +58,17 @@
     letter-spacing: var(--sb-tracking-widest);
     text-transform: uppercase;
     color: var(--sb-fg-subtle);
-    white-space: nowrap;
+  }
+
+  /* Browsers center <th>; inherit the table's start alignment. :where() keeps this at the
+     specificity of .sb-table-num / .sb-table-center, which are declared later and so still win. */
+  .sb-table :where(th) {
+    text-align: inherit;
   }
 
   .sb-table thead th {
     border-bottom-color: var(--sb-line-strong);
+    white-space: nowrap;
   }
 
   .sb-table tbody th {

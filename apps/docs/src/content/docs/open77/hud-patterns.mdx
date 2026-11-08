@@ -246,6 +246,8 @@ The scene behind a HUD can be anything: a white sky, neon signs, an explosion. C
 - Keep text at **0.875rem** (`text-sm`) or larger, use the display face for short labels only, and show numbers in the mono face with tabular figures, as `sb-stat-value` does.
 - Reserve **glow** for state: a critical stat, an alarm, the active prompt. A glowing HUD has no hierarchy.
 
+Measured over a bright day scene, a night scene and a neon scene, Blackout keeps every HUD text at 4.5:1 or more on the 88% glass. In Midnight, accent-colored titles, values, badges and buttons dip to 4.0:1 over very bright scenes, and in Dusk to 3.3:1; `sb-hud-panel-solid` brings panel text back above 4.5:1 in both. Daybreak is a website flavor: its HUD panel titles stay near 3.6:1 even on a solid panel.
+
 <Demo
   flavor="blackout"
   backdrop="game"

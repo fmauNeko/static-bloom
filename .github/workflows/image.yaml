@@ -104,7 +104,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      # Commits through the contents API: no checkout, a verified commit, and (like every
+      # Commits through the GraphQL API: no checkout, a verified commit, and (like every
       # GITHUB_TOKEN commit) no new workflow run.
       - name: Pin the image in deploy/kubernetes
         env:
@@ -131,15 +131,17 @@ jobs:
               return 1
             fi
           }
-          # A force-push can drop the commit this run built: only pin commits that main contains.
-          on_main=$(compare "$GITHUB_SHA" main)
-          if [[ ! "$on_main" =~ ^(ahead|identical)$ ]]; then
-            echo "main no longer contains $GITHUB_SHA ($on_main), so $TAG is not pinned"
-            exit 0
-          fi
           for attempt in 1 2 3 4 5; do
-            gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=main" > current.json
-            jq -r .content current.json | base64 -d > before.yaml
+            # Every check below runs against this exact main commit, and the pin commit is only
+            # created on top of it (expectedHeadOid): if main moves in between, the attempt starts over.
+            head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+            # A force-push can drop the commit this run built: only pin commits that main contains.
+            on_main=$(compare "$GITHUB_SHA" "$head")
+            if [[ ! "$on_main" =~ ^(ahead|identical)$ ]]; then
+              echo "main no longer contains $GITHUB_SHA ($on_main), so $TAG is not pinned"
+              exit 0
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=$head" --jq .content | base64 -d > before.yaml
             cp before.yaml after.yaml
             if [ "$(yq '[.images[] | select(.name == "static-bloom")] | length' after.yaml)" != 1 ]; then
               echo "::error::$path has no single static-bloom image entry"
@@ -149,7 +151,7 @@ jobs:
             # contains. A pin main no longer contains gets replaced.
             pinned=$(yq '.images[] | select(.name == "static-bloom") | .newTag' after.yaml)
             if [[ "$pinned" =~ ^sha-[0-9a-f]{7}$ ]]; then
-              pinned_on_main=$(compare "${pinned#sha-}" main)
+              pinned_on_main=$(compare "${pinned#sha-}" "$head")
               if [[ "$pinned_on_main" =~ ^(ahead|identical)$ ]]; then
                 order=$(compare "${pinned#sha-}" "$GITHUB_SHA")
                 if [ "$order" = behind ]; then
@@ -163,20 +165,22 @@ jobs:
               echo "$path already pins $TAG@$DIGEST"
               exit 0
             fi
-            if gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$path" \
-              -f message="chore(deploy): pin the site image to $TAG" \
-              -f content="$(base64 -w0 after.yaml)" \
-              -f sha="$(jq -r .sha current.json)" \
-              -f branch=main --silent 2> error.txt; then
-              echo "Pinned $TAG@$DIGEST"
+            if jq -n --arg repo "$GITHUB_REPOSITORY" --arg head "$head" --arg path "$path" \
+              --arg headline "chore(deploy): pin the site image to $TAG" \
+              --arg contents "$(base64 -w0 after.yaml)" \
+              '{query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+                variables: {input: {branch: {repositoryNameWithOwner: $repo, branchName: "main"},
+                  expectedHeadOid: $head, message: {headline: $headline},
+                  fileChanges: {additions: [{path: $path, contents: $contents}]}}}}' \
+              | gh api graphql --input - --jq .data.createCommitOnBranch.commit.oid > commit.txt 2> error.txt; then
+              echo "Pinned $TAG@$DIGEST in $(cat commit.txt)"
               exit 0
             fi
-            # 409: the file changed on main after it was read, so read it again.
-            if ! grep -q 'HTTP 409' error.txt; then
+            if ! grep -q 'Expected branch to point to' error.txt; then
               cat error.txt >&2
               exit 1
             fi
-            echo "::warning::$path changed on main during attempt $attempt, retrying"
+            echo "::warning::main moved during attempt $attempt, retrying"
           done
           echo "::error::Could not pin $TAG after 5 attempts"
           exit 1

@@ -25,9 +25,9 @@ on:
 permissions: {}
 
 concurrency:
-  group: image-${{ github.ref }}
-  # A newer pull request build replaces the running one. On main a run always finishes, so every
-  # image it pushes gets pinned; runs queued behind it collapse into the newest one.
+  # A newer pull request build replaces the running one. Every push gets a group of its own, so each
+  # commit on main is built even when pushes overlap; the pin job keeps the newest one pinned.
+  group: image-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -86,9 +86,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: ${{ github.event_name == 'push' }}
-          tags: |
-            ${{ env.IMAGE }}:${{ steps.version.outputs.tag }}
-            ${{ env.IMAGE }}:latest
+          tags: ${{ env.IMAGE }}:${{ steps.version.outputs.tag }}
           # The Dockerfile sets the title, description, url, source and licenses labels.
           labels: |
             org.opencontainers.image.created=${{ steps.version.outputs.created }}
@@ -120,7 +118,26 @@ jobs:
             echo "::error::The build did not report an image digest"
             exit 1
           fi
-          for attempt in 1 2 3; do
+          # Prints how $2 relates to $1 (ahead, behind, identical or diverged), or "missing" when
+          # GitHub knows no such commit. Any other API error stops the job.
+          compare() {
+            if gh api "repos/$GITHUB_REPOSITORY/compare/$1...$2" --jq .status 2> compare-error.txt; then
+              return
+            fi
+            if grep -q 'HTTP 404' compare-error.txt; then
+              echo missing
+            else
+              cat compare-error.txt >&2
+              return 1
+            fi
+          }
+          # A force-push can drop the commit this run built: only pin commits that main contains.
+          on_main=$(compare "$GITHUB_SHA" main)
+          if [[ ! "$on_main" =~ ^(ahead|identical)$ ]]; then
+            echo "main no longer contains $GITHUB_SHA ($on_main), so $TAG is not pinned"
+            exit 0
+          fi
+          for attempt in 1 2 3 4 5; do
             gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=main" > current.json
             jq -r .content current.json | base64 -d > before.yaml
             cp before.yaml after.yaml
@@ -128,13 +145,17 @@ jobs:
               echo "::error::$path has no single static-bloom image entry"
               exit 1
             fi
-            # Never move the pin back to an older commit, for example when an old run is re-run.
+            # Builds run in parallel and can finish out of order: keep a newer pin that main still
+            # contains. A pin main no longer contains gets replaced.
             pinned=$(yq '.images[] | select(.name == "static-bloom") | .newTag' after.yaml)
             if [[ "$pinned" =~ ^sha-[0-9a-f]{7}$ ]]; then
-              status=$(gh api "repos/$GITHUB_REPOSITORY/compare/${pinned#sha-}...$GITHUB_SHA" --jq .status || echo unknown)
-              if [ "$status" = behind ]; then
-                echo "main already pins $pinned, which is newer than $TAG"
-                exit 0
+              pinned_on_main=$(compare "${pinned#sha-}" main)
+              if [[ "$pinned_on_main" =~ ^(ahead|identical)$ ]]; then
+                order=$(compare "${pinned#sha-}" "$GITHUB_SHA")
+                if [ "$order" = behind ]; then
+                  echo "main already pins $pinned, which is newer than $TAG"
+                  exit 0
+                fi
               fi
             fi
             yq -i '(.images[] | select(.name == "static-bloom")) |= (.newTag = strenv(TAG) | .digest = strenv(DIGEST))' after.yaml
@@ -157,5 +178,5 @@ jobs:
             fi
             echo "::warning::$path changed on main during attempt $attempt, retrying"
           done
-          echo "::error::Could not pin $TAG after 3 attempts"
+          echo "::error::Could not pin $TAG after 5 attempts"
           exit 1

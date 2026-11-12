@@ -142,7 +142,7 @@ docker build --build-arg SITE_URL=https://static-bloom.example.com -t static-blo
 docker run --rm -p 8080:8080 static-bloom   # http://localhost:8080 and http://localhost:8080/playground/
 ```
 
-CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds the image for amd64 and arm64 on pull requests and on pushes to `main` that change it. On `main` it pushes `ghcr.io/fmauneko/static-bloom:sha-<commit>` and `latest`, built with the `SITE_URL` repository variable, then commits that tag and its digest to [`deploy/kubernetes/kustomization.yaml`](deploy/kubernetes/kustomization.yaml). That commit lands on `main` after each image build, so pull before you push.
+CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds the image for amd64 and arm64 on pull requests and on pushes to `main` that change it. On `main` it pushes `ghcr.io/fmauneko/static-bloom:sha-<commit>`, built with the `SITE_URL` repository variable, then commits that tag and its digest to [`deploy/kubernetes/kustomization.yaml`](deploy/kubernetes/kustomization.yaml). That commit lands on `main` after each image build, so pull before you push.
 
 ## Kubernetes
 

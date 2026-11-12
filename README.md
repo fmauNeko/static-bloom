@@ -127,7 +127,30 @@ packages/
 apps/
   docs/       documentation site
   playground/ in-game UI example and OPEN//77 resource template
+deploy/
+  nginx.conf  nginx configuration of the container image
+  kubernetes/ Kustomize base for the container image
 ```
+
+## Container image
+
+The `Dockerfile` builds the packages, the docs and the playground, and serves them from one unprivileged nginx on port 8080: the docs at `/` and the playground at `/playground/`. Pass the public URL of the site as `SITE_URL` to give the docs a sitemap and canonical links:
+
+```sh
+docker build --build-arg SITE_URL=https://static-bloom.example.com -t static-bloom .
+docker run --rm -p 8080:8080 static-bloom   # http://localhost:8080 and http://localhost:8080/playground/
+```
+
+Only the nginx stage depends on the target platform, so one build produces amd64 and arm64 images without emulation, from an Apple silicon Mac too:
+
+```sh
+docker buildx create --name multi --driver docker-container   # once
+docker buildx build --builder multi --platform linux/amd64,linux/arm64 \
+  --build-arg SITE_URL=https://static-bloom.example.com \
+  -t registry.example.com/static-bloom:0.1.0 --push .
+```
+
+[`deploy/kubernetes`](deploy/kubernetes) is a Kustomize base: a Deployment (two replicas, non-root, read-only root filesystem with `/tmp` on an `emptyDir`, probes on `/healthz`), a Service and an Ingress. Set your image and tag in `kustomization.yaml`, and your host (the one in `SITE_URL`) and TLS Secret in `ingress.yaml`, then run `kubectl apply -k deploy/kubernetes`. nginx listens on IPv4 only; on an IPv6-only or IPv6-first cluster, add `listen [::]:8080;` to `deploy/nginx.conf`.
 
 ## License
 

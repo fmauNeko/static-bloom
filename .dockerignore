@@ -1,0 +1,22 @@
+# The build context holds only what the Dockerfile copies.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!packages
+!apps
+!deploy/nginx.conf
+
+# Host installs (macOS binaries), build output and caches inside the packages and apps.
+**/node_modules
+**/dist
+**/.astro
+**/.vite
+**/.vitest
+**/coverage
+**/test-results
+**/__screenshots__
+**/*.tsbuildinfo
+**/.env*
+**/.DS_Store

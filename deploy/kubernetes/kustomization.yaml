@@ -1,11 +1,10 @@
-# Kustomize base for the image the Dockerfile builds. Point `images` at your registry and tag, set
-# your host in ingress.yaml, then: kubectl apply -k deploy/kubernetes
+# The site workload, without a route: apply deploy/ingress for a standard Ingress, or add your own.
+# Point `images` at your registry and tag, then run kubectl apply -k deploy/kubernetes
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
-  - ingress.yaml
 images:
   - name: static-bloom
     newName: registry.example.com/static-bloom

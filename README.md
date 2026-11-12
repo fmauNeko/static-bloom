@@ -146,7 +146,7 @@ CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds the i
 
 ## Kubernetes
 
-[`deploy/kubernetes`](deploy/kubernetes) runs the image CI pinned: a Deployment (two replicas, non-root, read-only root filesystem with `/tmp` on an `emptyDir`, probes on `/healthz`) and a Service on port 80. Point an Argo CD Application at it (`path: deploy/kubernetes`, `targetRevision: main`) and every new pin rolls out on the next sync; to roll back, revert a pin commit. Argo CD needs read access to this repository, for example through a read-only deploy key.
+[`deploy/kubernetes`](deploy/kubernetes) runs the image CI pinned: a Deployment (two replicas, non-root, read-only root filesystem with `/tmp` on an `emptyDir`, probes on `/healthz`) and a Service on port 80. Point an Argo CD Application at it (`path: deploy/kubernetes`, `targetRevision: main`) and every new pin rolls out on the next sync; to roll back, revert a pin commit. Argo CD needs read access to this repository, for example through a read-only deploy key. The GHCR package starts private: either give the pods an image pull Secret (a classic personal access token with `read:packages`), or make the package public in its settings.
 
 It ships no route: add your own next to it (for example as a second source of the same Application), or use [`deploy/ingress`](deploy/ingress), the same workload with a standard Ingress. Set your host and TLS Secret in `deploy/ingress/ingress.yaml`, then run `kubectl apply -k deploy/ingress`. nginx listens on IPv4 only; on an IPv6-only or IPv6-first cluster, add `listen [::]:8080;` to `deploy/nginx.conf`.
 

@@ -1,0 +1,161 @@
+name: Container image
+
+# Builds the site image (docs at /, playground at /playground/) for amd64 and arm64. Pull requests
+# only build it. On main it is pushed to GHCR, then the pin job writes its tag and digest into
+# deploy/kubernetes/kustomization.yaml, which Argo CD deploys.
+on:
+  push:
+    branches: [main]
+    # Everything the image is built from: the Docker build context (keep in sync with
+    # .dockerignore) and the build definitions.
+    paths: &image-inputs
+      - .github/workflows/image.yaml
+      - .dockerignore
+      - Dockerfile
+      - deploy/nginx.conf
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.base.json
+      - apps/**
+      - packages/**
+  pull_request:
+    paths: *image-inputs
+
+permissions: {}
+
+concurrency:
+  group: image-${{ github.ref }}
+  # A newer pull request build replaces the running one. On main a run always finishes, so every
+  # image it pushes gets pinned; runs queued behind it collapse into the newest one.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/fmauneko/static-bloom
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Version
+        id: version
+        run: |
+          echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      # Without it the docs would be published without their sitemap and canonical links.
+      - name: Check SITE_URL
+        if: github.event_name == 'push'
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::error title=SITE_URL is not set::Set the SITE_URL repository variable to the public URL of the site."
+            exit 1
+          fi
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GHCR
+        if: github.event_name == 'push'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # The Node stages run once on the runner's platform and the nginx stage has no RUN step, so
+      # both platforms build without QEMU.
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.version.outputs.tag }}
+            ${{ env.IMAGE }}:latest
+          # The Dockerfile sets the title, description, url, source and licenses labels.
+          labels: |
+            org.opencontainers.image.created=${{ steps.version.outputs.created }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.tag }}
+          build-args: SITE_URL=${{ vars.SITE_URL }}
+          cache-from: type=gha
+          cache-to: ${{ github.event_name == 'push' && 'type=gha,mode=max' || '' }}
+
+  pin:
+    needs: image
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # Commits through the contents API: no checkout, a verified commit, and (like every
+      # GITHUB_TOKEN commit) no new workflow run.
+      - name: Pin the image in deploy/kubernetes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.image.outputs.tag }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: |
+          set -euo pipefail
+          path=deploy/kubernetes/kustomization.yaml
+          if [[ ! "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::The build did not report an image digest"
+            exit 1
+          fi
+          for attempt in 1 2 3; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=main" > current.json
+            jq -r .content current.json | base64 -d > before.yaml
+            cp before.yaml after.yaml
+            if [ "$(yq '[.images[] | select(.name == "static-bloom")] | length' after.yaml)" != 1 ]; then
+              echo "::error::$path has no single static-bloom image entry"
+              exit 1
+            fi
+            # Never move the pin back to an older commit, for example when an old run is re-run.
+            pinned=$(yq '.images[] | select(.name == "static-bloom") | .newTag' after.yaml)
+            if [[ "$pinned" =~ ^sha-[0-9a-f]{7}$ ]]; then
+              status=$(gh api "repos/$GITHUB_REPOSITORY/compare/${pinned#sha-}...$GITHUB_SHA" --jq .status || echo unknown)
+              if [ "$status" = behind ]; then
+                echo "main already pins $pinned, which is newer than $TAG"
+                exit 0
+              fi
+            fi
+            yq -i '(.images[] | select(.name == "static-bloom")) |= (.newTag = strenv(TAG) | .digest = strenv(DIGEST))' after.yaml
+            if cmp -s before.yaml after.yaml; then
+              echo "$path already pins $TAG@$DIGEST"
+              exit 0
+            fi
+            if gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$path" \
+              -f message="chore(deploy): pin the site image to $TAG" \
+              -f content="$(base64 -w0 after.yaml)" \
+              -f sha="$(jq -r .sha current.json)" \
+              -f branch=main --silent 2> error.txt; then
+              echo "Pinned $TAG@$DIGEST"
+              exit 0
+            fi
+            # 409: the file changed on main after it was read, so read it again.
+            if ! grep -q 'HTTP 409' error.txt; then
+              cat error.txt >&2
+              exit 1
+            fi
+            echo "::warning::$path changed on main during attempt $attempt, retrying"
+          done
+          echo "::error::Could not pin $TAG after 3 attempts"
+          exit 1

@@ -1,5 +1,6 @@
-# The site workload, without a route: apply deploy/ingress for a standard Ingress, or add your own.
-# Point `images` at your registry and tag, then run kubectl apply -k deploy/kubernetes
+# The site workload, without a route: point an Argo CD Application here and add your own, or apply
+# deploy/ingress for a standard Ingress. CI (.github/workflows/image.yaml) pins the image tag and
+# digest below each time it publishes a new image from main.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
@@ -7,5 +8,5 @@ resources:
   - service.yaml
 images:
   - name: static-bloom
-    newName: registry.example.com/static-bloom
-    newTag: '0.1.0'
+    newName: ghcr.io/fmauneko/static-bloom
+    newTag: latest

@@ -1,0 +1,12 @@
+# Kustomize base for the image the Dockerfile builds. Point `images` at your registry and tag, set
+# your host in ingress.yaml, then: kubectl apply -k deploy/kubernetes
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+images:
+  - name: static-bloom
+    newName: registry.example.com/static-bloom
+    newTag: '0.1.0'

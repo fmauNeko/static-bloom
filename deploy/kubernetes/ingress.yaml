@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: static-bloom
+  labels:
+    app.kubernetes.io/name: static-bloom
+  # With cert-manager, an issuer annotation has the TLS Secret below issued for you:
+  # annotations:
+  #   cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  # Without ingressClassName, the cluster's default IngressClass serves this Ingress.
+  tls:
+    - hosts:
+        - static-bloom.example.com
+      secretName: static-bloom-tls
+  rules:
+    - host: static-bloom.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: static-bloom
+                port:
+                  name: http

@@ -9,5 +9,5 @@ resources:
 images:
   - name: static-bloom
     newName: ghcr.io/fmauneko/static-bloom
-    newTag: sha-75c7574
-    digest: sha256:6fc41cb0a158e48d8fde059ce006d775e2f3f3d038f1d874ae79a289fefae174
+    newTag: sha-0558571
+    digest: sha256:5a8e73c73c0cb9df4f2ebbb97ce67a7e64a60ff3685c03e7f637d65a39012ff4

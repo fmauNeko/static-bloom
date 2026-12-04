@@ -1,8 +1,9 @@
 name: Container image
 
 # Builds the site image (docs at /, playground at /playground/) for amd64 and arm64. Pull requests
-# only build it. On main it is pushed to GHCR, then the pin job writes its tag and digest into
-# deploy/kubernetes/kustomization.yaml, which Argo CD deploys.
+# only build it. On main it is pushed to the static-bloom-docker repository on Pkgly, then the pin
+# job writes its name, tag and digest into deploy/kubernetes/kustomization.yaml, which Argo CD
+# deploys.
 on:
   push:
     branches: [main]
@@ -31,7 +32,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IMAGE: ghcr.io/fmauneko/static-bloom
+  IMAGE: pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom
 
 jobs:
   image:
@@ -39,7 +40,6 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      packages: write
     outputs:
       tag: ${{ steps.version.outputs.tag }}
       digest: ${{ steps.build.outputs.digest }}
@@ -69,13 +69,14 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      - name: Log in to GHCR
+      # Pkgly takes any username with a token that can write to static-bloom-docker.
+      - name: Log in to Pkgly
         if: github.event_name == 'push'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          registry: pkg.dissidence.ovh
+          username: static-bloom-ci
+          password: ${{ secrets.PKGLY_DOCKER_TOKEN }}
 
       # The Node stages run once on the runner's platform and the nginx stage has no RUN step, so
       # both platforms build without QEMU.
@@ -160,7 +161,7 @@ jobs:
                 fi
               fi
             fi
-            yq -i '(.images[] | select(.name == "static-bloom")) |= (.newTag = strenv(TAG) | .digest = strenv(DIGEST))' after.yaml
+            yq -i '(.images[] | select(.name == "static-bloom")) |= (.newName = strenv(IMAGE) | .newTag = strenv(TAG) | .digest = strenv(DIGEST))' after.yaml
             if cmp -s before.yaml after.yaml; then
               echo "$path already pins $TAG@$DIGEST"
               exit 0

@@ -14,6 +14,7 @@ export interface SbFlavorSelectProps {
 import { computed } from 'vue'
 import { Monitor, Sunset, Moon, MoonStar, Sunrise } from '@lucide/vue'
 import { ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
+import type { FlavorPreference } from '../types'
 import { flavorSelect } from '../theme/flavor-select'
 import { cn } from '../utils'
 import { isFlavorPreference } from './flavors'
@@ -25,6 +26,8 @@ const props = withDefaults(defineProps<SbFlavorSelectProps>(), {
   disabled: false,
   label: 'Flavor',
 })
+// Declared so a parent's listener gets a flavor, not Reka's raw payload falling through to the root.
+const emit = defineEmits<{ 'update:modelValue': [value: FlavorPreference] }>()
 const { flavor, setFlavor } = useFlavor()
 const ui = computed(() => flavorSelect({ size: props.size }))
 const options = [
@@ -37,7 +40,9 @@ const options = [
 
 function select(value: unknown): void {
   // Reka emits undefined when the selected item is toggled off. Keep one selected.
-  if (isFlavorPreference(value)) setFlavor(value)
+  if (!isFlavorPreference(value)) return
+  setFlavor(value)
+  emit('update:modelValue', value)
 }
 </script>
 

@@ -1,6 +1,7 @@
-import { afterEach, beforeEach, expect, test } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import SbFlavorSelect from '../../src/foundations/SbFlavorSelect.vue'
+import type { useFlavor } from '../../src/foundations/useFlavor'
 import { expectNoAxeViolations, renderWithProvider } from '../helpers'
 
 const STORAGE_KEY = 'static-bloom:flavor'
@@ -55,6 +56,18 @@ test('Space selects an option and pressing it again never clears the selection',
     .element(screen.getByRole('button', { name: 'Dusk' }))
     .toHaveAttribute('aria-pressed', 'true')
   expect(html.dataset['flavor']).toBe('dusk')
+})
+
+test('update:modelValue carries the picked flavor and stays silent on a second press', async () => {
+  // Typed as useFlavor's setFlavor, so the payload type must be a flavor, never undefined.
+  const update = vi.fn<ReturnType<typeof useFlavor>['setFlavor']>()
+  const screen = await renderWithProvider(SbFlavorSelect, {
+    props: { 'onUpdate:modelValue': update },
+  })
+  const dusk = screen.getByRole('button', { name: 'Dusk' })
+  await userEvent.click(dusk)
+  await userEvent.click(dusk)
+  expect(update.mock.calls).toEqual([['dusk']])
 })
 
 test('arrow keys move focus (roving) and Enter selects the focused flavor', async () => {

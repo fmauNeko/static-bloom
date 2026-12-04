@@ -1,14 +1,36 @@
 {
   "name": "@static-bloom/vue",
   "version": "0.1.0",
-  "license": "MIT",
+  "description": "Static Bloom's Vue 3 components: 400+ accessible Sb* components built on Reka UI and Tailwind CSS v4, safe for OPEN//77 in-game pages.",
+  "keywords": [
+    "static-bloom",
+    "design-system",
+    "vue",
+    "vue3",
+    "components",
+    "reka-ui",
+    "tailwindcss",
+    "accessibility",
+    "open77"
+  ],
+  "homepage": "https://static-bloom.dissidence.ovh/vue/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/static-bloom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/static-bloom.git",
+    "directory": "packages/vue"
+  },
+  "license": "UNLICENSED",
+  "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist",
     "tailwind.css"
   ],
   "sideEffects": [
-    "*.css"
+    "**/*.css"
   ],
   "exports": {
     ".": {
@@ -37,18 +59,21 @@
     "vue": "^3.5"
   },
   "devDependencies": {
-    "vue": "catalog:",
-    "vite": "catalog:",
-    "@vitejs/plugin-vue": "catalog:",
     "@tailwindcss/vite": "catalog:",
-    "tailwindcss": "catalog:",
-    "vue-tsc": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
     "@vitest/browser-playwright": "catalog:",
-    "vitest-browser-vue": "catalog:",
-    "playwright": "catalog:",
     "axe-core": "catalog:",
-    "@types/node": "catalog:"
+    "playwright": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-vue": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  },
+  "publishConfig": {
+    "registry": "https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
   }
 }

@@ -1,7 +1,25 @@
 {
   "name": "@static-bloom/tailwind",
   "version": "0.1.0",
-  "license": "MIT",
+  "description": "Static Bloom's Tailwind CSS v4 theme: semantic colors, flavor variants, glow, grain and bracket utilities, and class merging.",
+  "keywords": [
+    "static-bloom",
+    "design-system",
+    "tailwindcss",
+    "tailwindcss-v4",
+    "tailwind-theme"
+  ],
+  "homepage": "https://static-bloom.dissidence.ovh/tailwind/setup/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/static-bloom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/static-bloom.git",
+    "directory": "packages/tailwind"
+  },
+  "license": "UNLICENSED",
+  "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist",
@@ -9,7 +27,7 @@
     "theme.css"
   ],
   "sideEffects": [
-    "*.css"
+    "**/*.css"
   ],
   "exports": {
     ".": "./index.css",
@@ -35,5 +53,8 @@
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "registry": "https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
   }
 }

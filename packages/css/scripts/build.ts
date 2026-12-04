@@ -12,16 +12,26 @@ const LAYER_STATEMENT = /^@layer\s+[\w.-]+(?:\s*,\s*[\w.-]+)*\s*;\s*$/gm
 
 await mkdir('dist/fonts', { recursive: true })
 const fonts = await readFile('src/fonts.css', 'utf8')
+const fontFiles = [...fonts.matchAll(/url\(['"]?\.\/fonts\/([^)'"\s]+)['"]?\)/g)].map((match) => {
+  const file = match[1]
+  if (!file) throw new TypeError('Font URL must include a filename')
+  const family = file.startsWith('jetbrains-mono-') ? 'jetbrains-mono' : file.split('-')[0]
+  if (!family) throw new TypeError(`Font file ${file} must start with its family`)
+  return { file, family }
+})
 await Promise.all(
-  [...fonts.matchAll(/url\(['"]?\.\/fonts\/([^)'"\s]+)['"]?\)/g)].map(async (match) => {
-    const file = match[1]
-    if (!file) throw new TypeError('Font URL must include a filename')
-    const family = file.startsWith('jetbrains-mono-') ? 'jetbrains-mono' : file.split('-')[0]
-    await copyFile(
-      require.resolve(`@fontsource-variable/${family}/files/${file}`),
-      `dist/fonts/${file}`,
-    )
-  }),
+  fontFiles.map(({ file, family }) =>
+    copyFile(require.resolve(`@fontsource-variable/${family}/files/${file}`), `dist/fonts/${file}`),
+  ),
+)
+// The fonts are under the SIL Open Font License, whose text has to travel with every copy of them.
+await Promise.all(
+  [...new Set(fontFiles.map(({ family }) => family))].map((family) =>
+    copyFile(
+      require.resolve(`@fontsource-variable/${family}/LICENSE`),
+      `dist/fonts/${family}-OFL.txt`,
+    ),
+  ),
 )
 
 const entries = {

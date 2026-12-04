@@ -223,6 +223,10 @@ importers:
 
   packages/css:
     dependencies:
+      '@static-bloom/palette':
+        specifier: workspace:*
+        version: link:../palette
+    devDependencies:
       '@fontsource-variable/geist':
         specifier: 'catalog:'
         version: 5.3.0
@@ -232,10 +236,6 @@ importers:
       '@fontsource-variable/oxanium':
         specifier: 'catalog:'
         version: 5.3.0
-      '@static-bloom/palette':
-        specifier: workspace:*
-        version: link:../palette
-    devDependencies:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -250,10 +250,6 @@ importers:
         version: 5.1.0(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/palette:
-    dependencies:
-      culori:
-        specifier: 'catalog:'
-        version: 4.0.2
     devDependencies:
       '@types/culori':
         specifier: 'catalog:'
@@ -264,6 +260,9 @@ importers:
       apca-w3:
         specifier: 'catalog:'
         version: 0.1.9
+      culori:
+        specifier: 'catalog:'
+        version: 4.0.2
       typescript:
         specifier: 6.0.3
         version: 6.0.3

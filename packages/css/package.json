@@ -1,7 +1,28 @@
 {
   "name": "@static-bloom/css",
   "version": "0.1.0",
-  "license": "MIT",
+  "description": "Static Bloom's CSS: tokens, fonts, typography and sb-* components for any HTML page and for OPEN//77 in-game UIs, in four flavors.",
+  "keywords": [
+    "static-bloom",
+    "design-system",
+    "css",
+    "css-components",
+    "design-tokens",
+    "dark-mode",
+    "neon",
+    "open77"
+  ],
+  "homepage": "https://static-bloom.dissidence.ovh/css-components/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/static-bloom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/static-bloom.git",
+    "directory": "packages/css"
+  },
+  "license": "UNLICENSED",
+  "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist",
@@ -29,15 +50,18 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@static-bloom/palette": "workspace:*",
-    "@fontsource-variable/oxanium": "catalog:",
-    "@fontsource-variable/geist": "catalog:",
-    "@fontsource-variable/jetbrains-mono": "catalog:"
+    "@static-bloom/palette": "workspace:*"
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/jetbrains-mono": "catalog:",
+    "@fontsource-variable/oxanium": "catalog:",
+    "@types/node": "catalog:",
     "lightningcss": "catalog:",
     "typescript": "catalog:",
-    "@types/node": "catalog:",
     "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "registry": "https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
   }
 }

@@ -152,4 +152,4 @@ It ships no route: add your own next to it (for example as a second source of th
 
 ## License
 
-MIT. Static Bloom is an independent project, not affiliated with CD PROJEKT RED or the OPEN//77 team. Cyberpunk 2077 is a trademark of CD PROJEKT RED.
+Proprietary: Copyright (c) 2026 Florian Maunier, all rights reserved; see [LICENSE](LICENSE). The fonts that `@static-bloom/css` bundles (Oxanium, Geist and JetBrains Mono) are under the SIL Open Font License 1.1; their license texts ship next to them in `dist/fonts`. Static Bloom is an independent project, not affiliated with CD PROJEKT RED or the OPEN//77 team. Cyberpunk 2077 is a trademark of CD PROJEKT RED.

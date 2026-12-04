@@ -39,7 +39,7 @@ LABEL org.opencontainers.image.title="Static Bloom docs and playground" \
       org.opencontainers.image.description="The Static Bloom docs at / and playground at /playground/" \
       org.opencontainers.image.url="https://github.com/fmauNeko/static-bloom" \
       org.opencontainers.image.source="https://github.com/fmauNeko/static-bloom" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="LicenseRef-Proprietary"
 # The entrypoint's config helpers have nothing to do here and cannot write a read-only root
 # filesystem anyway; keep their notices out of the logs.
 ENV NGINX_ENTRYPOINT_QUIET_LOGS=1

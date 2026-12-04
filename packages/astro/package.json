@@ -1,7 +1,26 @@
 {
   "name": "@static-bloom/astro",
   "version": "0.1.0",
-  "license": "MIT",
+  "description": "Static Bloom for Astro: an integration, a page layout and a flavor select that never flashes the wrong theme.",
+  "keywords": [
+    "static-bloom",
+    "design-system",
+    "astro",
+    "astro-integration",
+    "withastro",
+    "theme"
+  ],
+  "homepage": "https://static-bloom.dissidence.ovh/astro/integration/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/static-bloom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/static-bloom.git",
+    "directory": "packages/astro"
+  },
+  "license": "UNLICENSED",
+  "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist",
@@ -33,5 +52,8 @@
     "astro": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "registry": "https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
   }
 }

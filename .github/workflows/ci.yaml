@@ -1,0 +1,53 @@
+name: CI
+
+# The gates every change has to pass before it merges: the build, the type checks (astro check on
+# the docs and vue-tsc on the playground included), the tests (the Vue suite runs in headless
+# Chromium), the palette contrast gate, and the docs and playground builds.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  # A newer push to a pull request replaces its running check. Every push to main gets a group of
+  # its own, so each commit on main is checked even when pushes overlap.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gates:
+    name: Gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium for the Vue tests
+        run: pnpm --filter @static-bloom/vue exec playwright install --with-deps chromium
+      - name: Build
+        run: pnpm build
+      - name: Type check
+        run: pnpm typecheck
+      - name: Test
+        run: pnpm test
+      - name: Contrast gate
+        run: pnpm check:contrast
+      - name: Build the docs
+        run: pnpm build:docs
+      - name: Build the playground
+        run: pnpm build:playground

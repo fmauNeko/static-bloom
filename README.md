@@ -114,7 +114,7 @@ pnpm check:contrast # the palette contrast and identity gate
 | `pnpm build:css`, `pnpm build:vue`         | Rebuild a single package                               |
 | `pnpm format`, `pnpm format:check`         | Prettier                                               |
 
-The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @static-bloom/vue exec playwright install chromium`. Set `SITE_URL` when building the docs for deployment to get a sitemap and canonical URLs.
+The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @static-bloom/vue exec playwright install chromium`. Set `SITE_URL` when building the docs for deployment to get a sitemap and canonical URLs. CI ([`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)) runs these gates and the docs and playground builds on every pull request and every push to `main`.
 
 ```text
 packages/

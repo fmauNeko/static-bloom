@@ -5,8 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 import staticBloomStarlight from '@static-bloom/starlight'
 
 export default defineConfig({
-  // The deployment URL enables the sitemap and canonical links; set SITE_URL in the deploy environment.
-  site: process.env.SITE_URL,
+  // The public URL, for the sitemap and canonical links; SITE_URL builds the docs for another host.
+  site: process.env.SITE_URL || 'https://static-bloom.dissidence.ovh',
   integrations: [
     starlight({
       title: 'Static Bloom',

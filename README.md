@@ -114,7 +114,7 @@ pnpm check:contrast # the palette contrast and identity gate
 | `pnpm build:css`, `pnpm build:vue`         | Rebuild a single package                               |
 | `pnpm format`, `pnpm format:check`         | Prettier                                               |
 
-The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @static-bloom/vue exec playwright install chromium`. Set `SITE_URL` when building the docs for deployment to get a sitemap and canonical URLs. CI ([`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)) runs these gates and the docs and playground builds on every pull request and every push to `main`.
+The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @static-bloom/vue exec playwright install chromium`. The docs build for https://static-bloom.dissidence.ovh; set `SITE_URL` to build them for another host. CI ([`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)) runs these gates and the docs and playground builds on every pull request and every push to `main`.
 
 ```text
 packages/
@@ -135,7 +135,7 @@ deploy/
 
 ## Container image
 
-The `Dockerfile` builds the packages, the docs and the playground, and serves them from one unprivileged nginx on port 8080: the docs at `/` and the playground at `/playground/`. Pass the public URL of the site as `SITE_URL` to give the docs a sitemap and canonical links:
+The `Dockerfile` builds the packages, the docs and the playground, and serves them from one unprivileged nginx on port 8080: the docs at `/` and the playground at `/playground/`. The docs are built for https://static-bloom.dissidence.ovh; pass another public URL as `SITE_URL` to serve them from your own host:
 
 ```sh
 docker build --build-arg SITE_URL=https://static-bloom.example.com -t static-bloom .

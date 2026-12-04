@@ -55,7 +55,7 @@ jobs:
           echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
           echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
-      # Without it the docs would be published without their sitemap and canonical links.
+      # Without it the docs would be built for static-bloom.dissidence.ovh, wherever they are deployed.
       - name: Check SITE_URL
         if: github.event_name == 'push'
         env:

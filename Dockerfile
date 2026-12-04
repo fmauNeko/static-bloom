@@ -29,10 +29,10 @@ COPY packages ./packages
 COPY apps ./apps
 RUN pnpm build && pnpm --filter playground build
 
-# The public URL of the docs, for their sitemap and canonical links. Without it the docs build
-# without both; Astro rejects an empty URL, so an empty value counts as unset.
+# The public URL of the docs, for their sitemap and canonical links. Unset or empty, the docs are
+# built for https://static-bloom.dissidence.ovh.
 ARG SITE_URL
-RUN if [ -z "$SITE_URL" ]; then unset SITE_URL; fi && pnpm --filter docs build
+RUN pnpm --filter docs build
 
 FROM nginxinc/nginx-unprivileged:1.30-alpine
 LABEL org.opencontainers.image.title="Static Bloom docs and playground" \

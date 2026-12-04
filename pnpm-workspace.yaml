@@ -46,5 +46,9 @@ overrides:
   # 2.0 beta runtime with a 1.x core, which crashes @astrojs/check on import.
   '@emnapi/core': 1.11.3
   '@emnapi/runtime': 1.11.3
+  # js-beautify 2.0.3, the latest, still requires glob 13 and editorconfig 3 (minimatch 10), which
+  # have security advisories. It comes in through @vue/test-utils in the Vue tests only.
+  'js-beautify>glob': ^14.0.6
+  'editorconfig>minimatch': ^11.0.10
 
 onlyBuiltDependencies: []

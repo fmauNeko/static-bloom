@@ -1,0 +1,22 @@
+{
+  "name": "agent-docs",
+  "private": true,
+  "description": "Generates the version-matched Markdown docs that every published Static Bloom package ships in dist/docs for coding agents.",
+  "type": "module",
+  "exports": {
+    ".": "./src/generate.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "typescript": "catalog:",
+    "tailwind-variants": "catalog:",
+    "vue-component-meta": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "vitest": "catalog:"
+  }
+}

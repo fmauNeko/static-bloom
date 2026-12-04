@@ -37,7 +37,7 @@
     "./components/*": "./src/components/*"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node ../agent-docs/src/run.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

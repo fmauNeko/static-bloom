@@ -16,6 +16,7 @@ catalog:
   axe-core: 4.14.0
   typescript: 6.0.3
   vue-tsc: 3.3.14
+  vue-component-meta: 3.3.14
   tailwindcss: 4.3.5
   '@tailwindcss/vite': 4.3.5
   '@tailwindcss/cli': 4.3.5

@@ -45,7 +45,7 @@
     "./src/*": "./src/*"
   },
   "scripts": {
-    "build": "node scripts/build.ts",
+    "build": "node scripts/build.ts && node ../agent-docs/src/run.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

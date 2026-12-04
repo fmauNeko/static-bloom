@@ -39,7 +39,7 @@
     "./css/*": "./dist/css/*"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/build.ts",
+    "build": "tsc -p tsconfig.build.json && node scripts/build.ts && node ../agent-docs/src/run.ts",
     "check": "node scripts/check.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json"

@@ -95,7 +95,7 @@ export default defineConfig({
 
 ## Development
 
-Requirements: Node.js 22.12 or newer and pnpm 10 (pinned in `packageManager`).
+Requirements: Node.js 22.18 or newer and pnpm 10 (pinned in `packageManager`).
 
 ```sh
 pnpm install

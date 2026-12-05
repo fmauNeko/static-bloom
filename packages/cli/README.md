@@ -10,7 +10,7 @@ its exact version in `dist/docs/`; this CLI points agents at them in two ways:
 - `mcp` serves the same docs over the Model Context Protocol, for clients that prefer tools.
 
 The packages are private, on Pkgly. Before you run the `npx` commands below, including those in
-the MCP client configurations, map the scope in your project or user `.npmrc` and set
+the local MCP client configurations, map the scope in your project or user `.npmrc` and set
 `PKGLY_NPM_TOKEN` to a token that can read it:
 
 ```ini
@@ -52,11 +52,41 @@ command prints a reminder when it finds a `CLAUDE.md` that does not mention `AGE
 
 ## MCP server
 
+The same docs over the Model Context Protocol, for agents that prefer tools. Static Bloom hosts the
+server at `https://static-bloom.dissidence.ovh/mcp` (Streamable HTTP, no sign-in), so most agents
+need one configuration entry and nothing installed:
+
 ```sh
-npx @static-bloom/cli mcp
+claude mcp add --transport http static-bloom https://static-bloom.dissidence.ovh/mcp
 ```
 
-A stdio server over the docs bundled in the CLI itself, so it works outside any project. Its tools:
+The CLI runs the same server on your machine, with the docs of its own version bundled, so it
+works outside any project. An agent starts it outside your project, so put the scope mapping above
+in your user `~/.npmrc`:
+
+```sh
+npx @static-bloom/cli mcp          # stdio, for an agent that starts the server itself
+npx @static-bloom/cli mcp --http   # Streamable HTTP at http://127.0.0.1:8080/mcp
+```
+
+| Option          | Default     | Effect                                                     |
+| --------------- | ----------- | ---------------------------------------------------------- |
+| `--http`        | off         | Serve Streamable HTTP at `/mcp` instead of stdio           |
+| `--host <addr>` | `127.0.0.1` | Address to listen on; `0.0.0.0` listens on every interface |
+| `--port <n>`    | `8080`      | Port to listen on                                          |
+
+The HTTP server keeps no session and answers `/healthz` for health checks. On a loopback address
+it refuses any `Host` or `Origin` header that is not loopback, so a web page cannot reach it
+through DNS rebinding.
+
+The `pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp` image runs the HTTP server,
+with the docs of the repository's `main` branch. It is private: run `docker login
+pkg.dissidence.ovh` with any username and a Pkgly token that can read `static-bloom-docker`, then
+`docker run --rm -p 8080:8080 pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp`.
+
+[MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/) has the hosted and local
+setup for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed,
+JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop. The tools:
 
 | Tool                | Arguments            | Returns                                                                    |
 | ------------------- | -------------------- | -------------------------------------------------------------------------- |
@@ -68,41 +98,6 @@ A stdio server over the docs bundled in the CLI itself, so it works outside any 
 | `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values              |
 
 An unknown name returns an error that lists the closest matches.
-
-### Claude Code
-
-```sh
-claude mcp add static-bloom -- npx -y @static-bloom/cli mcp
-```
-
-### Cursor
-
-```json
-// .cursor/mcp.json
-{
-  "mcpServers": {
-    "static-bloom": {
-      "command": "npx",
-      "args": ["-y", "@static-bloom/cli", "mcp"]
-    }
-  }
-}
-```
-
-### VS Code
-
-```json
-// .vscode/mcp.json
-{
-  "servers": {
-    "static-bloom": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@static-bloom/cli", "mcp"]
-    }
-  }
-}
-```
 
 ## Agent skill
 

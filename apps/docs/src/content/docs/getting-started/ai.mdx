@@ -3,7 +3,7 @@ title: AI tools
 description: Give coding agents and chat assistants Static Bloom's version-matched docs through an AGENTS.md index, an agent skill, an MCP server or llms.txt.
 ---
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components'
+import { Aside } from '@astrojs/starlight/components'
 
 Static Bloom is newer than the training data of today's models, so an agent left to its memory invents props and class names. Every `@static-bloom/*` package therefore ships Markdown docs for its exact version in `dist/docs/`: an `index.md` with the setup and the conventions, then one file per component or topic, generated from this site and from the component types. The tools below point agents at those files.
 
@@ -11,7 +11,7 @@ Static Bloom is newer than the training data of today's models, so an agent left
 | ---------------------------------- | --------------------------------------------------------------- | ------------------------------------- |
 | [AGENTS.md index](#agentsmd-index) | coding agents in a project: Claude Code, Codex, Cursor, Copilot | one command, run again after upgrades |
 | [Agent skill](#agent-skill)        | agents that load skills, for setup and theming tasks            | one command                           |
-| [MCP server](#mcp-server)          | chat clients, and agents without the packages on disk           | one configuration entry               |
+| [MCP server](#mcp-server)          | any MCP client, hosted or on your machine                       | one configuration entry               |
 | [llms.txt](#llmstxt)               | chat assistants and tools that read a URL                       | none                                  |
 
 ## Registry access
@@ -63,43 +63,13 @@ The [skills CLI](https://github.com/vercel-labs/skills) installs it for Claude C
 
 ## MCP server
 
-`npx @static-bloom/cli mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio. It bundles the docs of its own version, so it works outside any project, given the [registry access](#registry-access) above in your user `.npmrc`. Its tools search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`).
-
-<Tabs syncKey="mcp-client">
-  <TabItem label="Claude Code">
+The [Model Context Protocol](https://modelcontextprotocol.io) server gives agents tools to search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`). Static Bloom hosts it at `https://static-bloom.dissidence.ovh/mcp`, so an agent needs one configuration entry and nothing installed:
 
 ```sh
-claude mcp add static-bloom -- npx -y @static-bloom/cli mcp
+claude mcp add --transport http static-bloom https://static-bloom.dissidence.ovh/mcp
 ```
 
-  </TabItem>
-  <TabItem label="Cursor">
-
-```json title=".cursor/mcp.json"
-{
-  "mcpServers": {
-    "static-bloom": { "command": "npx", "args": ["-y", "@static-bloom/cli", "mcp"] }
-  }
-}
-```
-
-  </TabItem>
-  <TabItem label="VS Code">
-
-```json title=".vscode/mcp.json"
-{
-  "servers": {
-    "static-bloom": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@static-bloom/cli", "mcp"]
-    }
-  }
-}
-```
-
-  </TabItem>
-</Tabs>
+`npx @static-bloom/cli mcp` runs the same server on your machine over stdio, with the docs of the CLI's own version; it runs outside any project, so it needs the [registry access](#registry-access) above in your user `.npmrc`. [MCP server](/getting-started/mcp/) has the setup for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed, JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop.
 
 ## llms.txt
 

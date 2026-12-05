@@ -26,6 +26,7 @@ export default defineConfig({
             { label: 'Introduction', slug: 'getting-started/introduction' },
             { label: 'Installation', slug: 'getting-started/installation' },
             { label: 'AI tools', slug: 'getting-started/ai' },
+            { label: 'MCP server', slug: 'getting-started/mcp' },
           ],
         },
         {

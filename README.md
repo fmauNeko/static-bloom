@@ -100,7 +100,7 @@ Every package ships Markdown docs for its exact version in `dist/docs/`, generat
 
 - `npx @static-bloom/cli agents-md` writes an index of the installed packages' docs into `AGENTS.md`.
 - `npx skills sync` links the `static-bloom` agent skill that ships in `@static-bloom/css`. `npx skills add fmauNeko/static-bloom` installs it from the repository, which works only for people with access to the private repository.
-- `npx @static-bloom/cli mcp` serves the docs over MCP.
+- An MCP server serves the docs to agents: hosted at `https://static-bloom.dissidence.ovh/mcp`, or run with `npx @static-bloom/cli mcp`. [MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/) has the setup for 16 agents.
 - [`/llms.txt`](https://static-bloom.dissidence.ovh/llms.txt) and [`/llms-full.txt`](https://static-bloom.dissidence.ovh/llms-full.txt) serve them to chat assistants.
 
 The packages are private on Pkgly, so `npx @static-bloom/cli` needs the scope mapping in the project or user `.npmrc`:
@@ -149,8 +149,8 @@ apps/
   playground/ in-game UI example and OPEN//77 resource template
 deploy/
   nginx.conf  nginx configuration of the container image
-  kubernetes/ the site workload (Deployment, Service) with the image CI pins
-  ingress/    the same workload plus a standard Ingress
+  kubernetes/ the site and MCP server workloads with the images CI pins
+  ingress/    the same workloads plus a standard Ingress
 ```
 
 ## Container image
@@ -162,13 +162,20 @@ docker build --build-arg SITE_URL=https://static-bloom.example.com -t static-blo
 docker run --rm -p 8080:8080 static-bloom   # http://localhost:8080 and http://localhost:8080/playground/
 ```
 
-CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds the image for amd64 and arm64 on pull requests and on pushes to `main` that change it. On `main` it pushes `pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom:sha-<commit>` to the `static-bloom-docker` repository on [Pkgly](https://pkg.dissidence.ovh), built with the `SITE_URL` repository variable and logged in with the `PKGLY_DOCKER_TOKEN` secret (a token that can write to that repository), then commits the image name, tag and digest to [`deploy/kubernetes/kustomization.yaml`](deploy/kubernetes/kustomization.yaml). That commit lands on `main` after each image build, so pull before you push.
+Its `mcp` target runs the [MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/) instead, `static-bloom mcp --http` on Node, also on port 8080. CI publishes it as `pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp`, so after `docker login pkg.dissidence.ovh` (any username, a Pkgly token that can read `static-bloom-docker`) it runs without a build:
+
+```sh
+docker run --rm -p 8080:8080 pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp   # http://localhost:8080/mcp
+docker build --target mcp -t static-bloom-mcp .                                                  # or build it yourself
+```
+
+CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds both images for amd64 and arm64 on pull requests and on pushes to `main` that change them. On `main` it pushes `pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom:sha-<commit>` to the `static-bloom-docker` repository on [Pkgly](https://pkg.dissidence.ovh), built with the `SITE_URL` repository variable and logged in with the `PKGLY_DOCKER_TOKEN` secret (a token that can write to that repository), and the MCP server as `pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp:sha-<commit>`, which is also tagged `latest`. Then it commits both image names, tags and digests to [`deploy/kubernetes/kustomization.yaml`](deploy/kubernetes/kustomization.yaml). That commit lands on `main` after each image build, so pull before you push.
 
 ## Kubernetes
 
-[`deploy/kubernetes`](deploy/kubernetes) runs the image CI pinned: a Deployment (two replicas, non-root, read-only root filesystem with `/tmp` on an `emptyDir`, probes on `/healthz`) and a Service on port 80. Point an Argo CD Application at it (`path: deploy/kubernetes`, `targetRevision: main`) and every new pin rolls out on the next sync; to roll back, revert a pin commit. Argo CD needs read access to this repository, for example through a read-only deploy key. The image repository is private: give the pods an image pull Secret of type `kubernetes.io/dockerconfigjson` for `pkg.dissidence.ovh` that holds a token with read access to `static-bloom-docker` (any username works), the same token `docker login pkg.dissidence.ovh` takes.
+[`deploy/kubernetes`](deploy/kubernetes) runs the images CI pinned: for the site, a Deployment (two replicas, non-root, read-only root filesystem with `/tmp` on an `emptyDir`, probes on `/healthz`) and a Service on port 80; for the MCP server, `static-bloom-mcp`, the same pair without the `emptyDir`. Point an Argo CD Application at it (`path: deploy/kubernetes`, `targetRevision: main`) and every new pin rolls out on the next sync; to roll back, revert a pin commit. Argo CD needs read access to this repository, for example through a read-only deploy key. The image repository is private: give the pods of both workloads an image pull Secret of type `kubernetes.io/dockerconfigjson` for `pkg.dissidence.ovh` that holds a token with read access to `static-bloom-docker` (any username works), the same token `docker login pkg.dissidence.ovh` takes.
 
-It ships no route: add your own next to it (for example as a second source of the same Application), or use [`deploy/ingress`](deploy/ingress), the same workload with a standard Ingress. Set your host and TLS Secret in `deploy/ingress/ingress.yaml`, then run `kubectl apply -k deploy/ingress`. nginx listens on IPv4 only; on an IPv6-only or IPv6-first cluster, add `listen [::]:8080;` to `deploy/nginx.conf`.
+It ships no route: add your own next to it (for example as a second source of the same Application) that sends `/mcp` to the `static-bloom-mcp` Service and everything else to `static-bloom`, or use [`deploy/ingress`](deploy/ingress), the same workloads with a standard Ingress that does so. Set your host and TLS Secret in `deploy/ingress/ingress.yaml`, then run `kubectl apply -k deploy/ingress`. nginx and the MCP server listen on IPv4 only; on an IPv6-only or IPv6-first cluster, add `listen [::]:8080;` to `deploy/nginx.conf` and start the MCP server with `--host ::`.
 
 ## License
 

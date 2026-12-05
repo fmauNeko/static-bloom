@@ -20,7 +20,8 @@ code.
    read `open77/in-game.md` in the css, tailwind or vue docs first.
 
 A "Static Bloom docs index" block in `AGENTS.md` lists the same files; `npx @static-bloom/cli agents-md`
-writes or refreshes it. `npx @static-bloom/cli mcp` serves the docs over MCP. When no package is
+writes or refreshes it. The MCP server at https://static-bloom.dissidence.ovh/mcp, or
+`npx @static-bloom/cli mcp` on your machine, serves the docs over MCP. When no package is
 installed yet, read https://static-bloom.dissidence.ovh/llms.txt.
 
 The packages are private, on Pkgly. Installing them, and running `npx @static-bloom/cli`, needs an

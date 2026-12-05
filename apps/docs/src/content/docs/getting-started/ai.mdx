@@ -11,8 +11,8 @@ Static Bloom is newer than the training data of today's models, so an agent left
 | ---------------------------------- | --------------------------------------------------------------- | ------------------------------------- |
 | [AGENTS.md index](#agentsmd-index) | coding agents in a project: Claude Code, Codex, Cursor, Copilot | one command, run again after upgrades |
 | [Agent skill](#agent-skill)        | agents that load skills, for setup and theming tasks            | one command                           |
-| [MCP server](#mcp-server)          | any MCP client, hosted or on your machine                       | one configuration entry               |
-| [llms.txt](#llmstxt)               | chat assistants and tools that read a URL                       | none                                  |
+| [MCP server](#mcp-server)          | any MCP client, hosted or on your machine                       | one configuration entry and a sign-in |
+| [llms.txt](#llmstxt)               | language models you paste the docs into                         | a signed-in browser                   |
 
 ## Registry access
 
@@ -63,10 +63,10 @@ The [skills CLI](https://github.com/vercel-labs/skills) installs it for Claude C
 
 ## MCP server
 
-The [Model Context Protocol](https://modelcontextprotocol.io) server gives agents tools to search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`). Static Bloom hosts it at `https://static-bloom.dissidence.ovh/mcp`, so an agent needs one configuration entry and nothing installed:
+The [Model Context Protocol](https://modelcontextprotocol.io) server gives agents tools to search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`). Static Bloom hosts it at `https://static-bloom.dissidence.ovh/mcp`, behind the same sign-in as this site, so an agent needs one configuration entry with the server's OAuth client ID, and nothing installed:
 
 ```sh
-claude mcp add --transport http static-bloom https://static-bloom.dissidence.ovh/mcp
+claude mcp add --transport http --client-id 402675318063694258 static-bloom https://static-bloom.dissidence.ovh/mcp
 ```
 
 `npx @static-bloom/cli mcp` runs the same server on your machine over stdio, with the docs of the CLI's own version; it runs outside any project, so it needs the [registry access](#registry-access) above in your user `.npmrc`. [MCP server](/getting-started/mcp/) has the setup for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed, JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop.
@@ -81,4 +81,4 @@ This site serves the same docs for language models, following [llmstxt.org](http
 - `/llms/<package>.txt`, such as [`/llms/vue.txt`](/llms/vue.txt): one package's docs
 - `/llms/<package>/<file>.md`, such as [`/llms/vue/index.md`](/llms/vue/index.md): one file
 
-Paste one of these URLs into a chat, or give it to any tool that reads llms.txt.
+Like the rest of this site, they need a sign-in, so a chat assistant or another tool cannot fetch them by URL: open one in your browser and paste it into the chat, or give agents the [MCP server](#mcp-server), which serves the same docs.

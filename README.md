@@ -107,8 +107,8 @@ Every package ships Markdown docs for its exact version in `dist/docs/`, generat
 
 - `npx @static-bloom/cli agents-md` writes an index of the installed packages' docs into `AGENTS.md`.
 - `npx skills sync` links the `static-bloom` agent skill that ships in `@static-bloom/css`. `npx skills add fmauNeko/static-bloom` installs it from the repository, which works only for people with access to the private repository.
-- An MCP server serves the docs to agents: hosted at `https://static-bloom.dissidence.ovh/mcp`, or run with `npx @static-bloom/cli mcp`. [MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/) has the setup for 16 agents.
-- [`/llms.txt`](https://static-bloom.dissidence.ovh/llms.txt) and [`/llms-full.txt`](https://static-bloom.dissidence.ovh/llms-full.txt) serve them to chat assistants.
+- An MCP server serves the docs to agents: hosted at `https://static-bloom.dissidence.ovh/mcp` behind the Dissidence SSO, or run with `npx @static-bloom/cli mcp`. [MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/) has the setup for 16 agents.
+- [`/llms.txt`](https://static-bloom.dissidence.ovh/llms.txt) and [`/llms-full.txt`](https://static-bloom.dissidence.ovh/llms-full.txt) serve them as text to paste into a chat; like the whole site, they need a sign-in with the Static Bloom role.
 
 The packages are private on Pkgly, so `npx @static-bloom/cli` needs the scope mapping from [Quick start](#quick-start) in the project or user `.npmrc`. [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) has the details.
 

@@ -7,18 +7,20 @@ import { TabItem, Tabs } from '@astrojs/starlight/components'
 
 The Static Bloom [Model Context Protocol](https://modelcontextprotocol.io) server gives agents tools to search and read the docs of every package, so they write Static Bloom code from its real API instead of from memory. Connect to the hosted server, or run the same server on your machine:
 
-| Server | Address                                   | Docs                | Needs                  |
-| ------ | ----------------------------------------- | ------------------- | ---------------------- |
-| Hosted | `https://static-bloom.dissidence.ovh/mcp` | this site's version | nothing                |
-| Local  | `npx -y @static-bloom/cli mcp`            | the CLI's version   | Node.js 20.11 or later |
+| Server | Address                                   | Docs                | Needs                                |
+| ------ | ----------------------------------------- | ------------------- | ------------------------------------ |
+| Hosted | `https://static-bloom.dissidence.ovh/mcp` | this site's version | a sign-in with the Static Bloom role |
+| Local  | `npx -y @static-bloom/cli mcp`            | the CLI's version   | Node.js 20.11 or later               |
 
-The hosted server speaks [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#streamable-http), with no sign-in and no session. The local server runs over stdio and bundles its docs, so it also works offline; to match the docs to the version your project installs, run `npx -y @static-bloom/cli@<version> mcp`.
+The hosted server speaks [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#streamable-http), without sessions, and answers only agents signed in to the Dissidence SSO with an account that holds the Static Bloom role, like this site. The first time an agent connects, it opens your browser to sign in, then keeps a token that it renews on its own. The local server runs over stdio and bundles its docs, so it also works offline; to match the docs to the version your project installs, run `npx -y @static-bloom/cli@<version> mcp`.
 
 ## Set up your agent
 
 Each agent below has a **Hosted** and a **Local** tab, and the tab you pick applies to the whole page. `static-bloom` is the name the agent shows for the server; any name works.
 
-The packages are private on Pkgly, so the **Local** setups need the scope mapping from [Registry access](/getting-started/ai/#registry-access) in your user `~/.npmrc`: the agent starts `npx` outside any project, where a project's `.npmrc` does not apply. The **Hosted** setups need nothing.
+The packages are private on Pkgly, so the **Local** setups need the scope mapping from [Registry access](/getting-started/ai/#registry-access) in your user `~/.npmrc`: the agent starts `npx` outside any project, where a project's `.npmrc` does not apply.
+
+The **Hosted** setups sign in as the OAuth client `402675318063694258`. The SSO does not let agents register clients of their own, so an agent needs a setting for this client ID; the agents without one use the **Local** setup.
 
 ### Claude Code
 
@@ -26,7 +28,7 @@ The packages are private on Pkgly, so the **Local** setups need the scope mappin
   <TabItem label="Hosted">
 
 ```sh wrap
-claude mcp add --transport http static-bloom https://static-bloom.dissidence.ovh/mcp
+claude mcp add --transport http --client-id 402675318063694258 static-bloom https://static-bloom.dissidence.ovh/mcp
 ```
 
   </TabItem>
@@ -47,12 +49,15 @@ Add `--scope project` to save the server in the project's `.mcp.json`, for every
   <TabItem label="Hosted">
 
 ```sh wrap
-codex mcp add static-bloom --url https://static-bloom.dissidence.ovh/mcp
+codex mcp add static-bloom --url https://static-bloom.dissidence.ovh/mcp --oauth-client-id 402675318063694258
 ```
 
 ```toml title="~/.codex/config.toml"
 [mcp_servers.static-bloom]
 url = "https://static-bloom.dissidence.ovh/mcp"
+
+[mcp_servers.static-bloom.oauth]
+client_id = "402675318063694258"
 ```
 
   </TabItem>
@@ -71,7 +76,7 @@ args = ["-y", "@static-bloom/cli", "mcp"]
   </TabItem>
 </Tabs>
 
-The command writes the entry shown under it. The Codex CLI and IDE extension share this file, and a trusted project can also use `.codex/config.toml`.
+The command writes the entry shown under it. The Codex CLI and IDE extension share this file, and a trusted project can also use `.codex/config.toml`. Sign in to the hosted server with `codex mcp login static-bloom`.
 
 ### Cursor
 
@@ -82,7 +87,10 @@ The command writes the entry shown under it. The Codex CLI and IDE extension sha
 {
   "mcpServers": {
     "static-bloom": {
-      "url": "https://static-bloom.dissidence.ovh/mcp"
+      "url": "https://static-bloom.dissidence.ovh/mcp",
+      "auth": {
+        "CLIENT_ID": "402675318063694258"
+      }
     }
   }
 }
@@ -120,15 +128,16 @@ Copilot in VS Code and Copilot CLI read the same files: `.mcp.json` at the root 
     "static-bloom": {
       "type": "http",
       "url": "https://static-bloom.dissidence.ovh/mcp",
+      "oauth": {
+        "clientId": "402675318063694258"
+      },
       "tools": ["*"]
     }
   }
 }
 ```
 
-```sh wrap
-copilot mcp add --transport http static-bloom https://static-bloom.dissidence.ovh/mcp
-```
+Copilot CLI reads the client ID from `oauth.clientId`; VS Code asks for it the first time it connects.
 
   </TabItem>
   <TabItem label="Local">
@@ -160,15 +169,15 @@ copilot mcp add static-bloom -- npx -y @static-bloom/cli mcp
 <Tabs syncKey="mcp-server">
   <TabItem label="Hosted">
 
-```sh wrap
-gemini mcp add --transport http static-bloom https://static-bloom.dissidence.ovh/mcp
-```
-
 ```json title=".gemini/settings.json"
 {
   "mcpServers": {
     "static-bloom": {
-      "httpUrl": "https://static-bloom.dissidence.ovh/mcp"
+      "httpUrl": "https://static-bloom.dissidence.ovh/mcp",
+      "oauth": {
+        "enabled": true,
+        "clientId": "402675318063694258"
+      }
     }
   }
 }
@@ -191,16 +200,12 @@ gemini mcp add --transport http static-bloom https://static-bloom.dissidence.ovh
   </TabItem>
 </Tabs>
 
-`gemini mcp add` writes to the project's `.gemini/settings.json`; add `--scope user` for `~/.gemini/settings.json`. Gemini CLI reads `httpUrl` as Streamable HTTP, and `url` as the older SSE transport.
+Put the entry in the project's `.gemini/settings.json`, or in `~/.gemini/settings.json` for every project. Gemini CLI reads `httpUrl` as Streamable HTTP, and `url` as the older SSE transport.
 
 ### OpenCode 2
 
 <Tabs syncKey="mcp-server">
   <TabItem label="Hosted">
-
-```sh wrap
-opencode mcp add static-bloom --url https://static-bloom.dissidence.ovh/mcp
-```
 
 ```jsonc title="opencode.jsonc"
 {
@@ -210,6 +215,7 @@ opencode mcp add static-bloom --url https://static-bloom.dissidence.ovh/mcp
       "static-bloom": {
         "type": "remote",
         "url": "https://static-bloom.dissidence.ovh/mcp",
+        "oauth": { "client_id": "402675318063694258" },
       },
     },
   },
@@ -240,7 +246,7 @@ opencode mcp add static-bloom -- npx -y @static-bloom/cli mcp
   </TabItem>
 </Tabs>
 
-`opencode mcp add` writes to the project's configuration; add `--global` for every project. OpenCode 2 nests servers under `mcp.servers`, and `opencode mcp list` shows whether they connect. It first probes each server for the 2026-07-28 protocol revision and falls back to the classic handshake when, as here, the server predates it; add `"protocol": "legacy"` to the entry to skip the probe, which for the local server saves starting it twice.
+`opencode mcp add` writes to the project's configuration; add `--global` for every project. OpenCode 2 nests servers under `mcp.servers`, and `opencode mcp list` shows whether they connect; when it lists the hosted server as needing authentication, run `/mcps` in OpenCode and sign in. It first probes each server for the 2026-07-28 protocol revision and falls back to the classic handshake when, as here, the server predates it; add `"protocol": "legacy"` to the entry to skip the probe, which for the local server saves starting it twice.
 
 ### OpenCode 1
 
@@ -254,6 +260,7 @@ opencode mcp add static-bloom -- npx -y @static-bloom/cli mcp
     "static-bloom": {
       "type": "remote",
       "url": "https://static-bloom.dissidence.ovh/mcp",
+      "oauth": { "clientId": "402675318063694258" },
       "enabled": true
     }
   }
@@ -289,7 +296,7 @@ Devin Desktop, formerly Windsurf, shares its MCP configuration with Devin CLI.
   <TabItem label="Hosted">
 
 ```sh wrap
-devin mcp add static-bloom https://static-bloom.dissidence.ovh/mcp
+devin mcp add static-bloom https://static-bloom.dissidence.ovh/mcp --oauth-client-id 402675318063694258
 ```
 
   </TabItem>
@@ -311,15 +318,7 @@ Run **zed: open settings file** and add:
 <Tabs syncKey="mcp-server">
   <TabItem label="Hosted">
 
-```json title="settings.json"
-{
-  "context_servers": {
-    "static-bloom": {
-      "url": "https://static-bloom.dissidence.ovh/mcp"
-    }
-  }
-}
-```
+Zed signs in to an MCP server only by registering a client of its own, which the SSO does not allow: use the **Local** tab.
 
   </TabItem>
   <TabItem label="Local">
@@ -345,15 +344,7 @@ In **Settings | Tools | AI Assistant | Model Context Protocol (MCP)**, click **A
 <Tabs syncKey="mcp-server">
   <TabItem label="Hosted">
 
-```json
-{
-  "mcpServers": {
-    "static-bloom": {
-      "url": "https://static-bloom.dissidence.ovh/mcp"
-    }
-  }
-}
-```
+AI Assistant does not sign in to MCP servers, so it cannot use the hosted server: use the **Local** tab.
 
   </TabItem>
   <TabItem label="Local">
@@ -383,7 +374,11 @@ The same dialog sets whether the server applies to every project or to the curre
 {
   "mcpServers": {
     "static-bloom": {
-      "url": "https://static-bloom.dissidence.ovh/mcp"
+      "url": "https://static-bloom.dissidence.ovh/mcp",
+      "oauth": {
+        "clientId": "402675318063694258",
+        "redirectUri": "http://127.0.0.1:7778/oauth/callback"
+      }
     }
   }
 }
@@ -415,16 +410,7 @@ In Cline, open **MCP Servers** → **Configure** → **Configure MCP Servers** a
 <Tabs syncKey="mcp-server">
   <TabItem label="Hosted">
 
-```json title="cline_mcp_settings.json"
-{
-  "mcpServers": {
-    "static-bloom": {
-      "type": "streamableHttp",
-      "url": "https://static-bloom.dissidence.ovh/mcp"
-    }
-  }
-}
-```
+The hosted server is not set up for Cline yet: use the **Local** tab.
 
   </TabItem>
   <TabItem label="Local">
@@ -443,16 +429,12 @@ In Cline, open **MCP Servers** → **Configure** → **Configure MCP Servers** a
   </TabItem>
 </Tabs>
 
-Without a `type`, Cline connects to a URL with the older SSE transport.
-
 ### Amp
 
 <Tabs syncKey="mcp-server">
   <TabItem label="Hosted">
 
-```sh wrap
-amp mcp add static-bloom https://static-bloom.dissidence.ovh/mcp
-```
+The hosted server is not set up for Amp yet: use the **Local** tab.
 
   </TabItem>
   <TabItem label="Local">
@@ -464,7 +446,7 @@ amp mcp add static-bloom -- npx -y @static-bloom/cli mcp
   </TabItem>
 </Tabs>
 
-`amp.mcpServers` in `~/.config/amp/settings.json` takes the same `url`, or `command` and `args`. A server in a workspace's `.amp/settings.json` runs once you approve it with `amp mcp approve static-bloom`.
+`amp.mcpServers` in `~/.config/amp/settings.json` takes the same `command` and `args`. A server in a workspace's `.amp/settings.json` runs once you approve it with `amp mcp approve static-bloom`.
 
 ### Goose
 
@@ -480,6 +462,7 @@ extensions:
     name: static-bloom
     enabled: true
     uri: https://static-bloom.dissidence.ovh/mcp
+    client_id: 402675318063694258
 ```
 
   </TabItem>
@@ -506,7 +489,7 @@ Add a line to `~/.config/crush/crushrc` (`%USERPROFILE%\.config\crush\crushrc` o
   <TabItem label="Hosted">
 
 ```sh title="crushrc" wrap
-mcp add static-bloom --type http --url https://static-bloom.dissidence.ovh/mcp --sessionless true
+mcp add static-bloom --type http --url https://static-bloom.dissidence.ovh/mcp --sessionless true --oauth true --oauth-client-id 402675318063694258
 ```
 
   </TabItem>
@@ -519,14 +502,14 @@ mcp add static-bloom --command npx --args @static-bloom/cli --args mcp
   </TabItem>
 </Tabs>
 
-The hosted server keeps no session, so Crush needs `--sessionless true` to connect to it.
+The hosted server keeps no session, so Crush needs `--sessionless true` to connect to it, and `--oauth true` with the client ID to sign in.
 
 ### Claude Desktop and claude.ai
 
 <Tabs syncKey="mcp-server">
   <TabItem label="Hosted">
 
-Add a custom connector in Claude's connector settings with the URL `https://static-bloom.dissidence.ovh/mcp`; it needs no sign-in. Claude connects from Anthropic's servers, so the connector also works on claude.ai.
+Add a custom connector in Claude's connector settings with the URL `https://static-bloom.dissidence.ovh/mcp`, and enter `402675318063694258` as the OAuth client ID in its advanced settings, without a client secret. Claude connects from Anthropic's servers, so the connector also works on claude.ai.
 
   </TabItem>
   <TabItem label="Local">
@@ -574,6 +557,19 @@ npx @static-bloom/cli mcp --http
 | `--port <n>`    | `8080`      | Port to listen on                                          |
 
 The server answers at `/mcp`, and at `/healthz` for health checks. On a loopback address it refuses any `Host` or `Origin` header that is not loopback, so a web page cannot reach it through DNS rebinding; on any other address it answers every host and origin. Each request gets its own server, so replicas need no sticky sessions behind a load balancer.
+
+To make agents sign in, as the hosted server does, set the variables below. The server then publishes its [protected resource metadata](https://datatracker.ietf.org/doc/html/rfc9728) at `/.well-known/oauth-protected-resource/mcp`, answers a request without a valid access token with a `401` that points the agent there, and checks each token with the authorization server's [introspection endpoint](https://datatracker.ietf.org/doc/html/rfc7662).
+
+| Variable                                                           | Effect                                                                    |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `STATIC_BLOOM_OAUTH_ISSUER`                                        | Authorization server that signs agents in; turns sign-in on               |
+| `STATIC_BLOOM_OAUTH_RESOURCE`                                      | This server's public URL, such as `https://docs.example.com/mcp`          |
+| `STATIC_BLOOM_OAUTH_AUDIENCE`                                      | Value the access token's audience must include                            |
+| `STATIC_BLOOM_OAUTH_SCOPES`                                        | Scopes agents request, separated by spaces (optional)                     |
+| `STATIC_BLOOM_OAUTH_ROLE_CLAIM`, `STATIC_BLOOM_OAUTH_ROLE`         | Claim that lists the caller's roles, and the role it must hold (optional) |
+| `STATIC_BLOOM_OAUTH_CLIENT_ID`, `STATIC_BLOOM_OAUTH_CLIENT_SECRET` | Client the server introspects tokens as                                   |
+
+With Zitadel, as here, the audience is the project's ID, the scopes are `openid urn:zitadel:iam:org:project:id:<project>:aud urn:zitadel:iam:org:projects:roles`, and the roles claim is `urn:zitadel:iam:org:project:<project>:roles`. The server looks up the introspection endpoint when the first token arrives, and remembers each token's verdict for a minute at most.
 
 The `pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp` image runs the same server on port 8080 with the docs of `main`, like the hosted server, and needs no Node.js. CI tags it `sha-<commit>` and `latest`. The image is private: first run `docker login pkg.dissidence.ovh` with any username and a Pkgly token that can read `static-bloom-docker`.
 

@@ -53,11 +53,11 @@ command prints a reminder when it finds a `CLAUDE.md` that does not mention `AGE
 ## MCP server
 
 The same docs over the Model Context Protocol, for agents that prefer tools. Static Bloom hosts the
-server at `https://static-bloom.dissidence.ovh/mcp` (Streamable HTTP, no sign-in), so most agents
-need one configuration entry and nothing installed:
+server at `https://static-bloom.dissidence.ovh/mcp` (Streamable HTTP, behind the Dissidence SSO),
+so an agent that takes an OAuth client ID needs one configuration entry and nothing installed:
 
 ```sh
-claude mcp add --transport http static-bloom https://static-bloom.dissidence.ovh/mcp
+claude mcp add --transport http --client-id 402675318063694258 static-bloom https://static-bloom.dissidence.ovh/mcp
 ```
 
 The CLI runs the same server on your machine, with the docs of its own version bundled, so it
@@ -78,6 +78,14 @@ npx @static-bloom/cli mcp --http   # Streamable HTTP at http://127.0.0.1:8080/mc
 The HTTP server keeps no session and answers `/healthz` for health checks. On a loopback address
 it refuses any `Host` or `Origin` header that is not loopback, so a web page cannot reach it
 through DNS rebinding.
+
+With `STATIC_BLOOM_OAUTH_ISSUER` set, the HTTP server makes agents sign in: it publishes its OAuth
+protected resource metadata (RFC 9728) at `/.well-known/oauth-protected-resource/mcp`, answers a
+request without a valid access token with a `401` challenge, and checks each token with the
+authorization server's introspection endpoint (RFC 7662). `static-bloom --help` lists the
+variables, and
+[MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/#run-your-own-server)
+explains them.
 
 The `pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp` image runs the HTTP server,
 with the docs of the repository's `main` branch. It is private: run `docker login

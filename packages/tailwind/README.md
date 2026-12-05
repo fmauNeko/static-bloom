@@ -157,3 +157,14 @@ This removes default colors while retaining Static Bloom's raw and semantic colo
 `pnpm --filter @static-bloom/tailwind build` emits `dist/merge.js` and `dist/merge.d.ts`. `pnpm --filter @static-bloom/tailwind test` runs Vitest in Node, compiling real CSS import fixtures through the installed `@tailwindcss/node` compiler and testing class merging. Compile tests resolve the Node compiler from the installed Tailwind package's dependency context, without adding a direct dependency.
 
 This package provides styling primitives; WCAG 2.2 AA for a consumer depends on the chosen foreground/background pair, layout, and interactions. Compile tests verify token resolution and reduced-motion output; they do not certify a rendered interface's contrast, focus, target size, keyboard use, or reflow.
+
+## For AI agents
+
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; the CLI is private on Pkgly, so the project or user `.npmrc` needs the scope mapping:
+
+```ini
+@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
+//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
+```
+
+[AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.

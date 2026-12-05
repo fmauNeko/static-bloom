@@ -1,0 +1,114 @@
+---
+title: AI tools
+description: Give coding agents and chat assistants Static Bloom's version-matched docs through an AGENTS.md index, an agent skill, an MCP server or llms.txt.
+---
+
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components'
+
+Static Bloom is newer than the training data of today's models, so an agent left to its memory invents props and class names. Every `@static-bloom/*` package therefore ships Markdown docs for its exact version in `dist/docs/`: an `index.md` with the setup and the conventions, then one file per component or topic, generated from this site and from the component types. The tools below point agents at those files.
+
+| Tool                               | Serves                                                          | Setup                                 |
+| ---------------------------------- | --------------------------------------------------------------- | ------------------------------------- |
+| [AGENTS.md index](#agentsmd-index) | coding agents in a project: Claude Code, Codex, Cursor, Copilot | one command, run again after upgrades |
+| [Agent skill](#agent-skill)        | agents that load skills, for setup and theming tasks            | one command                           |
+| [MCP server](#mcp-server)          | chat clients, and agents without the packages on disk           | one configuration entry               |
+| [llms.txt](#llmstxt)               | chat assistants and tools that read a URL                       | none                                  |
+
+## Registry access
+
+The packages, `@static-bloom/cli` included, are private on Pkgly. Before running `npx @static-bloom/cli`, map the scope in the project's `.npmrc`, or in your user `~/.npmrc` for the MCP server, which runs outside any project:
+
+```ini title=".npmrc"
+@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
+//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
+```
+
+Set `PKGLY_NPM_TOKEN` to your Pkgly token in the environment that runs the command.
+
+## AGENTS.md index
+
+Start here. In Vercel's evaluations on Next.js, a compact docs index in `AGENTS.md` reached a 100% pass rate where skills peaked at 79% ([AGENTS.md outperforms skills](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)): the index is in every prompt, so the agent never has to decide to look the docs up.
+
+```sh
+npx @static-bloom/cli agents-md
+```
+
+The command finds the `@static-bloom/*` packages installed in the project and writes an index of their docs between two markers in `AGENTS.md`. It creates the file when needed and leaves the rest of it untouched. Run it again after upgrading Static Bloom.
+
+| Option          | Effect                                      |
+| --------------- | ------------------------------------------- |
+| `--file <name>` | Writes to another file, such as `CLAUDE.md` |
+| `--cwd <dir>`   | Indexes the project in another directory    |
+| `--dry-run`     | Prints the block without writing it         |
+
+Claude Code reads `CLAUDE.md`: add the line `@AGENTS.md` to it, or write the index there with `--file CLAUDE.md`.
+
+## Agent skill
+
+The `static-bloom` skill teaches an agent the workflow: read the installed docs first, pick the packages for the stack, and follow the conventions (flavors, role colors, the `sb-` and `Sb` prefixes, `SbProvider`, the in-game constraints).
+
+The skill ships inside `@static-bloom/css`, so `npx skills sync` links it from `node_modules` and it updates with Static Bloom:
+
+```sh
+npx skills sync
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills) installs it for Claude Code, Codex, Cursor, OpenCode and many other agents.
+
+<Aside>
+  `npx skills add fmauNeko/static-bloom` installs the skill from the GitHub repository instead. The
+  repository is private, so this works only for people with access to it; everyone else uses `npx
+  skills sync` in a project that installs `@static-bloom/css`.
+</Aside>
+
+## MCP server
+
+`npx @static-bloom/cli mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio. It bundles the docs of its own version, so it works outside any project, given the [registry access](#registry-access) above in your user `.npmrc`. Its tools search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`).
+
+<Tabs syncKey="mcp-client">
+  <TabItem label="Claude Code">
+
+```sh
+claude mcp add static-bloom -- npx -y @static-bloom/cli mcp
+```
+
+  </TabItem>
+  <TabItem label="Cursor">
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "static-bloom": { "command": "npx", "args": ["-y", "@static-bloom/cli", "mcp"] }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem label="VS Code">
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "static-bloom": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@static-bloom/cli", "mcp"]
+    }
+  }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## llms.txt
+
+This site serves the same docs for language models, following [llmstxt.org](https://llmstxt.org):
+
+- [`/llms.txt`](/llms.txt): the index, with a link to every file
+- [`/llms-full.txt`](/llms-full.txt): every package's docs in one document
+- [`/llms-small.txt`](/llms-small.txt): the flavors page and every package's overview, for small context windows
+- `/llms/<package>.txt`, such as [`/llms/vue.txt`](/llms/vue.txt): one package's docs
+- `/llms/<package>/<file>.md`, such as [`/llms/vue/index.md`](/llms/vue/index.md): one file
+
+Paste one of these URLs into a chat, or give it to any tool that reads llms.txt.

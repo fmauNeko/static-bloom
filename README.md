@@ -94,6 +94,24 @@ export default defineConfig({
 
 **OPEN//77 in-game pages**: build with Vite and `base: './'`, start in the Blackout flavor on a transparent document, and use the Vue components for anything that pops up (native `<select>`, date, time and color pickers do not render in the in-game browser). [`apps/playground`](apps/playground) is a complete example with a resource template.
 
+## AI agents
+
+Every package ships Markdown docs for its exact version in `dist/docs/`, generated from the documentation site and from the component types, so coding agents read the API instead of guessing it:
+
+- `npx @static-bloom/cli agents-md` writes an index of the installed packages' docs into `AGENTS.md`.
+- `npx skills sync` links the `static-bloom` agent skill that ships in `@static-bloom/css`. `npx skills add fmauNeko/static-bloom` installs it from the repository, which works only for people with access to the private repository.
+- `npx @static-bloom/cli mcp` serves the docs over MCP.
+- [`/llms.txt`](https://static-bloom.dissidence.ovh/llms.txt) and [`/llms-full.txt`](https://static-bloom.dissidence.ovh/llms-full.txt) serve them to chat assistants.
+
+The packages are private on Pkgly, so `npx @static-bloom/cli` needs the scope mapping in the project or user `.npmrc`:
+
+```ini
+@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
+//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
+```
+
+[AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) has the details.
+
 ## Development
 
 Requirements: Node.js 22.18 or newer and pnpm 10 (pinned in `packageManager`).

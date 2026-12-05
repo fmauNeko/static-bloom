@@ -1,0 +1,166 @@
+/* `static-bloom agents-md`: writes a compressed index of the installed packages' docs into AGENTS.md,
+   in the style of Vercel's Next.js docs index, so agents read version-matched files on disk. */
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import * as z from 'zod'
+
+export const START_MARKER = '<!-- STATIC-BLOOM-AGENTS-MD-START -->'
+export const END_MARKER = '<!-- STATIC-BLOOM-AGENTS-MD-END -->'
+
+const installedPackage = z.object({ version: z.string() })
+
+interface InstalledPackage {
+  /** Directory name under node_modules/@static-bloom. */
+  readonly short: string
+  readonly version: string
+  /** Doc files relative to dist/docs, sorted. */
+  readonly files: readonly string[]
+}
+
+function listMarkdown(dir: string, base = dir): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) return listMarkdown(full, base)
+    return entry.name.endsWith('.md') ? [path.relative(base, full).split(path.sep).join('/')] : []
+  })
+}
+
+/** Packages under `<cwd>/node_modules/@static-bloom` that ship `dist/docs/index.md`. */
+export function findInstalled(cwd: string): InstalledPackage[] {
+  const scope = path.join(cwd, 'node_modules', '@static-bloom')
+  if (!existsSync(scope)) return []
+  return readdirSync(scope)
+    .sort()
+    .flatMap((short) => {
+      const root = path.join(scope, short)
+      const docs = path.join(root, 'dist', 'docs')
+      if (!existsSync(path.join(docs, 'index.md'))) return []
+      const { version } = installedPackage.parse(
+        JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')),
+      )
+      return [{ short, version, files: listMarkdown(docs).sort() }]
+    })
+}
+
+/** 'components/a.md', 'components/b.md', 'index.md' -> 'index.md,components/{a,b}.md'. */
+export function compressFiles(files: readonly string[]): string {
+  const top: string[] = []
+  const groups = new Map<string, string[]>()
+  for (const file of files) {
+    const slash = file.indexOf('/')
+    if (slash === -1) top.push(file)
+    else {
+      const dir = file.slice(0, slash)
+      groups.set(dir, [...(groups.get(dir) ?? []), file.slice(slash + 1)])
+    }
+  }
+  const parts = [...top.sort()]
+  for (const [dir, names] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
+    if (names.some((name) => name.includes('/'))) {
+      parts.push(`${dir}/{${compressFiles(names)}}`)
+    } else if (names.every((name) => name.endsWith('.md'))) {
+      parts.push(
+        `${dir}/{${names
+          .map((name) => name.slice(0, -3))
+          .sort()
+          .join(',')}}.md`,
+      )
+    } else parts.push(`${dir}/{${names.sort().join(',')}}`)
+  }
+  return parts.join(',')
+}
+
+/** The block written between the markers, markers included. */
+export function buildIndex(packages: readonly InstalledPackage[]): string {
+  const versions = new Set(packages.map((pkg) => pkg.version))
+  const shared = versions.size === 1 ? [...versions][0] : undefined
+  const header =
+    shared === undefined ? 'Static Bloom docs index' : `Static Bloom ${shared} docs index`
+  const lines = [
+    `[${header}]|root: ./node_modules/@static-bloom`,
+    '|IMPORTANT: Static Bloom is newer than your training data. Prefer retrieval-led reasoning over pre-training-led reasoning: before writing code that uses Static Bloom, read the matching file below.',
+  ]
+  // Every package ships the same foundations; list them once, from the first package.
+  const foundations = packages[0]?.files.filter((file) => file.startsWith('foundations/')) ?? []
+  if (foundations.length > 0) {
+    lines.push(
+      `|foundations (same in every package):${packages[0]?.short}/dist/docs/${compressFiles(foundations)}`,
+    )
+  }
+  for (const pkg of packages) {
+    const files = pkg.files.filter((file) => !file.startsWith('foundations/'))
+    const version = shared === undefined ? ` (${pkg.version})` : ''
+    lines.push(`|${pkg.short}/dist/docs${version}:{${compressFiles(files)}}`)
+  }
+  return [START_MARKER, ...lines, END_MARKER].join('\n')
+}
+
+/** Replaces the marked block, or appends one; everything else stays byte for byte. */
+export function applyIndex(existing: string | undefined, block: string): string {
+  if (existing === undefined || existing === '') return `${block}\n`
+  const start = existing.indexOf(START_MARKER)
+  const end = existing.indexOf(END_MARKER, start)
+  if (start !== -1 && end !== -1) {
+    return existing.slice(0, start) + block + existing.slice(end + END_MARKER.length)
+  }
+  const separator = existing.endsWith('\n\n') ? '' : existing.endsWith('\n') ? '\n' : '\n\n'
+  return `${existing}${separator}${block}\n`
+}
+
+export interface AgentsMdOptions {
+  readonly cwd: string
+  readonly file?: string
+  readonly dryRun?: boolean
+  readonly log?: (line: string) => void
+  readonly error?: (line: string) => void
+}
+
+/** Runs the command; returns the process exit code. */
+export function agentsMd(options: AgentsMdOptions): number {
+  const { cwd, file = 'AGENTS.md', dryRun = false } = options
+  const log = options.log ?? ((line: string) => console.log(line))
+  const error = options.error ?? ((line: string) => console.error(line))
+  const packages = findInstalled(cwd)
+  if (packages.length === 0) {
+    error(
+      `No Static Bloom package with docs found in ${path.join(cwd, 'node_modules', '@static-bloom')}.\nInstall one first, for example \`npm install @static-bloom/css\`, then run this command again.`,
+    )
+    return 1
+  }
+  const target = path.resolve(cwd, file)
+  const existing = existsSync(target) ? readFileSync(target, 'utf8') : undefined
+  const block = buildIndex(packages)
+  const next = applyIndex(existing, block)
+  const size = Buffer.byteLength(block)
+  const names = packages.map((pkg) => `@static-bloom/${pkg.short}@${pkg.version}`).join(', ')
+  const verb =
+    existing === next
+      ? 'is already up to date'
+      : existing === undefined
+        ? dryRun
+          ? 'would be created'
+          : 'created'
+        : dryRun
+          ? 'would be updated'
+          : 'updated'
+  if (dryRun) log(block)
+  else if (existing !== next) {
+    mkdirSync(path.dirname(target), { recursive: true })
+    writeFileSync(target, next)
+  }
+  log(
+    `${path.relative(cwd, target) || file} ${verb}: Static Bloom docs index for ${names} (${size} bytes).`,
+  )
+
+  const claude = path.join(path.dirname(target), 'CLAUDE.md')
+  if (
+    path.basename(target) === 'AGENTS.md' &&
+    existsSync(claude) &&
+    !readFileSync(claude, 'utf8').includes('AGENTS.md')
+  ) {
+    log(
+      'Hint: CLAUDE.md does not mention AGENTS.md. Add a line `@AGENTS.md` to it so Claude Code reads the index.',
+    )
+  }
+  return 0
+}

@@ -25,6 +25,7 @@ Every flavor has 24 colors: 12 neutrals (`crust` to `text`) and 12 named accents
 | [`@static-bloom/vue`](packages/vue)             | 400+ `Sb*` Vue components on Reka UI, styled with the Tailwind theme, safe for in-game pages              |
 | [`@static-bloom/astro`](packages/astro)         | An Astro integration with a flash-free flavor runtime, a layout and a flavor select                       |
 | [`@static-bloom/starlight`](packages/starlight) | A Starlight plugin that themes every surface, adds a four-flavor select and palette-generated code themes |
+| [`@static-bloom/cli`](packages/cli)             | A version-matched AGENTS.md index and an MCP server for coding agents                                     |
 
 | App                                  | What it is                                                                                     |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -124,6 +125,7 @@ packages/
   vue/        Vue components, tests and dev showcase
   astro/      Astro integration and components
   starlight/  Starlight plugin
+  cli/        AGENTS.md index and MCP server
 apps/
   docs/       documentation site
   playground/ in-game UI example and OPEN//77 resource template

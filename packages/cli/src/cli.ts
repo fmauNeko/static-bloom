@@ -21,6 +21,16 @@ Options for mcp:
   --host <addr>   Address to listen on (default: 127.0.0.1; 0.0.0.0 for every interface)
   --port <n>      Port to listen on (default: 8080)
 
+Sign-in for mcp --http, from the environment (STATIC_BLOOM_OAUTH_ISSUER turns it on):
+  STATIC_BLOOM_OAUTH_ISSUER         Authorization server that signs agents in
+  STATIC_BLOOM_OAUTH_RESOURCE       This server's public URL, such as https://docs.example.com/mcp
+  STATIC_BLOOM_OAUTH_AUDIENCE       Value the access token's audience must include
+  STATIC_BLOOM_OAUTH_SCOPES         Scopes agents request, separated by spaces (optional)
+  STATIC_BLOOM_OAUTH_ROLE_CLAIM     Claim that lists the caller's roles (optional)
+  STATIC_BLOOM_OAUTH_ROLE           Role the caller must hold in that claim (optional)
+  STATIC_BLOOM_OAUTH_CLIENT_ID      Client the server introspects tokens as
+  STATIC_BLOOM_OAUTH_CLIENT_SECRET  That client's secret
+
   -h, --help      Show this help
   -v, --version   Show the version`
 
@@ -94,8 +104,21 @@ export async function main(argv: readonly string[]): Promise<number> {
         console.error(`Invalid --port: ${values.port}\n\n${USAGE}`)
         return 1
       }
+      const { OAuthConfigError, oauthFromEnv } = await import('./oauth.ts')
+      let oauth: ReturnType<typeof oauthFromEnv>
+      try {
+        oauth = oauthFromEnv(process.env)
+      } catch (error) {
+        if (!(error instanceof OAuthConfigError)) throw error
+        console.error(`${error.message}\n\n${USAGE}`)
+        return 1
+      }
       const { runHttp } = await import('./http.ts')
-      await runHttp({ host: values.host ?? '127.0.0.1', port })
+      await runHttp({
+        host: values.host ?? '127.0.0.1',
+        port,
+        ...(oauth === undefined ? {} : { oauth }),
+      })
       return 0
     }
     default:

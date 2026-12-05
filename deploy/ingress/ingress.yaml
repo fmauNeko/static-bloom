@@ -24,6 +24,14 @@ spec:
                 name: static-bloom-mcp
                 port:
                   name: http
+          # The MCP server's OAuth protected resource metadata, when it makes agents sign in.
+          - path: /.well-known/oauth-protected-resource
+            pathType: Prefix
+            backend:
+              service:
+                name: static-bloom-mcp
+                port:
+                  name: http
           - path: /
             pathType: Prefix
             backend:

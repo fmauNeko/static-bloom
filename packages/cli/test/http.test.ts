@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { createInterface } from 'node:readline'
-import { request } from 'node:http'
+import { createServer, request } from 'node:http'
 import type { IncomingHttpHeaders, Server } from 'node:http'
 import path from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -205,4 +205,154 @@ describe('static-bloom mcp --http', () => {
       await exit
     }
   }, 8000)
+})
+
+describe('static-bloom mcp --http with sign-in', () => {
+  const project = '348725647281'
+  const rolesClaim = `urn:zitadel:iam:org:project:${project}:roles`
+  const resource = 'https://docs.example.com/mcp'
+  const scopes = ['openid', `urn:zitadel:iam:org:project:id:${project}:aud`]
+  // The introspection client, form-encoded in the Basic header as RFC 6749 section 2.3.1 asks.
+  const basic = `Basic ${Buffer.from('introspector%40static-bloom:s3cret%2B%2F').toString('base64')}`
+  const introspected: string[] = []
+  let issuer: Server
+  let issuerUrl: string
+  let guarded: Server
+
+  function claims(token: string): Record<string, unknown> {
+    const exp = Math.floor(Date.now() / 1000) + 3600
+    switch (token) {
+      case 'member':
+        return {
+          active: true,
+          iss: issuerUrl,
+          aud: ['agents-app', project],
+          exp,
+          [rolesClaim]: { reader: { '1': 'example.com' } },
+        }
+      case 'outsider':
+        return { active: true, iss: issuerUrl, aud: [project], exp, [rolesClaim]: {} }
+      case 'stranger':
+        return { active: true, iss: issuerUrl, aud: ['another-project'], exp }
+      default:
+        return { active: false }
+    }
+  }
+
+  function call(token?: string, headers: Readonly<Record<string, string>> = {}): Promise<Reply> {
+    return send(urlOf(guarded, '/mcp'), 'POST', {
+      headers: {
+        ...post,
+        ...headers,
+        ...(token === undefined ? {} : { Authorization: `Bearer ${token}` }),
+      },
+      body: initialize,
+    })
+  }
+
+  beforeAll(async () => {
+    issuer = createServer((req, res) => {
+      const json = (status: number, body: unknown): void => {
+        res.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(body))
+      }
+      if (req.url === '/.well-known/openid-configuration') {
+        json(200, { issuer: issuerUrl, introspection_endpoint: `${issuerUrl}/oauth/v2/introspect` })
+        return
+      }
+      if (req.url !== '/oauth/v2/introspect' || req.method !== 'POST') {
+        json(404, {})
+        return
+      }
+      if (req.headers.authorization !== basic) {
+        json(401, { error: 'invalid_client' })
+        return
+      }
+      let body = ''
+      req.setEncoding('utf8')
+      req.on('data', (chunk: string) => {
+        body += chunk
+      })
+      req.on('end', () => {
+        const token = new URLSearchParams(body).get('token') ?? ''
+        introspected.push(token)
+        if (token === 'unreachable') json(500, {})
+        else json(200, claims(token))
+      })
+    })
+    issuer.listen(0, '127.0.0.1')
+    await once(issuer, 'listening')
+    issuerUrl = urlOf(issuer, '')
+    guarded = await listen({
+      host: '127.0.0.1',
+      port: 0,
+      data,
+      oauth: {
+        issuer: issuerUrl,
+        resource,
+        audience: project,
+        scopes,
+        clientId: 'introspector@static-bloom',
+        clientSecret: 's3cret+/',
+        role: { claim: rolesClaim, name: 'reader' },
+      },
+    })
+  })
+  afterAll(async () => {
+    guarded.close()
+    issuer.close()
+    await Promise.all([once(guarded, 'close'), once(issuer, 'close')])
+  })
+
+  it('publishes its resource metadata at the RFC 9728 path and the bare one', async () => {
+    for (const pathname of [
+      '/.well-known/oauth-protected-resource/mcp',
+      '/.well-known/oauth-protected-resource',
+    ]) {
+      const metadata = await send(urlOf(guarded, pathname), 'GET')
+      expect(metadata.status).toBe(200)
+      expect(JSON.parse(metadata.body)).toEqual({
+        resource,
+        authorization_servers: [issuerUrl],
+        scopes_supported: scopes,
+        bearer_methods_supported: ['header'],
+      })
+    }
+  })
+
+  it('challenges a request without an access token', async () => {
+    const challenge = await call(undefined, { Origin: 'http://localhost:5173' })
+    expect(challenge.status).toBe(401)
+    expect(challenge.headers['www-authenticate']).toBe(
+      `Bearer resource_metadata="https://docs.example.com/.well-known/oauth-protected-resource/mcp", scope="${scopes.join(' ')}"`,
+    )
+    expect(challenge.headers['access-control-expose-headers']).toBe('WWW-Authenticate')
+  })
+
+  it('refuses inactive tokens, tokens for another audience and accounts without the role', async () => {
+    for (const token of ['revoked', 'stranger']) {
+      const refused = await call(token)
+      expect(refused.status).toBe(401)
+      expect(refused.headers['www-authenticate']).toMatch(/ error="invalid_token",/)
+    }
+    const outsider = await call('outsider')
+    expect(outsider.status).toBe(403)
+    expect(outsider.headers['www-authenticate']).toMatch(/ error="insufficient_scope",/)
+    expect((await call('unreachable')).status).toBe(503)
+  })
+
+  it('serves a signed-in agent and introspects its token once', async () => {
+    const client = new Client({ name: 'test', version: '1.0.0' })
+    await client.connect(
+      new StreamableHTTPClientTransport(new URL(urlOf(guarded, '/mcp')), {
+        requestInit: { headers: { Authorization: 'Bearer member' } },
+      }),
+    )
+    try {
+      expect((await client.listTools()).tools).toHaveLength(6)
+      expect((await client.listTools()).tools).toHaveLength(6)
+    } finally {
+      await client.close()
+    }
+    expect(introspected.filter((token) => token === 'member')).toEqual(['member'])
+  })
 })

@@ -17,6 +17,13 @@ spec:
     - host: static-bloom.example.com
       http:
         paths:
+          - path: /mcp
+            pathType: Exact
+            backend:
+              service:
+                name: static-bloom-mcp
+                port:
+                  name: http
           - path: /
             pathType: Prefix
             backend:

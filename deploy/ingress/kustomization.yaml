@@ -1,4 +1,4 @@
-# The workload in deploy/kubernetes plus a standard Ingress: set your host and TLS Secret in
+# The workloads in deploy/kubernetes plus a standard Ingress: set your host and TLS Secret in
 # ingress.yaml, then run kubectl apply -k deploy/ingress
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization

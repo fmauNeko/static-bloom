@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # Two images from one build, both listening on port 8080: the docs (apps/docs) at / and the
 # playground (apps/playground) at /playground/ served by unprivileged nginx, the default target,
@@ -13,7 +13,7 @@
 # The build output is JavaScript and static files, so the build stages always run on the build
 # machine's platform: a multi-platform build compiles once, and only the runtime stages differ per
 # target platform.
-FROM --platform=$BUILDPLATFORM node:26-trixie-slim AS build
+FROM --platform=$BUILDPLATFORM node:26-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
 ENV CI=true ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /repo
 
@@ -46,7 +46,7 @@ FROM build AS docs
 ARG SITE_URL
 RUN pnpm --filter docs build
 
-FROM node:26-alpine AS mcp
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS mcp
 LABEL org.opencontainers.image.title="Static Bloom MCP server" \
       org.opencontainers.image.description="The Static Bloom docs over the Model Context Protocol, at /mcp" \
       org.opencontainers.image.url="https://github.com/fmauNeko/static-bloom" \
@@ -57,7 +57,7 @@ USER node
 EXPOSE 8080
 CMD ["node", "/app/dist/cli.js", "mcp", "--http", "--host", "0.0.0.0"]
 
-FROM nginxinc/nginx-unprivileged:1.30-alpine
+FROM nginxinc/nginx-unprivileged:1.30-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
 LABEL org.opencontainers.image.title="Static Bloom docs and playground" \
       org.opencontainers.image.description="The Static Bloom docs at / and playground at /playground/" \
       org.opencontainers.image.url="https://github.com/fmauNeko/static-bloom" \

@@ -34,6 +34,13 @@ Every flavor has 24 colors: 12 neutrals (`crust` to `text`) and 12 named accents
 
 ## Quick start
 
+The packages are private, on [Pkgly](https://pkg.dissidence.ovh). Map their scope in your project's `.npmrc`, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`, then install them as usual (`pnpm add @static-bloom/css`):
+
+```ini
+@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
+//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
+```
+
 Pick the surface you are building. Each package README has the full setup.
 
 **Plain HTML and CSS**
@@ -103,14 +110,7 @@ Every package ships Markdown docs for its exact version in `dist/docs/`, generat
 - An MCP server serves the docs to agents: hosted at `https://static-bloom.dissidence.ovh/mcp`, or run with `npx @static-bloom/cli mcp`. [MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/) has the setup for 16 agents.
 - [`/llms.txt`](https://static-bloom.dissidence.ovh/llms.txt) and [`/llms-full.txt`](https://static-bloom.dissidence.ovh/llms-full.txt) serve them to chat assistants.
 
-The packages are private on Pkgly, so `npx @static-bloom/cli` needs the scope mapping in the project or user `.npmrc`:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
-[AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) has the details.
+The packages are private on Pkgly, so `npx @static-bloom/cli` needs the scope mapping from [Quick start](#quick-start) in the project or user `.npmrc`. [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) has the details.
 
 ## Development
 
@@ -152,6 +152,10 @@ deploy/
   kubernetes/ the site and MCP server workloads with the images CI pins
   ingress/    the same workloads plus a standard Ingress
 ```
+
+## Releasing
+
+Releases go through [Changesets](https://changesets.dev), and every `@static-bloom/*` package shares one version. Describe a change with `pnpm changeset`. On `main`, the release workflow ([`.github/workflows/release.yaml`](.github/workflows/release.yaml)) opens a "chore(release): version packages" pull request from the pending changesets; merging it publishes the new version to the `static-bloom-npm` repository on Pkgly. The workflow signs in with the `PKGLY_NPM_TOKEN` secret, a Pkgly token that can read that repository, to see which versions it already has, and write to it, to publish the others. It publishes every package version the repository lacks, so a release that stopped halfway completes on the next push to `main`.
 
 ## Container image
 

@@ -2,6 +2,13 @@
 
 Static Bloom for plain HTML: design tokens, locally bundled fonts, a base layer, typography and framework-free `sb-*` component classes. No JavaScript and no build step are required. The Vue package (`@static-bloom/vue`) follows the same visual spec, so a page can mix both.
 
+The package is private, on Pkgly: map the `@static-bloom` scope in your project's `.npmrc` before you install, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`:
+
+```ini
+@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
+//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
+```
+
 ```sh
 pnpm add @static-bloom/css
 ```
@@ -110,14 +117,7 @@ OPEN//77 renders in-game pages in an embedded Chromium that cannot draw native p
 
 ## For AI agents
 
-This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; the CLI is private on Pkgly, so the project or user `.npmrc` needs the scope mapping:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
-[AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; the CLI comes from Pkgly too, through the same scope mapping. [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
 
 ## Development
 

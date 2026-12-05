@@ -19,9 +19,13 @@
     "format:check": "prettier --check .",
     "dev:docs": "pnpm --filter docs dev",
     "dev:playground": "pnpm --filter playground dev",
-    "dev:vue": "pnpm --filter @static-bloom/vue dev"
+    "dev:vue": "pnpm --filter @static-bloom/vue dev",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:",
     "@types/node": "catalog:"

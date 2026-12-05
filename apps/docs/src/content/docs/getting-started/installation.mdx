@@ -7,6 +7,13 @@ import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components'
 
 Pick the tab that matches your stack. Every setup bundles its fonts locally and reads the same flavor attributes. Commands use pnpm; npm, Yarn and Bun work the same way.
 
+The packages are private, on Pkgly. Map their scope in your project's `.npmrc` before you install them, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`:
+
+```ini title=".npmrc"
+@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
+//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
+```
+
 <Tabs syncKey="stack">
   <TabItem label="CSS only">
 

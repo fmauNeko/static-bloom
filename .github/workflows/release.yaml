@@ -1,0 +1,125 @@
+name: Release
+
+# Releases the packages with Changesets. While changesets are pending on main, the version job opens
+# or updates the "Version packages" pull request; once it is merged, none are left and the publish
+# job publishes every package version that the static-bloom-npm repository on Pkgly does not have
+# yet. PKGLY_NPM_TOKEN is a Pkgly token that can read and write that repository: reading tells which
+# versions exist, writing publishes the others.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  # One release at a time, and a publish is never cancelled halfway.
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  select:
+    name: Select mode
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      # Send the @static-bloom scope to Pkgly with the token in NODE_AUTH_TOKEN, which the steps that
+      # talk to the registry set. The file holds the variable's name, never the token.
+      - name: Point the scope at Pkgly
+        run: |
+          {
+            echo "@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
+            echo "//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=\${NODE_AUTH_TOKEN}"
+          } >> "$HOME/.npmrc"
+      # "version" while changesets are pending, "publish" when a package version is not on Pkgly
+      # yet, "none" otherwise.
+      - name: Select mode
+        id: mode
+        uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PKGLY_NPM_TOKEN }}
+
+  version:
+    name: Version pull request
+    needs: select
+    if: needs.select.outputs.mode == 'version'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      # Commits through the GitHub API, so the version commit is signed and needs no git credentials.
+      - name: Open or update the version pull request
+        uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          script: pnpm version-packages
+          commit-message: 'chore(release): version packages'
+          pr-title: 'chore(release): version packages'
+
+  publish:
+    name: Publish to Pkgly
+    needs: select
+    if: needs.select.outputs.mode == 'publish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # git tags and GitHub releases
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      # Send the @static-bloom scope to Pkgly with the token in NODE_AUTH_TOKEN, which the steps that
+      # talk to the registry set. The file holds the variable's name, never the token.
+      - name: Point the scope at Pkgly
+        run: |
+          {
+            echo "@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
+            echo "//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=\${NODE_AUTH_TOKEN}"
+          } >> "$HOME/.npmrc"
+      - name: Build and publish
+        uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          script: pnpm release
+          create-github-releases: true
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PKGLY_NPM_TOKEN }}

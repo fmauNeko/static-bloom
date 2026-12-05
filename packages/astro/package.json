@@ -26,6 +26,9 @@
     "dist",
     "src/components"
   ],
+  "skills": [
+    "npm:@static-bloom/css"
+  ],
   "sideEffects": [
     "**/*.css"
   ],

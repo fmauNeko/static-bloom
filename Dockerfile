@@ -1,13 +1,18 @@
 # syntax=docker/dockerfile:1
 
-# The docs (apps/docs) at / and the playground (apps/playground) at /playground/, served by
-# unprivileged nginx on port 8080. deploy/kubernetes is a Kustomize base for this image.
+# Two images from one build, both listening on port 8080: the docs (apps/docs) at / and the
+# playground (apps/playground) at /playground/ served by unprivileged nginx, the default target,
+# and the MCP server (@static-bloom/cli) at /mcp, the `mcp` target. deploy/kubernetes is a
+# Kustomize base for both.
 #
 #   docker build --build-arg SITE_URL=https://static-bloom.example.com -t static-bloom .
 #   docker run --rm -p 8080:8080 static-bloom
+#   docker build --target mcp -t static-bloom-mcp .
+#   docker run --rm -p 8080:8080 static-bloom-mcp
 
-# The build output is static files, so this stage always runs on the build machine's platform: a
-# multi-platform build compiles once, and only the nginx stage differs per target platform.
+# The build output is JavaScript and static files, so the build stages always run on the build
+# machine's platform: a multi-platform build compiles once, and only the runtime stages differ per
+# target platform.
 FROM --platform=$BUILDPLATFORM node:26-trixie-slim AS build
 ENV CI=true ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /repo
@@ -29,10 +34,28 @@ COPY packages ./packages
 COPY apps ./apps
 RUN pnpm build && pnpm --filter playground build
 
+# The MCP server's files: @static-bloom/cli with its production dependencies alone, at the path the
+# mcp stage runs them from.
+FROM build AS mcp-files
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    pnpm --filter @static-bloom/cli deploy --prod --legacy --store-dir /pnpm/store /app
+
+FROM build AS docs
 # The public URL of the docs, for their sitemap and canonical links. Unset or empty, the docs are
 # built for https://static-bloom.dissidence.ovh.
 ARG SITE_URL
 RUN pnpm --filter docs build
+
+FROM node:26-alpine AS mcp
+LABEL org.opencontainers.image.title="Static Bloom MCP server" \
+      org.opencontainers.image.description="The Static Bloom docs over the Model Context Protocol, at /mcp" \
+      org.opencontainers.image.url="https://github.com/fmauNeko/static-bloom" \
+      org.opencontainers.image.source="https://github.com/fmauNeko/static-bloom" \
+      org.opencontainers.image.licenses="LicenseRef-Proprietary"
+COPY --from=mcp-files /app /app
+USER node
+EXPOSE 8080
+CMD ["node", "/app/dist/cli.js", "mcp", "--http", "--host", "0.0.0.0"]
 
 FROM nginxinc/nginx-unprivileged:1.30-alpine
 LABEL org.opencontainers.image.title="Static Bloom docs and playground" \
@@ -44,5 +67,5 @@ LABEL org.opencontainers.image.title="Static Bloom docs and playground" \
 # filesystem anyway; keep their notices out of the logs.
 ENV NGINX_ENTRYPOINT_QUIET_LOGS=1
 COPY --chmod=644 deploy/nginx.conf /etc/nginx/nginx.conf
-COPY --from=build /repo/apps/docs/dist /usr/share/nginx/static-bloom
+COPY --from=docs /repo/apps/docs/dist /usr/share/nginx/static-bloom
 COPY --from=build /repo/apps/playground/dist /usr/share/nginx/static-bloom/playground

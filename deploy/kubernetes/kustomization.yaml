@@ -1,12 +1,14 @@
 # The site workload, without a route: point an Argo CD Application here and add your own, or apply
-# deploy/ingress for a standard Ingress. CI (.github/workflows/image.yaml) pins the image name, tag
-# and digest below each time it publishes a new image from main.
+# deploy/ingress for a standard Ingress. CI (.github/workflows/image.yaml) pins the image names,
+# tags and digests below each time it publishes new images from main.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
 images:
+  - name: static-bloom-mcp
+    newName: pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp
   - name: static-bloom
     newName: ghcr.io/fmauneko/static-bloom
     newTag: sha-80ee04d

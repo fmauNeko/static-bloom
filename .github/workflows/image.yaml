@@ -1,9 +1,9 @@
 name: Container image
 
-# Builds the site image (docs at /, playground at /playground/) for amd64 and arm64. Pull requests
-# only build it. On main it is pushed to the static-bloom-docker repository on Pkgly, then the pin
-# job writes its name, tag and digest into deploy/kubernetes/kustomization.yaml, which Argo CD
-# deploys.
+# Builds the site image (docs at /, playground at /playground/) and the MCP server image for amd64
+# and arm64. Pull requests only build them. On main they are pushed to the static-bloom-docker
+# repository on Pkgly, then the pin job writes their names, tags and digests into
+# deploy/kubernetes/kustomization.yaml, which Argo CD deploys.
 on:
   push:
     branches: [main]
@@ -33,6 +33,7 @@ concurrency:
 
 env:
   IMAGE: pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom
+  MCP_IMAGE: pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp
 
 jobs:
   image:
@@ -43,6 +44,7 @@ jobs:
     outputs:
       tag: ${{ steps.version.outputs.tag }}
       digest: ${{ steps.build.outputs.digest }}
+      mcp-digest: ${{ steps.mcp.outputs.digest }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,9 +80,9 @@ jobs:
           username: static-bloom-ci
           password: ${{ secrets.PKGLY_DOCKER_TOKEN }}
 
-      # The Node stages run once on the runner's platform and the nginx stage has no RUN step, so
-      # both platforms build without QEMU.
-      - name: Build and push
+      # The Node stages run once on the runner's platform and the runtime stages have no RUN step,
+      # so both platforms build without QEMU.
+      - name: Build and push the site
         id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -97,6 +99,24 @@ jobs:
           cache-from: type=gha
           cache-to: ${{ github.event_name == 'push' && 'type=gha,mode=max' || '' }}
 
+      # latest is what docker run takes by default: like the hosted server, it serves the docs of main.
+      - name: Build and push the MCP server
+        id: mcp
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: mcp
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ${{ env.MCP_IMAGE }}:${{ steps.version.outputs.tag }}
+            ${{ env.MCP_IMAGE }}:latest
+          labels: |
+            org.opencontainers.image.created=${{ steps.version.outputs.created }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.tag }}
+          cache-from: type=gha
+
   pin:
     needs: image
     if: github.event_name == 'push'
@@ -107,18 +127,21 @@ jobs:
     steps:
       # Commits through the GraphQL API: no checkout, a verified commit, and (like every
       # GITHUB_TOKEN commit) no new workflow run.
-      - name: Pin the image in deploy/kubernetes
+      - name: Pin the images in deploy/kubernetes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.image.outputs.tag }}
           DIGEST: ${{ needs.image.outputs.digest }}
+          MCP_DIGEST: ${{ needs.image.outputs.mcp-digest }}
         run: |
           set -euo pipefail
           path=deploy/kubernetes/kustomization.yaml
-          if [[ ! "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]; then
-            echo "::error::The build did not report an image digest"
-            exit 1
-          fi
+          for digest in "$DIGEST" "$MCP_DIGEST"; do
+            if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+              echo "::error::The build did not report an image digest"
+              exit 1
+            fi
+          done
           # Prints how $2 relates to $1 (ahead, behind, identical or diverged), or "missing" when
           # GitHub knows no such commit. Any other API error stops the job.
           compare() {
@@ -144,10 +167,12 @@ jobs:
             fi
             gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=$head" --jq .content | base64 -d > before.yaml
             cp before.yaml after.yaml
-            if [ "$(yq '[.images[] | select(.name == "static-bloom")] | length' after.yaml)" != 1 ]; then
-              echo "::error::$path has no single static-bloom image entry"
-              exit 1
-            fi
+            for name in static-bloom static-bloom-mcp; do
+              if [ "$(name=$name yq '[.images[] | select(.name == strenv(name))] | length' after.yaml)" != 1 ]; then
+                echo "::error::$path has no single $name image entry"
+                exit 1
+              fi
+            done
             # Builds run in parallel and can finish out of order: keep a newer pin that main still
             # contains. A pin main no longer contains gets replaced.
             pinned=$(yq '.images[] | select(.name == "static-bloom") | .newTag' after.yaml)
@@ -161,20 +186,21 @@ jobs:
                 fi
               fi
             fi
-            yq -i '(.images[] | select(.name == "static-bloom")) |= (.newName = strenv(IMAGE) | .newTag = strenv(TAG) | .digest = strenv(DIGEST))' after.yaml
+            yq -i '(.images[] | select(.name == "static-bloom")) |= (.newName = strenv(IMAGE) | .newTag = strenv(TAG) | .digest = strenv(DIGEST)) |
+              (.images[] | select(.name == "static-bloom-mcp")) |= (.newName = strenv(MCP_IMAGE) | .newTag = strenv(TAG) | .digest = strenv(MCP_DIGEST))' after.yaml
             if cmp -s before.yaml after.yaml; then
-              echo "$path already pins $TAG@$DIGEST"
+              echo "$path already pins $TAG"
               exit 0
             fi
             if jq -n --arg repo "$GITHUB_REPOSITORY" --arg head "$head" --arg path "$path" \
-              --arg headline "chore(deploy): pin the site image to $TAG" \
+              --arg headline "chore(deploy): pin the site and MCP images to $TAG" \
               --arg contents "$(base64 -w0 after.yaml)" \
               '{query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
                 variables: {input: {branch: {repositoryNameWithOwner: $repo, branchName: "main"},
                   expectedHeadOid: $head, message: {headline: $headline},
                   fileChanges: {additions: [{path: $path, contents: $contents}]}}}}' \
               | gh api graphql --input - --jq .data.createCommitOnBranch.commit.oid > commit.txt 2> error.txt; then
-              echo "Pinned $TAG@$DIGEST in $(cat commit.txt)"
+              echo "Pinned $TAG in $(cat commit.txt)"
               exit 0
             fi
             # GitHub refuses the commit when main no longer points to $head, and it has reworded that

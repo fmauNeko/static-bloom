@@ -19,7 +19,7 @@ concurrency:
 jobs:
   select:
     name: Select mode
-    runs-on: ubuntu-24.04
+    runs-on: arc-static-bloom
     timeout-minutes: 10
     permissions:
       contents: read
@@ -59,7 +59,7 @@ jobs:
     name: Version pull request
     needs: select
     if: needs.select.outputs.mode == 'version'
-    runs-on: ubuntu-24.04
+    runs-on: arc-static-bloom
     timeout-minutes: 15
     permissions:
       contents: write
@@ -90,7 +90,7 @@ jobs:
     name: Publish to Pkgly
     needs: select
     if: needs.select.outputs.mode == 'publish'
-    runs-on: ubuntu-24.04
+    runs-on: arc-static-bloom
     timeout-minutes: 30
     permissions:
       contents: write # git tags and GitHub releases

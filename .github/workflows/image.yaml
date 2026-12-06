@@ -37,7 +37,7 @@ env:
 
 jobs:
   image:
-    runs-on: ubuntu-latest
+    runs-on: arc-static-bloom
     timeout-minutes: 30
     permissions:
       contents: read
@@ -120,11 +120,23 @@ jobs:
   pin:
     needs: image
     if: github.event_name == 'push'
-    runs-on: ubuntu-latest
+    runs-on: arc-static-bloom
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
+      # The runner image has git, curl and jq, but neither the GitHub CLI nor yq. Ubuntu packages
+      # the GitHub CLI; its yq package is a different tool, so yq comes from its release.
+      - name: Install gh and yq
+        env:
+          YQ_VERSION: v4.54.3
+          YQ_SHA256: 129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends gh
+          curl -fsSLo "$RUNNER_TEMP/yq" "https://github.com/mikefarah/yq/releases/download/$YQ_VERSION/yq_linux_amd64"
+          echo "$YQ_SHA256  $RUNNER_TEMP/yq" | sha256sum --check --strict
+          sudo install -m 755 "$RUNNER_TEMP/yq" /usr/local/bin/yq
       # Commits through the GraphQL API: no checkout, a verified commit, and (like every
       # GITHUB_TOKEN commit) no new workflow run.
       - name: Pin the images in deploy/kubernetes

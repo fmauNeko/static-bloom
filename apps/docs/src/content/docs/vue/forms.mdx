@@ -304,7 +304,7 @@ Entering a character advances focus. The root's `mask` uses password inputs, and
 | ------ | ---------------------- | ------- | --------------- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'`  | Root dimensions |
 
-Remaining generic `TagsInputRootProps<T>`/emits pass through; `T` is string by default and can also be number, bigint or a record. Enter adds a typed tag. The delete part removes its value, and Clear empties the model. Their default labels are `Remove tag` and `Clear tags`; use value-specific removal names. Label the text input separately from its placeholder.
+Remaining generic `TagsInputRootProps<T>`/emits pass through; `T` is string by default and can also be number, bigint or a record. Enter adds a typed tag. The delete part removes its value, and Clear empties the model. Each delete part is named after its tag (`Remove Driving`) unless `label` replaces that name; Clear's default name is `Clear tags`. Label the text input separately from its placeholder.
 
 ## SbEditable
 

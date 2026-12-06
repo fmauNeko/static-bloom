@@ -82,8 +82,8 @@ catalogs:
       specifier: 3.7.3
       version: 3.7.3
     tailwind-variants:
-      specifier: 4.0.1
-      version: 4.0.1
+      specifier: 4.1.0
+      version: 4.1.0
     tailwindcss:
       specifier: 4.3.5
       version: 4.3.5
@@ -223,7 +223,7 @@ importers:
     dependencies:
       tailwind-variants:
         specifier: 'catalog:'
-        version: 4.0.1
+        version: 4.1.0
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -409,7 +409,7 @@ importers:
         version: 3.7.3
       tailwind-variants:
         specifier: 'catalog:'
-        version: 4.0.1
+        version: 4.1.0
     devDependencies:
       '@tailwindcss/vite':
         specifier: 'catalog:'
@@ -3364,8 +3364,8 @@ packages:
   tailwind-merge@3.7.3:
     resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
-  tailwind-variants@4.0.1:
-    resolution: {integrity: sha512-VumzgPklIwpneDWtskGuhEqPlfZZ2DeN1nIb2um9DRhk9XBX580s4N84A533j+oHN+dLz274HkKvSjr+64fggA==}
+  tailwind-variants@4.1.0:
+    resolution: {integrity: sha512-oAYpaB3eFFpitkhcaVD+q9Q+evW2L2AHC6uNuIMHqa8WZGVi17OanN4j5d1l99fGDYBWq9LYg0ew/458XVXWlQ==}
     engines: {node: '>=16.9.x', pnpm: '>=7.x'}
 
   tailwindcss@4.3.5:
@@ -7273,7 +7273,7 @@ snapshots:
 
   tailwind-merge@3.7.3: {}
 
-  tailwind-variants@4.0.1: {}
+  tailwind-variants@4.1.0: {}
 
   tailwindcss@4.3.5: {}
 

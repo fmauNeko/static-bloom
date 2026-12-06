@@ -98,7 +98,7 @@ test('tags input adds a tag on Enter', async () => {
 
 test('tags input deletes a tag through its delete part', async () => {
   const screen = await renderWithProvider(tagsHarness())
-  await userEvent.click(screen.getByRole('button', { name: /Tech/ }))
+  await userEvent.click(screen.getByRole('button', { name: 'Remove Tech' }))
   await expect.element(screen.getByText('Tech', { exact: true })).not.toBeInTheDocument()
 })
 

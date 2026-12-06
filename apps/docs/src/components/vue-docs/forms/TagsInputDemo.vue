@@ -16,7 +16,7 @@ const skills = ref(['Driving', 'Repair'])
   <SbProvider>
     <SbTagsInput v-model="skills" class="w-full max-w-sm">
       <SbTagsInputItem v-for="skill in skills" :key="skill" :value="skill">
-        <SbTagsInputItemText /><SbTagsInputItemDelete :label="`Remove ${skill}`" />
+        <SbTagsInputItemText /><SbTagsInputItemDelete />
       </SbTagsInputItem>
       <SbTagsInputInput aria-label="Crew skills" placeholder="Add skill, then Enter" />
       <SbTagsInputClear />

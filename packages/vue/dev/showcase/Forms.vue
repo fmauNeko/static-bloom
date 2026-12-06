@@ -96,7 +96,7 @@ function removeDistricts(values: unknown[]) {
             <SbLabel for="character-skills">Skills</SbLabel>
             <SbTagsInput id="character-skills" v-model="skills">
               <SbTagsInputItem v-for="skill in skills" :key="skill" :value="skill"
-                ><SbTagsInputItemText /><SbTagsInputItemDelete :label="`Remove ${skill}`"
+                ><SbTagsInputItemText /><SbTagsInputItemDelete
               /></SbTagsInputItem>
               <SbTagsInputInput placeholder="Add a skill, then Enter" /><SbTagsInputClear />
             </SbTagsInput>

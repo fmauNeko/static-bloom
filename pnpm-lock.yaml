@@ -31,8 +31,8 @@ catalogs:
       specifier: ^3.12.4
       version: 3.12.4
     '@lucide/vue':
-      specifier: 1.86.0
-      version: 1.86.0
+      specifier: 1.87.0
+      version: 1.87.0
     '@modelcontextprotocol/sdk':
       specifier: 1.32.2
       version: 1.32.2
@@ -143,7 +143,7 @@ importers:
         version: 7.1.6(@types/node@26.6.6)(astro@7.4.14(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(vue@3.5.47(typescript@6.0.3))(yaml@2.9.1)
       '@lucide/vue':
         specifier: 'catalog:'
-        version: 1.86.0(vue@3.5.47(typescript@6.0.3))
+        version: 1.87.0(vue@3.5.47(typescript@6.0.3))
       '@static-bloom/astro':
         specifier: workspace:*
         version: link:../../packages/astro
@@ -189,7 +189,7 @@ importers:
     dependencies:
       '@lucide/vue':
         specifier: 'catalog:'
-        version: 1.86.0(vue@3.5.47(typescript@6.0.3))
+        version: 1.87.0(vue@3.5.47(typescript@6.0.3))
       '@static-bloom/tailwind':
         specifier: workspace:*
         version: link:../../packages/tailwind
@@ -394,7 +394,7 @@ importers:
         version: 3.12.4
       '@lucide/vue':
         specifier: 'catalog:'
-        version: 1.86.0(vue@3.5.47(typescript@6.0.3))
+        version: 1.87.0(vue@3.5.47(typescript@6.0.3))
       '@static-bloom/tailwind':
         specifier: workspace:*
         version: link:../tailwind
@@ -1206,8 +1206,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lucide/vue@1.86.0':
-    resolution: {integrity: sha512-i9CR8MnbGEGiL6ldKFErdiM4/qFJrWwWsBCoW2t+hTqAZBOweNdBNJK3qfRRFf0m6L/RhRVp3gEuUHt7Q9spWw==}
+  '@lucide/vue@1.87.0':
+    resolution: {integrity: sha512-eQZMGUzcm7fZE3Mto3t9q/pMA5/kYK1xF87SGXm6Po/RlY6FowyhrWN3kav/0V/jERe7dhARrXxHkQhCwRJkAQ==}
     peerDependencies:
       vue: '>=3.0.1'
 
@@ -4813,7 +4813,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lucide/vue@1.86.0(vue@3.5.47(typescript@6.0.3))':
+  '@lucide/vue@1.87.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       vue: 3.5.47(typescript@6.0.3)
 

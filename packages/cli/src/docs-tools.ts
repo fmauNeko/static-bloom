@@ -28,7 +28,7 @@ export function registerDocsTools(server: McpServer, data: DocsData): void {
     {
       title: 'Search Static Bloom docs',
       description:
-        'Finds Static Bloom docs pages (setup, foundations such as flavors and color roles, Tailwind utilities, Astro and Starlight setup, component pages) by topic. Without a query, lists every page.',
+        'Finds Static Bloom docs pages (setup, foundations such as flavors and color roles, Tailwind utilities, Astro and Starlight setup, component pages, and the AI tooling: the install guide, the AGENTS.md index and the MCP setup of each agent) by topic. Without a query, lists every page.',
       inputSchema: {
         query: z
           .string()
@@ -64,7 +64,7 @@ export function registerDocsTools(server: McpServer, data: DocsData): void {
     {
       title: 'Read a Static Bloom docs page',
       description:
-        'Returns a docs page as Markdown. The path is the package then the file, as search-docs lists it: "vue/index.md", "css/components/dialog.md", "tailwind/utilities.md" or "foundations/flavors.md".',
+        'Returns a docs page as Markdown. The path is the package then the file, as search-docs lists it: "vue/index.md", "css/components/dialog.md", "tailwind/utilities.md", "foundations/flavors.md", or "cli/install.md" for the install guide.',
       inputSchema: {
         path: z.string().describe('Package and file, such as "vue/index.md".'),
         headings: z

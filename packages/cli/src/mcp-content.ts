@@ -2,7 +2,7 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { shortName } from './data.ts'
 import type { DocsData } from './data.ts'
 
-export const PACKAGE_HINT = 'Package: palette, css, tailwind, vue, astro or starlight.'
+export const PACKAGE_HINT = 'Package: palette, css, tailwind, vue, astro, starlight or cli.'
 
 export const text = (value: string): CallToolResult => ({
   content: [{ type: 'text', text: value }],

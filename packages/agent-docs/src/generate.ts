@@ -11,6 +11,7 @@ import { splitCss } from './css-sections.ts'
 import { splitVue } from './vue-sections.ts'
 import { FOUNDATIONS, PLANS } from './plans.ts'
 import type { PackagePlan } from './plans.ts'
+import { markdownFile } from './sections.ts'
 import type { ComponentEntry, DocFile, Manifest, PageReader } from './sections.ts'
 
 export type { ComponentEntry, DocFile, Manifest } from './sections.ts'
@@ -71,10 +72,15 @@ export async function generate(
     })
   }
 
-  wholePage('getting-started/introduction', 'getting-started/introduction.md')
-  wholePage('getting-started/installation', 'getting-started/installation.md')
-  for (const slug of FOUNDATIONS) wholePage(`foundations/${slug}`, `foundations/${slug}.md`)
+  if (plan.shared !== false) {
+    wholePage('getting-started/introduction', 'getting-started/introduction.md')
+    wholePage('getting-started/installation', 'getting-started/installation.md')
+    for (const slug of FOUNDATIONS) wholePage(`foundations/${slug}`, `foundations/${slug}.md`)
+  }
   for (const [route, outPath] of Object.entries(plan.pages ?? {})) wholePage(route, outPath)
+  for (const [outPath, source] of Object.entries(plan.markdown ?? {})) {
+    files.push(markdownFile(outPath, readFileSync(path.join(packageDir, source), 'utf8')))
+  }
 
   let components: ComponentEntry[] | undefined
   let api: Record<string, unknown> | undefined

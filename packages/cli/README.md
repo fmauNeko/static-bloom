@@ -9,6 +9,9 @@ its exact version in `dist/docs/`; this CLI points agents at them in two ways:
   against 79% for on-demand retrieval.
 - `mcp` serves the same docs over the Model Context Protocol, for clients that prefer tools.
 
+Its own `dist/docs/` holds the install guide that agents follow to add Static Bloom to a project
+and set these tools up, next to the AI tools and MCP setup pages of the documentation site.
+
 The packages are private, on Pkgly. Before you run the `npx` commands below, including those in
 the local MCP client configurations, map the scope in your project or user `.npmrc` and set
 `PKGLY_NPM_TOKEN` to a token that can read it:
@@ -17,6 +20,20 @@ the local MCP client configurations, map the scope in your project or user `.npm
 @static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
 //pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
 ```
+
+## Install guide
+
+`dist/docs/install.md` is a task list for coding agents: it finds the project's package manager,
+workspace and stack, maps the registry, installs and wires the matching `@static-bloom/*`
+packages, then sets up the AGENTS.md index, the MCP server and the agent skill. The docs site
+needs a sign-in, so agents get the guide from the MCP server: as its `install` prompt
+(`/mcp__static-bloom__install` in Claude Code), or on request:
+
+```text
+Read cli/install.md with the Static Bloom MCP server's get-docs-page tool and follow it to add Static Bloom to this project.
+```
+
+The docs site also serves it at `/install.md`, to open signed in and paste into a chat.
 
 ## AGENTS.md index
 
@@ -103,16 +120,17 @@ pkg.dissidence.ovh` with any username and a Pkgly token that can read `static-bl
 setup for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed,
 JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop. The tools:
 
-| Tool                | Arguments            | Returns                                                                    |
-| ------------------- | -------------------- | -------------------------------------------------------------------------- |
-| `search-components` | `query?`, `package?` | Components ranked by name, synonyms and purpose (`modal` finds `SbDialog`) |
-| `get-component`     | `name`, `sections?`  | A component's docs as Markdown, optionally only some `##` sections         |
-| `get-component-api` | `name`               | Props, events and slots of a Vue component and its parts, also structured  |
-| `search-docs`       | `query?`, `package?` | Docs pages ranked by title, headings and description                       |
-| `get-docs-page`     | `path`, `headings?`  | A docs page, such as `vue/index.md` or `foundations/flavors.md`            |
-| `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values              |
+| Tool                | Arguments            | Returns                                                                           |
+| ------------------- | -------------------- | --------------------------------------------------------------------------------- |
+| `search-components` | `query?`, `package?` | Components ranked by name, synonyms and purpose (`modal` finds `SbDialog`)        |
+| `get-component`     | `name`, `sections?`  | A component's docs as Markdown, optionally only some `##` sections                |
+| `get-component-api` | `name`               | Props, events and slots of a Vue component and its parts, also structured         |
+| `search-docs`       | `query?`, `package?` | Docs pages ranked by title, headings and description                              |
+| `get-docs-page`     | `path`, `headings?`  | A docs page, such as `vue/index.md`, `foundations/flavors.md` or `cli/install.md` |
+| `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values                     |
 
-An unknown name returns an error that lists the closest matches.
+An unknown name returns an error that lists the closest matches. The server also has one prompt,
+`install`, which returns the install guide.
 
 ## Agent skill
 

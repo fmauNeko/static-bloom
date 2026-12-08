@@ -31,6 +31,17 @@ export interface Manifest {
 
 export type PageReader = (route: string) => ConvertedPage
 
+/** A hand-written Markdown file, titled by its `# ` heading and described by its first `> ` line. */
+export function markdownFile(outPath: string, source: string): DocFile {
+  const content = source.replace(/\r\n/g, '\n')
+  const title = /^# (.+)$/m.exec(content)?.[1]
+  const description = /^> (.+)$/m.exec(content)?.[1]
+  if (title === undefined || description === undefined) {
+    throw new Error(`agent-docs: ${outPath} needs a "# " title and a "> " description`)
+  }
+  return { path: outPath, title, description, content, route: outPath, whole: true }
+}
+
 export function familyFile(
   route: string,
   converted: ConvertedPage,

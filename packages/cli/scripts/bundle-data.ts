@@ -1,10 +1,11 @@
-/* Build step: copies every sibling package's dist/docs into dist/data/<package>/ and writes
-   dist/data/index.json and dist/data/tokens.json, the only data the MCP server reads. */
+/* Build step: copies every sibling package's dist/docs, and the CLI's own, into
+   dist/data/<package>/ and writes dist/data/index.json and dist/data/tokens.json, the only data
+   the MCP server reads. */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { headingsOf } from '../src/markdown.ts'
 
-const PACKAGES = ['palette', 'css', 'tailwind', 'vue', 'astro', 'starlight'] as const
+const PACKAGES = ['palette', 'css', 'tailwind', 'vue', 'astro', 'starlight', 'cli'] as const
 
 interface Manifest {
   name: string
@@ -33,7 +34,10 @@ const packages = []
 const components = []
 const docs = []
 for (const short of PACKAGES) {
-  const docsDir = path.join(cliDir, 'node_modules/@static-bloom', short, 'dist/docs')
+  const docsDir =
+    short === 'cli'
+      ? path.join(cliDir, 'dist/docs')
+      : path.join(cliDir, 'node_modules/@static-bloom', short, 'dist/docs')
   const manifestFile = path.join(docsDir, 'manifest.json')
   if (!existsSync(manifestFile)) {
     throw new Error(`${docsDir} is missing: build @static-bloom/${short} before @static-bloom/cli`)

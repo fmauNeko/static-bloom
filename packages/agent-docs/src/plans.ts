@@ -102,6 +102,10 @@ export interface PackagePlan {
   readonly conventions?: string
   /** Whole pages copied as files, beside the foundations. */
   readonly pages?: Readonly<Record<string, string>>
+  /** Hand-written Markdown files by output path, relative to the package directory. */
+  readonly markdown?: Readonly<Record<string, string>>
+  /** Whether the package ships the getting-started and foundations pages (by default it does). */
+  readonly shared?: boolean
   readonly split?: 'vue' | 'css'
 }
 
@@ -172,5 +176,12 @@ export const PLANS: Readonly<Record<string, PackagePlan>> = {
       'starlight/setup': 'setup.md',
       'starlight/kitchen-sink': 'kitchen-sink.md',
     },
+  },
+  // The AI tooling pages, and the install guide, which the site also serves at /install.md.
+  cli: {
+    overview: { route: 'getting-started/ai' },
+    pages: { 'getting-started/mcp': 'mcp.md' },
+    markdown: { 'install.md': 'docs/install.md' },
+    shared: false,
   },
 }

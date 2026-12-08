@@ -166,6 +166,12 @@
         color-mix(in oklab, var(--sb-glow-color) calc(45% * var(--sb-glow-strength)), transparent)
     );
   }
+  @media (forced-colors: active) {
+    .sb-gradient-text {
+      background-image: none;
+      color: CanvasText;
+    }
+  }
 
   /* Decorative animation hooks */
   .sb-flicker {

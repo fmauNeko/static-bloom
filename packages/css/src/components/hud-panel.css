@@ -171,4 +171,28 @@
       box-shadow: var(--sb-glow-md);
     }
   }
+
+  /* Forced colors drop the glass, the glow and the accent tints: the frame and its rules turn
+     CanvasText, the bracket gradients go, and the title keeps its status dot. */
+  @media (forced-colors: active) {
+    .sb-hud-panel {
+      border-color: CanvasText;
+      color: CanvasText;
+      background: Canvas;
+    }
+    .sb-hud-panel::before {
+      display: none;
+    }
+    .sb-hud-panel-header,
+    .sb-hud-panel-footer {
+      border-color: CanvasText;
+    }
+    .sb-hud-panel-title {
+      color: CanvasText;
+    }
+    .sb-hud-panel-title::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
 }

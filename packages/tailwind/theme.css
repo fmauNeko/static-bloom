@@ -369,6 +369,11 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+
+  @media (forced-colors: active) {
+    background-image: none;
+    color: CanvasText;
+  }
 }
 @utility glass {
   background-color: var(--sb-glass);

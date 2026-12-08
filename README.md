@@ -115,7 +115,7 @@ The packages are private on Pkgly, so `npx @static-bloom/cli` needs the scope ma
 
 ## Development
 
-Requirements: Node.js 22.18 or newer and pnpm 10 (pinned in `packageManager`).
+Requirements: Node.js 22.18 or newer and pnpm 12 (pinned in `packageManager`).
 
 ```sh
 pnpm install

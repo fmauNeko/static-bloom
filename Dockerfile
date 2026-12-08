@@ -38,7 +38,7 @@ RUN pnpm build && pnpm --filter playground build
 # mcp stage runs them from.
 FROM build AS mcp-files
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
-    pnpm --filter @static-bloom/cli deploy --prod --legacy --store-dir /pnpm/store /app
+    pnpm --filter @static-bloom/cli deploy --prod --store-dir /pnpm/store /app
 
 FROM build AS docs
 # The public URL of the docs, for their sitemap and canonical links. Unset or empty, the docs are

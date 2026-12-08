@@ -18,8 +18,11 @@
     position: relative;
   }
 
+  /* Hidden tooltips take no room: display joins the transitions, so the box still fades and
+     slides out before it goes, and @starting-style below sets where it comes in from. */
   [data-tooltip]::after {
     content: attr(data-tooltip);
+    display: none;
     position: absolute;
     z-index: var(--sb-z-tooltip);
     box-sizing: border-box;
@@ -46,10 +49,12 @@
     translate: -50% var(--_tip-shift);
     transition:
       opacity var(--sb-duration-fast) var(--sb-ease-out),
-      translate var(--sb-duration-fast) var(--sb-ease-out);
+      translate var(--sb-duration-fast) var(--sb-ease-out),
+      display var(--sb-duration-fast) allow-discrete;
   }
 
-  [data-tooltip]:is(:hover, :focus-visible)::after {
+  [data-tooltip]:not([data-tooltip='']):is(:hover, :focus-visible)::after {
+    display: block;
     opacity: 1;
     translate: -50% 0;
     transition-delay: var(--sb-duration-slow);
@@ -87,8 +92,20 @@
     translate: 0 -50%;
   }
 
-  [data-tooltip='']::after {
-    display: none;
+  @starting-style {
+    [data-tooltip]:not([data-tooltip='']):is(:hover, :focus-visible)::after {
+      opacity: 0;
+      translate: -50% var(--_tip-shift);
+    }
+    [data-tooltip][data-tooltip-placement='bottom']:is(:hover, :focus-visible)::after {
+      translate: -50% calc(var(--_tip-shift) * -1);
+    }
+    [data-tooltip][data-tooltip-placement='left']:is(:hover, :focus-visible)::after {
+      translate: var(--_tip-shift) -50%;
+    }
+    [data-tooltip][data-tooltip-placement='right']:is(:hover, :focus-visible)::after {
+      translate: calc(var(--_tip-shift) * -1) -50%;
+    }
   }
 
   /* JS-positioned tooltip box */

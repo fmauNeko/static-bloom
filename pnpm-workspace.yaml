@@ -15,8 +15,8 @@ catalog:
   playwright: 1.65.2
   axe-core: 4.14.1
   typescript: 6.0.3
-  vue-tsc: 3.3.14
-  vue-component-meta: 3.3.14
+  vue-tsc: 3.4.0
+  vue-component-meta: 3.4.0
   tailwindcss: 4.3.5
   '@tailwindcss/vite': 4.3.5
   '@tailwindcss/cli': 4.3.5

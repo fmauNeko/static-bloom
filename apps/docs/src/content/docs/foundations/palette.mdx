@@ -56,7 +56,7 @@ midnight.colors[semanticRoles.primary].rgb // { r: 253, g: 101, b: 178 }
 for (const flavor of flavorEntries) console.log(flavor.id, flavor.dark, flavor.onAccent)
 ```
 
-Each color carries `name`, `label`, `order`, `accent`, `hex`, `rgb`, `hsl` and `oklch`. Each flavor carries `id`, `name`, `order`, `dark`, `colors` and `onAccent`, the palette color used for text on solid accent fills. The package also exports `colorNames`, `neutralNames`, `accentNames`, `syntaxRoles` and the `FlavorName`, `DarkFlavorName`, `ColorName`, `NeutralName`, `AccentName`, `Flavor` and `ColorFormat` types. No color library is needed at runtime.
+Each color carries `name`, `label`, `order`, `accent`, `hex`, `rgb`, `hsl` and `oklch`. Each flavor carries `id`, `name`, `order`, `dark`, `colors` and `onAccent`, the palette color used for text on solid accent fills. The package also exports `defaultFlavor` (`'midnight'`, the flavor of a page without `data-flavor`), `colorNames`, `neutralNames`, `accentNames`, `syntaxRoles` and the `FlavorName`, `DarkFlavorName`, `ColorName`, `NeutralName`, `AccentName`, `Flavor` and `ColorFormat` types. No color library is needed at runtime.
 
   </TabItem>
   <TabItem label="JSON">

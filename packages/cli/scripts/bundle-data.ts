@@ -64,6 +64,7 @@ writeFileSync(
 )
 
 interface PaletteJson {
+  defaultFlavor: string
   semanticRoles: Record<string, string>
   flavorEntries: {
     id: string
@@ -76,7 +77,7 @@ const palette = JSON.parse(
   readFileSync(path.join(cliDir, 'node_modules/@static-bloom/palette/dist/palette.json'), 'utf8'),
 ) as PaletteJson
 const tokens = {
-  defaultFlavor: 'midnight',
+  defaultFlavor: palette.defaultFlavor,
   semanticRoles: palette.semanticRoles,
   flavors: Object.fromEntries(
     palette.flavorEntries.map((flavor) => [

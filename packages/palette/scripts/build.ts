@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import {
   colorNames,
+  defaultFlavor,
   neutralNames,
   accentNames,
   flavors,
@@ -14,7 +15,16 @@ await mkdir('dist/css', { recursive: true })
 await writeFile(
   'dist/palette.json',
   JSON.stringify(
-    { flavors, flavorEntries, colorNames, neutralNames, accentNames, semanticRoles, syntaxRoles },
+    {
+      flavors,
+      flavorEntries,
+      defaultFlavor,
+      colorNames,
+      neutralNames,
+      accentNames,
+      semanticRoles,
+      syntaxRoles,
+    },
     null,
     2,
   ) + '\n',
@@ -24,9 +34,14 @@ await writeFile(
   [
     `export const flavors = ${JSON.stringify(flavors, null, 2)}`,
     'export const flavorEntries = Object.values(flavors)',
-    ...Object.entries({ colorNames, neutralNames, accentNames, semanticRoles, syntaxRoles }).map(
-      ([name, value]) => `export const ${name} = ${JSON.stringify(value)}`,
-    ),
+    ...Object.entries({
+      defaultFlavor,
+      colorNames,
+      neutralNames,
+      accentNames,
+      semanticRoles,
+      syntaxRoles,
+    }).map(([name, value]) => `export const ${name} = ${JSON.stringify(value)}`),
   ].join('\n') + '\n',
 )
 
@@ -40,10 +55,15 @@ function declarations(flavor: Flavor): string {
 }
 // `:root` and `[data-flavor="…"]` tie on specificity, so the default block must come first:
 // an explicit `data-flavor` on <html> then wins by source order.
-const ordered = [flavors.midnight, ...flavorEntries.filter((flavor) => flavor.id !== 'midnight')]
+const ordered = [
+  flavors[defaultFlavor],
+  ...flavorEntries.filter((flavor) => flavor.id !== defaultFlavor),
+]
 const blocks = ordered.map((flavor) => {
   const selector =
-    flavor.id === 'midnight' ? ':root, [data-flavor="midnight"]' : `[data-flavor="${flavor.id}"]`
+    flavor.id === defaultFlavor
+      ? `:root, [data-flavor="${defaultFlavor}"]`
+      : `[data-flavor="${flavor.id}"]`
   return `${selector} {\n  ${declarations(flavor)}\n}`
 })
 blocks.push(

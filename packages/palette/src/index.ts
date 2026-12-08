@@ -2,7 +2,7 @@ import { converter } from 'culori'
 import { accentNames, colorNames, palette } from './palette.ts'
 import type { ColorName, FlavorName } from './palette.ts'
 
-export { neutralNames, accentNames, colorNames } from './palette.ts'
+export { neutralNames, accentNames, colorNames, defaultFlavor } from './palette.ts'
 export type { NeutralName, AccentName, ColorName, DarkFlavorName, FlavorName } from './palette.ts'
 export { semanticRoles, syntaxRoles } from './roles.ts'
 

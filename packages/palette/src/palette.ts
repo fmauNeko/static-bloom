@@ -33,6 +33,9 @@ export type ColorName = (typeof colorNames)[number]
 export type DarkFlavorName = 'dusk' | 'midnight' | 'blackout'
 export type FlavorName = DarkFlavorName | 'daybreak'
 
+/** The flavor of a page without data-flavor, unless the system prefers light: then Daybreak. */
+export const defaultFlavor: FlavorName = 'midnight'
+
 // Canonical sRGB hex; all other formats are derived from these frozen values.
 export const palette = {
   dusk: {

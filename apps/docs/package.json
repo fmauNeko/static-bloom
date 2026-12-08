@@ -21,6 +21,7 @@
     "@astrojs/vue": "catalog:",
     "@lucide/vue": "catalog:",
     "@static-bloom/astro": "workspace:*",
+    "@static-bloom/cli": "workspace:*",
     "@static-bloom/css": "workspace:*",
     "@static-bloom/palette": "workspace:*",
     "@static-bloom/starlight": "workspace:*",

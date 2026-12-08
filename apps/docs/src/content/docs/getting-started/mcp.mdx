@@ -14,9 +14,11 @@ The Static Bloom [Model Context Protocol](https://modelcontextprotocol.io) serve
 
 The hosted server speaks [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#streamable-http), without sessions, and answers only agents signed in to the Dissidence SSO with an account that holds the Static Bloom role, like this site. The first time an agent connects, it opens your browser to sign in, then keeps a token that it renews on its own. The local server runs over stdio and bundles its docs, so it also works offline; to match the docs to the version your project installs, run `npx -y @static-bloom/cli@<version> mcp`.
 
+Agents read this page as Markdown, as `cli/mcp.md` through the server's `get-docs-page` tool, or in `node_modules/@static-bloom/cli/dist/docs/mcp.md`. The [install guide](/getting-started/ai/#set-up-a-project-with-an-agent) sets the server up for the agent that follows it, along with the rest of Static Bloom.
+
 ## Set up your agent
 
-Each agent below has a **Hosted** and a **Local** tab, and the tab you pick applies to the whole page. `static-bloom` is the name the agent shows for the server; any name works.
+Each agent below has a **Hosted** and a **Local** setup. On this site they are tabs, and the tab you pick applies to the whole page. `static-bloom` is the name the agent shows for the server; any name works.
 
 The packages are private on Pkgly, so the **Local** setups need the scope mapping from [Registry access](/getting-started/ai/#registry-access) in your user `~/.npmrc`: the agent starts `npx` outside any project, where a project's `.npmrc` does not apply.
 
@@ -532,16 +534,18 @@ The file is in `~/Library/Application Support/Claude/` on macOS and in `%APPDATA
 
 ## Tools
 
-| Tool                | Arguments            | Returns                                                                    |
-| ------------------- | -------------------- | -------------------------------------------------------------------------- |
-| `search-components` | `query?`, `package?` | Components ranked by name, synonyms and purpose (`modal` finds `SbDialog`) |
-| `get-component`     | `name`, `sections?`  | A component's docs as Markdown, optionally only some `##` sections         |
-| `get-component-api` | `name`               | Props, events and slots of a Vue component and its parts, also structured  |
-| `search-docs`       | `query?`, `package?` | Docs pages ranked by title, headings and description                       |
-| `get-docs-page`     | `path`, `headings?`  | A docs page, such as `vue/index.md` or `foundations/flavors.md`            |
-| `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values              |
+| Tool                | Arguments            | Returns                                                                           |
+| ------------------- | -------------------- | --------------------------------------------------------------------------------- |
+| `search-components` | `query?`, `package?` | Components ranked by name, synonyms and purpose (`modal` finds `SbDialog`)        |
+| `get-component`     | `name`, `sections?`  | A component's docs as Markdown, optionally only some `##` sections                |
+| `get-component-api` | `name`               | Props, events and slots of a Vue component and its parts, also structured         |
+| `search-docs`       | `query?`, `package?` | Docs pages ranked by title, headings and description                              |
+| `get-docs-page`     | `path`, `headings?`  | A docs page, such as `vue/index.md`, `foundations/flavors.md` or `cli/install.md` |
+| `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values                     |
 
-An unknown name returns an error that lists the closest matches. The server also sends instructions that tell the agent to search before it writes Static Bloom code.
+An unknown name returns an error that lists the closest matches. The server also sends instructions that tell the agent to search before it writes Static Bloom code, and to follow the install guide, `cli/install.md`, to set a project up.
+
+The server has one prompt, `install`, which hands the agent the [install guide](/getting-started/ai/#set-up-a-project-with-an-agent). Claude Code lists it as `/mcp__static-bloom__install`.
 
 ## Run your own server
 

@@ -105,7 +105,8 @@ export default defineConfig({
 
 Every package ships Markdown docs for its exact version in `dist/docs/`, generated from the documentation site and from the component types, so coding agents read the API instead of guessing it:
 
-- `npx @static-bloom/cli agents-md` writes an index of the installed packages' docs into `AGENTS.md`.
+- The install guide has a coding agent add the packages that fit the project and set up the tools below. An agent connected to the MCP server runs it as the server's `install` prompt, or reads `cli/install.md` with `get-docs-page`; signed in, [`/install.md`](https://static-bloom.dissidence.ovh/install.md) serves it to paste into a chat.
+- `npx @static-bloom/cli agents-md` writes an index of the installed packages' docs into `AGENTS.md`, which agents refresh after an upgrade.
 - `npx skills sync` links the `static-bloom` agent skill that ships in `@static-bloom/css`. `npx skills add fmauNeko/static-bloom` installs it from the repository, which works only for people with access to the private repository.
 - An MCP server serves the docs to agents: hosted at `https://static-bloom.dissidence.ovh/mcp` behind the Dissidence SSO, or run with `npx @static-bloom/cli mcp`. [MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/) has the setup for 16 agents.
 - [`/llms.txt`](https://static-bloom.dissidence.ovh/llms.txt) and [`/llms-full.txt`](https://static-bloom.dissidence.ovh/llms-full.txt) serve them as text to paste into a chat; like the whole site, they need a sign-in with the Static Bloom role.

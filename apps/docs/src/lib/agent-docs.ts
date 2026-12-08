@@ -3,7 +3,15 @@ import { join } from 'node:path'
 
 // The packages whose builds write Markdown docs for coding agents into dist/docs; the site serves
 // the same files to language models at /llms.txt, /llms-full.txt and /llms/<package>/.
-export const docPackages = ['palette', 'css', 'tailwind', 'vue', 'astro', 'starlight'] as const
+export const docPackages = [
+  'palette',
+  'css',
+  'tailwind',
+  'vue',
+  'astro',
+  'starlight',
+  'cli',
+] as const
 export type DocPackage = (typeof docPackages)[number]
 
 export interface DocFile {
@@ -21,9 +29,10 @@ export interface PackageDocs {
 }
 
 export const summary =
-  'Static Bloom is a neon design system for OPEN//77 servers, for websites and in-game WebUI pages: @static-bloom/palette (colors), @static-bloom/css (plain-CSS sb-* components), @static-bloom/tailwind (a Tailwind CSS 4 theme), @static-bloom/vue (Vue 3 Sb* components built on Reka UI), @static-bloom/astro (an Astro integration) and @static-bloom/starlight (a Starlight theme).'
+  'Static Bloom is a neon design system for OPEN//77 servers, for websites and in-game WebUI pages: @static-bloom/palette (colors), @static-bloom/css (plain-CSS sb-* components), @static-bloom/tailwind (a Tailwind CSS 4 theme), @static-bloom/vue (Vue 3 Sb* components built on Reka UI), @static-bloom/astro (an Astro integration) and @static-bloom/starlight (a Starlight theme), plus @static-bloom/cli, which gives coding agents these docs.'
 
 export const details = [
+  'To add Static Bloom to a project and set up its AI tooling, a coding agent follows the install guide, `cli/install.md`: the MCP server returns it as its `install` prompt and through `get-docs-page`, and https://static-bloom.dissidence.ovh/install.md serves it to signed-in readers.',
   'Every @static-bloom package ships these docs for its exact version in `node_modules/@static-bloom/<package>/dist/docs/`. In a project, `npx @static-bloom/cli agents-md` indexes them in AGENTS.md and `npx @static-bloom/cli mcp` serves them over MCP; https://static-bloom.dissidence.ovh/mcp hosts the same MCP server.',
   'Flavors are `dusk`, `midnight` (the default) and `blackout`, which are dark, and `daybreak`, which is light; select them with the `data-flavor` and `data-theme` attributes.',
 ].join('\n\n')

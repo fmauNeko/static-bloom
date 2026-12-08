@@ -33,7 +33,7 @@ catalog:
   '@fontsource-variable/oxanium': 5.3.0
   '@fontsource-variable/geist': 5.3.0
   '@fontsource-variable/jetbrains-mono': 5.3.0
-  '@lucide/vue': 1.87.0
+  '@lucide/vue': 1.88.0
   culori: 4.0.2
   apca-w3: 0.1.9
   lightningcss: 1.33.0

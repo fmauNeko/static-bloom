@@ -57,6 +57,8 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 
 The theme imports `@static-bloom/css/tokens.css`, not the reset or the component classes: Tailwind's own preflight stays in charge of the base. Use `theme.css` when another stylesheet already loads the fonts, such as the full `@static-bloom/css` bundle.
 
+A page that loads the full bundle after `tailwindcss` gets its base styles in Tailwind's `base` layer, after the preflight. They override it where both style an element: a bare `h1` gets the h1 role and a bare link the link color. Any class or utility still wins over them.
+
 ## Runtime theming
 
 Every mapping uses `@theme inline`, so generated CSS points at the `--sb-*` variables directly. Switching `data-flavor` or `data-accent` restyles every utility without a rebuild, and opacity modifiers mix the variable: `bg-primary/20` compiles to `color-mix(in oklab, var(--sb-primary) 20%, transparent)`.

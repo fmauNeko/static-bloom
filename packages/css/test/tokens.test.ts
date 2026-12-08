@@ -194,7 +194,7 @@ describe('dist/static-bloom.css', () => {
     expect(utilitiesLayer).toMatch(/\.sb-static:after\s*\{[^}]*pointer-events:\s*none/)
   })
 
-  test('typography classes live in the components layer and element defaults use :where()', () => {
+  test('typography classes live in the components layer and element defaults carry type specificity', () => {
     for (const name of [
       'sb-h1',
       'sb-h2',
@@ -213,10 +213,10 @@ describe('dist/static-bloom.css', () => {
     ]) {
       expect(bundle).toMatch(new RegExp(`\\.${name}[\\s,{]`))
     }
-    expect(bundle).toMatch(/:where\(h1\)\s*\{[^}]*font-size:\s*2\.5rem/)
+    expect(bundle).toMatch(/(?<![\w(-])h1\s*\{[^}]*font-size:\s*2\.5rem/)
     expect(bundle).toMatch(/::?selection\s*\{[^}]*var\(--sb-selection\)/)
     expect(bundle).toMatch(
-      /:where\(:focus-visible\)\s*\{[^}]*outline:\s*var\(--sb-ring-width\) solid var\(--sb-ring\)/,
+      /(?<![\w(-]):focus-visible\s*\{[^}]*outline:\s*var\(--sb-ring-width\) solid var\(--sb-ring\)/,
     )
   })
 })

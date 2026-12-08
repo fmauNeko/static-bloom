@@ -591,6 +591,9 @@ importers:
         specifier: 'catalog:'
         version: 4.1.0
     devDependencies:
+      '@static-bloom/css':
+        specifier: workspace:*
+        version: link:../css
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))

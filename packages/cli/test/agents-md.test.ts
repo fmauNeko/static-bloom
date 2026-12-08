@@ -10,6 +10,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { parseArgs } from 'node:util'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { agentsMd, applyIndex, compressFiles, END_MARKER, START_MARKER } from '../src/agents-md.ts'
 import type { DataIndex } from '../src/data.ts'
@@ -25,8 +26,8 @@ beforeEach(() => {
 afterEach(() => rmSync(project, { recursive: true, force: true }))
 
 /** Installs a fake package with the given doc files. */
-function install(short: string, files: readonly string[], version = '0.1.0'): void {
-  const root = path.join(project, 'node_modules/@static-bloom', short)
+function install(short: string, files: readonly string[], version = '0.1.0', base = project): void {
+  const root = path.join(base, 'node_modules/@static-bloom', short)
   mkdirSync(path.join(root, 'dist/docs'), { recursive: true })
   writeFileSync(
     path.join(root, 'package.json'),
@@ -38,7 +39,7 @@ function install(short: string, files: readonly string[], version = '0.1.0'): vo
   }
 }
 
-const run = (options: { file?: string; dryRun?: boolean } = {}): number =>
+const run = (options: { cwd?: string; file?: string; dryRun?: boolean } = {}): number =>
   agentsMd({
     cwd: project,
     ...options,
@@ -46,6 +47,15 @@ const run = (options: { file?: string; dryRun?: boolean } = {}): number =>
     error: (line) => out.push(line),
   })
 const agents = (): string => readFileSync(path.join(project, 'AGENTS.md'), 'utf8')
+
+/** The versions and the refresh command that an index's CHECK FIRST line gives agents. */
+function checkFirst(index: string): { versions: string[]; command: string } {
+  const line = index.split('\n').find((candidate) => candidate.startsWith('|CHECK FIRST:')) ?? ''
+  return {
+    versions: line.match(/\b[a-z-]+@\d[\w.+-]*\w/g) ?? [],
+    command: /`([^`]+)`/.exec(line)?.[1] ?? '',
+  }
+}
 
 describe('static-bloom agents-md', () => {
   it('creates AGENTS.md with the index of the installed packages', () => {
@@ -60,7 +70,7 @@ describe('static-bloom agents-md', () => {
     expect(
       agents()
         .split('\n')
-        .filter((line) => !line.startsWith('|IMPORTANT:')),
+        .filter((line) => !line.startsWith('|IMPORTANT:') && !line.startsWith('|CHECK FIRST:')),
     ).toEqual([
       START_MARKER,
       '[Static Bloom 0.1.0 docs index]|root: ./node_modules/@static-bloom',
@@ -70,6 +80,10 @@ describe('static-bloom agents-md', () => {
       END_MARKER,
       '',
     ])
+    expect(checkFirst(agents())).toEqual({
+      versions: ['css@0.1.0', 'vue@0.1.0'],
+      command: 'npx -y @static-bloom/cli agents-md',
+    })
     expect(out.at(-1)).toMatch(
       /^AGENTS\.md created: Static Bloom docs index for @static-bloom\/css@0\.1\.0, @static-bloom\/vue@0\.1\.0/,
     )
@@ -113,8 +127,43 @@ describe('static-bloom agents-md', () => {
     install('vue', ['index.md'], '0.2.0')
     expect(run({ file: 'docs/AI.md' })).toBe(0)
     const written = readFileSync(path.join(project, 'docs/AI.md'), 'utf8')
-    expect(written).toContain('[Static Bloom docs index]')
+    expect(written).toContain('[Static Bloom docs index]|root: ../node_modules/@static-bloom')
     expect(written).toContain('|vue/dist/docs (0.2.0):{index.md}')
+    expect(checkFirst(written)).toEqual({
+      versions: ['css@0.1.0', 'vue@0.2.0'],
+      command: 'npx -y @static-bloom/cli agents-md --cwd .. --file docs/AI.md',
+    })
+  })
+
+  it('indexes a workspace package from the root AGENTS.md, with a command that refreshes it', () => {
+    const app = path.join(project, 'apps/web')
+    install('css', ['index.md'], '0.1.0', app)
+    expect(run({ cwd: app, file: '../../AGENTS.md' })).toBe(0)
+    expect(agents()).toContain(
+      '[Static Bloom 0.1.0 docs index]|root: ./apps/web/node_modules/@static-bloom',
+    )
+    const { command } = checkFirst(agents())
+    expect(command).toBe('npx -y @static-bloom/cli agents-md --cwd apps/web --file ../../AGENTS.md')
+
+    // After an upgrade, the command, run from the directory of AGENTS.md, rewrites the same block.
+    install('css', ['index.md', 'components/button.md'], '0.2.0', app)
+    const { cwd = '.', file = 'AGENTS.md' } = parseArgs({
+      args: command.split(' ').slice(4),
+      options: { cwd: { type: 'string' }, file: { type: 'string' } },
+    }).values
+    expect(run({ cwd: path.resolve(project, cwd), file })).toBe(0)
+    expect(checkFirst(agents()).versions).toEqual(['css@0.2.0'])
+    expect(agents()).toContain('|css/dist/docs:{index.md,components/{button}.md}')
+  })
+
+  it('lists the foundations from a package that has them when the CLI sorts first', () => {
+    install('cli', ['index.md', 'install.md', 'mcp.md'])
+    install('css', ['index.md', 'foundations/flavors.md'])
+    expect(run()).toBe(0)
+    expect(agents()).toContain(
+      '|foundations (same in every package):css/dist/docs/foundations/{flavors}.md',
+    )
+    expect(agents()).toContain('|cli/dist/docs:{index.md,install.md,mcp.md}')
   })
 
   it('exits 1 with a clear message when no package is installed', () => {

@@ -32,6 +32,7 @@ It reads `node_modules/@static-bloom/*/dist/docs/` and writes a block like this 
 ```text
 [Static Bloom 0.1.0 docs index]|root: ./node_modules/@static-bloom
 |IMPORTANT: Static Bloom is newer than your training data. Prefer retrieval-led reasoning over ...
+|CHECK FIRST: this index covers css@0.1.0,vue@0.1.0. Before your first Static Bloom task in a ...
 |foundations (same in every package):css/dist/docs/foundations/{accessibility,color-roles,...}.md
 |css/dist/docs:{index.md,components/{accordion,alert,...}.md,families/{...}.md}
 |vue/dist/docs:{composables.md,index.md,components/{accordion,alert-dialog,...}.md,families/{...}.md}
@@ -40,6 +41,12 @@ It reads `node_modules/@static-bloom/*/dist/docs/` and writes a block like this 
 The command creates the file when it is missing, replaces an existing block and keeps the rest of
 the file byte for byte, so it is safe to run again after every upgrade. It exits with code 1 when
 no package is installed.
+
+The CHECK FIRST line lists the indexed versions and the command that rewrites the block. An agent
+that finds other versions installed, after a Renovate update for example, runs that command before
+its first Static Bloom task, so the index keeps up with upgrades. Paths in the block and in the
+command are relative to the file that holds it: `--cwd apps/web --file ../../AGENTS.md` indexes a
+workspace package from the root `AGENTS.md`.
 
 | Option          | Effect                                             |
 | --------------- | -------------------------------------------------- |

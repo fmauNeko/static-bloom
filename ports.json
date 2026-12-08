@@ -1,0 +1,266 @@
+{
+  "self": { "name": "Static Bloom", "repo": "fmauNeko/static-bloom" },
+  "sibling": {
+    "name": "Nyxwire",
+    "repo": "fmauNeko/nyxwire",
+    "url": "https://github.com/fmauNeko/nyxwire.git",
+    "branch": "main"
+  },
+  "decisions": {
+    "34188346b8310299cf4eceb9b6a98bc3d3641884": {
+      "status": "skipped",
+      "subject": "docs(plan): add the Nightwire implementation plan",
+      "reason": "Nyxwire's build plan."
+    },
+    "4a2aadf69d995e934589ec136b3bd00bad30a560": {
+      "status": "skipped",
+      "subject": "feat(css): add the @nightwire/css foundation",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "9ace3ef13cd75f0ac6070b9b86a80f96949985eb": {
+      "status": "deferred",
+      "subject": "feat(astro): add the @nightwire/astro integration",
+      "reason": "Optional API: persist: false and a runtime accent controller (getAccent, setAccent) in the Astro integration; the rest rebuilt Static Bloom's."
+    },
+    "aba38a659af3f0aa550746b48b8cde878f95e30f": {
+      "status": "deferred",
+      "subject": "chore: pin prettier to 2-space indentation",
+      "reason": "Pins Prettier's indentation for an editor hook that read other defaults; Prettier's own output does not change."
+    },
+    "4341c129bfda873511ceb68329a22131a0415ca7": {
+      "status": "skipped",
+      "subject": "feat(tailwind): add the @nightwire/tailwind theme",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build. Its standalone Tailwind demo page is optional."
+    },
+    "db81b9f9ab720c97118a54265658dd7728a08c04": {
+      "status": "skipped",
+      "subject": "feat(css): add the Nightwire component stylesheets",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build. Nyxwire's extra component styles (chip, list, empty, stat, steps) are worth porting only for a project that needs one."
+    },
+    "2f560f37b7abf28fce68f52521e2baaf96bb00e4": {
+      "status": "skipped",
+      "subject": "feat(starlight): add the @nightwire/starlight plugin",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "9d378d9904179c3bc1f27ff6bde57139cabeff82": {
+      "status": "skipped",
+      "subject": "feat(vue): add the @nightwire/vue component package",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "1e1f1e80fcba1a113a4fa4492eca4e3617a22527": {
+      "status": "skipped",
+      "subject": "feat(docs): add the Nightwire documentation site",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "b61d1715a1e809b32bf633de5942db3341675749": {
+      "status": "skipped",
+      "subject": "docs: describe every Nightwire package in the README",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "077e741409a926f01522d4cb803801b1a129a553": {
+      "status": "skipped",
+      "subject": "build: serve the docs from an unprivileged nginx image",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "e85d4f0151e44fdb020feb80be9793e9d3247c90": {
+      "status": "skipped",
+      "subject": "build: add the build lock, Biome config and locked package scripts",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "b4f243769c944c8b986634d98570f8a8287d61fd": {
+      "status": "skipped",
+      "subject": "docs(plan): add the static-bloom parity plan",
+      "reason": "Nyxwire's plan for catching up with Static Bloom."
+    },
+    "b3b786c2b0beabc20c42949f7a413b2dd5effdc8": {
+      "status": "skipped",
+      "subject": "feat(palette): add the flavors API with RGB, HSL and OKLCH formats",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "670e14ad1b8a2a42e4e264243070c570ef8678ab": {
+      "status": "skipped",
+      "subject": "refactor(vue): group the components into static-bloom's families",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "cad25cbddf1427cd3a98bba932ef99193fe31476": {
+      "status": "skipped",
+      "subject": "feat(astro): follow the system appearance with an auto flavor preference",
+      "reason": "Static Bloom already follows the system with an auto preference; the extra data-nw-flavor-preference attribute has no consumer here."
+    },
+    "1c1fc50482de8c1dc336176a14d4eacc5ecc1048": {
+      "status": "deferred",
+      "subject": "feat(starlight): split the plugin like static-bloom and theme every Starlight surface",
+      "reason": "Optional: one contrast-lifted syntax theme per flavor (5.5:1 on the weakest code surface); Static Bloom's Starlight plugin has one dark and one light theme at 4.5:1."
+    },
+    "209383b450c2c646713451816c096c212a1aaba6": {
+      "status": "skipped",
+      "subject": "docs: bring the root README to static-bloom's depth",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "40645fd0687e9ee4a84975ec8a8228a89379e250": {
+      "status": "skipped",
+      "subject": "feat(vue): build every static-bloom component family in Nightwire's identity",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build. Nyxwire's extra components (command palette, data table, chip, icon button) are worth porting only for a project that needs one."
+    },
+    "b01fd07ee644e4eca6648dea4e7cc88216447e3e": {
+      "status": "skipped",
+      "subject": "docs: rebuild the docs like static-bloom's, from the home page to the Starlight kitchen sink",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "e9d6a735864f5c92ba69aa82618fa7cc7514117a": {
+      "status": "skipped",
+      "subject": "docs(starlight): point the README at the kitchen sink page",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "e41073014446e06adcb330bb646e53e887058d83": {
+      "status": "skipped",
+      "subject": "docs(vue): drop the unexported NwChoiceLabel and the showcase planning note",
+      "reason": "Removes Nyxwire-only README entries."
+    },
+    "4891da43e458c08cbb24d6a9d61793217d289fdd": {
+      "status": "skipped",
+      "subject": "fix(docs): point the sidebar demo's links at its own section",
+      "reason": "Fixes a link in Nyxwire's sidebar demo; Static Bloom's demo has none."
+    },
+    "3d06257948f388600bd3dcca3190bd1fbb0b57a4": {
+      "status": "skipped",
+      "subject": "docs: add the Vue pages with a live demo per component, and a showcase",
+      "reason": "Rebuilt from Static Bloom in Nyxwire's parity build."
+    },
+    "4ff2429ed488f0e41ab9d2ebc900f6795f5cb493": {
+      "status": "skipped",
+      "subject": "refactor!: rename Nightwire to Nyxwire",
+      "reason": "Nyxwire's rename."
+    },
+    "ff4665a6d06299bea9c5015f13941301dddfddcb": {
+      "status": "ported",
+      "subject": "build: prepare the packages for npm publishing",
+      "by": ["055857126393ae7f2e01ab6079eada362ea14593"]
+    },
+    "dad48efd0ce8457706ded7178a4002687953526c": {
+      "status": "ported",
+      "subject": "feat(css): ship the Nyxwire agent skill",
+      "by": ["8ef615a3b7c8fe8562bdbd4d32813494e5a0242b"]
+    },
+    "f3e1d35a9559649e36a1e14e5360dce21f619231": {
+      "status": "ported",
+      "subject": "test(css): expect the font licenses next to the font files",
+      "by": ["055857126393ae7f2e01ab6079eada362ea14593"]
+    },
+    "4b17bafb11232a24b552908c363a64e491948778": {
+      "status": "ported",
+      "subject": "feat: ship version-matched docs for coding agents in every package",
+      "by": ["01e4d04f5265d4b1114ac18088f93a7b64484037"]
+    },
+    "2fa997ec8f47097983826747e5ab88dcc94792a3": {
+      "status": "ported",
+      "subject": "feat(cli): add @nyxwire/cli with agents-md and an MCP server",
+      "by": ["84963dd7aa6f4611ad2983a746a3a3ada6b77d46"]
+    },
+    "4ec79345b37d3d37b73cade159fc37335ea9fbc9": {
+      "status": "ported",
+      "subject": "feat(docs): serve the agent docs as llms.txt and add an AI tools page",
+      "by": ["80ee04dbb831540fbb6f41696788144989e186db"]
+    },
+    "0c3c986883363b04233aad75c17f63b3d9b25755": {
+      "status": "ported",
+      "subject": "ci: release the packages with Changesets and npm trusted publishing",
+      "by": ["d43000ade2a5af8c50a7c05299d5ed8aceff307e"]
+    },
+    "87c4881f6d25792eb6beea191abcd9b64d1e249a": {
+      "status": "ported",
+      "subject": "fix(vue): type NwFlavorSelect's update payload as a flavor",
+      "by": ["77c69b0750fbf2c3077fd4f3639a623eea4dac6e"]
+    },
+    "2bf68aba061ecc12d9ddca41dc2de78b6a171572": {
+      "status": "ported",
+      "subject": "ci: run the gates on every pull request and push to main",
+      "by": ["9bc08a11ac13120608e8daee5914a8225c1ea1b6"]
+    },
+    "79ca300638281e7f8fce66398694d0dfc5628326": {
+      "status": "ported",
+      "subject": "build: have Changesets format its output with Prettier",
+      "by": ["d43000ade2a5af8c50a7c05299d5ed8aceff307e"]
+    },
+    "c9c5d34743bad7a16a27dcf7940ad37ce37903be": {
+      "status": "ported",
+      "subject": "test(cli): check the MCP Source line against the installed version",
+      "by": ["84963dd7aa6f4611ad2983a746a3a3ada6b77d46"]
+    },
+    "86a404cb741a3cb63d8e95d2b4a369fa8584cb2f": {
+      "status": "skipped",
+      "subject": "build(vue): ship one module per component",
+      "reason": "Static Bloom's Vue build already shipped one module per component."
+    },
+    "568e6f0c81e5c08f829f57429fb55328859f07c4": {
+      "status": "ported",
+      "subject": "docs: build the site for its public URL by default",
+      "by": ["84a718f52277cdec9a7747616ba78c8b7b5e1ee2"]
+    },
+    "afa0aece4ebe7b3ce3162b02baf27b089a857a7e": {
+      "status": "ported",
+      "subject": "chore(deps): override js-beautify's vulnerable glob and minimatch",
+      "by": ["2aa7da6f5115e364979f6148eb37dd26b75f3a5f"]
+    },
+    "c20860e81ffca7534ecde498854a9a78d60d8459": {
+      "status": "skipped",
+      "subject": "style: format the configs Prettier flagged",
+      "reason": "Formats Nyxwire's own configs; Static Bloom's pass prettier --check."
+    },
+    "702f4adfa7cedfd9673d41ce18bae5d8eb4d93dd": {
+      "status": "ported",
+      "subject": "fix: correct the ARIA and button markup in the demo pages",
+      "by": ["2cf0b48e3860742d5c6d117e38f1677d14757ebd"]
+    },
+    "ce83f389c5a58eb7c8faa3031ed96f827b3bef56": {
+      "status": "ported",
+      "subject": "feat(cli): serve the MCP server over Streamable HTTP",
+      "by": ["84963dd7aa6f4611ad2983a746a3a3ada6b77d46"]
+    },
+    "761fec507823f5466320dd90d0726ba3584bcdb2": {
+      "status": "ported",
+      "subject": "build: build and pin an MCP server image next to the site image",
+      "by": ["11bcb654423fa21aa16b221b09269bd70d26a319"]
+    },
+    "b458bfffa018db96e0c0fa1984b5ea57184cb6be": {
+      "status": "ported",
+      "subject": "feat(deploy): run the MCP server next to the site",
+      "by": ["a552f50450043a06089161fda1c8eb828aca2799"]
+    },
+    "6d3f1f0c2effe373b3914ad986582e5b577f3f50": {
+      "status": "ported",
+      "subject": "docs: document the hosted MCP server and setups for 16 agents",
+      "by": ["edc5c29c0bc74e8bd65a14fee1ede4d30677d839"]
+    },
+    "2fb2c4a679c595a1c526f0c0ca0ffdc5cdab9556": {
+      "status": "ported",
+      "subject": "ci: publish the MCP server as its own nyxwire-mcp image",
+      "by": ["11bcb654423fa21aa16b221b09269bd70d26a319"]
+    },
+    "122a458dfb1fcb5fb03f23add6ac5c6c68c42782": {
+      "status": "ported",
+      "subject": "docs: point self-hosters at ghcr.io/fmauneko/nyxwire-mcp",
+      "by": ["edc5c29c0bc74e8bd65a14fee1ede4d30677d839"]
+    },
+    "44cd188675da357d6eb7263ade380a75192b9831": {
+      "status": "ported",
+      "subject": "build: set pnpm minimumReleaseAge to one day",
+      "by": ["506bc6b673bb416c1360b8e6095459fc6acd1dcc"]
+    },
+    "19e3edba6574c8160f17571cf07c6aa40726ef94": {
+      "status": "skipped",
+      "subject": "ci: retry the image pin whenever main moved during the attempt",
+      "reason": "Nyxwire's port of Static Bloom 7d6e450."
+    },
+    "637a7f486b2dd617f0bd66de270c867dfc816e62": {
+      "status": "skipped",
+      "subject": "chore(deps): force regen pnpm lockfile",
+      "reason": "Regenerates Nyxwire's lockfile."
+    },
+    "7a2d3e735e79d1c6dd869b68ec2ed3365ff36dce": {
+      "status": "ported",
+      "subject": "fix(vue): name tags input delete controls after their tag",
+      "by": ["bcb8d9313ecb61ae74c91388e48baf0156315f7c"]
+    }
+  }
+}

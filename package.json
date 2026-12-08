@@ -22,7 +22,8 @@
     "dev:vue": "pnpm --filter @static-bloom/vue dev",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish"
+    "release": "pnpm build && changeset publish",
+    "ports": "node scripts/ports.ts"
   },
   "devDependencies": {
     "@changesets/cli": "catalog:",

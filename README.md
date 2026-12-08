@@ -154,6 +154,20 @@ deploy/
   ingress/    the same workloads plus a standard Ingress
 ```
 
+## Porting with Nyxwire
+
+Static Bloom and [Nyxwire](https://github.com/fmauNeko/nyxwire) are sibling design systems with the same layout, and improvements go both ways. `pnpm ports` fetches Nyxwire's `main` into the `nyxwire` git remote, then lists the Nyxwire commits to port here and the Static Bloom commits to port there, with the reason recorded for each one that waits:
+
+```sh
+pnpm ports           # what to port in both directions, and what waits
+pnpm ports --all     # with the ported and skipped commits
+git show <sha>       # a Nyxwire commit, once fetched
+```
+
+- A commit that ports Nyxwire work names each source commit in a trailer, which is all it needs: `git commit --trailer "Ported-from: fmauNeko/nyxwire@<sha>"`.
+- Every other decision about a Nyxwire commit goes in [`ports.json`](ports.json): `pnpm ports todo <sha> <note>`, `defer <sha> <reason>`, `skip <sha> <reason>`, or `ported <sha> <commit>` for a port made without a trailer. Nyxwire's own `ports.json` holds its decisions about Static Bloom's commits.
+- Merges and bots' commits never show up, nor do commits that port work from the other side.
+
 ## Releasing
 
 Releases go through [Changesets](https://changesets.dev), and every `@static-bloom/*` package shares one version. Describe a change with `pnpm changeset`. On `main`, the release workflow ([`.github/workflows/release.yaml`](.github/workflows/release.yaml)) opens a "chore(release): version packages" pull request from the pending changesets; merging it publishes the new version to the `static-bloom-npm` repository on Pkgly. The workflow signs in with the `PKGLY_NPM_TOKEN` secret, a Pkgly token that can read that repository, to see which versions it already has, and write to it, to publish the others. It publishes every package version the repository lacks, so a release that stopped halfway completes on the next push to `main`.

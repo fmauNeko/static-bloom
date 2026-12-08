@@ -49,6 +49,7 @@
     "@static-bloom/tailwind": "workspace:*",
     "@static-bloom/vue": "workspace:*",
     "@types/node": "catalog:",
+    "prettier": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

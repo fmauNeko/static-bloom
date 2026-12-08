@@ -1,6 +1,6 @@
 ---
 name: static-bloom
-description: Builds and styles interfaces with Static Bloom, the neon design system for OPEN//77 servers, shipped as plain CSS (sb-* classes), a Tailwind CSS v4 theme, Vue 3 components (Sb*, built on Reka UI), an Astro integration and a Starlight theme. Use when a project depends on an @static-bloom/* package, or when asked to build, style or theme a website or an OPEN//77 in-game WebUI page with Static Bloom.
+description: Builds and styles interfaces with Static Bloom, the neon design system for OPEN//77 servers, shipped as plain CSS (sb-* classes), a Tailwind CSS v4 theme, Vue 3 components (Sb*, built on Reka UI), an Astro integration and a Starlight theme. Use when a project depends on an @static-bloom/* package, or when asked to add Static Bloom to a project or to build, style or theme a website or an OPEN//77 in-game WebUI page with it.
 ---
 
 # Static Bloom
@@ -20,10 +20,13 @@ code.
    read `open77/in-game.md` in the css, tailwind or vue docs first.
 
 A "Static Bloom docs index" block in `AGENTS.md` lists the same files; `npx @static-bloom/cli agents-md`
-writes or refreshes it. The MCP server serves the same docs: `npx @static-bloom/cli mcp` runs it on
-your machine, and https://static-bloom.dissidence.ovh/mcp hosts it behind a sign-in. When no
-package is installed yet, use its tools: the docs site and its llms.txt need a browser sign-in, so
-an agent cannot fetch them.
+writes it, and the block's CHECK FIRST line tells you when to run that again. The MCP server serves
+the same docs: `npx @static-bloom/cli mcp` runs it on your machine, and
+https://static-bloom.dissidence.ovh/mcp hosts it behind a sign-in. When the project has no Static
+Bloom package yet, follow the install guide, `cli/install.md` on the MCP server (also its `install`
+prompt): it maps the registry, installs the packages for the stack and sets up the AGENTS.md index,
+the MCP server and this skill. The docs site and its llms.txt need a browser sign-in, so an agent
+cannot fetch them.
 
 The packages are private, on Pkgly. Installing them, and running `npx @static-bloom/cli`, needs an
 `.npmrc` that maps the scope, and a token that can read it:
@@ -89,7 +92,7 @@ OPEN//77 draws each WebUI page in an embedded Chromium over the game window.
 ## Workflow
 
 1. Detect the stack and the installed `@static-bloom/*` packages, and add the missing ones from
-   the table.
+   the table. In a project without Static Bloom, follow the install guide instead.
 2. Read each package's `dist/docs/index.md`, then the files of the components you will use, and
    `open77/in-game.md` for an in-game page.
 3. Write the code with documented names only: a prop, part or class that the docs do not list

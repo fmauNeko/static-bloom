@@ -11,9 +11,9 @@ resources:
 images:
   - name: static-bloom-mcp
     newName: pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp
-    newTag: sha-f774e8a
-    digest: sha256:6253c721afcce79f3d3922255f2f594ed11b8c221c4171253ac7ba085d341de2
+    newTag: sha-6ad7afe
+    digest: sha256:7c6d9174826e0dd03db7ca496b95c916280aad8aa188ed5496f91c2557156c24
   - name: static-bloom
     newName: pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom
-    newTag: sha-f774e8a
-    digest: sha256:bb50d9c0cd3e03424b75de1f267a64edb810c061bd931d12e19bc5376727015d
+    newTag: sha-6ad7afe
+    digest: sha256:fd44d98944c987a523fce26c663a4504f1da4b507356e1fde2a858103e2abf53

@@ -22,10 +22,10 @@ catalog:
   '@tailwindcss/cli': 4.3.5
   tailwind-variants: 4.1.0
   tailwind-merge: 3.7.3
-  astro: 7.4.14
+  astro: 7.5.0
   '@astrojs/starlight': 0.43.2
-  '@astrojs/vue': 7.1.6
-  '@astrojs/mdx': 8.1.6
+  '@astrojs/vue': 7.1.7
+  '@astrojs/mdx': 8.2.0
   '@astrojs/starlight-tailwind': 5.0.0
   '@astrojs/check': 0.9.12
   astro-expressive-code: 0.44.4

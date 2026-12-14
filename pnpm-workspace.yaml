@@ -23,7 +23,7 @@ catalog:
   tailwind-variants: 4.1.0
   tailwind-merge: 3.7.3
   astro: 7.5.0
-  '@astrojs/starlight': 0.43.2
+  '@astrojs/starlight': 0.43.3
   '@astrojs/vue': 7.1.7
   '@astrojs/mdx': 8.2.0
   '@astrojs/starlight-tailwind': 5.0.0

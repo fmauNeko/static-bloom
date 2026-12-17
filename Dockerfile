@@ -46,7 +46,7 @@ FROM build AS docs
 ARG SITE_URL
 RUN pnpm --filter docs build
 
-FROM node:26-alpine@sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3 AS mcp
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS mcp
 LABEL org.opencontainers.image.title="Static Bloom MCP server" \
       org.opencontainers.image.description="The Static Bloom docs over the Model Context Protocol, at /mcp" \
       org.opencontainers.image.url="https://github.com/fmauNeko/static-bloom" \

@@ -40,7 +40,7 @@ catalog:
   prettier: 3.10.3
   '@types/node': ^26
   '@types/culori': ^4
-  '@modelcontextprotocol/sdk': 1.32.2
+  '@modelcontextprotocol/sdk': 1.32.3
   zod: 4.6.7
   '@changesets/cli': 3.2.0
 

@@ -14,3 +14,4 @@ export {
   default as SbStepperSeparator,
   type SbStepperSeparatorProps,
 } from './SbStepperSeparator.vue'
+export type { SbStepperEntry } from './SbStepper.vue'

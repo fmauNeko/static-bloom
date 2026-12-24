@@ -1,8 +1,8 @@
 name: CI
 
-# The gates every change has to pass before it merges: the build, the type checks (astro check on
-# the docs and vue-tsc on the playground included), the tests (the Vue suite runs in headless
-# Chromium), the palette contrast gate, and the docs and playground builds.
+# The gates every change has to pass before it merges: the Prettier check, the build, the type
+# checks (astro check on the docs and vue-tsc on the playground included), the tests (the Vue suite
+# runs in headless Chromium), the palette contrast gate, and the docs and playground builds.
 on:
   pull_request:
   push:
@@ -37,6 +37,8 @@ jobs:
           cache: pnpm
       - name: Install
         run: pnpm install --frozen-lockfile
+      - name: Format check
+        run: pnpm format:check
       - name: Install Chromium for the Vue tests
         run: pnpm --filter @static-bloom/vue exec playwright install --with-deps chromium
       - name: Build

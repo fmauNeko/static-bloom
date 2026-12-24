@@ -56,6 +56,30 @@ In the Vue components:
 - Sizes and variants follow the CSS classes of the next section. A value that has no class now is not a prop value either.
 - `NyxwirePlugin` does not change. `NwProvider` takes `flavor` and `accent` instead of `v-model:flavor` and `v-model:accent`.
 
+These props are gone too. Most of them become a component of their own:
+
+| Component                | 0.1.x prop                              | Now                                                                                   |
+| ------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------- |
+| `NwAlert`                | `title`                                 | An `NwAlertTitle` inside it                                                           |
+| `NwAlert`                | `urgent`, `size`                        | `role="alert"`; there is one size                                                     |
+| `NwAvatar`               | `name`, `src`, `fallback`, `decorative` | `NwAvatarImage` and `NwAvatarFallback` inside it                                      |
+| `NwCheckbox`, `NwSwitch` | `label`                                 | A `<label>` around the control, or `aria-label`                                       |
+| `NwField`                | `label`, `hint`, `error`                | `NwFieldLabel`, `NwFieldDescription` and `NwFieldError` inside it                     |
+| `NwFlavorSelect`         | `modelValue`                            | It sets the flavor of the page; read it with `useFlavor()`                            |
+| `NwHudPanel`             | `size`, `alarm`, a text in `status`     | `status` is a boolean that shows a dot. Put a badge in the `actions` slot for a text. |
+| `NwNeonText`             | `glitch`, `glow="halo"`                 | `flicker`, `glow="bloom"`                                                             |
+| `NwPagination`           | `label`                                 | `aria-label`                                                                          |
+| `NwRadioGroup`           | `label`, `options`                      | `aria-label`, and an `NwRadioGroupItem` for each option                               |
+| `NwSlider`               | `label`                                 | `thumbLabels`, one name for each thumb                                                |
+| `NwTable`                | `caption`                               | An `NwTableCaption` inside it                                                         |
+
+Some values changed as well:
+
+- `size="xs"` is gone from badges, toggles, inputs, selects and the other form fields. Use `sm`.
+- `NwAlert` and `NwBadge` have no `ghost` and `link` variants.
+- `NwTabs` takes `variant="underline"` or `"pill"` instead of `"line"` and `"segment"`, `NwAccordion` takes `"ghost"`, `"default"` or `"boxed"` instead of `"line"` and `"panel"`, and `NwSkeleton` takes `shape="text"` instead of `"line"`.
+- `NwCheckbox`, `NwRadioGroupItem` and `NwSwitch` take the intents `primary`, `secondary`, `success` and `danger`.
+
 The 19 extra components of 0.1.x are still there, without those props: `NwChip`, `NwCode`, `NwCommandPalette`, `NwDataTable`, `NwEmpty`, `NwIconButton`, `NwLayout`, `NwList`, `NwMeter`, `NwNavbar` (with `NwNavbarActions`, `NwNavbarBrand` and `NwNavbarLink`), `NwSidenav` (with `NwSidenavGroup`, `NwSidenavItem`, `NwSidenavLink` and `NwSidenavList`) and `NwStat`. Their `intent`, `size` and `variant` props take the same values as the matching base components.
 
 ## Component classes
@@ -147,7 +171,23 @@ Intent classes are `-primary`, `-secondary`, `-info`, `-success`, `-warning` and
 ## Runtime
 
 - The flavor is stored under `nyxwire:flavor` instead of `nyxwire-flavor`, and the change event is `nyxwire:flavor-change` instead of `nyxwire:flavor`. A visitor's stored choice is read once from the new key, so it is not carried over.
+- The accent of the page is set by the `accent` option and no longer stored. `window.nyxwire` has no `getAccent` and `setAccent`: set `data-accent` on `<html>`, or `accent` on an `NwProvider`.
+- The Starlight plugin has no `defaultFlavor` option. It follows the system preference until the visitor picks a flavor.
 - The Astro integration drops the `persist` and `css` options. `styles: false` replaces `css: false`, and the choice is always stored.
+
+## Exports
+
+| Package              | 0.1.x export                                                                  | Now                                                                     |
+| -------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `@nyxwire/palette`   | `flavorNames`, `flavorMeta`, `palette`                                        | `flavorEntries` and `flavors`                                           |
+| `@nyxwire/palette`   | `SemanticRole`, `SyntaxRoleName`                                              | `keyof typeof semanticRoles`, `keyof typeof syntaxRoles`                |
+| `@nyxwire/vue`       | `NwIntent`                                                                    | `Intent`                                                                |
+| `@nyxwire/vue`       | `NwSize`, `NwVariant`, `NwGlow`, `NwAppearance` and types such as `NwKbdSize` | The type of the prop, such as `NwKbdProps['size']`                      |
+| `@nyxwire/vue`       | `useNwFieldControl`, `useNyxwireTheme`, `defaultFlavor`                       | Removed. `@nyxwire/palette` exports `defaultFlavor`.                    |
+| `@nyxwire/astro`     | `isFlavorName`, `isAccentName`, `ACCENT_STORAGE_KEY`, `StyleMode`             | Removed. `@nyxwire/vue` exports `isFlavorName`.                         |
+| `@nyxwire/astro`     | `FLAVOR_EVENT`, `NyxwireConfig`, `NyxwireRuntime`                             | `FLAVOR_CHANGE_EVENT`, `FlavorConfig`, and the type of `window.nyxwire` |
+| `@nyxwire/starlight` | `createCodeTheme`, `createCodeThemes`, `flavorThemeSelector`                  | `createExpressiveCodeTheme`, `nyxwireDark`, `nyxwireLight`              |
+| `@nyxwire/css`       | The files in `@nyxwire/css/fonts/`                                            | Import `@nyxwire/css/fonts.css`, which loads them                       |
 
 ## Find a replacement
 

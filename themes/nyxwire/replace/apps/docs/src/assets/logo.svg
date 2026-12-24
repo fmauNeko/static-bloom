@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Nyxwire mark: a frame chamfered on the top-right and bottom-left corners (the cut motif)
+       around a wire N with a node at each end. Gradient stops are the @nyxwire/palette indigo ->
+       synth values shared by the three dark flavors (an <img> cannot read CSS variables). -->
+  <defs>
+    <linearGradient id="nw-wire" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#848fff"/>
+      <stop offset="1" stop-color="#ff47d8"/>
+    </linearGradient>
+  </defs>
+  <path d="M3.5 3.5H22.5L28.5 9.5V28.5H9.5L3.5 22.5Z" fill="none" stroke="url(#nw-wire)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M10.5 21.5V10.5L21.5 21.5V10.5" fill="none" stroke="url(#nw-wire)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="10.5" cy="21.5" r="1.9" fill="url(#nw-wire)"/>
+  <circle cx="21.5" cy="10.5" r="1.9" fill="url(#nw-wire)"/>
+</svg>

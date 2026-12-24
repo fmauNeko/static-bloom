@@ -6,6 +6,7 @@
     "staticBloom": "nyxwire",
     "static_bloom": "nyxwire",
     "STATIC_BLOOM": "NYXWIRE",
+    "STATIC-BLOOM": "NYXWIRE",
     "Static bloom": "Nyxwire",
     "Oxanium": "Space Grotesk",
     "oxanium": "space-grotesk",
@@ -51,5 +52,16 @@
     "page chrome",
     "app chrome"
   ],
-  "exclude": [".github/", "AGENTS.md", "CLAUDE.md", "apps/playground/", "renovate.json", "themes/"]
+  "exclude": [
+    ".github/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "apps/playground/",
+    "renovate.json",
+    "themes/",
+    "apps/docs/src/content/docs/open77/",
+    "apps/docs/src/pages/showcase.astro",
+    "apps/docs/src/components/showcase/",
+    "apps/docs/src/styles/showcase.css"
+  ]
 }

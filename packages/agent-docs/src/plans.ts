@@ -102,6 +102,8 @@ export interface PackagePlan {
   readonly conventions?: string
   /** Whole pages copied as files, beside the foundations. */
   readonly pages?: Readonly<Record<string, string>>
+  /** Like `pages`, for pages a theme may not have: the ones without a source file are left out. */
+  readonly optionalPages?: Readonly<Record<string, string>>
   /** Hand-written Markdown files by output path, relative to the package directory. */
   readonly markdown?: Readonly<Record<string, string>>
   /** Whether the package ships the getting-started and foundations pages (by default it does). */
@@ -112,6 +114,10 @@ export interface PackagePlan {
 const OPEN77 = {
   'open77/hud-patterns': 'open77/hud-patterns.md',
   'open77/in-game': 'open77/in-game.md',
+} as const
+const OPEN77_WITH_TEMPLATE = {
+  ...OPEN77,
+  'open77/resource-template': 'open77/resource-template.md',
 } as const
 
 export const PLANS: Readonly<Record<string, PackagePlan>> = {
@@ -129,7 +135,8 @@ export const PLANS: Readonly<Record<string, PackagePlan>> = {
     installTab: 'CSS only',
     overview: { route: 'css-components/index' },
     split: 'css',
-    pages: { index: 'overview.md', ...OPEN77 },
+    pages: { index: 'overview.md' },
+    optionalPages: OPEN77,
   },
   tailwind: {
     installTab: 'Tailwind',
@@ -139,8 +146,8 @@ export const PLANS: Readonly<Record<string, PackagePlan>> = {
       '- Motif utilities: `glow-*`, `text-glow`, `glass`, `scanlines`, `bg-bloom`. See [utilities.md](utilities.md).',
       "- Merge classes with `cn()` from `@static-bloom/tailwind/merge`: it knows the theme's custom utilities. See [merging.md](merging.md).",
     ].join('\n'),
+    optionalPages: OPEN77,
     pages: {
-      ...OPEN77,
       'tailwind/setup': 'setup.md',
       'tailwind/theme-reference': 'theme-reference.md',
       'tailwind/utilities': 'utilities.md',
@@ -150,7 +157,7 @@ export const PLANS: Readonly<Record<string, PackagePlan>> = {
   vue: {
     overview: { route: 'vue/index' },
     split: 'vue',
-    pages: { ...OPEN77, 'open77/resource-template': 'open77/resource-template.md' },
+    optionalPages: OPEN77_WITH_TEMPLATE,
   },
   astro: {
     installTab: 'Astro',
@@ -181,6 +188,7 @@ export const PLANS: Readonly<Record<string, PackagePlan>> = {
   cli: {
     overview: { route: 'getting-started/ai' },
     pages: { 'getting-started/mcp': 'mcp.md' },
+    optionalPages: { 'getting-started/upgrading': 'upgrading.md' },
     markdown: { 'install.md': 'docs/install.md' },
     shared: false,
   },

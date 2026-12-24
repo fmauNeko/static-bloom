@@ -8,4 +8,4 @@
 '@static-bloom/cli': minor
 ---
 
-Static Bloom and Nyxwire now come from one source and share one version. Both are public on npm under the MIT license.
+Both themes of the design system now come from one source and share one version, on npm under the MIT license. Projects on `@nyxwire/*` 0.1 need a few edits: follow the [upgrade guide](https://nyxwire.dissidence.ovh/getting-started/upgrading/).

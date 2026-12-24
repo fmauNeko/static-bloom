@@ -52,7 +52,7 @@ The theme maps the new variable names, so the color keys follow the table above 
 In the Vue components:
 
 - `intent="tertiary"` is gone from every component. Use `secondary`.
-- The `cut` and `wire` props, and the `glow` variants of buttons, cards, badges and other components, are gone. Dialogs, popovers, menus, tooltips, toasts and HUD panels have cut corners without them, and dialogs keep their wire hairline. Elsewhere, add the `cut`, `wire` and `glow-*` utilities to the element.
+- The `cut` and `wire` props, and the `glow` prop of buttons, cards, badges and other components, are gone. `NwNeonText`, `NwProgress` and `NwStatBar` keep theirs. Dialogs, popovers, menus, tooltips, toasts and HUD panels have cut corners without them, and dialogs keep their wire hairline. Elsewhere, add the `cut`, `wire` and `glow-*` utilities to the element.
 - Sizes and variants follow the CSS classes of the next section. A value that has no class now is not a prop value either.
 - `NyxwirePlugin` does not change. `NwProvider` takes `flavor` and `accent` instead of `v-model:flavor` and `v-model:accent`.
 
@@ -177,17 +177,18 @@ Intent classes are `-primary`, `-secondary`, `-info`, `-success`, `-warning` and
 
 ## Exports
 
-| Package              | 0.1.x export                                                                  | Now                                                                     |
-| -------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `@nyxwire/palette`   | `flavorNames`, `flavorMeta`, `palette`                                        | `flavorEntries` and `flavors`                                           |
-| `@nyxwire/palette`   | `SemanticRole`, `SyntaxRoleName`                                              | `keyof typeof semanticRoles`, `keyof typeof syntaxRoles`                |
-| `@nyxwire/vue`       | `NwIntent`                                                                    | `Intent`                                                                |
-| `@nyxwire/vue`       | `NwSize`, `NwVariant`, `NwGlow`, `NwAppearance` and types such as `NwKbdSize` | The type of the prop, such as `NwKbdProps['size']`                      |
-| `@nyxwire/vue`       | `useNwFieldControl`, `useNyxwireTheme`, `defaultFlavor`                       | Removed. `@nyxwire/palette` exports `defaultFlavor`.                    |
-| `@nyxwire/astro`     | `isFlavorName`, `isAccentName`, `ACCENT_STORAGE_KEY`, `StyleMode`             | Removed. `@nyxwire/vue` exports `isFlavorName`.                         |
-| `@nyxwire/astro`     | `FLAVOR_EVENT`, `NyxwireConfig`, `NyxwireRuntime`                             | `FLAVOR_CHANGE_EVENT`, `FlavorConfig`, and the type of `window.nyxwire` |
-| `@nyxwire/starlight` | `createCodeTheme`, `createCodeThemes`, `flavorThemeSelector`                  | `createExpressiveCodeTheme`, `nyxwireDark`, `nyxwireLight`              |
-| `@nyxwire/css`       | The files in `@nyxwire/css/fonts/`                                            | Import `@nyxwire/css/fonts.css`, which loads them                       |
+| Package              | 0.1.x export                                                        | Now                                                                     |
+| -------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `@nyxwire/palette`   | `flavorNames`, `flavorMeta`, `palette`                              | `flavorEntries` and `flavors`                                           |
+| `@nyxwire/palette`   | `SemanticRole`, `SyntaxRoleName`                                    | `keyof typeof semanticRoles`, `keyof typeof syntaxRoles`                |
+| `@nyxwire/vue`       | `NwIntent`                                                          | `Intent`                                                                |
+| `@nyxwire/vue`       | `NwSize`                                                            | `Size`                                                                  |
+| `@nyxwire/vue`       | `NwVariant`, `NwGlow`, `NwAppearance` and types such as `NwKbdSize` | The type of the prop, such as `NwKbdProps['size']`                      |
+| `@nyxwire/vue`       | `useNwFieldControl`, `useNyxwireTheme`, `defaultFlavor`             | Removed. `@nyxwire/palette` exports `defaultFlavor`.                    |
+| `@nyxwire/astro`     | `isFlavorName`, `isAccentName`, `ACCENT_STORAGE_KEY`, `StyleMode`   | Removed. `@nyxwire/vue` exports `isFlavorName`.                         |
+| `@nyxwire/astro`     | `FLAVOR_EVENT`, `NyxwireConfig`, `NyxwireRuntime`                   | `FLAVOR_CHANGE_EVENT`, `FlavorConfig`, and the type of `window.nyxwire` |
+| `@nyxwire/starlight` | `createCodeTheme`, `createCodeThemes`, `flavorThemeSelector`        | `createExpressiveCodeTheme`, `nyxwireDark`, `nyxwireLight`              |
+| `@nyxwire/css`       | The files in `@nyxwire/css/fonts/`                                  | Import `@nyxwire/css/fonts.css`, which loads them                       |
 
 ## Find a replacement
 

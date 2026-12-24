@@ -1,17 +1,16 @@
-# Static Bloom
+# Static Bloom and Nyxwire
 
-Static Bloom is the neon design system for OPEN//77 servers: a pnpm workspace with the `@static-bloom/*` packages, the docs site and the in-game playground. [README.md](README.md) lists the commands and the gates CI runs.
+This repository holds one design system with two themes: Static Bloom, the neon theme for OPEN//77 servers, and Nyxwire, an indigo neon theme. It is a pnpm workspace with the `@static-bloom/*` packages, the docs site and the in-game playground. [README.md](README.md) lists the commands and the gates CI runs.
 
-## Porting with Nyxwire
+## Two themes, one source
 
-[Nyxwire](https://github.com/fmauNeko/nyxwire) is Static Bloom's public sibling, with the same layout under other names (`nw-` and `Nw` prefixes, `@nyxwire/*` packages). Improvements go both ways, and `pnpm ports` tracks them.
+Everything is written once, as Static Bloom. `pnpm theme nyxwire` generates Nyxwire into `.themes/nyxwire`: it renames the brand, prefixes, flavors and accents, then lays `themes/nyxwire` over the result.
 
-1. Run `pnpm ports` when asked to port from Nyxwire, to say what Nyxwire changed, or to say what it lacks from here, and after you land a change Nyxwire could use. It fetches Nyxwire's `main` into the `nyxwire` git remote and lists both directions: the commits to port, with the notes of the reviewed ones, then the deferred ones with their reasons. `pnpm ports --all` adds the ported and skipped commits.
-2. Read a Nyxwire commit with `git show <sha>`. Port it in Static Bloom's names and identity: the `sb-` and `Sb` prefixes, the private Pkgly registry, the sign-in in front of the docs and the hosted MCP server, the OPEN//77 in-game rules and the proprietary license. Run the gates as for any other change.
-3. Commit each port with one trailer per source commit: `git commit --trailer "Ported-from: fmauNeko/nyxwire@<full sha>"`. One commit per source commit keeps the two histories easy to compare. The trailer is what marks a commit ported, so a port needs no entry in `ports.json`.
-4. Record a decision about every Nyxwire commit you do not port, and commit `ports.json` with your work:
-   - `pnpm ports skip <sha> <reason>`: it does not apply to Static Bloom.
-   - `pnpm ports defer <sha> <reason>`: it waits for the owner's decision, or for later.
-   - `pnpm ports todo <sha> <note>`: it should be ported, but not in this change.
-   - `pnpm ports ported <sha> <commit>`: a commit ported it without a trailer, such as a squash merge.
-5. The second list comes from Nyxwire's own `ports.json`, its decisions about Static Bloom's commits. Change those in the Nyxwire repository, never from here.
+1. Change the source, never `.themes/`: the next run overwrites it.
+2. Run the gates for both themes before you finish: here, and in `.themes/nyxwire` after `pnpm theme nyxwire` and `pnpm install`.
+3. Write code and tests that hold for both. Color by role (`primary`, `danger`), read colors and fonts from the palette or the CSS rather than pinning a value, and let a test that only fits one theme live in a file the other one replaces.
+4. Put what only Static Bloom has, such as OPEN//77 notes in a shared page, between a comment line `theme:static-bloom` and a comment line `/theme`. Leave whole files out with `exclude` in `themes/nyxwire/theme.json`.
+5. Put what only Nyxwire has in `themes/nyxwire/replace` when the source has a file at that path, and in `themes/nyxwire/add` when it does not. Prefer a token or a class in one of the small theme files to replacing a component: a replaced file no longer gets the fixes of the original.
+6. When a rename hits a word it should not, such as a browser's name, add the phrase to `keep` in `theme.json`.
+
+When the themes disagree, Static Bloom decides the API, the class names and the behavior; Nyxwire keeps its palette, fonts, cut corners and wire effects.

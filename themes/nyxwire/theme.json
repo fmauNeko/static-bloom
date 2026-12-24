@@ -51,15 +51,5 @@
     "page chrome",
     "app chrome"
   ],
-  "exclude": [
-    ".changeset/",
-    ".github/",
-    "AGENTS.md",
-    "CLAUDE.md",
-    "apps/playground/",
-    "renovate.json",
-    "scripts/ports.ts",
-    "ports.json",
-    "themes/"
-  ]
+  "exclude": [".github/", "AGENTS.md", "CLAUDE.md", "apps/playground/", "renovate.json", "themes/"]
 }

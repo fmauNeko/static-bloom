@@ -40,7 +40,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       # "version" while changesets are pending, "publish" when a version of Static Bloom is not on npm
       # yet, "none" otherwise. `pnpm release` publishes Nyxwire first, so a release that stopped halfway
-      # still counts as unpublished and completes on the next push.
+      # still counts as unpublished and completes on the next push. When everything is on npm and only
+      # the GitHub releases are missing, re-run the failed publish job.
       - name: Select mode
         id: mode
         uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
@@ -110,3 +111,19 @@ jobs:
         with:
           script: pnpm release
           create-github-releases: true
+      # The action only knows the packages of this workspace. This adds a tag and a release for every
+      # version that has none: Nyxwire's, and those a failed run left out.
+      - name: Complete the GitHub releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for folder in packages/* .themes/nyxwire/packages/*; do
+            if [ "$(jq .private "$folder/package.json")" = true ]; then continue; fi
+            version=$(jq -r .version "$folder/package.json")
+            tag=$(jq -r .name "$folder/package.json")@$version
+            if gh release view "$tag" > /dev/null 2>&1; then continue; fi
+            awk -v heading="## $version" '$0 == heading { on = 1; next } /^## / { on = 0 } on' \
+              "$folder/CHANGELOG.md" > notes.md
+            gh release create "$tag" --title "$tag" --notes-file notes.md --target "$GITHUB_SHA" --latest=false
+          done

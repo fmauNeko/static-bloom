@@ -1,6 +1,6 @@
 ---
 title: Effects & motion
-description: Bloom glow, the plasma to ultraviolet gradient, static grain, scanlines, corner brackets, glass, and motion tokens that respect reduced motion.
+description: Bloom glow, the signature gradient, static grain, scanlines, corner brackets, glass, and motion tokens that respect reduced motion.
 ---
 
 import { Aside } from '@astrojs/starlight/components'
@@ -10,7 +10,7 @@ The effects are the identity: a neon tube glow called bloom, static grain, scanl
 
 ## Bloom glow
 
-Glow is a colored shadow built from `--sb-glow-color`, which defaults to the primary intent. Its strength is `--sb-glow-strength`: 1 on dark flavors, 0.35 on Daybreak, where a full glow would smudge.
+Glow is a colored shadow built from `--sb-glow-color`, which defaults to the primary intent. Its strength is `--sb-glow-strength`: 1 on dark flavors and lower on Daybreak, where a full glow would smudge.
 
 <Demo layout="grid" label="Glow sizes and colors">
   <div class="sb-docs-tile sb-docs-tile-neon sb-glow-sm">
@@ -39,7 +39,7 @@ Pick a color with `.sb-glow-<accent>` (all twelve) or `.sb-glow-<intent>` (`prim
   <p class="sb-display-sm sb-gradient-text">Static Bloom</p>
 </Demo>
 
-`.sb-text-glow` applies `--sb-text-glow`. `.sb-gradient-text` clips `--sb-gradient-bloom` (135°, plasma to ultraviolet) to the glyphs; combined with `.sb-text-glow` it switches to a drop shadow so the gradient stays crisp.
+`.sb-text-glow` applies `--sb-text-glow`. `.sb-gradient-text` clips `--sb-gradient-bloom`, the 135° signature gradient, to the glyphs; combined with `.sb-text-glow` it switches to a drop shadow so the gradient stays crisp.
 
 ## Surface effects
 

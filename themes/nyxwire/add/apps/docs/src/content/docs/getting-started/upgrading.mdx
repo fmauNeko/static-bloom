@@ -26,27 +26,25 @@ The same goes for `surface1`, `surface2`, `overlay0`, `overlay2` and `subtext0`.
 
 Other variables changed too:
 
-| 0.1.x                                                                               | Now                                                             |
-| ----------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `--nw-tertiary`, `--nw-tertiary-soft`, `--nw-on-tertiary`                           | Removed. Use `--nw-secondary` and its companions.               |
-| `--nw-glow-text`                                                                    | `--nw-text-glow`                                                |
-| `--nw-gradient-wire`                                                                | `--nw-gradient-bloom`                                           |
-| `--nw-gradient-haze`, `--nw-glow-wire`, `--nw-glow-drop-*`                          | Removed. Use `--nw-glow-sm`, `--nw-glow-md` and `--nw-glow-lg`. |
-| `--nw-cut`, `--nw-cut-*`, `--nw-fill`, `--nw-frame-ratio`                           | Removed.                                                        |
-| `--nw-grid-size`, `--nw-grid-line`                                                  | Removed.                                                        |
-| `--nw-control-xs` to `--nw-control-lg`                                              | Removed. Components size themselves.                            |
-| `--nw-shadow-ink`, `--nw-shadow-strength`                                           | `--nw-shadow-color`, `--nw-shadow-alpha`                        |
-| `--nw-ease-back`, `--nw-ease-in-out`                                                | `--nw-ease-emphasized`                                          |
-| `--nw-space-2-5`, `--nw-leading-none`, `--nw-slide-distance`, `--nw-toast-duration` | Removed.                                                        |
+| 0.1.x                                                                               | Now                                               |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `--nw-tertiary`, `--nw-tertiary-soft`, `--nw-on-tertiary`                           | Removed. Use `--nw-secondary` and its companions. |
+| `--nw-glow-text`                                                                    | `--nw-text-glow`                                  |
+| `--nw-gradient-wire`                                                                | `--nw-gradient-bloom`                             |
+| `--nw-frame-ratio`                                                                  | Removed.                                          |
+| `--nw-control-xs` to `--nw-control-lg`                                              | Removed. Components size themselves.              |
+| `--nw-shadow-ink`, `--nw-shadow-strength`                                           | `--nw-shadow-color`, `--nw-shadow-alpha`          |
+| `--nw-ease-back`, `--nw-ease-in-out`                                                | `--nw-ease-emphasized`                            |
+| `--nw-space-2-5`, `--nw-leading-none`, `--nw-slide-distance`, `--nw-toast-duration` | Removed.                                          |
 
 ## Tailwind
 
 The theme maps the new variable names, so the color keys follow the table above (`bg-nw-surface-0`). The semantic keys (`bg-canvas`, `text-fg`, `bg-primary`) do not change. Also:
 
 - `tertiary`, `on-tertiary`, the `*-soft` keys, `selection` and `shadow-ink` are removed. Use `secondary` instead of `tertiary`.
-- `shadow-glow-sm`, `shadow-glow-md`, `shadow-glow-lg`, `shadow-glow-wire` and `text-shadow-glow` are replaced by the utilities `glow-sm`, `glow` (the old `glow-md`), `glow-lg` and `text-glow`.
+- `shadow-glow-sm`, `shadow-glow-md`, `shadow-glow-lg`, `shadow-glow-wire` and `text-shadow-glow` are replaced by the utilities `glow-sm`, `glow` (the old `glow-md`), `glow-lg`, `wire-glow` and `text-glow`.
 - `animate-glow-pulse` is `animate-pulse-glow`. The `ease-back` and `ease-in-out` easings are replaced by `ease-emphasized`.
-- The utilities `cut`, `wire`, `wire-glow`, `bg-wire`, `text-wire`, `grid-bg` and `glitch` are removed.
+- `cut`, `wire`, `wire-glow` and `grid-bg` do not change: see [Cut corners & wire](/foundations/cut-and-wire/). `bg-wire` and `text-wire` are now `bg-bloom` and `text-bloom`, and `glitch` is `hover:animate-glitch`.
 - The `dark` and `light` variants follow `data-theme`, so set it next to `data-flavor`, as the [installation guide](/getting-started/installation/) shows.
 
 ## Component props
@@ -54,15 +52,17 @@ The theme maps the new variable names, so the color keys follow the table above 
 In the Vue components:
 
 - `intent="tertiary"` is gone from every component. Use `secondary`.
-- The `cut` and `wire` props, and the `glow` variants of buttons, cards, badges and other components, are gone. Add a glow with the `glow-*` utilities on the element.
+- The `cut` and `wire` props, and the `glow` variants of buttons, cards, badges and other components, are gone. Dialogs, popovers, menus, tooltips, toasts and HUD panels have cut corners without them, and dialogs keep their wire hairline. Elsewhere, add the `cut`, `wire` and `glow-*` utilities to the element.
 - Sizes and variants follow the CSS classes of the next section. A value that has no class now is not a prop value either.
-- `NyxwirePlugin` and `NwProvider` do not change. `NwProvider` takes `flavor` and `accent` instead of `v-model:flavor` and `v-model:accent`.
+- `NyxwirePlugin` does not change. `NwProvider` takes `flavor` and `accent` instead of `v-model:flavor` and `v-model:accent`.
 
 The 19 extra components of 0.1.x are still there, without those props: `NwChip`, `NwCode`, `NwCommandPalette`, `NwDataTable`, `NwEmpty`, `NwIconButton`, `NwLayout`, `NwList`, `NwMeter`, `NwNavbar` (with `NwNavbarActions`, `NwNavbarBrand` and `NwNavbarLink`), `NwSidenav` (with `NwSidenavGroup`, `NwSidenavItem`, `NwSidenavLink` and `NwSidenavList`) and `NwStat`. Their `intent`, `size` and `variant` props take the same values as the matching base components.
 
 ## Component classes
 
-Only the classes that changed are listed. Every class that is not here keeps its name and meaning. The components of the previous section no longer have CSS classes of their own: where a table row says a class is removed, use the Vue component, or the class it names. Intent classes are `-primary`, `-secondary`, `-info`, `-success`, `-warning` and `-danger`; the ones a component keeps are named in the third column.
+Only the classes that changed are listed. Every class that is not here keeps its name and meaning. The components of the previous section no longer have CSS classes of their own: where a table row says a class is removed, use the Vue component, or the class it names. The `-cut`, `-wire` and `-glow` modifiers are gone from every component: put `nw-cut`, `nw-wire` or a `nw-glow` class next to the component's own class, and set its fill with `--nw-fill`.
+
+Intent classes are `-primary`, `-secondary`, `-info`, `-success`, `-warning` and `-danger`; the ones a component keeps are named in the third column.
 
 | Component         | 0.1.x class                                                                                                   | Now                                                                          |
 | ----------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -97,8 +97,9 @@ Only the classes that changed are listed. Every class that is not here keeps its
 | HUD               | `-header`, `-title`, `-actions`, `-body`, `-footer`                                                           | `nw-hud-panel-header`, `-title`, `-actions`, `-body`, `-footer`              |
 | HUD               | `-alarm`, `-solid`, `-info`, `-secondary`, `-success`, `-warning`, `-danger`, `-neutral`                      | The same suffixes on `nw-hud-panel`                                          |
 | HUD               | `-xs`, `-sm`                                                                                                  | `nw-hud-panel-compact`                                                       |
+| HUD               | `-cut`                                                                                                        | The default; `nw-hud-panel-no-brackets` gives the plain rounded panel        |
 | HUD               | `-scanlines`                                                                                                  | `nw-scanlines` on the panel                                                  |
-| HUD               | `-status`, `-interactive`, `-md`, `-lg`, `-primary`, `-cut`, `-wire`                                          | Removed. `nw-hud-panel-no-brackets` is new.                                  |
+| HUD               | `-status`, `-interactive`, `-md`, `-lg`, `-primary`, `-wire`                                                  | Removed                                                                      |
 | Input             | `-ghost`, `-xs`, intent classes                                                                               | Removed (`-sm`, `-md` and `-lg` stay)                                        |
 | Input group       | `-xs`, `-md`                                                                                                  | Removed (`-sm` and `-lg` stay)                                               |
 | Select            | `-xs`, `-sm`, `-md`, `-lg`, intent classes                                                                    | Removed                                                                      |
@@ -141,7 +142,7 @@ Only the classes that changed are listed. Every class that is not here keeps its
 | Typography        | `nw-display`                                                                                                  | `nw-display-sm`, `nw-display-md`, `nw-display-lg`                            |
 | Typography        | `nw-text-2xs` to `nw-text-7xl`, `nw-text-<intent>`, `-faint`, `-disabled`                                     | Tailwind's `text-*` utilities, or a variable such as `var(--nw-primary)`     |
 | Effects           | `nw-glow-md`, `nw-glow-tertiary`                                                                              | `nw-glow`, `nw-glow-secondary`                                               |
-| Effects           | `nw-cut`, `nw-wire`, `nw-wire-glow`, `nw-glitch`, `nw-grid-bg`                                                | Removed                                                                      |
+| Effects           | `nw-glitch`                                                                                                   | Removed                                                                      |
 
 ## Runtime
 

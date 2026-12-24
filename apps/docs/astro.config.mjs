@@ -5,12 +5,9 @@ import vue from '@astrojs/vue'
 import tailwindcss from '@tailwindcss/vite'
 import staticBloomStarlight from '@static-bloom/starlight'
 
-// A theme that has an upgrade guide lists it under Start here.
-const upgrading = existsSync(
-  new URL('./src/content/docs/getting-started/upgrading.mdx', import.meta.url),
-)
-  ? [{ label: 'Upgrading', slug: 'getting-started/upgrading' }]
-  : []
+// Sidebar entries for the pages that only some themes have.
+const optionalPage = (label, slug) =>
+  existsSync(new URL(`./src/content/docs/${slug}.mdx`, import.meta.url)) ? [{ label, slug }] : []
 
 export default defineConfig({
   // The public URL, for the sitemap and canonical links; SITE_URL builds the docs for another host.
@@ -39,7 +36,7 @@ export default defineConfig({
             { label: 'Installation', slug: 'getting-started/installation' },
             { label: 'AI tools', slug: 'getting-started/ai' },
             { label: 'MCP server', slug: 'getting-started/mcp' },
-            ...upgrading,
+            ...optionalPage('Upgrading', 'getting-started/upgrading'),
           ],
         },
         {
@@ -51,6 +48,7 @@ export default defineConfig({
             { label: 'Typography', slug: 'foundations/typography' },
             { label: 'Spacing & elevation', slug: 'foundations/spacing-elevation' },
             { label: 'Effects & motion', slug: 'foundations/effects-motion' },
+            ...optionalPage('Cut corners & wire', 'foundations/cut-and-wire'),
             { label: 'Accessibility', slug: 'foundations/accessibility' },
             { label: 'Icons', slug: 'foundations/icons' },
           ],

@@ -70,3 +70,23 @@ test('tabs have no axe violations', async () => {
   const screen = await renderWithProvider(fixture())
   await expectNoAxeViolations(screen.container)
 })
+
+test('tabs items select the first enabled tab and render named panels', async () => {
+  await renderWithProvider(SbTabs, {
+    props: {
+      label: 'Endpoint views',
+      items: [
+        { value: 'history', label: 'History', disabled: true },
+        { value: 'overview', label: 'Overview' },
+      ],
+    },
+    slots: { overview: () => 'Traffic summary' },
+  })
+  await expect.element(page.getByRole('tablist', { name: 'Endpoint views' })).toBeVisible()
+  await expect
+    .element(page.getByRole('tab', { name: 'Overview' }))
+    .toHaveAttribute('aria-selected', 'true')
+  await expect
+    .element(page.getByRole('tabpanel', { name: 'Overview' }))
+    .toHaveTextContent('Traffic summary')
+})

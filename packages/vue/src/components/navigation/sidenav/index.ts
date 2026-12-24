@@ -1,0 +1,5 @@
+export { default as SbSidenav, type SbSidenavProps, type SbSidenavEntry } from './SbSidenav.vue'
+export { default as SbSidenavItem, type SbSidenavItemProps } from './SbSidenavItem.vue'
+export { default as SbSidenavLink, type SbSidenavLinkProps } from './SbSidenavLink.vue'
+export { default as SbSidenavList, type SbSidenavListProps } from './SbSidenavList.vue'
+export { default as SbSidenavGroup, type SbSidenavGroupProps } from './SbSidenavGroup.vue'

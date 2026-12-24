@@ -11,3 +11,4 @@ export {
   default as SbBreadcrumbEllipsis,
   type SbBreadcrumbEllipsisProps,
 } from './SbBreadcrumbEllipsis.vue'
+export type { SbBreadcrumbEntry } from './SbBreadcrumb.vue'

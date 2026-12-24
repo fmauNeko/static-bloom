@@ -33,3 +33,22 @@ export type FlavorName = DarkFlavorName | LightFlavorName
 export type FlavorPreference = 'auto' | FlavorName
 /** Resolved `data-theme` value; drives the Tailwind `dark:` / `light:` variants. */
 export type ThemeName = 'dark' | 'light'
+
+export interface SbOption {
+  readonly value: string
+  readonly label: string
+  readonly disabled?: boolean
+}
+
+export interface SbColumn<Row> {
+  readonly key: string
+  readonly label: string
+  readonly cell: (row: Row) => string | number
+  readonly sortable?: boolean
+  readonly compare?: (left: Row, right: Row) => number
+}
+
+export interface SbSort {
+  readonly key: string
+  readonly direction: 'ascending' | 'descending'
+}

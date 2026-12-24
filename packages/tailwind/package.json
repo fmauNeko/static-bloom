@@ -1,6 +1,6 @@
 {
   "name": "@static-bloom/tailwind",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Static Bloom's Tailwind CSS v4 theme: semantic colors, flavor variants, glow, grain and bracket utilities, and class merging.",
   "keywords": [
     "static-bloom",

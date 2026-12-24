@@ -1,6 +1,6 @@
 {
   "name": "@static-bloom/palette",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Static Bloom's neon palette: four flavors of 24 colors as hex, RGB, HSL and OKLCH, in JavaScript, JSON and CSS.",
   "keywords": [
     "static-bloom",

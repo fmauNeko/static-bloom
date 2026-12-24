@@ -1,6 +1,6 @@
 {
   "name": "@static-bloom/css",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Static Bloom's CSS: tokens, fonts, typography and sb-* components for any HTML page, in four flavors.",
   "keywords": [
     "static-bloom",

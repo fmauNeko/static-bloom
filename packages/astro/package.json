@@ -1,6 +1,6 @@
 {
   "name": "@static-bloom/astro",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Static Bloom for Astro: an integration, a page layout and a flavor select that never flashes the wrong theme.",
   "keywords": [
     "static-bloom",

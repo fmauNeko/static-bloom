@@ -1,6 +1,6 @@
 {
   "name": "@static-bloom/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Version-matched Static Bloom documentation for coding agents: an AGENTS.md index and a Model Context Protocol server.",
   "keywords": [
     "static-bloom",

@@ -31,6 +31,7 @@ const props = withDefaults(defineProps<SbRangeCalendarProps>(), {
   disableDaysOutsideCurrentView: true,
 })
 const emits = defineEmits<RangeCalendarRootEmits>()
+defineSlots<InstanceType<typeof RangeCalendarRoot>['$slots']>()
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits)
 const ui = rangeCalendar()
 </script>

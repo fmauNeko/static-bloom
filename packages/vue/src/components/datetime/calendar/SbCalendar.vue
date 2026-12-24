@@ -29,6 +29,7 @@ export interface SbCalendarProps extends CalendarRootProps {
 }
 const props = withDefaults(defineProps<SbCalendarProps>(), { disableDaysOutsideCurrentView: true })
 const emits = defineEmits<CalendarRootEmits>()
+defineSlots<InstanceType<typeof CalendarRoot>['$slots']>()
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits)
 const ui = computed(() => calendar())
 </script>

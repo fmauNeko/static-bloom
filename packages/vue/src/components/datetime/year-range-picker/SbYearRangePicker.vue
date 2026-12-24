@@ -26,6 +26,7 @@ export interface SbYearRangePickerProps extends YearRangePickerRootProps {
 }
 const props = defineProps<SbYearRangePickerProps>()
 const emits = defineEmits<YearRangePickerRootEmits>()
+defineSlots<InstanceType<typeof YearRangePickerRoot>['$slots']>()
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits)
 const ui = yearRangePicker()
 </script>

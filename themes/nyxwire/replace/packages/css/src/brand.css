@@ -1,0 +1,39 @@
+/* The tokens that carry the identity next to the palette: Static Bloom has its own. */
+@layer theme {
+  :root {
+    /* Fonts */
+    --nw-font-display:
+      'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --nw-font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --nw-font-mono:
+      'Martian Mono Variable', 'Martian Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+    /* Tracking */
+    --nw-tracking-tighter: -0.03em;
+    --nw-tracking-tight: -0.015em;
+    --nw-tracking-normal: 0;
+    --nw-tracking-wide: 0.04em;
+    --nw-tracking-wider: 0.08em;
+    --nw-tracking-widest: 0.18em;
+
+    /* Radius */
+    --nw-radius-xs: 2px;
+    --nw-radius-sm: 4px;
+    --nw-radius-md: 8px;
+    --nw-radius-lg: 12px;
+    --nw-radius-xl: 16px;
+    --nw-radius-2xl: 24px;
+    --nw-radius-full: 9999px;
+
+    /* Motion */
+    --nw-duration-instant: 80ms;
+    --nw-duration-fast: 140ms;
+    --nw-duration-base: 220ms;
+    --nw-duration-slow: 360ms;
+    --nw-duration-slower: 560ms;
+    --nw-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --nw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --nw-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --nw-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
+  }
+}

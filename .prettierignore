@@ -3,4 +3,5 @@ node_modules
 pnpm-lock.yaml
 .astro
 .omo
+.themes
 .vitest

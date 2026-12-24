@@ -23,7 +23,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
-    "ports": "node scripts/ports.ts"
+    "ports": "node scripts/ports.ts",
+    "theme": "node scripts/theme.ts"
   },
   "devDependencies": {
     "@changesets/cli": "catalog:",

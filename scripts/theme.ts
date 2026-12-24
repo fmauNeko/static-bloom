@@ -4,7 +4,8 @@
    repository to .themes/nyxwire, a pnpm workspace of its own where every command of this one works:
 
    1. It renames the brand, the component and CSS prefixes, the flavors and the accents, in paths and
-      in text, as themes/nyxwire/theme.json maps them. What `keep` lists stays as it is.
+      in text, as themes/nyxwire/theme.json maps them. What `keep` lists stays as it is. The hex value
+      of a palette color becomes that of the same color in the theme's palette.
    2. It drops the blocks between a `theme:static-bloom` and a `/theme` comment line.
    3. It copies themes/nyxwire/replace over the files it has a version of, and themes/nyxwire/add next
       to them. A replacement without an original, or an addition with one, is an error, so neither can
@@ -45,6 +46,23 @@ const alternatives = (words: string[]): string =>
     .join('|')
 
 const colors = { ...theme.flavors, ...theme.accents }
+
+type Palette = Record<string, Record<string, string>>
+const paletteOf = async (folder: string): Promise<Palette> =>
+  ((await import(path.join(folder, 'packages/palette/src/palette.ts'))) as { palette: Palette })
+    .palette
+const themePalette = await paletteOf(path.join(themeRoot, 'replace'))
+/** Hex values of this palette, and what the theme has in the same place. */
+const hexes = new Map<string, string>()
+for (const [flavor, values] of Object.entries(await paletteOf(root))) {
+  for (const [color, hex] of Object.entries(values)) {
+    const renamed = themePalette[theme.flavors[flavor] ?? flavor]?.[theme.accents[color] ?? color]
+    if (renamed === undefined) throw new Error(`The theme's palette has no ${flavor} ${color}`)
+    if ((hexes.get(hex) ?? renamed) !== renamed)
+      throw new Error(`${hex} has two values in the theme`)
+    hexes.set(hex, renamed)
+  }
+}
 /* One pass over all renames, so that no result is renamed again. A prefix only counts as a word of
    its own (sb-btn, --sb-fg, SbButton, useSbField, 'Sb', SB_VITE_CACHE_DIR) or in the anchor of a
    component's heading (#sbbutton); a color name also inside
@@ -53,6 +71,7 @@ const RENAMES = new RegExp(
   [
     `(?<keep>${alternatives(theme.keep)})`,
     `(?<name>${alternatives(Object.keys(theme.names))})`,
+    `(?<hex>${alternatives([...hexes.keys()])})(?=(?:[0-9a-fA-F]{2})?(?![0-9a-fA-F]))`,
     String.raw`(?<![A-Za-z0-9])(?<lower>sb)(?=$|[^A-Za-z0-9])`,
     String.raw`(?<=#)(?<anchor>sb)(?=[a-z])`,
     String.raw`(?<=^|[^A-Za-z0-9]|use|\\b)(?<pascal>Sb)(?=$|[^a-z])`,
@@ -73,6 +92,7 @@ function rename(text: string): string {
     if (groups['keep'] !== undefined) return match
     const renamed =
       theme.names[match] ??
+      hexes.get(match) ??
       theme.prefix[match] ??
       colors[match] ??
       capitalize(colors[match.toLowerCase()] ?? '')

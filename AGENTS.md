@@ -11,6 +11,7 @@ Everything is written once, as Static Bloom. `pnpm theme nyxwire` generates Nyxw
 3. Write code and tests that hold for both. Color by role (`primary`, `danger`), read colors and fonts from the palette or the CSS rather than pinning a value, and let a test that only fits one theme live in a file the other one replaces.
 4. Put what only Static Bloom has, such as OPEN//77 notes in a shared page, between a comment line `theme:static-bloom` and a comment line `/theme`. Leave whole files out with `exclude` in `themes/nyxwire/theme.json`.
 5. Put what only Nyxwire has in `themes/nyxwire/replace` when the source has a file at that path, and in `themes/nyxwire/add` when it does not. Prefer a token or a class in one of the small theme files to replacing a component: a replaced file no longer gets the fixes of the original.
-6. When a rename hits a word it should not, such as a browser's name, add the phrase to `keep` in `theme.json`.
+6. Write a palette color in a demo or a table as its lowercase hex value: the theme gets its own value for it.
+7. When a rename hits a word it should not, such as a browser's name, add the phrase to `keep` in `theme.json`.
 
 When the themes disagree, Static Bloom decides the API, the class names and the behavior; Nyxwire keeps its palette, fonts, cut corners and wire effects.

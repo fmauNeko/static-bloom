@@ -4,11 +4,11 @@ import { SbColorSwatchPicker, SbColorSwatchPickerItem, SbProvider } from '@stati
 
 const crewColor = ref('#66e6ba')
 const presets = [
-  { value: '#fd65b2', label: 'Plasma pink' },
+  { value: '#fd65b2', label: 'Plasma' },
   { value: '#b580ff', label: 'Ultraviolet' },
-  { value: '#66e6ba', label: 'Coolant green' },
-  { value: '#ffa73e', label: 'Sodium orange' },
-  { value: '#59a7ff', label: 'Ion blue' },
+  { value: '#66e6ba', label: 'Coolant' },
+  { value: '#ffa73e', label: 'Sodium' },
+  { value: '#59a7ff', label: 'Ion' },
 ]
 </script>
 

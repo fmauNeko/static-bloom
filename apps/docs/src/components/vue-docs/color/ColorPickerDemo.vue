@@ -4,11 +4,11 @@ import { SbColorPicker, SbProvider } from '@static-bloom/vue'
 
 const paint = ref('#59a7ff')
 const presets = [
-  { value: '#fd65b2', label: 'Plasma pink' },
+  { value: '#fd65b2', label: 'Plasma' },
   { value: '#b580ff', label: 'Ultraviolet' },
-  { value: '#66e6ba', label: 'Coolant green' },
-  { value: '#ffa73e', label: 'Sodium orange' },
-  { value: '#59a7ff', label: 'Ion blue' },
+  { value: '#66e6ba', label: 'Coolant' },
+  { value: '#ffa73e', label: 'Sodium' },
+  { value: '#59a7ff', label: 'Ion' },
 ]
 </script>
 

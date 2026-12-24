@@ -3,8 +3,6 @@ title: AI tools
 description: Have a coding agent set Static Bloom up with its install guide, and give agents and chat assistants Static Bloom's version-matched docs through an AGENTS.md index, an agent skill, an MCP server or llms.txt.
 ---
 
-import { Aside } from '@astrojs/starlight/components'
-
 Static Bloom is newer than the training data of today's models, so an agent left to its memory invents props and class names. Every `@static-bloom/*` package therefore ships Markdown docs for its exact version in `dist/docs/`: an `index.md` with the setup and the conventions, then one file per component or topic, generated from this site and from the component types. The tools below point agents at those files.
 
 | Tool                                             | Serves                                                              | Setup                                      |
@@ -12,31 +10,18 @@ Static Bloom is newer than the training data of today's models, so an agent left
 | [Install guide](#set-up-a-project-with-an-agent) | a coding agent adding Static Bloom and the tools below to a project | one prompt                                 |
 | [AGENTS.md index](#agentsmd-index)               | coding agents in a project: Claude Code, Codex, Cursor, Copilot     | one command; agents refresh it on upgrades |
 | [Agent skill](#agent-skill)                      | agents that load skills, for setup and theming tasks                | one command                                |
-| [MCP server](#mcp-server)                        | any MCP client, hosted or on your machine                           | one configuration entry and a sign-in      |
-| [llms.txt](#llmstxt)                             | language models you paste the docs into                             | a signed-in browser                        |
+| [MCP server](#mcp-server)                        | any MCP client, hosted or on your machine                           | one configuration entry                    |
+| [llms.txt](#llmstxt)                             | chat assistants and tools that read a URL                           | none                                       |
 
 ## Set up a project with an agent
 
-The install guide is written for coding agents. Following it, an agent finds the project's package manager, workspace and stack, maps the private registry, installs the matching packages where the UI lives, an OPEN//77 in-game interface included, and wires them in, then sets up the tools on this page: the AGENTS.md index, the MCP server for the agent in use and the agent skill. It works in a new project as well as in one that already runs.
-
-This site needs a sign-in, so agents cannot fetch the guide from it. An agent connected to the [MCP server](#mcp-server) gets it as the server's `install` prompt, which Claude Code lists as `/mcp__static-bloom__install`, and any connected agent reads it with `get-docs-page`, as `cli/install.md`:
+[`/install.md`](/install.md) is an install guide written for coding agents. Following it, an agent finds the project's package manager, workspace and stack, installs the matching packages where the UI lives and wires them in, then sets up the tools on this page: the AGENTS.md index, the MCP server for the agent in use and the agent skill. It works in a new project as well as in one that already runs. Give it to your agent:
 
 ```text
-Read cli/install.md with the Static Bloom MCP server's get-docs-page tool and follow it to add Static Bloom to this project.
+Follow https://static-bloom.dissidence.ovh/install.md to add Static Bloom to this project.
 ```
 
-You can also open [`/install.md`](/install.md) here and paste it into the chat. The agent installs the packages with your `PKGLY_NPM_TOKEN`, and asks for it when its environment has none.
-
-## Registry access
-
-The packages, `@static-bloom/cli` included, are private on Pkgly. Before running `npx @static-bloom/cli`, map the scope in the project's `.npmrc`, or in your user `~/.npmrc` for the MCP server, which runs outside any project:
-
-```ini title=".npmrc"
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
-Set `PKGLY_NPM_TOKEN` to your Pkgly token in the environment that runs the command.
+An agent already connected to the [MCP server](#mcp-server) finds the same guide with `search-docs` and reads it with `get-docs-page`, as `cli/install.md`. Clients that list MCP prompts also offer it as the `install` prompt, which Claude Code shows as `/mcp__static-bloom__install`.
 
 ## AGENTS.md index
 
@@ -62,31 +47,33 @@ Claude Code reads `CLAUDE.md`: add the line `@AGENTS.md` to it, or write the ind
 
 ## Agent skill
 
-The `static-bloom` skill teaches an agent the workflow: read the installed docs first, pick the packages for the stack, and follow the conventions (flavors, role colors, the `sb-` and `Sb` prefixes, `SbProvider`, the in-game constraints).
+The `static-bloom` skill teaches an agent the workflow: read the installed docs first, pick the packages for the stack, and follow the conventions (flavors, role colors, the `sb-` and `Sb` prefixes, `SbProvider`).
 
-The skill ships inside `@static-bloom/css`, so `npx skills sync` links it from `node_modules` and it updates with Static Bloom:
+{/* theme:static-bloom */}
+
+It also knows the constraints of OPEN//77 in-game pages. The [skills CLI](https://github.com/vercel-labs/skills) installs it from the GitHub repository for Claude Code, Codex, Cursor, OpenCode and many other agents:
 
 ```sh
-npx skills sync
+npx -y skills add fmauNeko/static-bloom --skill static-bloom
 ```
 
-The [skills CLI](https://github.com/vercel-labs/skills) installs it for Claude Code, Codex, Cursor, OpenCode and many other agents.
+{/* /theme */}
 
-<Aside>
-  `npx skills add fmauNeko/static-bloom` installs the skill from the GitHub repository instead. The
-  repository is private, so this works only for people with access to it; everyone else uses `npx
-  skills sync` in a project that installs `@static-bloom/css`.
-</Aside>
+The skill ships inside `@static-bloom/css`, so `npx -y skills sync -y` links it from `node_modules`, and it updates with Static Bloom. The [skills CLI](https://github.com/vercel-labs/skills) links it for Claude Code, Codex, Cursor, OpenCode and many other agents.
+
+```sh
+npx -y skills sync -y
+```
 
 ## MCP server
 
-The [Model Context Protocol](https://modelcontextprotocol.io) server gives agents tools to search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`). Static Bloom hosts it at `https://static-bloom.dissidence.ovh/mcp`, behind the same sign-in as this site, so an agent needs one configuration entry with the server's OAuth client ID, and nothing installed:
+The [Model Context Protocol](https://modelcontextprotocol.io) server gives agents tools to search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`). Static Bloom hosts it at `https://static-bloom.dissidence.ovh/mcp`, so an agent needs one configuration entry and nothing installed:
 
 ```sh
-claude mcp add --transport http --client-id 402675318063694258 static-bloom https://static-bloom.dissidence.ovh/mcp
+claude mcp add --transport http static-bloom https://static-bloom.dissidence.ovh/mcp
 ```
 
-`npx @static-bloom/cli mcp` runs the same server on your machine over stdio, with the docs of the CLI's own version; it runs outside any project, so it needs the [registry access](#registry-access) above in your user `.npmrc`. [MCP server](/getting-started/mcp/) has the setup for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed, JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop.
+`npx @static-bloom/cli mcp` runs the same server on your machine over stdio, with the docs of the CLI's own version. [MCP server](/getting-started/mcp/) has the setup for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed, JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop.
 
 ## llms.txt
 
@@ -100,4 +87,4 @@ This site serves the same docs for language models, following [llmstxt.org](http
 - `/llms/<package>/<file>.md`, such as [`/llms/vue/index.md`](/llms/vue/index.md): one file
 - [`/llms/cli/index.md`](/llms/cli/index.md) and [`/llms/cli/mcp.md`](/llms/cli/mcp.md): this page and [MCP server](/getting-started/mcp/), as Markdown
 
-Like the rest of this site, they need a sign-in, so a chat assistant or another tool cannot fetch them by URL: open one in your browser and paste it into the chat, or give agents the [MCP server](#mcp-server), which serves the same docs.
+Paste one of these URLs into a chat, or give it to any tool that reads llms.txt.

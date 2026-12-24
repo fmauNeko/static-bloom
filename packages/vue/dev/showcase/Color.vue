@@ -16,11 +16,11 @@ const paint = ref<string | Color>('#fd65b2')
 const dye = ref<string | Color>('#b580ff99')
 const neon = ref('#66e6ba')
 const presets = [
-  { value: '#fd65b2', label: 'Plasma pink' },
+  { value: '#fd65b2', label: 'Plasma' },
   { value: '#b580ff', label: 'Ultraviolet' },
-  { value: '#66e6ba', label: 'Coolant green' },
-  { value: '#ffa73e', label: 'Sodium orange' },
-  { value: '#59a7ff', label: 'Ion blue' },
+  { value: '#66e6ba', label: 'Coolant' },
+  { value: '#ffa73e', label: 'Sodium' },
+  { value: '#59a7ff', label: 'Ion' },
   { value: '#a1ee5480', label: 'Half-opacity acid' },
 ] as const
 const channels = ['hue', 'saturation', 'lightness', 'alpha'] as const

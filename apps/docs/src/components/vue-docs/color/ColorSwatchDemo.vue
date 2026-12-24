@@ -12,10 +12,10 @@ const sizes = ['sm', 'md', 'lg'] as const
         :key="size"
         color="#ffa73e"
         :size="size"
-        :label="`Sodium orange, ${size}`"
+        :label="`Sodium, ${size}`"
       />
-      <SbColorSwatch color="#ffa73e" size="lg" shape="square" label="Sodium orange, square" />
-      <SbColorSwatch color="#59a7ff80" size="lg" label="Ion blue at half opacity" />
+      <SbColorSwatch color="#ffa73e" size="lg" shape="square" label="Sodium, square" />
+      <SbColorSwatch color="#59a7ff80" size="lg" label="Ion at half opacity" />
     </div>
   </SbProvider>
 </template>

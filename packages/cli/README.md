@@ -12,28 +12,18 @@ its exact version in `dist/docs/`; this CLI points agents at them in two ways:
 Its own `dist/docs/` holds the install guide that agents follow to add Static Bloom to a project
 and set these tools up, next to the AI tools and MCP setup pages of the documentation site.
 
-The packages are private, on Pkgly. Before you run the `npx` commands below, including those in
-the local MCP client configurations, map the scope in your project or user `.npmrc` and set
-`PKGLY_NPM_TOKEN` to a token that can read it:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
 ## Install guide
 
 `dist/docs/install.md` is a task list for coding agents: it finds the project's package manager,
-workspace and stack, maps the registry, installs and wires the matching `@static-bloom/*`
-packages, then sets up the AGENTS.md index, the MCP server and the agent skill. The docs site
-needs a sign-in, so agents get the guide from the MCP server: as its `install` prompt
-(`/mcp__static-bloom__install` in Claude Code), or on request:
+workspace and stack, installs and wires the matching `@static-bloom/*` packages, then sets up the
+AGENTS.md index, the MCP server and the agent skill. Give it to an agent in any project:
 
 ```text
-Read cli/install.md with the Static Bloom MCP server's get-docs-page tool and follow it to add Static Bloom to this project.
+Follow https://static-bloom.dissidence.ovh/install.md to add Static Bloom to this project.
 ```
 
-The docs site also serves it at `/install.md`, to open signed in and paste into a chat.
+The MCP server serves it too, as `cli/install.md` and as its `install` prompt
+(`/mcp__static-bloom__install` in Claude Code).
 
 ## AGENTS.md index
 
@@ -77,16 +67,15 @@ command prints a reminder when it finds a `CLAUDE.md` that does not mention `AGE
 ## MCP server
 
 The same docs over the Model Context Protocol, for agents that prefer tools. Static Bloom hosts the
-server at `https://static-bloom.dissidence.ovh/mcp` (Streamable HTTP, behind the Dissidence SSO),
-so an agent that takes an OAuth client ID needs one configuration entry and nothing installed:
+server at `https://static-bloom.dissidence.ovh/mcp` (Streamable HTTP, no sign-in), so most agents
+need one configuration entry and nothing installed:
 
 ```sh
-claude mcp add --transport http --client-id 402675318063694258 static-bloom https://static-bloom.dissidence.ovh/mcp
+claude mcp add --transport http static-bloom https://static-bloom.dissidence.ovh/mcp
 ```
 
 The CLI runs the same server on your machine, with the docs of its own version bundled, so it
-works outside any project. An agent starts it outside your project, so put the scope mapping above
-in your user `~/.npmrc`:
+works outside any project:
 
 ```sh
 npx @static-bloom/cli mcp          # stdio, for an agent that starts the server itself
@@ -103,7 +92,8 @@ The HTTP server keeps no session and answers `/healthz` for health checks. On a 
 it refuses any `Host` or `Origin` header that is not loopback, so a web page cannot reach it
 through DNS rebinding.
 
-With `STATIC_BLOOM_OAUTH_ISSUER` set, the HTTP server makes agents sign in: it publishes its OAuth
+To host a server that makes agents sign in, set `STATIC_BLOOM_OAUTH_ISSUER`: the HTTP server then
+makes agents sign in: it publishes its OAuth
 protected resource metadata (RFC 9728) at `/.well-known/oauth-protected-resource/mcp`, answers a
 request without a valid access token with a `401` challenge, and checks each token with the
 authorization server's introspection endpoint (RFC 7662). `static-bloom --help` lists the
@@ -111,10 +101,8 @@ variables, and
 [MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/#run-your-own-server)
 explains them.
 
-The `pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp` image runs the HTTP server,
-with the docs of the repository's `main` branch. It is private: run `docker login
-pkg.dissidence.ovh` with any username and a Pkgly token that can read `static-bloom-docker`, then
-`docker run --rm -p 8080:8080 pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp`.
+The `ghcr.io/fmauneko/static-bloom-mcp` image runs the HTTP server, with the docs of the
+repository's `main` branch: `docker run --rm -p 8080:8080 ghcr.io/fmauneko/static-bloom-mcp`.
 
 [MCP server](https://static-bloom.dissidence.ovh/getting-started/mcp/) has the hosted and local
 setup for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed,

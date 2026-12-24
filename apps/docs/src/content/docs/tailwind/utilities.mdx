@@ -26,7 +26,7 @@ The theme adds the Static Bloom effects as Tailwind utilities. Every example on 
 <div class="rounded-lg border border-sb-ion/60 glow glow-ion">…</div>
 ```
 
-Its strength, `--sb-glow-strength`, is 1 on dark flavors and 0.35 on Daybreak, where a full glow would smudge. Glow is an effect, not elevation: it sets `box-shadow`, so it replaces a `shadow-*` on the same element.
+Its strength, `--sb-glow-strength`, is 1 on dark flavors and lower on Daybreak, where a full glow would smudge. Glow is an effect, not elevation: it sets `box-shadow`, so it replaces a `shadow-*` on the same element.
 
 ## Text glow
 
@@ -46,7 +46,7 @@ Keep text glow for short labels and headings; body text stays crisp without it.
 
 ## Bloom gradient
 
-`bg-bloom` paints `--sb-gradient-bloom` (135°, plasma to ultraviolet). `text-bloom` clips the same gradient to the glyphs and makes the text color transparent, so do not combine it with a `text-*` color.
+`bg-bloom` paints `--sb-gradient-bloom`, the 135° signature gradient. `text-bloom` clips the same gradient to the glyphs and makes the text color transparent, so do not combine it with a `text-*` color.
 
 <Demo layout="stack" label="Bloom gradient utilities">
   <p class="font-display text-5xl font-bold tracking-tight text-bloom">text-bloom</p>
@@ -94,7 +94,13 @@ All three, like `bg-bloom`, set `background-image`, so only one of them applies 
 
 ## Glass
 
-`glass` fills an element with `--sb-glass` (`base` at 88%) and blurs what is behind it by `--sb-blur-md`, for panels over game imagery (here a busy stand-in). How legible text stays depends on the flavor and the scene: see [HUD legibility](/open77/hud-patterns/#legibility-over-the-game).
+`glass` fills an element with `--sb-glass` (`base` at 88%) and blurs what is behind it by `--sb-blur-md`, for panels over imagery (here a busy stand-in). How legible text stays depends on the flavor and the scene.
+
+{/* theme:static-bloom */}
+
+See [HUD legibility](/open77/hud-patterns/#legibility-over-the-game).
+
+{/* /theme */}
 
 <Demo backdrop="game" label="Glass over a busy backdrop">
   <div class="glass rounded-lg border border-line px-5 py-4 font-semibold">glass</div>

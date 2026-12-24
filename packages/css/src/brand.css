@@ -1,0 +1,90 @@
+/* The tokens that carry the identity next to the palette: another theme replaces this file.
+   Fonts, tracking, radii and motion sit on :root. The motif tokens that read a flavor or accent
+   color (the signature gradient, the glow, the scanlines) are re-declared on every scope that can
+   change one, because a var() resolves on the element that declares it. */
+@layer theme {
+  :root {
+    /* Fonts */
+    --sb-font-display: 'Oxanium Variable', 'Oxanium', ui-sans-serif, system-ui, sans-serif;
+    --sb-font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --sb-font-mono:
+      'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+    /* Tracking */
+    --sb-tracking-tighter: -0.02em;
+    --sb-tracking-tight: -0.01em;
+    --sb-tracking-normal: 0;
+    --sb-tracking-wide: 0.04em;
+    --sb-tracking-wider: 0.08em;
+    --sb-tracking-widest: 0.2em;
+
+    /* Radius */
+    --sb-radius-xs: 2px;
+    --sb-radius-sm: 4px;
+    --sb-radius-md: 6px;
+    --sb-radius-lg: 10px;
+    --sb-radius-xl: 14px;
+    --sb-radius-2xl: 20px;
+    --sb-radius-full: 9999px;
+
+    /* Motion */
+    --sb-duration-instant: 75ms;
+    --sb-duration-fast: 150ms;
+    --sb-duration-base: 220ms;
+    --sb-duration-slow: 350ms;
+    --sb-duration-slower: 500ms;
+    --sb-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --sb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --sb-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --sb-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
+  }
+
+  :root,
+  [data-flavor],
+  [data-accent] {
+    /* The signature gradient: plasma to ultraviolet, whatever the accent. */
+    --sb-gradient-bloom: linear-gradient(135deg, var(--sb-plasma), var(--sb-ultraviolet));
+
+    /* Glow is full-strength on dark flavors and dimmed to .35 on Daybreak; the palette exposes
+       --sb-flavor-dark as 1 (dark) or 0 (light). */
+    --sb-glow-color: var(--sb-primary);
+    --sb-glow-strength: calc(0.35 + 0.65 * var(--sb-flavor-dark));
+
+    --sb-scanlines: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2px,
+      color-mix(in oklab, var(--sb-shadow-color) calc(8% + 8% * var(--sb-flavor-dark)), transparent)
+        2px 3px
+    );
+  }
+
+  /* Glow ("bloom"). Declared on every element so that setting --sb-glow-color on an element
+     (via .sb-glow-<accent>, a component, or inline style) rebuilds the shadow on that element
+     instead of inheriting a shadow already resolved against the root's glow color. */
+  *,
+  ::before,
+  ::after {
+    --sb-glow-sm:
+      0 0 6px
+        color-mix(in oklab, var(--sb-glow-color) calc(45% * var(--sb-glow-strength)), transparent),
+      0 0 14px
+        color-mix(in oklab, var(--sb-glow-color) calc(22% * var(--sb-glow-strength)), transparent);
+    --sb-glow-md:
+      0 0 10px
+        color-mix(in oklab, var(--sb-glow-color) calc(55% * var(--sb-glow-strength)), transparent),
+      0 0 28px
+        color-mix(in oklab, var(--sb-glow-color) calc(30% * var(--sb-glow-strength)), transparent);
+    --sb-glow-lg:
+      0 0 16px
+        color-mix(in oklab, var(--sb-glow-color) calc(60% * var(--sb-glow-strength)), transparent),
+      0 0 44px
+        color-mix(in oklab, var(--sb-glow-color) calc(36% * var(--sb-glow-strength)), transparent),
+      0 0 90px
+        color-mix(in oklab, var(--sb-glow-color) calc(20% * var(--sb-glow-strength)), transparent);
+    --sb-text-glow:
+      0 0 6px
+        color-mix(in oklab, var(--sb-glow-color) calc(70% * var(--sb-glow-strength)), transparent),
+      0 0 20px
+        color-mix(in oklab, var(--sb-glow-color) calc(40% * var(--sb-glow-strength)), transparent);
+  }
+}

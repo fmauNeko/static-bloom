@@ -1,4 +1,0 @@
-self-hosted-runner:
-  # The Actions Runner Controller scale set deployed from the IaC repository (apps/arc).
-  labels:
-    - arc-static-bloom

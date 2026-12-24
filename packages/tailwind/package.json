@@ -18,12 +18,13 @@
     "url": "git+https://github.com/fmauNeko/static-bloom.git",
     "directory": "packages/tailwind"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist",
     "index.css",
+    "motifs.css",
     "theme.css"
   ],
   "skills": [
@@ -58,6 +59,6 @@
     "vitest": "catalog:"
   },
   "publishConfig": {
-    "registry": "https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
+    "access": "public"
   }
 }

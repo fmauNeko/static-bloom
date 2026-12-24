@@ -12,7 +12,7 @@ import {
 import { tooltip } from '../../../theme/tooltip'
 import { cn } from '../../../utils'
 
-/** DOM-rendered tooltip (never a `title=` attribute, which OPEN//77 CEF pages cannot rely on). */
+/** DOM-rendered tooltip (never a `title=` attribute, which embedded browsers cannot rely on). */
 export interface SbTooltipContentProps extends TooltipContentProps {
   class?: HTMLAttributes['class']
   /** Draw an arrow pointing at the trigger. @default true */

@@ -1,0 +1,24 @@
+---
+import RelayTable from './RelayTable.vue'
+import { relays } from './relays'
+
+const draining = relays.filter((relay) => relay.state === 'Draining').length
+---
+
+<section class="showcase-section showcase-section-sunken" id="relays" aria-labelledby="relays-title">
+  <div class="nw-container">
+    <div class="nw-cluster nw-cluster-between head">
+      <h2 class="nw-h2" id="relays-title">Relays in this network</h2>
+      <span class="nw-badge nw-badge-md nw-badge-soft nw-badge-warning nw-badge-dot">
+        {draining} of {relays.length} draining
+      </span>
+    </div>
+    <RelayTable client:visible />
+  </div>
+</section>
+
+<style>
+  .head {
+    margin-block-end: var(--nw-space-8);
+  }
+</style>

@@ -1,0 +1,68 @@
+{
+  "names": {
+    "Static Bloom": "Nyxwire",
+    "static-bloom": "nyxwire",
+    "StaticBloom": "Nyxwire",
+    "staticBloom": "nyxwire",
+    "static_bloom": "nyxwire",
+    "STATIC_BLOOM": "NYXWIRE",
+    "STATIC-BLOOM": "NYXWIRE",
+    "Static bloom": "Nyxwire",
+    "Oxanium": "Space Grotesk",
+    "oxanium": "space-grotesk",
+    "Geist": "Inter",
+    "geist": "inter",
+    "JetBrains Mono": "Martian Mono",
+    "jetbrains-mono": "martian-mono"
+  },
+  "prefix": {
+    "Sb": "Nw",
+    "sb": "nw",
+    "SB": "NW"
+  },
+  "flavors": {
+    "dusk": "twilight",
+    "midnight": "nocturne",
+    "blackout": "abyss",
+    "daybreak": "lumen"
+  },
+  "accents": {
+    "plasma": "indigo",
+    "laser": "alarm",
+    "ember": "flare",
+    "sodium": "volt",
+    "halogen": "iris",
+    "acid": "matrix",
+    "coolant": "circuit",
+    "frost": "ice",
+    "ion": "arc",
+    "ultraviolet": "synth",
+    "orchid": "flux",
+    "chrome": "steel"
+  },
+  "keep": [
+    "github.com/fmauNeko/static-bloom",
+    "fmauNeko/static-bloom",
+    "Desktop Chrome",
+    "chrome: 111",
+    "@fontsource-variable/oxanium",
+    "@fontsource-variable/geist",
+    "@fontsource-variable/jetbrains-mono",
+    "Chrome 111",
+    "page chrome",
+    "app chrome"
+  ],
+  "exclude": [
+    ".github/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "apps/playground/",
+    "renovate.json",
+    "themes/",
+    "apps/docs/src/content/docs/open77/",
+    "apps/docs/src/pages/showcase.astro",
+    "apps/docs/src/components/showcase/",
+    "apps/docs/src/styles/showcase.css"
+  ]
+}

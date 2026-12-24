@@ -1,6 +1,6 @@
 ---
 name: static-bloom
-description: Builds and styles interfaces with Static Bloom, the neon design system for OPEN//77 servers, shipped as plain CSS (sb-* classes), a Tailwind CSS v4 theme, Vue 3 components (Sb*, built on Reka UI), an Astro integration and a Starlight theme. Use when a project depends on an @static-bloom/* package, or when asked to add Static Bloom to a project or to build, style or theme a website or an OPEN//77 in-game WebUI page with it.
+description: Builds and styles interfaces with Static Bloom, a neon design system shipped as plain CSS (sb-* classes), a Tailwind CSS v4 theme, Vue 3 components (Sb*, built on Reka UI), an Astro integration and a Starlight theme. Use when a project depends on an @static-bloom/* package, or when asked to add Static Bloom to a project or to build, style or theme a website or another UI with it.
 ---
 
 # Static Bloom
@@ -16,25 +16,21 @@ code.
 2. Open `node_modules/@static-bloom/<package>/dist/docs/index.md` for each one. It covers setup
    and conventions, and lists the package's other doc files.
 3. Before you use a component or a topic, open its file, such as
-   `node_modules/@static-bloom/vue/dist/docs/components/dialog.md`. For an OPEN//77 in-game page,
-   read `open77/in-game.md` in the css, tailwind or vue docs first.
+   `node_modules/@static-bloom/vue/dist/docs/components/dialog.md`.
+
+<!-- theme:static-bloom -->
+
+For an OPEN//77 in-game page, read `open77/in-game.md` in the css, tailwind or vue docs first.
+
+<!-- /theme -->
 
 A "Static Bloom docs index" block in `AGENTS.md` lists the same files; `npx @static-bloom/cli agents-md`
-writes it, and the block's CHECK FIRST line tells you when to run that again. The MCP server serves
-the same docs: `npx @static-bloom/cli mcp` runs it on your machine, and
-https://static-bloom.dissidence.ovh/mcp hosts it behind a sign-in. When the project has no Static
-Bloom package yet, follow the install guide, `cli/install.md` on the MCP server (also its `install`
-prompt): it maps the registry, installs the packages for the stack and sets up the AGENTS.md index,
-the MCP server and this skill. The docs site and its llms.txt need a browser sign-in, so an agent
-cannot fetch them.
-
-The packages are private, on Pkgly. Installing them, and running `npx @static-bloom/cli`, needs an
-`.npmrc` that maps the scope, and a token that can read it:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
+writes it, and the block's CHECK FIRST line tells you when to run that again. The MCP server at
+https://static-bloom.dissidence.ovh/mcp, or `npx @static-bloom/cli mcp` on your machine, serves the
+docs over MCP. When the project has no Static Bloom package yet, follow the install guide,
+https://static-bloom.dissidence.ovh/install.md (`cli/install.md` on the MCP server, also its
+`install` prompt): it installs the packages for the stack and sets up the AGENTS.md index, the MCP
+server and this skill.
 
 ## Pick the packages
 
@@ -69,6 +65,8 @@ The packages are private, on Pkgly. Installing them, and running `npx @static-bl
 - Merge classes with `cn()` from `@static-bloom/tailwind/merge`, so your utilities replace a
   component's own instead of fighting them.
 
+<!-- theme:static-bloom -->
+
 ## OPEN//77 in-game pages
 
 OPEN//77 draws each WebUI page in an embedded Chromium over the game window.
@@ -89,12 +87,13 @@ OPEN//77 draws each WebUI page in an embedded Chromium over the game window.
   `window.Open77?.ready()` after mounting.
 - `open77/resource-template.md` in the vue docs packages a Vite app as a resource.
 
+<!-- /theme -->
+
 ## Workflow
 
 1. Detect the stack and the installed `@static-bloom/*` packages, and add the missing ones from
    the table. In a project without Static Bloom, follow the install guide instead.
-2. Read each package's `dist/docs/index.md`, then the files of the components you will use, and
-   `open77/in-game.md` for an in-game page.
+2. Read each package's `dist/docs/index.md`, then the files of the components you will use.
 3. Write the code with documented names only: a prop, part or class that the docs do not list
    does not exist.
 4. Check the result: type-check Vue code with `vue-tsc --noEmit`, and make sure every `sb-*`

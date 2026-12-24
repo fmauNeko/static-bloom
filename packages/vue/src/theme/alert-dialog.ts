@@ -1,6 +1,7 @@
 import type { VariantProps } from 'tailwind-variants'
 import { tv } from '../utils'
 import { modalOverlay, modalParts, modalSurface } from './dialog'
+import { motif } from './motif'
 
 /*
  * Alert dialog = the dialog panel without a close button (the user must pick an action).
@@ -20,8 +21,9 @@ export const alertDialog = tv({
     overlay: modalOverlay,
     content: [
       modalSurface,
-      'fixed inset-0 m-auto h-fit max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] rounded-xl border',
-      'before:inset-x-0 before:top-0 before:h-px',
+      'fixed inset-0 m-auto h-fit max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)]',
+      motif.modal,
+      'after:inset-x-0 after:top-0 after:h-px',
       'data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out',
     ],
     header: [modalParts.header, 'gap-2'],
@@ -45,31 +47,31 @@ export const alertDialog = tv({
           'bg-primary text-on-primary glow-primary hover:bg-[color-mix(in_oklab,var(--sb-primary)_86%,var(--sb-fg))]',
       },
       secondary: {
-        content: 'before:bg-none before:bg-secondary before:glow-secondary',
+        content: 'after:bg-none after:bg-secondary after:glow-secondary',
         action:
           'bg-secondary text-on-secondary glow-secondary hover:bg-[color-mix(in_oklab,var(--sb-secondary)_86%,var(--sb-fg))]',
       },
       neutral: {
-        content: 'before:bg-none before:bg-line-bright before:shadow-none',
+        content: 'after:bg-none after:bg-line-bright after:shadow-none',
         action: 'bg-fg text-canvas glow-fg hover:bg-fg/90',
       },
       info: {
-        content: 'before:bg-none before:bg-info before:glow-info',
+        content: 'after:bg-none after:bg-info after:glow-info',
         action:
           'bg-info text-on-info glow-info hover:bg-[color-mix(in_oklab,var(--sb-info)_86%,var(--sb-fg))]',
       },
       success: {
-        content: 'before:bg-none before:bg-success before:glow-success',
+        content: 'after:bg-none after:bg-success after:glow-success',
         action:
           'bg-success text-on-success glow-success hover:bg-[color-mix(in_oklab,var(--sb-success)_86%,var(--sb-fg))]',
       },
       warning: {
-        content: 'before:bg-none before:bg-warning before:glow-warning',
+        content: 'after:bg-none after:bg-warning after:glow-warning',
         action:
           'bg-warning text-on-warning glow-warning hover:bg-[color-mix(in_oklab,var(--sb-warning)_86%,var(--sb-fg))]',
       },
       danger: {
-        content: 'before:bg-none before:bg-danger before:glow-danger',
+        content: 'after:bg-none after:bg-danger after:glow-danger',
         action:
           'bg-danger text-on-danger glow-danger hover:bg-[color-mix(in_oklab,var(--sb-danger)_86%,var(--sb-fg))]',
       },

@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 .locks/
+.themes/
 coverage/
 test-results/
 __screenshots__/

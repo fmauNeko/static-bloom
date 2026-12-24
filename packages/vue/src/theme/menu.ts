@@ -1,5 +1,6 @@
 import type { VariantProps } from 'tailwind-variants'
 import { tv } from '../utils'
+import { motif } from './motif'
 
 /*
  * Menu surface + items shared by SbDropdownMenu, SbContextMenu and SbMenubar
@@ -11,7 +12,8 @@ export const menu = tv({
   slots: {
     content: [
       'z-(--sb-z-popover) max-h-(--reka-popper-available-height) min-w-48 max-w-[min(20rem,calc(100vw-2rem))] overflow-x-hidden overflow-y-auto',
-      'rounded-md border border-line bg-panel p-1 font-sans text-sm leading-(--sb-leading-snug) text-fg shadow-overlay outline-none',
+      motif.floating,
+      'p-1 font-sans text-sm leading-(--sb-leading-snug) text-fg outline-none',
       'origin-(--reka-popper-transform-origin) [scrollbar-color:var(--sb-line-strong)_transparent] [scrollbar-width:thin]',
       'data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out motion-reduce:animate-none motion-reduce:transition-none',
     ],
@@ -48,7 +50,7 @@ export const menu = tv({
     },
     variant: {
       solid: {},
-      glass: { content: 'glass' },
+      glass: { content: motif.floatingGlass },
     },
   },
   defaultVariants: { intent: 'default', inset: false, variant: 'solid' },

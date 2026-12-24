@@ -1,0 +1,106 @@
+---
+const steps = [
+  {
+    title: 'Download the CLI',
+    body: 'One binary for Linux, macOS and Windows.',
+    command: 'curl -fsSL https://patchbay.example/install.sh | sh',
+  },
+  {
+    title: 'Join a network',
+    body: 'Sign in and choose the network you operate.',
+    command: 'patchbay login --network edge-eu',
+  },
+  {
+    title: 'Apply a route',
+    body: 'Patchbay prints the plan before it changes a relay.',
+    command: 'patchbay route apply edge-eu.route',
+  },
+]
+---
+
+<section class="showcase-section showcase-section-sunken" id="install" aria-labelledby="install-title">
+  <div class="nw-container nw-container-md">
+    <div class="showcase-head">
+      <h2 class="nw-h2" id="install-title">Install the CLI</h2>
+    </div>
+    <ol class="steps">
+      {
+        steps.map((step) => (
+          <li>
+            <h3 class="step-title">{step.title}</h3>
+            <p class="step-body">{step.body}</p>
+            <pre class="nw-pre nw-pre-sm nw-pre-terminal nw-pre-wrap"><code><span class="nw-prompt">{step.command}</span></code></pre>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="note">Patchbay is fictional, so these commands are examples and install nothing.</p>
+  </div>
+</section>
+
+<style>
+  /* Numbered steps on one line, each marker a cut-corner chip. */
+  .steps {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    position: relative;
+    display: grid;
+    gap: var(--nw-space-1);
+    padding-block-end: var(--nw-space-8);
+    padding-inline-start: 3.5rem;
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    --nw-cut: 0.5rem;
+
+    content: counter(step);
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-sm);
+    font-weight: 600;
+    color: var(--nw-on-primary);
+    background-color: var(--nw-primary);
+    clip-path: var(--nw-cut-path);
+  }
+
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block: 2.75rem 0.5rem;
+    inset-inline-start: 1.125rem;
+    border-inline-start: 1px solid var(--nw-line-strong);
+  }
+
+  .step-title,
+  .step-body {
+    margin: 0;
+  }
+
+  .step-title {
+    font-size: var(--nw-text-lg);
+  }
+
+  .step-body {
+    margin-block-end: var(--nw-space-2);
+    color: var(--nw-fg-muted);
+  }
+
+  .note {
+    margin: 0;
+    font-size: var(--nw-text-sm);
+    color: var(--nw-fg-muted);
+  }
+</style>

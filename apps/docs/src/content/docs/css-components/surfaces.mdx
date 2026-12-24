@@ -76,7 +76,7 @@ export const hud = `<section class="sb-hud-panel sb-scanlines">
       <button type="button" class="sb-btn sb-btn-ghost sb-btn-icon sb-btn-xs" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
   </header>
-  <div class="sb-hud-panel-body">Glass fill, corner brackets and scanlines.</div>
+  <div class="sb-hud-panel-body">The frame with scanlines on top.</div>
   <footer class="sb-hud-panel-footer">sb-hud-panel + sb-scanlines</footer>
 </section>
 <section class="sb-hud-panel sb-hud-panel-info sb-hud-panel-compact">
@@ -89,7 +89,7 @@ export const hud = `<section class="sb-hud-panel sb-scanlines">
 </section>
 <section class="sb-hud-panel sb-hud-panel-warning sb-hud-panel-no-brackets">
   <header class="sb-hud-panel-header"><h3 class="sb-hud-panel-title">Heat</h3></header>
-  <div class="sb-hud-panel-body">No-brackets drops the corner ticks.</div>
+  <div class="sb-hud-panel-body">No-brackets leaves a plain panel.</div>
 </section>
 <section class="sb-hud-panel sb-hud-panel-success">
   <header class="sb-hud-panel-header"><h3 class="sb-hud-panel-title">Job done</h3></header>
@@ -106,9 +106,9 @@ export const hud = `<section class="sb-hud-panel sb-scanlines">
 
 export const accordion = `<div class="sb-accordion">
   <details name="faq" open>
-    <summary>What renders in-game?</summary>
+    <summary>What renders natively?</summary>
     <div class="sb-accordion-content">
-      <p>Every page is a bundled Chromium overlay. Native dialog, popover and details elements live in the page DOM and render fine.</p>
+      <p>Native dialog, popover and details elements live in the page DOM and render fine.</p>
     </div>
   </details>
   <details name="faq">
@@ -180,33 +180,45 @@ A card groups related content on a raised panel: a hairline border, a large radi
 
 An interactive card also shows the selected look when it carries `aria-selected="true"` or `aria-pressed="true"`, so toggle those attributes instead of the class when the card is a choice.
 
-<CssDemo label="Glass card over game imagery" code={cardGlass} backdrop="game" />
+<CssDemo label="Glass card over imagery" code={cardGlass} backdrop="game" />
 
 ## .sb-hud-panel
 
-The in-game overlay frame: a glass fill with a backdrop blur for panels over game footage, a tube hairline and four L-shaped corner brackets in the accent color. Pair it with `sb-scanlines` for a screen texture. How legible its text stays depends on the flavor and the scene: see [HUD legibility](/open77/hud-patterns/#legibility-over-the-game).
+The overlay frame, for panels over imagery. Pair it with `sb-scanlines` for a screen texture. How legible its text stays depends on the flavor and the scene.
+
+{/* theme:static-bloom */}
+
+It has a glass fill with a backdrop blur, a tube hairline and four L-shaped corner brackets in the accent color. See [HUD legibility](/open77/hud-patterns/#legibility-over-the-game).
+
+{/* /theme */}
 
 <CssDemo label="HUD panels" code={hud} layout="grid" backdrop="game" />
 
-| Class                                                                            | Effect                                                                                                                                |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `sb-hud-panel`                                                                   | The frame. Accent is the active primary.                                                                                              |
-| `sb-hud-panel-header`                                                            | Header row.                                                                                                                           |
-| `sb-hud-panel-title`                                                             | Panel title in the accent color, uppercase mono, with a leading dot; use a heading element.                                           |
-| `sb-hud-panel-actions`                                                           | Right-aligned controls in the header.                                                                                                 |
-| `sb-hud-panel-body`                                                              | Content area.                                                                                                                         |
-| `sb-hud-panel-footer`                                                            | Footer line.                                                                                                                          |
-| `sb-hud-panel-info`, `-secondary`, `-success`, `-warning`, `-danger`, `-neutral` | Re-colors the brackets, hairline, title and bloom (neutral uses chrome).                                                              |
-| `sb-hud-panel-compact`                                                           | Tighter padding.                                                                                                                      |
-| `sb-hud-panel-solid`                                                             | Opaque sunken-canvas fill and no blur, for pages without a backdrop.                                                                  |
-| `sb-hud-panel-no-brackets`                                                       | Hides the corner brackets.                                                                                                            |
-| `sb-hud-panel-alarm`                                                             | Pulses the bloom for urgent states (stops under reduced motion).                                                                      |
-| `sb-scanlines`                                                                   | Utility from the effects set: scanline texture painted into the background.                                                           |
-| `sb-brackets`                                                                    | Utility that draws the same corner ticks on any element; see [Effect utilities](/css-components/layout-typography/#effect-utilities). |
+| Class                                                                            | Effect                                                                                                                       |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `sb-hud-panel`                                                                   | The frame. Accent is the active primary.                                                                                     |
+| `sb-hud-panel-header`                                                            | Header row.                                                                                                                  |
+| `sb-hud-panel-title`                                                             | Panel title in the accent color, uppercase mono, with a leading dot; use a heading element.                                  |
+| `sb-hud-panel-actions`                                                           | Right-aligned controls in the header.                                                                                        |
+| `sb-hud-panel-body`                                                              | Content area.                                                                                                                |
+| `sb-hud-panel-footer`                                                            | Footer line.                                                                                                                 |
+| `sb-hud-panel-info`, `-secondary`, `-success`, `-warning`, `-danger`, `-neutral` | Re-colors the frame, title and bloom (neutral uses chrome).                                                                  |
+| `sb-hud-panel-compact`                                                           | Tighter padding.                                                                                                             |
+| `sb-hud-panel-solid`                                                             | Opaque sunken-canvas fill, for pages without a backdrop.                                                                     |
+| `sb-hud-panel-no-brackets`                                                       | Drops the frame motif around the panel.                                                                                      |
+| `sb-hud-panel-alarm`                                                             | Pulses the bloom for urgent states (stops under reduced motion).                                                             |
+| `sb-scanlines`                                                                   | Utility from the effects set: scanline texture painted into the background.                                                  |
+| `sb-brackets`                                                                    | Utility that draws corner ticks on any element; see [Effect utilities](/css-components/layout-typography/#effect-utilities). |
 
-:::note[In-game]
-The HUD panel's glass depends on a backdrop to blur. Over a transparent in-game page it blurs the game itself, which is the intended look. Where there is nothing behind the panel to blur, `sb-hud-panel-solid` gives an opaque fill.
+:::note[Backdrop]
+The HUD panel's glass depends on a backdrop to blur. Where there is nothing behind the panel to blur, `sb-hud-panel-solid` gives an opaque fill.
 :::
+
+{/* theme:static-bloom */}
+
+Over a transparent in-game page the glass blurs the game itself, which is the intended look.
+
+{/* /theme */}
 
 ## .sb-accordion
 

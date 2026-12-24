@@ -14,9 +14,9 @@
   },
   "packageRules": [
     {
-      "description": "CI pins the site and MCP images to every build it pushes, in deploy/kubernetes/kustomization.yaml",
+      "description": "CI pins the images of both themes to every build it pushes, in deploy/kubernetes and deploy/nyxwire",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/**"],
+      "matchPackageNames": ["ghcr.io/fmauneko/**"],
       "enabled": false
     }
   ]

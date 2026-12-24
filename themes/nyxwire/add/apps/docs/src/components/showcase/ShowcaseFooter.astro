@@ -1,0 +1,63 @@
+---
+/* The footer holds the page's second flavor control: the Astro FlavorSelect, a custom element with
+   no framework runtime. It and the header's Vue select drive the same window.nyxwire runtime. */
+import FlavorSelect from '@nyxwire/astro/components/FlavorSelect.astro'
+
+const links = [
+  { href: '/', label: 'Nyxwire docs' },
+  { href: '/css-components/', label: 'CSS components' },
+  { href: '/tailwind/utilities/', label: 'Tailwind utilities' },
+  { href: '/astro/vue-islands/', label: 'Vue islands' },
+  { href: '/astro/components/', label: 'Astro components' },
+]
+---
+
+<footer class="footer">
+  <div class="nw-container bar">
+    <div class="nw-stack nw-stack-2">
+      <p class="about">Patchbay is a fictional product. This page is built with Nyxwire.</p>
+      <nav aria-label="Nyxwire documentation">
+        <ul class="nw-cluster nw-cluster-4 links">
+          {
+            links.map((link) => (
+              <li>
+                <a class="nw-link nw-link-subtle" href={link.href}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+    <FlavorSelect label="Page flavor" />
+  </div>
+</footer>
+
+<style>
+  /* No top rule: the section above ends with its own. */
+  .footer {
+    padding-block: var(--nw-space-10);
+    font-size: var(--nw-text-sm);
+    background-color: var(--nw-canvas-sunken);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--nw-space-8);
+  }
+
+  .links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about {
+    margin: 0;
+    color: var(--nw-fg-muted);
+  }
+</style>

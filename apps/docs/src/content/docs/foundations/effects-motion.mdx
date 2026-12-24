@@ -1,6 +1,6 @@
 ---
 title: Effects & motion
-description: Bloom glow, the plasma to ultraviolet gradient, static grain, scanlines, corner brackets, glass, and motion tokens that respect reduced motion.
+description: Bloom glow, the signature gradient, static grain, scanlines, corner brackets, glass, and motion tokens that respect reduced motion.
 ---
 
 import { Aside } from '@astrojs/starlight/components'
@@ -10,7 +10,7 @@ The effects are the identity: a neon tube glow called bloom, static grain, scanl
 
 ## Bloom glow
 
-Glow is a colored shadow built from `--sb-glow-color`, which defaults to the primary intent. Its strength is `--sb-glow-strength`: 1 on dark flavors, 0.35 on Daybreak, where a full glow would smudge.
+Glow is a colored shadow built from `--sb-glow-color`, which defaults to the primary intent. Its strength is `--sb-glow-strength`: 1 on dark flavors and lower on Daybreak, where a full glow would smudge.
 
 <Demo layout="grid" label="Glow sizes and colors">
   <div class="sb-docs-tile sb-docs-tile-neon sb-glow-sm">
@@ -39,7 +39,7 @@ Pick a color with `.sb-glow-<accent>` (all twelve) or `.sb-glow-<intent>` (`prim
   <p class="sb-display-sm sb-gradient-text">Static Bloom</p>
 </Demo>
 
-`.sb-text-glow` applies `--sb-text-glow`. `.sb-gradient-text` clips `--sb-gradient-bloom` (135°, plasma to ultraviolet) to the glyphs; combined with `.sb-text-glow` it switches to a drop shadow so the gradient stays crisp.
+`.sb-text-glow` applies `--sb-text-glow`. `.sb-gradient-text` clips `--sb-gradient-bloom`, the 135° signature gradient, to the glyphs; combined with `.sb-text-glow` it switches to a drop shadow so the gradient stays crisp.
 
 ## Surface effects
 
@@ -71,11 +71,17 @@ The three use different slots (`::before`, `::after`, background), so they combi
 
 ## Glass
 
-`.sb-glass` is `--sb-glass` (`base` at 88%) with a 12px backdrop blur and a hairline border, for panels over game imagery. How legible its text stays depends on the flavor and the scene: in Blackout, HUD text keeps 4.5:1 over bright, dark and neon scenes, while accent-colored text in the other flavors can dip below it ([measurements](/open77/hud-patterns/#legibility-over-the-game)).
+`.sb-glass` is `--sb-glass` (`base` at 88%) with a 12px backdrop blur and a hairline border, for panels over imagery. How legible its text stays depends on the flavor and the scene.
+
+{/* theme:static-bloom */}
+
+In Blackout, HUD text keeps 4.5:1 over bright, dark and neon scenes, while accent-colored text in the other flavors can dip below it ([measurements](/open77/hud-patterns/#legibility-over-the-game)).
+
+{/* /theme */}
 
 <Demo backdrop="game" label="Glass over a busy backdrop">
   <div class="sb-docs-tile sb-glass sb-brackets">
-    sb-glass <code>panels over game imagery</code>
+    sb-glass <code>panels over busy imagery</code>
   </div>
   <div class="sb-docs-tile sb-glass">
     Status <code>no brackets</code>

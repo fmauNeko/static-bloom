@@ -1,4 +1,5 @@
 @import '@static-bloom/css/tokens.css';
+@import './motifs.css';
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 @custom-variant light (&:where([data-theme=light], [data-theme=light] *));
 @custom-variant dusk (&:where([data-flavor=dusk], [data-flavor=dusk] *));
@@ -334,32 +335,6 @@
 }
 @utility scanlines {
   background-image: var(--sb-scanlines);
-}
-@utility brackets {
-  background-image:
-    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
-  background-size:
-    8px 1px,
-    1px 8px,
-    8px 1px,
-    1px 8px,
-    8px 1px,
-    1px 8px,
-    8px 1px,
-    1px 8px;
-  background-position:
-    top left,
-    top left,
-    top right,
-    top right,
-    bottom left,
-    bottom left,
-    bottom right,
-    bottom right;
-  background-repeat: no-repeat;
 }
 @utility bg-bloom {
   background-image: var(--sb-gradient-bloom);

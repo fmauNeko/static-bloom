@@ -1,5 +1,6 @@
 import { extendTailwindMerge, fromTheme } from 'tailwind-merge'
 import type { ConfigExtension, DefaultClassGroupIds, DefaultThemeGroupIds } from 'tailwind-merge'
+import { motifUtilities } from './motifs.js'
 
 export type StaticBloomClassGroupIds = 'sb-glow-color' | 'sb-glass' | 'sb-text-bloom'
 export type ClassDictionary = { readonly [className: string]: unknown }
@@ -44,10 +45,10 @@ export const twMergeConfig: TwMergeConfig = {
       ],
     },
     classGroups: {
-      shadow: ['glow', 'glow-sm', 'glow-lg'],
+      shadow: ['glow', 'glow-sm', 'glow-lg', ...motifUtilities.shadow],
       'text-shadow': ['text-glow'],
       'sb-glow-color': [{ glow: [fromTheme('color')], 'text-glow': [fromTheme('color')] }],
-      'bg-image': ['static', 'scanlines', 'brackets', 'bg-bloom'],
+      'bg-image': ['static', 'scanlines', 'bg-bloom', ...motifUtilities.image],
       'sb-glass': ['glass'],
       'sb-text-bloom': ['text-bloom'],
     },

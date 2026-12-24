@@ -15,11 +15,25 @@
 @import '@static-bloom/css/components.css';
 @import '@static-bloom/css/utilities.css';
 
+/* The parts of Tailwind's preflight the Vue components build on. The whole preflight would reset
+   Starlight's pages too; in the base layer, these lose to Starlight and to every component. */
 @layer base {
   *,
   ::before,
   ::after {
     border: 0 solid;
+  }
+  button {
+    padding: 0;
+    border-radius: 0;
+    color: inherit;
+    background-color: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  astro-island :is(ol, ul, menu) {
+    padding: 0;
+    list-style: none;
   }
 }
 

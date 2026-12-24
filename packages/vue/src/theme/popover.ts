@@ -1,5 +1,6 @@
 import type { VariantProps } from 'tailwind-variants'
 import { tv } from '../utils'
+import { motif } from './motif'
 
 /*
  * Floating panel from packages/css/src/components/popover.css: `bg-panel border-line rounded-md
@@ -8,14 +9,12 @@ import { tv } from '../utils'
  * drawn over game imagery. Hover cards reuse `floatingSurface`.
  */
 export const floatingSurface = [
-  'z-(--sb-z-popover) rounded-md border border-line bg-panel font-sans text-sm leading-normal text-fg shadow-overlay outline-none',
+  motif.floating,
+  'z-(--sb-z-popover) font-sans text-sm leading-normal text-fg outline-none',
   'origin-(--reka-popper-transform-origin)',
   'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
   'data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out motion-reduce:animate-none motion-reduce:transition-none',
 ].join(' ')
-
-/** Popper arrow (an open `V` path): fill matches the panel, the stroke continues its border. */
-export const floatingArrow = '-translate-y-px fill-panel stroke-line'
 
 export const popover = tv({
   slots: {
@@ -23,7 +22,7 @@ export const popover = tv({
       floatingSurface,
       'relative w-max min-w-64 max-w-[min(24rem,calc(100vw-2rem))] px-4 py-3',
     ],
-    arrow: floatingArrow,
+    arrow: motif.floatingArrow,
     close: [
       'absolute end-2 top-2 inline-flex size-7 items-center justify-center rounded-sm text-fg-subtle transition-colors duration-150 ease-standard',
       'hover:bg-panel-hover hover:text-fg [&_svg]:size-3.5',
@@ -39,7 +38,7 @@ export const popover = tv({
     },
     variant: {
       solid: {},
-      glass: { content: 'glass', arrow: 'fill-glass' },
+      glass: { content: motif.floatingGlass, arrow: 'fill-glass' },
     },
     showClose: {
       true: { content: 'pe-10' },

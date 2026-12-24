@@ -41,7 +41,7 @@ Inside Static Bloom components you rarely set `size`: the CSS sizes direct `svg`
 ## Accessibility
 
 - Lucide adds `aria-hidden="true"` automatically unless you pass an `aria-*` attribute, `role` or `title`, so an icon next to a text label is ignored by screen readers, as it should be.
-- An icon-only button needs a name on the button: `aria-label="Open map"`. Do not rely on a `title` tooltip; in-game pages cannot show them.
+- An icon-only button needs a name on the button: `aria-label="Open map"`. Do not rely on a `title` tooltip: not every browser shows them.
 - A standalone icon that carries meaning (a status, a warning) gets `role="img"` and an `aria-label`, or visible text next to it.
 
 ## Outside Vue

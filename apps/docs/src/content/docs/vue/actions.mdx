@@ -1,6 +1,6 @@
 ---
 title: Actions & HUD
-description: Buttons, display components, feedback and game HUD surfaces, with live Vue examples and source-backed API references.
+description: Buttons, display components, feedback and HUD surfaces, with live Vue examples and source-backed API references.
 sidebar:
   label: Actions & HUD
   order: 1
@@ -8,6 +8,24 @@ sidebar:
 
 import { Code } from '@astrojs/starlight/components'
 import Demo from '../../../components/Demo.astro'
+import StatDemo from '../../../components/vue-docs/actions/StatDemo.vue'
+import statSource from '../../../components/vue-docs/actions/StatDemo.vue?raw'
+import MeterDemo from '../../../components/vue-docs/actions/MeterDemo.vue'
+import meterSource from '../../../components/vue-docs/actions/MeterDemo.vue?raw'
+import ListDemo from '../../../components/vue-docs/actions/ListDemo.vue'
+import listSource from '../../../components/vue-docs/actions/ListDemo.vue?raw'
+import LayoutDemo from '../../../components/vue-docs/actions/LayoutDemo.vue'
+import layoutSource from '../../../components/vue-docs/actions/LayoutDemo.vue?raw'
+import IconButtonDemo from '../../../components/vue-docs/actions/IconButtonDemo.vue'
+import iconButtonSource from '../../../components/vue-docs/actions/IconButtonDemo.vue?raw'
+import EmptyDemo from '../../../components/vue-docs/actions/EmptyDemo.vue'
+import emptySource from '../../../components/vue-docs/actions/EmptyDemo.vue?raw'
+import DataTableDemo from '../../../components/vue-docs/actions/DataTableDemo.vue'
+import dataTableSource from '../../../components/vue-docs/actions/DataTableDemo.vue?raw'
+import CodeDemo from '../../../components/vue-docs/actions/CodeDemo.vue'
+import codeSource from '../../../components/vue-docs/actions/CodeDemo.vue?raw'
+import ChipDemo from '../../../components/vue-docs/actions/ChipDemo.vue'
+import chipSource from '../../../components/vue-docs/actions/ChipDemo.vue?raw'
 import ButtonDemo from '../../../components/vue-docs/actions/ButtonDemo.vue'
 import buttonSource from '../../../components/vue-docs/actions/ButtonDemo.vue?raw'
 import ToggleDemo from '../../../components/vue-docs/actions/ToggleDemo.vue'
@@ -176,7 +194,13 @@ Keep the status in text; the dot alone does not convey its meaning to a screen r
 | KeyHint `label`    | `string`               | unset    | Action text; default slot can replace it |
 | KeyHint `disabled` | `boolean`              | `false`  | Muted state and `aria-disabled`          |
 
-Bind the actual shortcut in the app. In OPEN//77, Escape may be consumed by the platform unless keep-input is enabled; do not promise an Escape action without checking that page's input configuration.
+Bind the actual shortcut in the app.
+
+{/* theme:static-bloom */}
+
+In OPEN//77, Escape may be consumed by the platform unless keep-input is enabled; do not promise an Escape action without checking that page's input configuration.
+
+{/* /theme */}
 
 ## SbCard
 
@@ -336,7 +360,7 @@ The dismiss button emits `dismiss` without removing the alert; the consumer cont
 | `disabled`      | `boolean`                          | `false`                  | Removes href, adds `aria-disabled`  |
 | `as`            | `PrimitiveProps['as']`             | `'a'`                    | Rendered element                    |
 
-Native links activate with Enter. In-game pages should use app navigation or an explicit bridge action when a browser tab is not meaningful. With `as-child`, the child owns its content and external hint.
+Native links activate with Enter. Use app navigation or an explicit action when a browser tab is not meaningful. With `as-child`, the child owns its content and external hint.
 
 ## SbProgress
 
@@ -433,8 +457,8 @@ For HudPanel and StatBar, **HUD intent** is Intent as defined above. NeonText ac
 | HudPanel `title`                        | `string`                                                | unset               | Optional header title                                |
 | HudPanel `titleAs`                      | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'span'` | `'h3'`              | Title element                                        |
 | HudPanel `status`                       | `boolean`                                               | `false`             | Decorative status dot                                |
-| HudPanel `brackets`                     | `boolean`                                               | `true`              | Corner brackets                                      |
-| HudPanel `scanlines`, `solid`           | `boolean`                                               | `false`             | Scanlines / opaque sunken surface instead of glass   |
+| HudPanel `brackets`                     | `boolean`                                               | `true`              | The frame motif                                      |
+| HudPanel `scanlines`, `solid`           | `boolean`                                               | `false`             | Scanlines / opaque sunken surface                    |
 | StatBar `label`, `value`                | `string`, `number`                                      | required            | Meter name and current value                         |
 | StatBar `max`, `segments`               | `number`                                                | `100`, `10`         | Maximum value and segment count                      |
 | StatBar `intent`, `size`                | HUD intent, `'sm' \| 'md' \| 'lg'`                      | `'primary'`, `'md'` | Tone and dimensions                                  |
@@ -447,4 +471,163 @@ For HudPanel and StatBar, **HUD intent** is Intent as defined above. NeonText ac
 
 The meter clamps `value` between zero and `max`, and exposes its minimum, maximum and current value. These displays do not take focus or announce every telemetry update. The panel's status dot is decorative; include status text when it matters.
 
-For OPEN//77, put HUD widgets on one WebUI page, keep the document transparent and use sufficiently opaque panel surfaces over game imagery. Use `solid` when the scene makes glass hard to read. Interactive HUD controls still need page focus from the game client. [In-game UIs](/open77/in-game/) covers input and bridge setup.
+Use sufficiently opaque panel surfaces over imagery, and `solid` when the scene makes glass hard to read.
+
+{/* theme:static-bloom */}
+
+For OPEN//77, put HUD widgets on one WebUI page and keep the document transparent. Interactive HUD controls still need page focus from the game client. [In-game UIs](/open77/in-game/) covers input and bridge setup.
+
+{/* /theme */}
+
+## SbChip
+
+`SbChip` is a removable tag: a `span` with the badge face and, when `removeLabel` is set, a native remove button that emits `remove`.
+
+<Demo label="Chip demo">
+  <ChipDemo client:visible />
+</Demo>
+<Code code={chipSource} lang="vue" title="ChipDemo.vue" />
+
+| Prop                        | Type            | Default                       | Effect                                              |
+| --------------------------- | --------------- | ----------------------------- | --------------------------------------------------- |
+| `intent`, `variant`, `size` | As on `SbBadge` | `'primary'`, `'soft'`, `'md'` | Badge color, surface and size                       |
+| `removeLabel`               | `string`        | unset                         | Shows the remove button and names it (`aria-label`) |
+| `disabled`                  | `boolean`       | `false`                       | Disables the remove button                          |
+
+The chip does not remove itself: handle `remove` and drop the item from your state. Tab reaches each remove button and Enter or Space activates it. Name each button after its chip (`Remove eu-west`), since several identical "Remove" buttons are ambiguous. For editable tag lists with keyboard entry, use `SbTagsInput` from [Forms](/vue/forms/).
+
+## SbCode
+
+`SbCode` renders inline code, or with `block` a `pre` that keeps whitespace and scrolls horizontally.
+
+<Demo label="Code demo">
+  <CodeDemo client:visible />
+</Demo>
+<Code code={codeSource} lang="vue" title="CodeDemo.vue" />
+
+| Prop    | Type      | Default | Effect                                                      |
+| ------- | --------- | ------- | ----------------------------------------------------------- |
+| `block` | `boolean` | `false` | `<pre tabindex="0"><code>` block instead of inline `<code>` |
+
+The block is a tab stop so keyboard users can scroll long lines. It does not highlight syntax; for highlighted listings in Astro, use Expressive Code like the source panels on this page.
+
+## SbDataTable
+
+`SbDataTable` builds an `SbTable` from typed rows and column accessors and sorts them itself. Sortable headings become buttons; clicking one sorts ascending, then toggles the direction.
+
+<Demo label="Data table demo">
+  <DataTableDemo client:visible />
+</Demo>
+<Code code={dataTableSource} lang="vue" title="DataTableDemo.vue" />
+
+| Prop                          | Type                             | Default     | Effect                                                   |
+| ----------------------------- | -------------------------------- | ----------- | -------------------------------------------------------- |
+| `caption`                     | `string`                         | required    | Caption and region name                                  |
+| `rows`                        | `readonly Row[]`                 | required    | Data, never mutated                                      |
+| `columns`                     | `readonly SbColumn<Row>[]`       | required    | `key`, `label`, `cell(row)`, `sortable`, `compare(a, b)` |
+| `rowKey`                      | `(row: Row) => string \| number` | required    | Stable key of each row                                   |
+| `v-model:sort`                | `SbSort` (`{ key, direction }`)  | unset       | Active sort; unset keeps the input order                 |
+| `emptyText`                   | `string`                         | `'No rows'` | Single cell shown when `rows` is empty                   |
+| `striped`, `hover`, `compact` | `boolean`                        | `false`     | Forwarded to `SbTable`                                   |
+
+The `cell` slot receives `{ row, column }` to render rich cells, such as the demo's badges. Without `compare`, numbers sort numerically and strings with a numeric-aware `localeCompare`. Sorted headings carry `aria-sort`; unsorted sortable ones read `none`.
+
+## SbEmpty
+
+`SbEmpty` is the placeholder for a collection with no items: a title, an optional description and a slot for the next action.
+
+<Demo label="Empty state demo">
+  <EmptyDemo client:visible />
+</Demo>
+<Code code={emptySource} lang="vue" title="EmptyDemo.vue" />
+
+| Prop          | Type     | Default  | Effect                       |
+| ------------- | -------- | -------- | ---------------------------- |
+| `title`       | `string` | required | Bold heading text (`strong`) |
+| `description` | `string` | unset    | Supporting paragraph         |
+
+Put the primary way forward in the slot, as a real button or link. The empty state is not a live region; when it replaces content after an action, announce the change separately if it matters.
+
+## SbIconButton
+
+`SbIconButton` is an `SbButton` with `icon` set and a required `label`, which becomes its `aria-label`. Wrap it in an `SbTooltip` to show the label on hover and focus. Put a single icon in the default slot.
+
+<Demo label="Icon button demo">
+  <IconButtonDemo client:visible />
+</Demo>
+<Code code={iconButtonSource} lang="vue" title="IconButtonDemo.vue" />
+
+| Prop                        | Type             | Default                        | Effect                         |
+| --------------------------- | ---------------- | ------------------------------ | ------------------------------ |
+| `label`                     | `string`         | required                       | Accessible name (`aria-label`) |
+| `intent`, `variant`, `size` | As on `SbButton` | `'primary'`, `'solid'`, `'md'` | Button color, surface and size |
+| `disabled`, `loading`       | `boolean`        | `false`                        | Forwarded to `SbButton`        |
+
+Mark the icon itself decorative with `aria-hidden="true"` so the label is the only name. The square sizes are 1.75, 2, 2.5 and 3 rem for `xs` to `lg`, so `sm` and up meet the 24 px target size.
+
+## SbLayout
+
+`SbLayout` is a `div` that arranges its children with one of the four layout primitives of the CSS layer.
+
+<Demo label="Layout demo">
+  <LayoutDemo client:visible />
+</Demo>
+<Code code={layoutSource} lang="vue" title="LayoutDemo.vue" />
+
+| Prop     | Type                                            | Default   | Effect                                                                                         |
+| -------- | ----------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------- |
+| `layout` | `'container' \| 'stack' \| 'cluster' \| 'grid'` | `'stack'` | Centered 72rem column, vertical stack, wrapping row, or auto-fit grid of 16rem minimum columns |
+
+The arrangement changes only visual placement; DOM order stays the reading and tab order, so keep it meaningful. Every arrangement wraps or reflows down to 320 px.
+
+## SbList
+
+`SbList` renders a styled `ul` or `ol`, from an `items` array or from your own `li` elements.
+
+<Demo label="List demo">
+  <ListDemo client:visible />
+</Demo>
+<Code code={listSource} lang="vue" title="ListDemo.vue" />
+
+| Prop      | Type                | Default | Effect                                         |
+| --------- | ------------------- | ------- | ---------------------------------------------- |
+| `ordered` | `boolean`           | `false` | `ol` with numbers instead of `ul` with markers |
+| `items`   | `readonly string[]` | unset   | Text items; the default slot replaces them     |
+
+Lists keep their native semantics, so screen readers announce the item count. Use `ordered` only when the order matters, such as steps.
+
+## SbMeter
+
+`SbMeter` is a native `<meter>` for a measurement within a known range (disk use, load), as opposed to task progress. The browser colors it from `low`, `high` and `optimum`.
+
+<Demo label="Meter demo">
+  <MeterDemo client:visible />
+</Demo>
+<Code code={meterSource} lang="vue" title="MeterDemo.vue" />
+
+| Prop          | Type     | Default    | Effect                                                                                             |
+| ------------- | -------- | ---------- | -------------------------------------------------------------------------------------------------- |
+| `label`       | `string` | required   | `aria-label` of the meter                                                                          |
+| `value`       | `number` | required   | Current measurement                                                                                |
+| `min`, `max`  | `number` | `0`, `100` | Range                                                                                              |
+| `low`, `high` | `number` | unset      | Thresholds of the low and high regions                                                             |
+| `optimum`     | `number` | unset      | Preferred value: the region holding it fills primary, the next one warning and the farthest danger |
+
+Native meters expose `role="meter"` with their value. Show the number in text as well, as the demo does, because the bar's color alone does not tell the value.
+
+## SbStat
+
+`SbStat` is a description list (`dl`) that pairs a label with a headline value and an optional detail line.
+
+<Demo label="Stat demo">
+  <StatDemo client:visible />
+</Demo>
+<Code code={statSource} lang="vue" title="StatDemo.vue" />
+
+| Prop     | Type               | Default  | Effect                |
+| -------- | ------------------ | -------- | --------------------- |
+| `label`  | `string`           | required | Term (`dt`)           |
+| `value`  | `string \| number` | required | Headline value (`dd`) |
+| `detail` | `string`           | unset    | Secondary line (`dd`) |
+
+Format numbers before passing them (units, separators). Stats are static text: updates are not announced unless you wrap them in a live region.

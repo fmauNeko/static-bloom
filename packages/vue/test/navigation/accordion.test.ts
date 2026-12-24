@@ -56,3 +56,20 @@ test('open accordion has no axe violations', async () => {
   await userEvent.click(page.getByRole('button', { name: 'Brief', exact: true }))
   await expectNoAxeViolations(screen.container)
 })
+
+test('accordion items render named slots and skip disabled entries', async () => {
+  await renderWithProvider(SbAccordion, {
+    props: {
+      type: 'single',
+      collapsible: true,
+      items: [
+        { value: 'routing', label: 'Routing rules' },
+        { value: 'audit', label: 'Audit logs', disabled: true },
+      ],
+    },
+    slots: { routing: () => 'Lowest latency wins' },
+  })
+  await expect.element(page.getByRole('button', { name: 'Audit logs' })).toBeDisabled()
+  await userEvent.click(page.getByRole('button', { name: 'Routing rules' }))
+  await expect.element(page.getByRole('region')).toHaveTextContent('Lowest latency wins')
+})

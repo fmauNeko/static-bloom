@@ -13,7 +13,7 @@ import Demo from '../../../components/Demo.astro'
 | Sans    | Geist Variable          | `--sb-font-sans`    | `font-sans`    | Body text, controls, h5                    |
 | Mono    | JetBrains Mono Variable | `--sb-font-mono`    | `font-mono`    | Code, values, eyebrows, table headers      |
 
-All three are open-licensed (OFL) variable fonts shipped as local `woff2` files, Latin and Latin Extended subsets, with `font-display: swap`. They load from `@static-bloom/css/fonts.css`, which the full CSS bundle, `@static-bloom/tailwind` and the Starlight plugin import. No request leaves your origin, which in-game pages require.
+All three are open-licensed (OFL) variable fonts shipped as local `woff2` files, Latin and Latin Extended subsets, with `font-display: swap`. They load from `@static-bloom/css/fonts.css`, which the full CSS bundle, `@static-bloom/tailwind` and the Starlight plugin import. No request leaves your origin.
 
 ## Specimen
 
@@ -80,6 +80,10 @@ The Tailwind theme keeps Tailwind's own font sizes, which match this scale from 
 |                        |       | `--sb-tracking-wider`   | 0.08em  |
 |                        |       | `--sb-tracking-widest`  | 0.2em   |
 
+{/* theme:static-bloom */}
+
 ## In the game
 
 HUD text sits over moving, high-contrast scenes. Keep body text at `text-sm` (0.875rem) or larger, use the display face only for short labels, and put text on a glass or solid panel rather than straight on the game. [HUD patterns](/open77/hud-patterns/) shows the panel recipes.
+
+{/* /theme */}

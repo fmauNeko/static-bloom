@@ -1,12 +1,8 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import {
-  TimeRangeFieldRoot,
-  useForwardPropsEmits,
-  type TimeRangeFieldRootProps,
-  type TimeRangeFieldRootEmits,
-} from 'reka-ui'
+import type { CalendarDateTime, Time, ZonedDateTime } from '@internationalized/date'
+import { TimeRangeFieldRoot, useForwardPropsEmits, type TimeRangeFieldRootProps } from 'reka-ui'
 import { timeRangeField } from '../../../theme/time-range-field'
 import type { DateFieldVariants } from '../../../theme/date-field'
 import { SbTimeRangeFieldInput } from './parts'
@@ -16,8 +12,15 @@ export interface SbTimeRangeFieldProps extends TimeRangeFieldRootProps {
   size?: DateFieldVariants['size']
   invalid?: boolean
 }
+type TimeValue = Time | CalendarDateTime | ZonedDateTime
 const props = defineProps<SbTimeRangeFieldProps>()
-const emits = defineEmits<TimeRangeFieldRootEmits>()
+// Spelled out: reka-ui does not export the range type of its own emits, so the declaration of this
+// component could not name it.
+const emits = defineEmits<{
+  'update:modelValue': [date: { start: TimeValue | undefined; end: TimeValue | undefined }]
+  'update:placeholder': [date: TimeValue]
+}>()
+defineSlots<InstanceType<typeof TimeRangeFieldRoot>['$slots']>()
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'size', 'invalid'), emits)
 const ui = computed(() => timeRangeField({ size: props.size, invalid: props.invalid }))
 </script>

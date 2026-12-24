@@ -1,5 +1,6 @@
 import type { VariantProps } from 'tailwind-variants'
 import { tv } from '../utils'
+import { motif } from './motif'
 
 /*
  * Modal surfaces mirror packages/css/src/components/dialog.css: a blurred `--sb-backdrop` scrim, a
@@ -16,7 +17,7 @@ export const modalOverlay =
 export const modalSurface = [
   'z-(--sb-z-modal) flex flex-col overflow-hidden border-line bg-canvas-subtle font-sans text-base leading-normal text-fg shadow-overlay',
   '[--sb-dialog-px:var(--sb-space-6)] [--sb-dialog-py:var(--sb-space-5)]',
-  'before:pointer-events-none before:absolute before:z-10 before:bg-bloom before:glow-sm',
+  'after:pointer-events-none after:absolute after:z-10 after:bg-bloom after:glow-sm',
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
   'motion-reduce:animate-none motion-reduce:transition-none',
 ].join(' ')
@@ -46,8 +47,9 @@ export const dialog = tv({
     overlay: modalOverlay,
     content: [
       modalSurface,
-      'fixed inset-0 m-auto h-fit max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] rounded-xl border',
-      'before:inset-x-0 before:top-0 before:h-px',
+      'fixed inset-0 m-auto h-fit max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)]',
+      motif.modal,
+      'after:inset-x-0 after:top-0 after:h-px',
       'data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out',
     ],
     header: [modalParts.header, modalHeaderCloseGap],
@@ -65,7 +67,7 @@ export const dialog = tv({
       md: { content: 'max-w-lg' },
       lg: { content: 'max-w-3xl' },
       xl: { content: 'max-w-5xl' },
-      full: { content: 'h-dvh max-h-none w-full max-w-none rounded-none border-0' },
+      full: { content: ['h-dvh max-h-none w-full max-w-none', motif.modalFull] },
     },
   },
   defaultVariants: { size: 'md' },

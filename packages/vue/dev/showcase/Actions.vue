@@ -2,6 +2,16 @@
 import { ref } from 'vue'
 import { Bold, Italic, Plus, Settings, Skull, Underline, Zap } from '@lucide/vue'
 import * as A from '../../src/components/actions'
+import type { SbColumn } from '../../src/types'
+const pinned = ref(true)
+const samples = [
+  { name: 'Gateway', latency: 23 },
+  { name: 'Relay', latency: 7 },
+]
+const sampleColumns: readonly SbColumn<(typeof samples)[number]>[] = [
+  { key: 'name', label: 'Endpoint', cell: (row) => row.name },
+  { key: 'latency', label: 'Latency (ms)', cell: (row) => row.latency, sortable: true },
+]
 
 const variants = ['solid', 'soft', 'outline', 'ghost', 'link'] as const
 const intents = ['primary', 'secondary', 'neutral', 'info', 'success', 'warning', 'danger'] as const
@@ -52,6 +62,44 @@ const externalHref = 'https://example.com'
 <template>
   <div class="min-w-0 space-y-12">
     <h2>Actions</h2>
+    <section id="chip" class="space-y-4">
+      <h3 class="font-display text-2xl font-semibold">Chip and icon button</h3>
+      <A.SbLayout layout="cluster">
+        <A.SbChip v-if="pinned" remove-label="Remove gateway filter" @remove="pinned = false"
+          >Gateway</A.SbChip
+        >
+        <A.SbIconButton
+          label="Add gateway filter"
+          variant="soft"
+          :disabled="pinned"
+          @click="pinned = true"
+          ><Plus aria-hidden="true"
+        /></A.SbIconButton>
+      </A.SbLayout>
+    </section>
+    <section id="data-table" class="space-y-4">
+      <h3 class="font-display text-2xl font-semibold">Data table, stat and meter</h3>
+      <A.SbLayout layout="grid">
+        <A.SbStat label="Storage use" value="72%" detail="Warning above 85%" />
+        <A.SbMeter label="Storage use" :value="72" :low="55" :high="85" :optimum="25" />
+      </A.SbLayout>
+      <A.SbDataTable
+        caption="Observed latency"
+        :rows="pinned ? samples.slice(0, 1) : samples"
+        :columns="sampleColumns"
+        :row-key="(row) => row.name"
+        hover
+      />
+    </section>
+    <section id="layout" class="space-y-4">
+      <h3 class="font-display text-2xl font-semibold">Layout, empty state, list and code</h3>
+      <A.SbLayout>
+        <A.SbEmpty title="No failed requests" description="To investigate an earlier failure:">
+          <A.SbList ordered :items="['Check the endpoint status.', 'Read the logs.']" />
+        </A.SbEmpty>
+        <A.SbCode block>pnpm --filter @static-bloom/vue dev</A.SbCode>
+      </A.SbLayout>
+    </section>
 
     <section id="button" class="space-y-4">
       <h3 class="font-display text-2xl font-semibold">Button</h3>

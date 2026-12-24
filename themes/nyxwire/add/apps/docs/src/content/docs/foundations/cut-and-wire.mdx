@@ -1,0 +1,69 @@
+---
+title: Cut corners & wire
+description: The shapes of Nyxwire - cut corners, the wire edge and the circuit grid - as CSS classes and Tailwind utilities, and the variables that tune them.
+---
+
+import Demo from '../../../components/Demo.astro'
+
+Cut corners, the wire edge and the circuit grid are what make a page look like Nyxwire. Use them as accents on a few elements, not on every surface. Each one is a CSS class and a Tailwind utility: `nw-cut` and `cut`, `nw-wire` and `wire`, `nw-wire-glow` and `wire-glow`, `nw-grid-bg` and `grid-bg`. The effects shared by every surface, such as glow and scanlines, are on [Effects & motion](/foundations/effects-motion/).
+
+The Vue dialogs, popovers, menus, tooltips, toasts and HUD panels have cut corners by default, and so does the `nw-hud-panel` class. Every other component is rounded until you add a class.
+
+## Cut corners
+
+`nw-cut` cuts the top-right and bottom-left corners by `--nw-cut` (10px). The element paints its own fill in that shape and `::before` draws the 1px edge. The element itself is not clipped, so a glow follows the corners.
+
+<Demo layout="grid" label="Cut corners">
+  <div class="nw-docs-tile nw-cut">
+    nw-cut <code>panel fill, line edge</code>
+  </div>
+  <div
+    class="nw-docs-tile nw-cut"
+    style="--nw-fill: var(--nw-canvas-sunken); --nw-edge: var(--nw-line-strong)"
+  >
+    custom <code>--nw-fill, --nw-edge</code>
+  </div>
+  <div class="nw-docs-tile nw-cut nw-glow-sm">
+    cut + glow <code>nw-glow-sm</code>
+  </div>
+  <div class="nw-docs-tile nw-cut nw-wire">
+    cut + wire <code>gradient edge</code>
+  </div>
+</Demo>
+
+Set the fill with `--nw-fill` and the edge with `--nw-edge`, not with `background` and `border`. Images and videos are clipped directly, so they cannot glow: wrap one to give it a glow.
+
+## Wire edge
+
+`nw-wire` draws a 1px border in `--nw-gradient-bloom`, from the primary color at the top left to the secondary at the bottom right. It needs an opaque `--nw-fill`, except on a cut surface. `nw-wire-glow` adds a glow in the same two colors.
+
+<Demo layout="grid" label="Wire edge">
+  <div class="nw-docs-tile nw-wire">
+    nw-wire <code>1px gradient border</code>
+  </div>
+  <div class="nw-docs-tile nw-wire nw-wire-glow">
+    nw-wire-glow <code>two-color glow</code>
+  </div>
+</Demo>
+
+## Circuit grid
+
+`nw-grid-bg` draws thin lines with a node on every fourth crossing. It paints the background, so it does not combine with `nw-cut` or `nw-wire`: put it on a wrapper instead.
+
+<Demo layout="grid" label="Circuit grid">
+  <div class="nw-docs-tile nw-grid-bg" style="background-color: var(--nw-canvas-sunken)">
+    nw-grid-bg <code>32px grid</code>
+  </div>
+</Demo>
+
+## Variables
+
+| Variable         | Sets                                       | Default            |
+| ---------------- | ------------------------------------------ | ------------------ |
+| `--nw-cut`       | Length of the cut                          | `10px`             |
+| `--nw-fill`      | Fill of a cut or wire surface, a color     | `var(--nw-panel)`  |
+| `--nw-edge`      | Edge of a cut surface, a color or gradient | `var(--nw-line)`   |
+| `--nw-grid-size` | Distance between the lines of the grid     | `32px`             |
+| `--nw-grid-line` | Color of the lines                         | `--nw-line` at 30% |
+
+In forced-colors mode, cut and wire surfaces become plain boxes with a system-colored border, and the grid goes.

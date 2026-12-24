@@ -33,6 +33,27 @@ const objectives = ['Meet the fixer', 'Retrieve the shard', 'Leave the district'
 <template>
   <div class="min-w-0 space-y-12">
     <h2>Navigation</h2>
+    <section id="navbar" class="space-y-4">
+      <h3 class="font-display text-2xl font-semibold">Navbar and sidenav</h3>
+      <N.SbNavbar label="Example navigation bar">
+        <template #brand><N.SbNavbarBrand href="#navbar">Relay console</N.SbNavbarBrand></template>
+        <N.SbNavbarLink href="#navbar" current>Endpoints</N.SbNavbarLink>
+        <N.SbNavbarLink href="#tree">Audit logs</N.SbNavbarLink>
+        <template #actions><N.SbNavbarActions>ops@relay</N.SbNavbarActions></template>
+      </N.SbNavbar>
+      <N.SbSidenav label="Example routes">
+        <N.SbSidenavGroup label="Traffic">
+          <N.SbSidenavList>
+            <N.SbSidenavItem
+              ><N.SbSidenavLink href="#tabs" current>Routes</N.SbSidenavLink></N.SbSidenavItem
+            >
+            <N.SbSidenavItem
+              ><N.SbSidenavLink href="#pagination">Rate limits</N.SbSidenavLink></N.SbSidenavItem
+            >
+          </N.SbSidenavList>
+        </N.SbSidenavGroup>
+      </N.SbSidenav>
+    </section>
     <section id="tabs" class="space-y-4">
       <h3 class="font-display text-2xl font-semibold">Phone apps</h3>
       <N.SbTabs v-model="app" stretch>

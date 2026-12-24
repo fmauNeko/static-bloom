@@ -1,7 +1,7 @@
 {
   "name": "@static-bloom/css",
   "version": "0.1.0",
-  "description": "Static Bloom's CSS: tokens, fonts, typography and sb-* components for any HTML page and for OPEN//77 in-game UIs, in four flavors.",
+  "description": "Static Bloom's CSS: tokens, fonts, typography and sb-* components for any HTML page, in four flavors.",
   "keywords": [
     "static-bloom",
     "design-system",
@@ -9,8 +9,7 @@
     "css-components",
     "design-tokens",
     "dark-mode",
-    "neon",
-    "open77"
+    "neon"
   ],
   "homepage": "https://static-bloom.dissidence.ovh/css-components/",
   "bugs": {
@@ -21,7 +20,7 @@
     "url": "git+https://github.com/fmauNeko/static-bloom.git",
     "directory": "packages/css"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Florian Maunier",
   "type": "module",
   "files": [
@@ -55,14 +54,17 @@
   },
   "devDependencies": {
     "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/inter": "catalog:",
     "@fontsource-variable/jetbrains-mono": "catalog:",
+    "@fontsource-variable/martian-mono": "catalog:",
     "@fontsource-variable/oxanium": "catalog:",
+    "@fontsource-variable/space-grotesk": "catalog:",
     "@types/node": "catalog:",
     "lightningcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
   "publishConfig": {
-    "registry": "https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
+    "access": "public"
   }
 }

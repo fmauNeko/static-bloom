@@ -20,7 +20,7 @@
     "url": "git+https://github.com/fmauNeko/static-bloom.git",
     "directory": "packages/cli"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Florian Maunier",
   "type": "module",
   "bin": {
@@ -54,6 +54,6 @@
     "vitest": "catalog:"
   },
   "publishConfig": {
-    "registry": "https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
+    "access": "public"
   }
 }

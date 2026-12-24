@@ -2,9 +2,8 @@ name: Release
 
 # Releases the packages with Changesets. While changesets are pending on main, the version job opens
 # or updates the "Version packages" pull request; once it is merged, none are left and the publish
-# job publishes every package version that the static-bloom-npm repository on Pkgly does not have
-# yet. PKGLY_NPM_TOKEN is a Pkgly token that can read and write that repository: reading tells which
-# versions exist, writing publishes the others.
+# job publishes every package version that is not on npm yet, of both themes. npm trusts this file
+# (trusted publishing over OIDC), so no npm token is stored and every version carries provenance.
 on:
   push:
     branches: [main]
@@ -19,7 +18,7 @@ concurrency:
 jobs:
   select:
     name: Select mode
-    runs-on: arc-static-bloom
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -39,27 +38,19 @@ jobs:
           cache: pnpm
       - name: Install
         run: pnpm install --frozen-lockfile
-      # Send the @static-bloom scope to Pkgly with the token in NODE_AUTH_TOKEN, which the steps that
-      # talk to the registry set. The file holds the variable's name, never the token.
-      - name: Point the scope at Pkgly
-        run: |
-          {
-            echo "@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
-            echo "//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=\${NODE_AUTH_TOKEN}"
-          } >> "$HOME/.npmrc"
-      # "version" while changesets are pending, "publish" when a package version is not on Pkgly
-      # yet, "none" otherwise.
+      # "version" while changesets are pending, "publish" when a version of Static Bloom is not on npm
+      # yet, "none" otherwise. `pnpm release` publishes Nyxwire first, so a release that stopped halfway
+      # still counts as unpublished and completes on the next push. When everything is on npm and only
+      # the GitHub releases are missing, re-run the failed publish job.
       - name: Select mode
         id: mode
         uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.PKGLY_NPM_TOKEN }}
 
   version:
     name: Version pull request
     needs: select
     if: needs.select.outputs.mode == 'version'
-    runs-on: arc-static-bloom
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: write
@@ -68,10 +59,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           # The changelog names the commit that added each changeset. In a shallow clone, changeset
           # version would fetch more history, which needs credentials this checkout does not keep.
           fetch-depth: 0
-          persist-credentials: false
       - name: Set up pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - name: Set up Node
@@ -90,13 +81,16 @@ jobs:
           pr-title: 'chore(release): version packages'
 
   publish:
-    name: Publish to Pkgly
+    name: Publish to npm
     needs: select
-    if: needs.select.outputs.mode == 'publish'
-    runs-on: arc-static-bloom
+    # npm only trusts this workflow for packages that already exist: each one is reserved by hand (see
+    # the README), then the NPM_TRUSTED_PUBLISHING variable turns this on.
+    if: needs.select.outputs.mode == 'publish' && vars.NPM_TRUSTED_PUBLISHING == 'true'
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: write # git tags and GitHub releases
+      id-token: write # npm trusted publishing and provenance
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -108,21 +102,28 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-          cache: pnpm
+          # No cache: what gets published is built from a fresh install.
+          package-manager-cache: false
       - name: Install
         run: pnpm install --frozen-lockfile
-      # Send the @static-bloom scope to Pkgly with the token in NODE_AUTH_TOKEN, which the steps that
-      # talk to the registry set. The file holds the variable's name, never the token.
-      - name: Point the scope at Pkgly
-        run: |
-          {
-            echo "@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/"
-            echo "//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=\${NODE_AUTH_TOKEN}"
-          } >> "$HOME/.npmrc"
       - name: Build and publish
         uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           script: pnpm release
           create-github-releases: true
+      # The action only knows the packages of this workspace. This adds a tag and a release for every
+      # version that has none: Nyxwire's, and those a failed run left out.
+      - name: Complete the GitHub releases
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.PKGLY_NPM_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for folder in packages/* .themes/nyxwire/packages/*; do
+            if [ "$(jq .private "$folder/package.json")" = true ]; then continue; fi
+            version=$(jq -r .version "$folder/package.json")
+            tag=$(jq -r .name "$folder/package.json")@$version
+            if gh release view "$tag" > /dev/null 2>&1; then continue; fi
+            awk -v heading="## $version" '$0 == heading { on = 1; next } /^## / { on = 0 } on' \
+              "$folder/CHANGELOG.md" > notes.md
+            gh release create "$tag" --title "$tag" --notes-file notes.md --target "$GITHUB_SHA" --latest=false
+          done

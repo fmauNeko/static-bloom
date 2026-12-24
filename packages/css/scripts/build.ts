@@ -2,6 +2,7 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { dirname, isAbsolute, resolve } from 'node:path'
 import { bundleAsync } from 'lightningcss'
+import manifest from '../package.json' with { type: 'json' }
 
 const require = createRequire(import.meta.url)
 const LAYER_ORDER = '@layer theme, base, components, utilities;'
@@ -11,12 +12,15 @@ const LAYER_ORDER = '@layer theme, base, components, utilities;'
 const LAYER_STATEMENT = /^@layer\s+[\w.-]+(?:\s*,\s*[\w.-]+)*\s*;\s*$/gm
 
 await mkdir('dist/fonts', { recursive: true })
+const fontFamilies = Object.keys(manifest.devDependencies).flatMap(
+  (name) => name.match(/^@fontsource-variable\/(.+)$/)?.[1] ?? [],
+)
 const fonts = await readFile('src/fonts.css', 'utf8')
 const fontFiles = [...fonts.matchAll(/url\(['"]?\.\/fonts\/([^)'"\s]+)['"]?\)/g)].map((match) => {
   const file = match[1]
   if (!file) throw new TypeError('Font URL must include a filename')
-  const family = file.startsWith('jetbrains-mono-') ? 'jetbrains-mono' : file.split('-')[0]
-  if (!family) throw new TypeError(`Font file ${file} must start with its family`)
+  const family = fontFamilies.find((name) => file.startsWith(`${name}-`))
+  if (!family) throw new TypeError(`No font package in package.json ships ${file}`)
   return { file, family }
 })
 await Promise.all(

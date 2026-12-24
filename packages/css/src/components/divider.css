@@ -67,7 +67,7 @@
   /* ---------- neon ------------------------------------------------------ */
   .sb-divider-neon {
     --sb-glow-color: var(--sb-primary);
-    color: var(--sb-primary);
+    color: color-mix(in oklab, var(--sb-primary) var(--sb-soft-ink, 100%), var(--sb-fg));
     text-shadow: var(--sb-text-glow);
   }
   .sb-divider-neon::before,

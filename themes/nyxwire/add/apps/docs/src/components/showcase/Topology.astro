@@ -1,0 +1,119 @@
+---
+/* Decorative relay mesh: routes (traces) between relays (diamond nodes), generated from a fixed
+   seed so every build draws the same network. Colors are tokens, so the mesh follows the flavor. */
+interface Point {
+  readonly x: number
+  readonly y: number
+}
+
+interface Trace {
+  readonly d: string
+  readonly lit: boolean
+  readonly ends: readonly [Point, Point]
+}
+
+const WIDTH = 1440
+const HEIGHT = 176
+const LANE = 16
+const LANES = 10
+
+let seed = 4127
+const random = (): number => {
+  seed = (seed * 16807) % 2147483647
+  return seed / 2147483647
+}
+const pick = (min: number, max: number): number => min + Math.floor(random() * (max - min + 1))
+
+const traces: Trace[] = []
+for (let index = 0; index < 30; index += 1) {
+  let lane = pick(2, LANES)
+  let x = pick(-6, 76) * LANE
+  const start: Point = { x, y: lane * LANE }
+  let d = `M${start.x} ${start.y}`
+  const runs = pick(2, 4)
+  for (let run = 0; run < runs; run += 1) {
+    x += pick(4, 14) * LANE
+    d += `H${x}`
+    if (run < runs - 1) {
+      // A lane change travels as far across as it does up or down, so every bend is 45 degrees.
+      const next = Math.min(LANES, Math.max(1, lane + (random() < 0.5 ? -1 : 1) * pick(1, 2)))
+      x += Math.abs(next - lane) * LANE
+      lane = next
+      d += `L${x} ${lane * LANE}`
+    }
+  }
+  traces.push({ d, lit: random() > 0.7, ends: [start, { x, y: lane * LANE }] })
+}
+
+const nodes = traces.flatMap((trace) => trace.ends.map((end) => ({ ...end, lit: trace.lit })))
+// Paint servers are referenced from attributes: a url(#id) in the bundled stylesheet would
+// resolve against the stylesheet, not this document.
+const WIRE = 'url(#showcase-wire)'
+---
+
+<svg
+  class="mesh"
+  viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="showcase-wire" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={WIDTH} y2="0">
+      <stop class="from" offset="0"></stop>
+      <stop class="to" offset="1"></stop>
+    </linearGradient>
+  </defs>
+  {traces.map((trace) => (trace.lit ? <path class="wire" d={trace.d} stroke={WIRE} /> : <path class="trace" d={trace.d} />))}
+  {
+    nodes.map((node) => (
+      <rect
+        class={node.lit ? 'relay' : 'node'}
+        fill={node.lit ? WIRE : undefined}
+        x={node.x - 3}
+        y={node.y - 3}
+        width="6"
+        height="6"
+        transform={`rotate(45 ${node.x} ${node.y})`}
+      />
+    ))
+  }
+</svg>
+
+<style>
+  .mesh {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .trace,
+  .wire {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .trace {
+    stroke: var(--nw-line);
+    stroke-width: 1;
+  }
+
+  .wire {
+    stroke-width: 1.5;
+  }
+
+  .node {
+    fill: var(--nw-canvas);
+    stroke: var(--nw-line-strong);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .from {
+    stop-color: var(--nw-primary);
+  }
+
+  .to {
+    stop-color: var(--nw-secondary);
+  }
+</style>

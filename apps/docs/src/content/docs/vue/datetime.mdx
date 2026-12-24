@@ -1,6 +1,6 @@
 ---
 title: Date & time
-description: Calendars, segmented date and time fields, popup date pickers and month/year selection for Vue and OPEN//77.
+description: Calendars, segmented date and time fields, popup date pickers and month/year selection for Vue.
 sidebar:
   label: Date & time
   order: 4
@@ -80,7 +80,7 @@ The anatomy blocks show the parts supplied by the wrapper's default slot. They d
 
 Remaining `CalendarRootProps` and emits pass through. `placeholder` controls the visible date independently of selection; `defaultPlaceholder` initializes it. The wrapper also exports the uncomposed `SbCalendarRoot`.
 
-ArrowLeft/Right move a day, ArrowUp/Down a week, PageUp/Down a month, and Home/End to week boundaries. Min/max and unavailable dates cannot be selected. Calendar labels, provider locale and today's marker are covered by the component tests. In-game calendars use these DOM cells instead of a native date input.
+ArrowLeft/Right move a day, ArrowUp/Down a week, PageUp/Down a month, and Home/End to week boundaries. Min/max and unavailable dates cannot be selected. Calendar labels, provider locale and today's marker are covered by the component tests. The calendar uses these DOM cells instead of a native date input.
 
 ## SbRangeCalendar
 
@@ -119,7 +119,7 @@ ArrowLeft/Right move a day, ArrowUp/Down a week, PageUp/Down a month, and Home/E
 | `fixedDate`                     | `'start' \| 'end'`  | unset                                  | Fixed endpoint                             |
 | `minValue`, `maxValue`          | `DateValue`         | unset                                  | Selectable bounds                          |
 
-Remaining `RangeCalendarRootProps` and emits pass through, including date restrictions and disabled/readonly state. The tests verify range endpoint emission and accessible selected-range rendering. The calendar uses Reka's day-grid keyboard navigation; keep its header controls and grid parts together when composing it yourself. In-game pages need WebUI focus before those keys reach the grid.
+Remaining `RangeCalendarRootProps` and emits pass through, including date restrictions and disabled/readonly state. The tests verify range endpoint emission and accessible selected-range rendering. The calendar uses Reka's day-grid keyboard navigation; keep its header controls and grid parts together when composing it yourself. The page needs focus before those keys reach the grid.
 
 ## SbDateField
 
@@ -147,7 +147,7 @@ Remaining `RangeCalendarRootProps` and emits pass through, including date restri
 | `minValue`, `maxValue` | `DateValue`            | unset   | Valid bounds                          |
 | `disabled`, `readonly` | `boolean`              | `false` | Prevent interaction / editing         |
 
-Remaining `DateFieldRootProps` and emits pass through. Supply `aria-label` or a connected label. ArrowUp increments the focused segment and numeric typing edits it. Locale changes segment ordering; disabled segments are not editable. It renders editable DOM segments, so no native popup is involved in-game.
+Remaining `DateFieldRootProps` and emits pass through. Supply `aria-label` or a connected label. ArrowUp increments the focused segment and numeric typing edits it. Locale changes segment ordering; disabled segments are not editable. It renders editable DOM segments, so no native popup is involved.
 
 ## SbDateRangeField
 
@@ -176,7 +176,7 @@ Remaining `DateFieldRootProps` and emits pass through. Supply `aria-label` or a 
 | `minValue`, `maxValue` | `DateValue`            | unset                              | Date bounds                           |
 | `disabled`, `readonly` | `boolean`              | `false`                            | Interaction / editing lock            |
 
-Remaining `DateRangeFieldRootProps` and emits pass through. Each endpoint is independently editable; the tests change the end date while preserving the start. Name the range as a whole, keep endpoint segment types when composing, and let Reka manage segment focus. These are DOM controls in OPEN//77 too.
+Remaining `DateRangeFieldRootProps` and emits pass through. Each endpoint is independently editable; the tests change the end date while preserving the start. Name the range as a whole, keep endpoint segment types when composing, and let Reka manage segment focus. These are DOM controls too.
 
 ## SbTimeField
 
@@ -206,7 +206,7 @@ Remaining `DateRangeFieldRootProps` and emits pass through. Each endpoint is ind
 | `minValue`, `maxValue` | `TimeValue`                      | unset             | Time bounds                           |
 | `disabled`, `readonly` | `boolean`                        | `false`           | Interaction / editing lock            |
 
-Remaining `TimeFieldRootProps` and emits pass through. Name the field with `aria-label`. ArrowUp increments the focused minute segment, as verified by the tests. The example explicitly uses 24-hour entry. For in-game schedules, define whether values mean server time or local time before persisting them; the component does not decide that policy.
+Remaining `TimeFieldRootProps` and emits pass through. Name the field with `aria-label`. ArrowUp increments the focused minute segment, as verified by the tests. The example explicitly uses 24-hour entry. For schedules, define whether values mean server time or local time before persisting them; the component does not decide that policy.
 
 ## SbTimeRangeField
 
@@ -236,7 +236,7 @@ Remaining `TimeFieldRootProps` and emits pass through. Name the field with `aria
 | `granularity`          | `'hour' \| 'minute' \| 'second'` | `'minute'`        | Last displayed segment                |
 | `disabled`, `readonly` | `boolean`                        | `false`           | Interaction / editing lock            |
 
-Remaining `TimeRangeFieldRootProps` and emits pass through. The tests decrement an end hour with ArrowDown while preserving the start. Name the whole range and preserve `type="start"`/`type="end"` when composing. It uses editable DOM segments; keep a visible alternative to platform-level shortcuts in-game.
+Remaining `TimeRangeFieldRootProps` and emits pass through. The tests decrement an end hour with ArrowDown while preserving the start. Name the whole range and preserve `type="start"`/`type="end"` when composing. It uses editable DOM segments; keep a visible alternative to platform-level shortcuts.
 
 ## SbDatePicker
 
@@ -284,7 +284,7 @@ Remaining `TimeRangeFieldRootProps` and emits pass through. The tests decrement 
 
 Remaining `DatePickerRootProps`/emits pass through, including `v-model:open`, bounds and unavailable-date matchers. The default calendar disables days outside its current view. `SbDatePickerRoot`, `Arrow` and `Close` parts are also exported with the same prefix.
 
-The trigger opens a portalled `dialog`. Escape closes and restores trigger focus; selecting with `close-on-select` emits a date and closes. Field segments remain directly editable. The popup is DOM-rendered for OPEN//77; the platform may swallow Escape, so a custom in-game composition can include `SbDatePickerClose`. Popups outside a scoped provider inherit the page flavor.
+The trigger opens a portalled `dialog`. Escape closes and restores trigger focus; selecting with `close-on-select` emits a date and closes. Field segments remain directly editable. The popup is DOM-rendered; a platform may swallow Escape, so a custom composition can include `SbDatePickerClose`. Popups outside a scoped provider inherit the page flavor.
 
 ## SbDateRangePicker
 
@@ -364,7 +364,7 @@ Remaining `DateRangePickerRootProps` and emits pass through. The default calenda
 | `isMonthDisabled`, `isMonthUnavailable` | `(date: DateValue) => boolean`     | unset   | Month restrictions                            |
 | `disabled`, `readonly`, `initialFocus`  | `boolean`                          | `false` | Interaction lock / read-only / focus on mount |
 
-Remaining `MonthPickerRootProps` and emits pass through. Month selection emits a date value, as verified in the tests. Preserve Reka's cell triggers and named navigation controls for keyboard operation; this is a persistent grid, so it has no popup Escape behavior. It renders in the document for in-game use.
+Remaining `MonthPickerRootProps` and emits pass through. Month selection emits a date value, as verified in the tests. Preserve Reka's cell triggers and named navigation controls for keyboard operation; this is a persistent grid, so it has no popup Escape behavior. It renders in the document.
 
 ## SbMonthRangePicker
 
@@ -396,7 +396,7 @@ Remaining `MonthPickerRootProps` and emits pass through. Month selection emits a
 | `fixedDate`                                   | `'start' \| 'end'`  | unset                                  | Fixed endpoint                                |
 | `disabled`, `readonly`, `initialFocus`        | `boolean`           | `false`                                | Interaction lock / read-only / focus on mount |
 
-Remaining `MonthRangePickerRootProps` and emits pass through, including month matchers and bounds. The tests select two endpoints and verify the emitted range. Keep its focusable Reka cell triggers when customizing; give the calendar a meaningful label. This persistent DOM grid needs no native month popup in-game.
+Remaining `MonthRangePickerRootProps` and emits pass through, including month matchers and bounds. The tests select two endpoints and verify the emitted range. Keep its focusable Reka cell triggers when customizing; give the calendar a meaningful label. This persistent DOM grid needs no native month popup.
 
 ## SbYearPicker
 
@@ -463,4 +463,10 @@ Remaining `YearPickerRootProps` and emits pass through, including date bounds. T
 
 Remaining `YearRangePickerRootProps` and emits pass through, including year matchers and bounds. The tests verify selecting and emitting both endpoints. Preserve the cell trigger semantics for keyboard access and keep the calendar named. A game HUD can place this inline without opening a native control.
 
-For all game date/time controls, define the server's scheduling policy, keep keyboard focus on the WebUI while editing, and use the page's flavor for portalled content or configure an appropriate teleport destination. [In-game UIs](/open77/in-game/) covers CEF restrictions and the ready/focus lifecycle.
+For all date and time controls, define the server's scheduling policy, keep keyboard focus on the page while editing, and use the page's flavor for portalled content or configure an appropriate teleport destination.
+
+{/* theme:static-bloom */}
+
+[In-game UIs](/open77/in-game/) covers the OPEN//77 CEF restrictions and the ready/focus lifecycle.
+
+{/* /theme */}

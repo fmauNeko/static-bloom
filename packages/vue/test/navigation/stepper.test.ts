@@ -57,3 +57,17 @@ test('stepper has no axe violations', async () => {
   const screen = await renderWithProvider(Fixture)
   await expectNoAxeViolations(screen.container)
 })
+
+test('stepper items announce completed steps by the default indicator', async () => {
+  await renderWithProvider(SbStepper, {
+    props: {
+      defaultValue: 2,
+      items: ['Select endpoint', { title: 'Review route', description: 'Check the hops' }],
+    },
+  })
+  await expect
+    .element(page.getByRole('button', { name: 'Completed: Select endpoint' }))
+    .toBeVisible()
+  await expect.element(page.getByRole('button', { name: '2 Review route' })).toBeVisible()
+  await expect.element(page.getByText('Check the hops')).toBeVisible()
+})

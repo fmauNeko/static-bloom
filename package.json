@@ -22,8 +22,9 @@
     "dev:vue": "pnpm --filter @static-bloom/vue dev",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish",
-    "ports": "node scripts/ports.ts"
+    "release": "pnpm release:nyxwire && pnpm build && changeset publish",
+    "release:nyxwire": "pnpm theme nyxwire && pnpm -C .themes/nyxwire install --frozen-lockfile && pnpm -C .themes/nyxwire build && pnpm -C .themes/nyxwire exec changeset publish --no-git-tag",
+    "theme": "node scripts/theme.ts"
   },
   "devDependencies": {
     "@changesets/cli": "catalog:",

@@ -1,6 +1,6 @@
 ---
 title: Selection
-description: DOM-rendered selects, searchable comboboxes, free-text suggestions and persistent listboxes for Vue and in-game WebUI.
+description: DOM-rendered selects, searchable comboboxes, free-text suggestions and persistent listboxes for Vue.
 sidebar:
   label: Selection
   order: 3
@@ -23,7 +23,7 @@ The tables list wrapper props and overrides. Roots add only `class` to their nam
 
 ## SbSelect
 
-`SbSelect` wraps Reka `SelectRoot`. Its trigger displays a value, and content includes a portal, viewport and scroll buttons. Named values are submitted through hidden inputs; the wrapper suppresses Reka's native select path for the in-game compositor.
+`SbSelect` wraps Reka `SelectRoot`. Its trigger displays a value, and content includes a portal, viewport and scroll buttons. Named values are submitted through hidden inputs; the wrapper suppresses Reka's native select path, so no browser popup is drawn.
 
 <Demo label="Select demo">
   <SelectDemo client:visible />
@@ -61,7 +61,7 @@ The root's `name` falls back to its surrounding field's name. Give `SbSelectTrig
 
 ArrowDown opens the listbox, arrow navigation skips disabled options, and Enter selects. Typeahead finds a matching option. Escape closes and returns focus to the trigger. The trigger exposes `aria-expanded`, and selected options expose `aria-selected`.
 
-For OPEN//77, these options are DOM content rather than a browser popup. Portal content defaults outside a scoped island; use `portalProps` to choose a destination inside the intended flavor scope when necessary. Keep WebUI input focus while the list is open.
+These options are DOM content rather than a browser popup. Portal content defaults outside a scoped island; use `portalProps` to choose a destination inside the intended flavor scope when necessary. Keep input focus on the page while the list is open.
 
 ## SbCombobox
 
@@ -106,7 +106,7 @@ For OPEN//77, these options are DOM content rather than a browser popup. Portal 
 
 The remaining Reka props/emits pass through. Use the root's `multiple` mode and an array model for multiple selections. Filtering matches item text; include `SbComboboxEmpty` for no matches. Give the input a label and keep clear/show button names specific when several comboboxes share a page.
 
-ArrowDown opens and navigates; Enter selects the highlighted item. Escape closes with focus on the input. The input exposes `aria-expanded`; items expose selection and disabled states. The content renders through a portal, so in-game pages avoid native popup limitations. Place it inside a suitable flavor scope through `portalProps` when the page flavor differs from the island.
+ArrowDown opens and navigates; Enter selects the highlighted item. Escape closes with focus on the input. The input exposes `aria-expanded`; items expose selection and disabled states. The content renders through a portal, so it avoids native popup limitations. Place it inside a suitable flavor scope through `portalProps` when the page flavor differs from the island.
 
 ## SbAutocomplete
 
@@ -151,7 +151,7 @@ ArrowDown opens and navigates; Enter selects the highlighted item. Escape closes
 
 Autocomplete supports free text rather than multiple selected values. Typed text survives Escape. ArrowDown and Enter choose a suggestion; Cancel clears the text and returns focus. `SbAutocompleteEmpty` explains the empty state without preventing a custom value. Label the input and use a placeholder only as an entry hint.
 
-Suggestions remain DOM-rendered in OPEN//77. If destinations must resolve to server records, resolve and validate the submitted text at that boundary; a suggestion match is not server authorization.
+Suggestions are DOM-rendered. If destinations must resolve to server records, resolve and validate the submitted text at that boundary; a suggestion match is not server authorization.
 
 ## SbListbox
 
@@ -184,4 +184,4 @@ Suggestions remain DOM-rendered in OPEN//77. If destinations must resolve to ser
 
 Use the root's `v-model` for selected values, and a separate filter `v-model` for the query. With `multiple`, the root model is a collection and the listbox exposes `aria-multiselectable`. Selection toggles options; disabled roots block selection. ArrowDown and Enter navigate and select; typeahead skips disabled items.
 
-Name the listbox content as well as the filter. The visible options are already in the document, with no popup or focus trap. In-game inventory filters should keep keyboard focus in the filter while typing and provide a visible empty result message, as shown here.
+Name the listbox content as well as the filter. The visible options are already in the document, with no popup or focus trap. Filters should keep keyboard focus in the filter while typing and provide a visible empty result message, as shown here.

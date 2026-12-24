@@ -101,7 +101,7 @@ export const select = `<div class="sb-stack">
 export const group = `<div class="sb-stack">
   <div class="sb-input-group">
     <span class="sb-input-addon">https://</span>
-    <input class="sb-input" aria-label="Domain" value="open2077.net" />
+    <input class="sb-input" aria-label="Domain" value="example.com" />
     <span class="sb-input-addon">.lua</span>
   </div>
   <div class="sb-input-group">
@@ -220,9 +220,15 @@ export const field = `<div class="sb-stack">
 
 Every control needs an accessible name: a `<label for>` (or a wrapping `<label>`) or an `aria-label`. Placeholders are not labels.
 
-:::caution[Native select in-game]
-`sb-select` styles a native `<select>`. OPEN//77's embedded Chromium cannot draw native popups, so on in-game pages use the Vue `SbSelect` instead (see [the Vue components](/vue/)). The same holds for native date, time and color inputs. Use `sb-select` on websites only.
+:::caution[Native select]
+`sb-select` styles a native `<select>`, so its popup is the browser's. Where native popups are unavailable, use the Vue `SbSelect` instead (see [the Vue components](/vue/)). The same holds for native date, time and color inputs.
 :::
+
+{/* theme:static-bloom */}
+
+OPEN//77's embedded Chromium cannot draw native popups, so on in-game pages use `SbSelect` and use `sb-select` on websites only.
+
+{/* /theme */}
 
 ## Text inputs: .sb-input
 

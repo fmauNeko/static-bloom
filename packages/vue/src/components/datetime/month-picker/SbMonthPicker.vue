@@ -26,6 +26,7 @@ export interface SbMonthPickerProps extends MonthPickerRootProps {
 }
 const props = defineProps<SbMonthPickerProps>()
 const emits = defineEmits<MonthPickerRootEmits>()
+defineSlots<InstanceType<typeof MonthPickerRoot>['$slots']>()
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits)
 const ui = monthPicker()
 </script>

@@ -1,0 +1,57 @@
+---
+/* The four flavors side by side, each a nested scope. Buttons call the page runtime
+   (`window.nyxwire.setFlavor`) and reflect the resolved flavor through `aria-pressed`. */
+import { flavorEntries } from '@nyxwire/palette'
+import type { FlavorName } from '@nyxwire/palette'
+import FlavorPreview from './FlavorPreview.astro'
+
+const taglines = {
+  abyss: 'Near-black indigo. For dense dashboards and HUDs.',
+  nocturne: 'Deep electric indigo. The default dark.',
+  twilight: 'Dusky violet-indigo. The softest dark.',
+  lumen: 'Lavender daylight. The light flavor for docs and the web.',
+} as const satisfies Record<FlavorName, string>
+---
+
+<div class="not-content strip">
+  {flavorEntries.map((flavor) => <FlavorPreview flavor={flavor.id} tagline={taglines[flavor.id]} />)}
+</div>
+
+<script>
+  import type {} from '@nyxwire/astro'
+
+  const buttons = (): NodeListOf<HTMLButtonElement> =>
+    document.querySelectorAll<HTMLButtonElement>('button[data-use-flavor]')
+
+  function sync(resolved: string | undefined): void {
+    for (const button of buttons()) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-use-flavor') === resolved))
+    }
+  }
+
+  for (const button of buttons()) {
+    button.addEventListener('click', () => {
+      const value = button.getAttribute('data-use-flavor')
+      switch (value) {
+        case 'twilight':
+        case 'nocturne':
+        case 'abyss':
+        case 'lumen':
+          window.nyxwire?.setFlavor(value)
+          break
+      }
+    })
+  }
+
+  document.addEventListener('nyxwire:flavor-change', (event) => sync(event.detail.resolved))
+  sync(window.nyxwire?.resolve())
+</script>
+
+<style>
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr));
+    gap: var(--nw-space-4);
+    margin-block: var(--nw-space-6);
+  }
+</style>

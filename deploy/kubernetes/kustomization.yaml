@@ -1,13 +1,10 @@
-# The site and MCP server workloads, without a route: point an Argo CD Application here and add
-# your own, or apply deploy/ingress for a standard Ingress. CI (.github/workflows/image.yaml) pins
-# the image names, tags and digests below each time it publishes new images from main.
+# Static Bloom's site and MCP server, without a route: point an Argo CD Application here and add
+# your own, or apply deploy/ingress for a standard Ingress. CI (.github/workflows/image-theme.yaml)
+# pins the image names, tags and digests below each time it publishes new images from main.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - deployment.yaml
-  - service.yaml
-  - mcp-deployment.yaml
-  - mcp-service.yaml
+  - ../base
 images:
   - name: static-bloom-mcp
     newName: pkg.dissidence.ovh/ovh-rbx/static-bloom-docker/static-bloom-mcp

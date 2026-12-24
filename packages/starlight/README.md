@@ -8,13 +8,6 @@ locally; nothing loads from a CDN.
 
 ## Install
 
-The package is private, on Pkgly: map the `@static-bloom` scope in your project's `.npmrc` before you install, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
 ```sh
 pnpm add @static-bloom/starlight
 ```
@@ -87,8 +80,8 @@ document.addEventListener('static-bloom:flavor-change', ({ detail }) => {
 
 The ThemeSelect override renders Starlight's own select with Auto and the four flavors, labelled
 through Starlight's UI strings (`themeSelect.accessibleLabel`, `themeSelect.auto`). The header and
-mobile-menu instances stay in sync. It uses a native `<select>`, which suits websites; in-game
-OPEN//77 interfaces use the Vue `SbFlavorSelect` instead.
+mobile-menu instances stay in sync. It uses a native `<select>`, which suits websites; where native
+popups do not render, use the Vue `SbFlavorSelect` instead.
 
 `window.StarlightThemeProvider.updatePickers()` stays available for Starlight-compatible code.
 With `flavorSelect: false`, Starlight's dark/light/auto select keeps working: its choices map to
@@ -199,4 +192,4 @@ with this theme.
 
 ## For AI agents
 
-This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; the CLI comes from Pkgly too, through the same scope mapping. [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.

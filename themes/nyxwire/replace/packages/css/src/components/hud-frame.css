@@ -1,0 +1,60 @@
+/* The frame motif of .nw-hud-panel: cut corners with a 1px edge. Static Bloom has its own.
+   .nw-hud-panel-no-brackets keeps the plain rounded panel. */
+@layer components {
+  .nw-hud-panel {
+    --_fill: var(--nw-panel);
+    background-color: var(--_fill);
+    border-color: var(--nw-line-strong);
+    box-shadow: var(--nw-shadow-sm);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nw-hud-panel-solid {
+    --_fill: var(--nw-canvas-sunken);
+  }
+  .nw-hud-panel:not(.nw-hud-panel-no-brackets) {
+    --nw-fill: var(--_fill);
+    border: 0;
+    border-radius: 0;
+    background: var(--nw-cut-surface);
+    box-shadow: none;
+  }
+  .nw-hud-panel:not(.nw-hud-panel-no-brackets)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--nw-line-strong);
+    clip-path: var(--nw-cut-ring);
+  }
+
+  /* The glow of an alarm follows the chamfer, which a box-shadow would not. */
+  .nw-hud-panel-alarm:not(.nw-hud-panel-no-brackets) {
+    animation-name: nw-hud-frame-alarm;
+  }
+  @keyframes nw-hud-frame-alarm {
+    0%,
+    100% {
+      filter: var(--nw-glow-drop-sm);
+    }
+    50% {
+      filter: var(--nw-glow-drop-md);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nw-hud-panel-alarm:not(.nw-hud-panel-no-brackets) {
+      filter: var(--nw-glow-drop-md);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-hud-panel:not(.nw-hud-panel-no-brackets) {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+    .nw-hud-panel:not(.nw-hud-panel-no-brackets)::before {
+      display: none;
+    }
+  }
+}

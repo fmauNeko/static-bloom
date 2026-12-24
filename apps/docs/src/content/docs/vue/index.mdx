@@ -1,6 +1,6 @@
 ---
 title: Vue overview
-description: Install @static-bloom/vue, wire its Tailwind sources, wrap the app in SbProvider, and use the components in Vite apps, Astro islands and OPEN//77 in-game pages.
+description: Install @static-bloom/vue, wire its Tailwind sources, wrap the app in SbProvider, and use the components in Vite apps, Astro islands.
 sidebar:
   label: Overview
   order: 0
@@ -16,7 +16,7 @@ import FlavorSelectDemo from '../../../components/demos/FlavorSelectDemo.vue'
   <FlavorSelectDemo client:load />
 </Demo>
 
-This is `SbFlavorSelect`, hydrated as an Astro island. It is a Reka toggle group, not a native `<select>`, so it also works in OPEN//77 in-game pages.
+This is `SbFlavorSelect`, hydrated as an Astro island. It is a Reka toggle group, not a native `<select>`, so it also works where the browser cannot draw native popups.
 
 ## Conventions
 
@@ -142,6 +142,8 @@ The package also exports `cn` and `tv`, configured for the theme: see [Class mer
 
 The components render on the server. `useFlavor` touches neither `window` nor `document` until a component mounts, and ids come from Vue's `useId`. In Astro, each `client:*` component is a separate Vue app: wrap its content in `SbProvider`, and use `client:visible` unless the component is interactive above the fold. When the page has a flavor runtime (`window.staticBloom`, installed by the Astro integration or the Starlight plugin), `useFlavor` delegates to it, which is how the island above follows the header. [Vue islands](/astro/vue-islands/) has a complete example.
 
+{/* theme:static-bloom */}
+
 ## In-game pages
 
 - Start in Blackout: `<html data-flavor="blackout" data-theme="dark">`, or `<SbProvider flavor="blackout">` for one subtree.
@@ -151,6 +153,8 @@ The components render on the server. `useFlavor` touches neither `window` nor `d
 - Call `window.Open77?.ready()` after mounting, so the client sends the first state.
 
 [In-game UIs](/open77/in-game/) lists every platform rule, and [Resource template](/open77/resource-template/) packages a Vite app as a resource.
+
+{/* /theme */}
 
 ## Component families
 

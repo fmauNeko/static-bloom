@@ -8,6 +8,10 @@ sidebar:
 
 import { Code } from '@astrojs/starlight/components'
 import Demo from '../../../components/Demo.astro'
+import SidenavDemo from '../../../components/vue-docs/navigation/SidenavDemo.vue'
+import sidenavSource from '../../../components/vue-docs/navigation/SidenavDemo.vue?raw'
+import NavbarDemo from '../../../components/vue-docs/navigation/NavbarDemo.vue'
+import navbarSource from '../../../components/vue-docs/navigation/NavbarDemo.vue?raw'
 import TabsDemo from '../../../components/vue-docs/navigation/TabsDemo.vue'
 import tabsSource from '../../../components/vue-docs/navigation/TabsDemo.vue?raw'
 import AccordionDemo from '../../../components/vue-docs/navigation/AccordionDemo.vue'
@@ -32,6 +36,8 @@ import splitterSource from '../../../components/vue-docs/navigation/SplitterDemo
 These components move people between views, sections and steps. Each wraps a Reka UI primitive, forwards its props and emits, and exposes the Reka element through `ref`. Every part also takes `class`, merged with [`cn()`](/tailwind/merging/).
 
 ## SbTabs
+
+Pass `items` as `{ value, label, disabled? }` entries and `label` to name the generated list. Each panel uses the slot named by its value, with `item` as a slot prop. The first enabled item opens unless you specify a value. `intent` colors the indicator (default `primary`).
 
 Switches between panels in place, wrapping Reka `Tabs`. Add `SbTabsIndicator` inside the list for the sliding underline or pill.
 
@@ -63,6 +69,8 @@ SbTabs
 **Keyboard and accessibility.** The list has the `tablist` role and each trigger is a `tab` linked to its `tabpanel`, with `aria-selected` on the active one. Arrow keys move along the list, skip disabled tabs and, in automatic mode, activate the tab they land on. Name the list with `aria-label`. The indicator is `aria-hidden`.
 
 ## SbAccordion
+
+With `items`, pass `{ value, label, disabled? }` entries and put each panel in the slot named by its value. That slot receives `item`. Omit `items` to compose the parts yourself.
 
 A stack of sections that expand and collapse, wrapping Reka `Accordion`. Each trigger shows a chevron that turns when its section opens.
 
@@ -142,6 +150,8 @@ SbNavigationMenu
 
 ## SbPagination
 
+Set `intent` to change the current page color (default `primary`).
+
 Page controls for a long list, wrapping Reka `Pagination`. The list's slot provides the page items, including ellipses, so you render numbers and gaps yourself.
 
 <Demo label="Pagination demo">
@@ -179,6 +189,8 @@ SbPagination
 
 ## SbBreadcrumb
 
+Pass `items` as `{ label, href? }` entries to generate the trail. The last entry is the current page, even if it has an `href`.
+
 The path from the top of a hierarchy to the current page. It is plain markup on Reka's `Primitive`, with no state.
 
 <Demo label="Breadcrumb demo">
@@ -204,6 +216,8 @@ SbBreadcrumb (nav)
 Each part takes `as` and `as-child`, with the defaults shown in the anatomy. `SbBreadcrumbPage` sets `aria-current="page"`; separators default to a chevron, are `aria-hidden`, and accept your own icon in their slot.
 
 ## SbStepper
+
+`items` accepts titles or `{ title, description?, disabled? }` entries, numbered from one. `intent` colors the active step (default `primary`). Generated steps show a check and announce completion. When composing parts, set `completedLabel` on `SbStepperIndicator` to opt into that check and supply its accessible text; otherwise the number stays visible.
 
 Progress through ordered steps, wrapping Reka `Stepper`. The root's slot exposes `nextStep`, `prevStep`, `isFirstStep` and `isLastStep`; each item's slot exposes its `state`.
 
@@ -322,6 +336,64 @@ SbSplitterGroup (direction)
 The group and panel emits (`@layout`, `@resize`, `@collapse`, `@expand`) pass through.
 
 **Keyboard.** Tab focuses the handle; arrow keys resize the panels by `keyboardResizeBy`. Name each handle after what it resizes when a page has several.
+
+## SbNavbar
+
+`SbNavbar` renders a `<nav>` landmark with a brand, a row of links and an actions area. Set `current` on the active link to underline it and mark it as the current page.
+
+<Demo label="Navbar demo">
+  <NavbarDemo client:visible />
+</Demo>
+
+<Code code={navbarSource} lang="vue" title="NavbarDemo.vue" />
+
+```text title="Anatomy"
+SbNavbar (nav)
+├─ #brand slot → SbNavbarBrand (a)
+├─ default slot → SbNavbarLink (a, current)
+└─ #actions slot → SbNavbarActions (div)
+```
+
+| Part            | Prop      | Type      | Default             | Effect                                             |
+| --------------- | --------- | --------- | ------------------- | -------------------------------------------------- |
+| `SbNavbar`      | `label`   | `string`  | `'Main navigation'` | `aria-label` of the navigation landmark            |
+| `SbNavbarBrand` | `href`    | `string`  | none                | Link target, usually the home page                 |
+| `SbNavbarLink`  | `href`    | `string`  | none                | Link target                                        |
+|                 | `current` | `boolean` | `false`             | Sets `aria-current="page"` and draws the underline |
+
+`SbNavbarBrand`, `SbNavbarLink` and `SbNavbarActions` take `as` and `as-child`, so a router link can render them. The bar wraps onto several rows on narrow screens.
+
+**Accessibility.** Give each navbar a distinct `label` when a page has several landmarks. Links are ordinary anchors: Tab moves through them and every one shows the focus ring.
+
+## SbSidenav
+
+A vertical navigation for an application or docs sidebar: a `<nav>` landmark holding lists of links, optionally split into labelled groups.
+
+<Demo label="Sidenav demo">
+  <SidenavDemo client:visible />
+</Demo>
+
+<Code code={sidenavSource} lang="vue" title="SidenavDemo.vue" />
+
+```text title="Anatomy"
+SbSidenav (nav)
+└─ SbSidenavGroup (label)
+   └─ SbSidenavList (ul)
+      └─ SbSidenavItem (li)
+         └─ SbSidenavLink (a, current)
+```
+
+| Part             | Prop      | Type                                                            | Default  | Effect                                                      |
+| ---------------- | --------- | --------------------------------------------------------------- | -------- | ----------------------------------------------------------- |
+| `SbSidenav`      | `label`   | `string`                                                        | required | `aria-label` of the navigation landmark                     |
+|                  | `items`   | `readonly { href: string; label: string; current?: boolean }[]` | none     | Renders a single list from data instead of the default slot |
+| `SbSidenavGroup` | `label`   | `string`                                                        | required | Visible heading that names the group                        |
+| `SbSidenavLink`  | `href`    | `string`                                                        | none     | Link target                                                 |
+|                  | `current` | `boolean`                                                       | `false`  | Sets `aria-current="page"` and highlights the link          |
+
+`SbSidenavList`, `SbSidenavItem` and `SbSidenavLink` take `as` and `as-child`.
+
+**Accessibility.** Each group is a `role="group"` labelled by its visible heading, so screen readers announce "Traffic, group" before its links. The current link carries `aria-current="page"`.
 
 ## In-game notes
 

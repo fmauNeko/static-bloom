@@ -4,6 +4,7 @@ import type { AcceptableValue } from 'reka-ui'
 import { Info } from '@lucide/vue'
 import { SbButton } from '../../src/components/actions'
 import * as O from '../../src/components/overlays'
+const selectedCommand = ref('None')
 
 const intents = ['primary', 'secondary', 'neutral', 'info', 'success', 'warning', 'danger'] as const
 const sides = ['top', 'right', 'bottom', 'left'] as const
@@ -32,6 +33,19 @@ const { toast, dismiss } = O.useToast()
 <template>
   <div class="min-w-0 space-y-12">
     <h2>Overlays</h2>
+    <section id="command-palette" class="space-y-4">
+      <h3 class="font-display text-2xl font-semibold">Command palette</h3>
+      <O.SbCommandPalette
+        trigger-label="Run command"
+        :commands="[
+          { value: 'terminal', label: 'Open terminal', keywords: ['shell'] },
+          { value: 'settings', label: 'Open settings', keywords: ['preferences'] },
+          { value: 'sync', label: 'Sync mirrors', disabled: true },
+        ]"
+        @select="selectedCommand = $event"
+      />
+      <output class="block text-sm text-fg-muted">Command: {{ selectedCommand }}</output>
+    </section>
     <O.SbToaster :position="toasterPosition" />
 
     <section id="dialog" class="space-y-4">

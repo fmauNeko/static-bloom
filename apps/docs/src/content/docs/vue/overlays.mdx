@@ -8,6 +8,8 @@ sidebar:
 
 import { Code } from '@astrojs/starlight/components'
 import Demo from '../../../components/Demo.astro'
+import CommandPaletteDemo from '../../../components/vue-docs/overlays/CommandPaletteDemo.vue'
+import commandPaletteSource from '../../../components/vue-docs/overlays/CommandPaletteDemo.vue?raw'
 import DialogDemo from '../../../components/vue-docs/overlays/DialogDemo.vue'
 import dialogSource from '../../../components/vue-docs/overlays/DialogDemo.vue?raw'
 import AlertDialogDemo from '../../../components/vue-docs/overlays/AlertDialogDemo.vue'
@@ -369,6 +371,41 @@ How long a toast stays, its swipe direction and the queue limit are `SbProvider`
 The parts are exported for a custom toaster: `SbToast` takes `intent` (`'primary'`, `'secondary'`, `'neutral'`, `'info'`, `'success'`, `'warning'`, `'danger'`, default `'primary'`) and `variant`, plus Reka's `ToastRoot` props; `SbToastClose` takes `label` (default `'Dismiss notification'`); `SbToastAction` takes Reka's required `alt-text`.
 
 **Accessibility.** Toasts are announced through a live region: `danger` and `warning` toasts interrupt (`foreground`), the others wait (`background`). Every toast has a labelled close button, and an action button runs its callback, then closes the toast. The hotkey in `label` (F8 by default in Reka) moves focus to the region.
+
+## SbCommandPalette
+
+A composite: a dialog with a search field over a filtered list of commands, built from `SbDialog` parts and Reka `Listbox`. Every word typed must match the command's label or one of its `keywords`. Picking a command closes the palette and emits `select` with its value.
+
+<Demo label="Command palette demo">
+  <CommandPaletteDemo client:visible />
+</Demo>
+
+<Code code={commandPaletteSource} lang="vue" title="CommandPaletteDemo.vue" />
+
+```text title="Anatomy"
+SbCommandPalette
+├─ trigger (outline button from trigger-label, or the trigger slot)
+└─ SbDialogContent
+   ├─ SbDialogHeader (title, description)
+   └─ SbDialogBody
+      ├─ search field (combobox)
+      ├─ results (listbox of commands)
+      └─ empty status
+```
+
+| Prop           | Type                   | Default                          | Effect                                                                 |
+| -------------- | ---------------------- | -------------------------------- | ---------------------------------------------------------------------- |
+| `commands`     | `readonly SbCommand[]` | required                         | `{ value, label, disabled?, keywords? }` entries                       |
+| `open`         | `boolean`              | `false`                          | `v-model:open`; the query is cleared when the palette closes           |
+| `title`        | `string`               | `'Command palette'`              | Dialog title, also the name of the results list                        |
+| `description`  | `string`               | `'Search for a command to run.'` | Dialog description                                                     |
+| `triggerLabel` | `string`               | none                             | Renders an outline trigger button; without it and the slot, no trigger |
+| `searchLabel`  | `string`               | `'Search commands'`              | Accessible name and placeholder of the search field                    |
+| `emptyText`    | `string`               | `'No matching commands'`         | Status text when nothing matches                                       |
+
+Emits `select` with the chosen command's `value`. Without a trigger, open it from your own shortcut by binding `v-model:open`.
+
+**Keyboard and accessibility.** The search field is a `combobox` that controls the results `listbox`. ArrowDown and ArrowUp move through the results, skipping disabled commands, and Enter runs the highlighted one. The empty message is a `status`, so screen readers announce it. Escape closes the dialog and returns focus to the trigger.
 
 ## In-game notes
 

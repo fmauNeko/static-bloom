@@ -1,0 +1,158 @@
+/* The cut corners, the wire edge and the circuit grid. Static Bloom only has the brackets.
+   Pseudo-element budget: .nw-cut and .nw-brackets own ::before; the wire, the glow and the grid use
+   none. The grid does not combine with cut or wire, because all three paint `background`. */
+@layer utilities {
+  /* Corner brackets: HUD frame ticks */
+  .nw-brackets {
+    position: relative;
+    --_bc: var(--nw-brackets-color, var(--nw-primary));
+    --_bs: var(--nw-brackets-size, 12px);
+    --_bw: var(--nw-brackets-width, 1.5px);
+  }
+  .nw-brackets::before {
+    content: '';
+    position: absolute;
+    inset: var(--nw-brackets-inset, -1px);
+    z-index: 2;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc)),
+      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc)),
+      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc)),
+      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc));
+    background-size:
+      var(--_bs) var(--_bw),
+      var(--_bw) var(--_bs),
+      var(--_bs) var(--_bw),
+      var(--_bw) var(--_bs),
+      var(--_bs) var(--_bw),
+      var(--_bw) var(--_bs),
+      var(--_bs) var(--_bw),
+      var(--_bw) var(--_bs);
+    background-position:
+      top left,
+      top left,
+      top right,
+      top right,
+      bottom left,
+      bottom left,
+      bottom right,
+      bottom right;
+    background-repeat: no-repeat;
+    filter: drop-shadow(
+      0 0 4px color-mix(in oklab, var(--_bc) calc(70% * var(--nw-glow-strength)), transparent)
+    );
+  }
+
+  /* Cut corners. The element paints the chamfered fill itself and stays unclipped; ::before adds the
+     1px edge. A clip-path on the element would also clip its glow, because filters run before
+     clipping. Paint through --nw-fill (a flat color, default panel) and --nw-edge (any paint,
+     default line). The ::before resets undo a component's own hairline or bar. */
+  .nw-cut {
+    --_cut-edge: var(--nw-edge, var(--nw-line));
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: var(--nw-cut-surface);
+  }
+  .nw-cut::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+    background: var(--_cut-edge);
+    box-shadow: none;
+    clip-path: var(--nw-cut-ring);
+  }
+  /* A <dialog> keeps its own position. */
+  dialog.nw-cut {
+    position: fixed;
+  }
+  /* Replaced elements have no pseudo-elements and no fill to paint, so they are clipped directly.
+     They cannot glow; wrap one to give it a glow. */
+  :where(img, video, canvas, svg, iframe).nw-cut {
+    background: none;
+    clip-path: var(--nw-cut-path);
+  }
+
+  /* Wire edge. The gradient fills the border box and a fill layer covers all of it but the 1px
+     border, so --nw-fill has to be opaque here. */
+  .nw-wire {
+    --_wire-fill: var(--nw-fill, var(--nw-panel));
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--_wire-fill), var(--_wire-fill)) padding-box,
+      var(--nw-gradient-bloom) border-box;
+  }
+  .nw-wire-glow {
+    box-shadow: var(--nw-glow-wire);
+  }
+  /* On a cut surface the wire is the edge paint, which also works over a translucent fill. */
+  .nw-cut.nw-wire {
+    --_cut-edge: var(--nw-gradient-bloom);
+    border: 0;
+    background: var(--nw-cut-surface);
+  }
+
+  /* A box-shadow would trace the unclipped rectangle; a drop-shadow follows the chamfer. */
+  .nw-cut.nw-glow-sm {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-sm);
+  }
+  .nw-cut.nw-glow {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-md);
+  }
+  .nw-cut.nw-glow-lg {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-lg);
+  }
+  .nw-cut.nw-wire-glow {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-wire);
+  }
+
+  /* Scanlines paint into background-image, which holds the cut fill: keep both, and clip the lines
+     to the shape. The clip also hides a glow. */
+  .nw-scanlines:is(.nw-cut, .nw-hud-panel:not(.nw-hud-panel-no-brackets)) {
+    background: var(--nw-scanlines), var(--nw-cut-surface);
+    clip-path: var(--nw-cut-path);
+  }
+
+  /* Circuit grid: lines every --nw-grid-size, with a node on every fourth crossing. */
+  .nw-grid-bg {
+    background-image:
+      radial-gradient(
+        circle at calc(50% + 0.5px) calc(50% + 0.5px),
+        color-mix(in oklab, var(--nw-primary) 55%, transparent) 1px,
+        transparent 2px
+      ),
+      linear-gradient(to right, var(--nw-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--nw-grid-line) 1px, transparent 1px);
+    background-size:
+      calc(var(--nw-grid-size) * 4) calc(var(--nw-grid-size) * 4),
+      var(--nw-grid-size) var(--nw-grid-size),
+      var(--nw-grid-size) var(--nw-grid-size);
+  }
+
+  /* Forced colors drop background images: the surfaces fall back to a system-colored box. */
+  @media (forced-colors: active) {
+    .nw-cut,
+    .nw-wire,
+    .nw-cut.nw-wire,
+    .nw-scanlines:is(.nw-cut, .nw-hud-panel:not(.nw-hud-panel-no-brackets)) {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+    .nw-cut::before {
+      display: none;
+    }
+    .nw-grid-bg {
+      background-image: none;
+    }
+  }
+}

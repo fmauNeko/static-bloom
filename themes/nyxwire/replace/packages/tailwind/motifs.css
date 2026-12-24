@@ -1,0 +1,141 @@
+/* The cut corners, the wire edge and the circuit grid. Static Bloom only has the brackets. Paint a
+   cut or wire surface through --nw-fill and --nw-edge, not with background and border utilities. */
+@utility brackets {
+  background-image:
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-size:
+    8px 1px,
+    1px 8px,
+    8px 1px,
+    1px 8px,
+    8px 1px,
+    1px 8px,
+    8px 1px,
+    1px 8px;
+  background-position:
+    top left,
+    top left,
+    top right,
+    top right,
+    bottom left,
+    bottom left,
+    bottom right,
+    bottom right;
+  background-repeat: no-repeat;
+}
+
+@utility cut {
+  --_cut-edge: var(--nw-edge, var(--nw-line));
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: var(--nw-cut-surface);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--_cut-edge);
+    clip-path: var(--nw-cut-ring);
+  }
+
+  &:where(img, video, canvas, svg, iframe) {
+    background: none;
+    clip-path: var(--nw-cut-path);
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+    background: Canvas;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+/* The gradient fills the border box and a fill layer covers all of it but the 1px border, so
+   --nw-fill has to be opaque here. On a cut surface the wire is the edge paint instead. */
+@utility wire {
+  --_wire-fill: var(--nw-fill, var(--nw-panel));
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--_wire-fill), var(--_wire-fill)) padding-box,
+    var(--nw-gradient-bloom) border-box;
+
+  &.cut {
+    --_cut-edge: var(--nw-gradient-bloom);
+    border: 0;
+    background: var(--nw-cut-surface);
+  }
+
+  @media (forced-colors: active) {
+    &,
+    &.cut {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+  }
+}
+@utility wire-glow {
+  box-shadow: var(--nw-glow-wire);
+
+  &.cut {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-wire);
+  }
+}
+
+/* A box-shadow would trace the unclipped rectangle; a drop-shadow follows the chamfer. These add to
+   the glow utilities of theme.css. */
+@utility glow-sm {
+  &.cut {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-sm);
+  }
+}
+@utility glow {
+  &.cut {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-md);
+  }
+}
+@utility glow-lg {
+  &.cut {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-lg);
+  }
+}
+
+/* Scanlines and the cut fill are both background images: keep both, clipped to the shape. */
+@utility scanlines {
+  &.cut {
+    background: var(--nw-scanlines), var(--nw-cut-surface);
+    clip-path: var(--nw-cut-path);
+  }
+}
+
+@utility grid-bg {
+  background-image:
+    radial-gradient(
+      circle at calc(50% + 0.5px) calc(50% + 0.5px),
+      color-mix(in oklab, var(--nw-primary) 55%, transparent) 1px,
+      transparent 2px
+    ),
+    linear-gradient(to right, var(--nw-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--nw-grid-line) 1px, transparent 1px);
+  background-size:
+    calc(var(--nw-grid-size) * 4) calc(var(--nw-grid-size) * 4),
+    var(--nw-grid-size) var(--nw-grid-size),
+    var(--nw-grid-size) var(--nw-grid-size);
+
+  @media (forced-colors: active) {
+    background-image: none;
+  }
+}

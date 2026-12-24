@@ -6,24 +6,24 @@ kind: Kustomization
 resources:
   - ../base
 patches:
-  - target: { kind: Deployment, name: static-bloom }
+  - target: {kind: Deployment, name: static-bloom}
     patch: |
       - { op: replace, path: /metadata/name, value: nyxwire }
       - { op: replace, path: /metadata/labels/app.kubernetes.io~1name, value: nyxwire }
       - { op: replace, path: /spec/selector/matchLabels/app.kubernetes.io~1name, value: nyxwire }
       - { op: replace, path: /spec/template/metadata/labels/app.kubernetes.io~1name, value: nyxwire }
-  - target: { kind: Service, name: static-bloom }
+  - target: {kind: Service, name: static-bloom}
     patch: |
       - { op: replace, path: /metadata/name, value: nyxwire }
       - { op: replace, path: /metadata/labels/app.kubernetes.io~1name, value: nyxwire }
       - { op: replace, path: /spec/selector/app.kubernetes.io~1name, value: nyxwire }
-  - target: { kind: Deployment, name: static-bloom-mcp }
+  - target: {kind: Deployment, name: static-bloom-mcp}
     patch: |
       - { op: replace, path: /metadata/name, value: nyxwire-mcp }
       - { op: replace, path: /metadata/labels/app.kubernetes.io~1name, value: nyxwire-mcp }
       - { op: replace, path: /spec/selector/matchLabels/app.kubernetes.io~1name, value: nyxwire-mcp }
       - { op: replace, path: /spec/template/metadata/labels/app.kubernetes.io~1name, value: nyxwire-mcp }
-  - target: { kind: Service, name: static-bloom-mcp }
+  - target: {kind: Service, name: static-bloom-mcp}
     patch: |
       - { op: replace, path: /metadata/name, value: nyxwire-mcp }
       - { op: replace, path: /metadata/labels/app.kubernetes.io~1name, value: nyxwire-mcp }
@@ -31,9 +31,9 @@ patches:
 images:
   - name: static-bloom-mcp
     newName: ghcr.io/fmauneko/nyxwire-mcp
-    newTag: sha-de2f188
-    digest: sha256:1f308daa731423782a2dd20ebbc6ef4d4945e2081e868478fc38a5c92b1f8454
+    newTag: sha-c111720
+    digest: sha256:3f7cdf4ad43e2bc6e07af8c7ccd6860717d2cf85736e1b444d7cf03d315af88d
   - name: static-bloom
     newName: ghcr.io/fmauneko/nyxwire
-    newTag: sha-de2f188
-    digest: sha256:ecbc7b91cc9b110c4223d851c27c90c941fce49f92628f541b73406e45ab578b
+    newTag: sha-c111720
+    digest: sha256:886cf88fbe10272b36da4859c5a1b72a7935bde2738b58b449ac1d771744fb46

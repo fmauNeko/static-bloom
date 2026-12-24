@@ -23,28 +23,28 @@ export const sheet = tv({
       top: {
         content: [
           'inset-x-0 top-0 max-h-[85dvh] border-b',
-          'before:inset-x-0 before:bottom-0 before:h-px',
+          'after:inset-x-0 after:bottom-0 after:h-px',
           'data-[state=open]:animate-slide-in-from-top data-[state=closed]:animate-slide-out-to-top',
         ],
       },
       right: {
         content: [
           'inset-y-0 right-0 h-dvh w-[min(26rem,100%)] border-l',
-          'before:inset-y-0 before:left-0 before:w-px',
+          'after:inset-y-0 after:left-0 after:w-px',
           'data-[state=open]:animate-slide-in-from-right data-[state=closed]:animate-slide-out-to-right',
         ],
       },
       bottom: {
         content: [
           'inset-x-0 bottom-0 max-h-[85dvh] rounded-t-2xl border-t',
-          'before:inset-x-0 before:top-0 before:h-px',
+          'after:inset-x-0 after:top-0 after:h-px',
           'data-[state=open]:animate-slide-in-from-bottom data-[state=closed]:animate-slide-out-to-bottom',
         ],
       },
       left: {
         content: [
           'inset-y-0 left-0 h-dvh w-[min(26rem,100%)] border-r',
-          'before:inset-y-0 before:right-0 before:w-px',
+          'after:inset-y-0 after:right-0 after:w-px',
           'data-[state=open]:animate-slide-in-from-left data-[state=closed]:animate-slide-out-to-left',
         ],
       },

@@ -52,10 +52,8 @@
     --sb-glass: color-mix(in oklab, var(--sb-base) 88%, transparent);
 
     /* Flavor-derived scalars: the palette exposes --sb-flavor-dark as 1 (dark) or 0 (light).
-       Glow is full-strength on dark flavors and dimmed to .35 on Daybreak. */
-    --sb-glow-color: var(--sb-primary);
-    --sb-glow-strength: calc(0.35 + 0.65 * var(--sb-flavor-dark));
-    /* Shadow ink: crust (near-black) on dark flavors, plum text ink on Daybreak. */
+       The glow color and strength are brand tokens (brand.css).
+       Shadow ink: crust (near-black) on dark flavors, plum text ink on Daybreak. */
     --sb-shadow-color: color-mix(
       in oklab,
       var(--sb-crust) calc(100% * var(--sb-flavor-dark)),

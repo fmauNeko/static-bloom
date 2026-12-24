@@ -2,8 +2,8 @@
    Static Bloom — HUD panel (`.sb-hud-panel`)
    --------------------------------------------------------------------------
    In-game overlay frame: glass fill (--sb-glass + backdrop blur) for panels
-   over game footage, 1px tube hairline, soft radius, and four L-shaped
-   corner brackets in the accent colour with bloom. Pair with `.sb-scanlines`.
+   over game footage, 1px tube hairline and soft radius. The frame motif
+   around it is in hud-frame.css. Pair with `.sb-scanlines`.
    Parts: sb-hud-panel-header · sb-hud-panel-title · sb-hud-panel-actions ·
           sb-hud-panel-body · sb-hud-panel-footer
    Accent: `--_accent` (default primary); sb-hud-panel-<intent> overrides it.
@@ -28,50 +28,6 @@
     backdrop-filter: blur(var(--sb-blur-md)) saturate(1.2);
     -webkit-backdrop-filter: blur(var(--sb-blur-md)) saturate(1.2);
     isolation: isolate;
-  }
-
-  /* corner brackets: 8 gradient strips, 2 per corner, with bloom via drop-shadow */
-  .sb-hud-panel::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    pointer-events: none;
-    border-radius: inherit;
-    background-image:
-      linear-gradient(var(--_accent), var(--_accent)),
-      linear-gradient(var(--_accent), var(--_accent)),
-      linear-gradient(var(--_accent), var(--_accent)),
-      linear-gradient(var(--_accent), var(--_accent)),
-      linear-gradient(var(--_accent), var(--_accent)),
-      linear-gradient(var(--_accent), var(--_accent)),
-      linear-gradient(var(--_accent), var(--_accent)),
-      linear-gradient(var(--_accent), var(--_accent));
-    background-repeat: no-repeat;
-    background-size:
-      var(--_bracket) var(--_tick),
-      var(--_tick) var(--_bracket),
-      var(--_bracket) var(--_tick),
-      var(--_tick) var(--_bracket),
-      var(--_bracket) var(--_tick),
-      var(--_tick) var(--_bracket),
-      var(--_bracket) var(--_tick),
-      var(--_tick) var(--_bracket);
-    background-position:
-      left top,
-      left top,
-      right top,
-      right top,
-      left bottom,
-      left bottom,
-      right bottom,
-      right bottom;
-    filter: drop-shadow(
-      0 0 4px color-mix(in oklab, var(--_accent) calc(70% * var(--sb-glow-strength)), transparent)
-    );
-    z-index: 1;
-  }
-  .sb-hud-panel-no-brackets::before {
-    display: none;
   }
 
   .sb-hud-panel-header {
@@ -173,15 +129,12 @@
   }
 
   /* Forced colors drop the glass, the glow and the accent tints: the frame and its rules turn
-     CanvasText, the bracket gradients go, and the title keeps its status dot. */
+     CanvasText, and the title keeps its status dot. */
   @media (forced-colors: active) {
     .sb-hud-panel {
       border-color: CanvasText;
       color: CanvasText;
       background: Canvas;
-    }
-    .sb-hud-panel::before {
-      display: none;
     }
     .sb-hud-panel-header,
     .sb-hud-panel-footer {

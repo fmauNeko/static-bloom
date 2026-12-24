@@ -1,0 +1,53 @@
+/* The frame motif of .sb-hud-panel: four corner brackets in the accent color, with bloom. Another
+   theme replaces this file. */
+@layer components {
+  /* corner brackets: 8 gradient strips, 2 per corner, with bloom via drop-shadow */
+  .sb-hud-panel::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image:
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent)),
+      linear-gradient(var(--_accent), var(--_accent));
+    background-repeat: no-repeat;
+    background-size:
+      var(--_bracket) var(--_tick),
+      var(--_tick) var(--_bracket),
+      var(--_bracket) var(--_tick),
+      var(--_tick) var(--_bracket),
+      var(--_bracket) var(--_tick),
+      var(--_tick) var(--_bracket),
+      var(--_bracket) var(--_tick),
+      var(--_tick) var(--_bracket);
+    background-position:
+      left top,
+      left top,
+      right top,
+      right top,
+      left bottom,
+      left bottom,
+      right bottom,
+      right bottom;
+    filter: drop-shadow(
+      0 0 4px color-mix(in oklab, var(--_accent) calc(70% * var(--sb-glow-strength)), transparent)
+    );
+    z-index: 1;
+  }
+  .sb-hud-panel-no-brackets::before {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .sb-hud-panel::before {
+      display: none;
+    }
+  }
+}

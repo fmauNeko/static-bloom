@@ -1,5 +1,6 @@
 import type { VariantProps } from 'tailwind-variants'
 import { tv } from '../utils'
+import { motif } from './motif'
 
 /*
  * Toasts from packages/css/src/components/toast.css: a glass panel with a 3px glowing intent bar on the
@@ -12,9 +13,11 @@ export const toast = tv({
     viewport:
       'group/toaster pointer-events-none fixed z-(--sb-z-toast) m-0 flex max-h-dvh w-[min(24rem,calc(100vw-2rem))] list-none flex-col gap-2 p-0 outline-none',
     root: [
-      'pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg border border-line py-3 ps-4 pe-3',
-      'font-sans text-sm leading-(--sb-leading-snug) text-fg shadow-lg',
-      'before:absolute before:inset-y-0 before:start-0 before:w-[3px] before:glow-sm',
+      'pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden py-3 ps-4 pe-3',
+      motif.toast,
+      'font-sans text-sm leading-(--sb-leading-snug) text-fg',
+      motif.toastBar,
+      'after:absolute after:start-0 after:w-[3px] after:glow-sm',
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
       'data-[state=closed]:animate-fade-out',
       'group-data-[position=top-right]/toaster:data-[state=open]:animate-slide-in-from-right group-data-[position=bottom-right]/toaster:data-[state=open]:animate-slide-in-from-right',
@@ -44,17 +47,17 @@ export const toast = tv({
   },
   variants: {
     intent: {
-      primary: { root: 'before:bg-primary before:glow-primary', icon: 'text-primary' },
-      secondary: { root: 'before:bg-secondary before:glow-secondary', icon: 'text-secondary' },
-      neutral: { root: 'before:bg-fg-faint before:glow-fg-faint', icon: 'text-fg-faint' },
-      info: { root: 'before:bg-info before:glow-info', icon: 'text-info' },
-      success: { root: 'before:bg-success before:glow-success', icon: 'text-success' },
-      warning: { root: 'before:bg-warning before:glow-warning', icon: 'text-warning' },
-      danger: { root: 'before:bg-danger before:glow-danger', icon: 'text-danger' },
+      primary: { root: 'after:bg-primary after:glow-primary', icon: 'text-primary' },
+      secondary: { root: 'after:bg-secondary after:glow-secondary', icon: 'text-secondary' },
+      neutral: { root: 'after:bg-fg-faint after:glow-fg-faint', icon: 'text-fg-faint' },
+      info: { root: 'after:bg-info after:glow-info', icon: 'text-info' },
+      success: { root: 'after:bg-success after:glow-success', icon: 'text-success' },
+      warning: { root: 'after:bg-warning after:glow-warning', icon: 'text-warning' },
+      danger: { root: 'after:bg-danger after:glow-danger', icon: 'text-danger' },
     },
     variant: {
-      glass: { root: 'glass' },
-      solid: { root: 'bg-panel' },
+      glass: { root: motif.toastGlass },
+      solid: { root: motif.toastSolid },
     },
     position: {
       'top-right': { viewport: 'top-4 right-4 flex-col-reverse' },

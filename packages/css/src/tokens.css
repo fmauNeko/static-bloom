@@ -67,13 +67,6 @@
   [data-flavor],
   [data-accent] {
     --sb-ring-offset-color: var(--sb-canvas);
-    --sb-gradient-bloom: linear-gradient(135deg, var(--sb-plasma), var(--sb-ultraviolet));
-    --sb-scanlines: repeating-linear-gradient(
-      to bottom,
-      transparent 0 2px,
-      color-mix(in oklab, var(--sb-shadow-color) calc(8% + 8% * var(--sb-flavor-dark)), transparent)
-        2px 3px
-    );
 
     /* Shadows: black-based on dark flavors, plum-tinted and softer on Daybreak. */
     --sb-shadow-sm: 0 1px 2px
@@ -93,35 +86,5 @@
         color-mix(in oklab, var(--sb-shadow-color) calc(60% * var(--sb-shadow-alpha)), transparent),
       0 12px 40px -8px
         color-mix(in oklab, var(--sb-shadow-color) calc(120% * var(--sb-shadow-alpha)), transparent);
-  }
-
-  /* Glow ("bloom"). Declared on every element so that setting --sb-glow-color on an element
-     (via .sb-glow-<accent>, a component, or inline style) rebuilds the shadow on that element
-     instead of inheriting a shadow already resolved against the root's glow color. */
-  *,
-  ::before,
-  ::after {
-    --sb-glow-sm:
-      0 0 6px
-        color-mix(in oklab, var(--sb-glow-color) calc(45% * var(--sb-glow-strength)), transparent),
-      0 0 14px
-        color-mix(in oklab, var(--sb-glow-color) calc(22% * var(--sb-glow-strength)), transparent);
-    --sb-glow-md:
-      0 0 10px
-        color-mix(in oklab, var(--sb-glow-color) calc(55% * var(--sb-glow-strength)), transparent),
-      0 0 28px
-        color-mix(in oklab, var(--sb-glow-color) calc(30% * var(--sb-glow-strength)), transparent);
-    --sb-glow-lg:
-      0 0 16px
-        color-mix(in oklab, var(--sb-glow-color) calc(60% * var(--sb-glow-strength)), transparent),
-      0 0 44px
-        color-mix(in oklab, var(--sb-glow-color) calc(36% * var(--sb-glow-strength)), transparent),
-      0 0 90px
-        color-mix(in oklab, var(--sb-glow-color) calc(20% * var(--sb-glow-strength)), transparent);
-    --sb-text-glow:
-      0 0 6px
-        color-mix(in oklab, var(--sb-glow-color) calc(70% * var(--sb-glow-strength)), transparent),
-      0 0 20px
-        color-mix(in oklab, var(--sb-glow-color) calc(40% * var(--sb-glow-strength)), transparent);
   }
 }

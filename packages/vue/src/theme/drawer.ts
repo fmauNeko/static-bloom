@@ -11,22 +11,22 @@ import { modalHeaderCloseGap, modalOverlay, modalParts, modalSurface } from './d
 const placement = [
   // down: bottom sheet
   'data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:bottom-0 data-[swipe-direction=down]:max-h-[85dvh] data-[swipe-direction=down]:rounded-t-2xl data-[swipe-direction=down]:border-t',
-  'data-[swipe-direction=down]:before:inset-x-0 data-[swipe-direction=down]:before:top-0 data-[swipe-direction=down]:before:h-px',
+  'data-[swipe-direction=down]:after:inset-x-0 data-[swipe-direction=down]:after:top-0 data-[swipe-direction=down]:after:h-px',
   'data-[swipe-direction=down]:translate-y-[calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px))]',
   'data-[swipe-direction=down]:data-[state=open]:animate-slide-in-from-bottom data-[swipe-direction=down]:data-[state=closed]:animate-slide-out-to-bottom',
   // up: top sheet
   'data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0 data-[swipe-direction=up]:max-h-[85dvh] data-[swipe-direction=up]:rounded-b-2xl data-[swipe-direction=up]:border-b',
-  'data-[swipe-direction=up]:before:inset-x-0 data-[swipe-direction=up]:before:bottom-0 data-[swipe-direction=up]:before:h-px',
+  'data-[swipe-direction=up]:after:inset-x-0 data-[swipe-direction=up]:after:bottom-0 data-[swipe-direction=up]:after:h-px',
   'data-[swipe-direction=up]:translate-y-[calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px))]',
   'data-[swipe-direction=up]:data-[state=open]:animate-slide-in-from-top data-[swipe-direction=up]:data-[state=closed]:animate-slide-out-to-top',
   // left: side panel
   'data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:h-dvh data-[swipe-direction=left]:w-[min(26rem,100%)] data-[swipe-direction=left]:border-r',
-  'data-[swipe-direction=left]:before:inset-y-0 data-[swipe-direction=left]:before:right-0 data-[swipe-direction=left]:before:w-px',
+  'data-[swipe-direction=left]:after:inset-y-0 data-[swipe-direction=left]:after:right-0 data-[swipe-direction=left]:after:w-px',
   'data-[swipe-direction=left]:translate-x-[calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-x,0px))]',
   'data-[swipe-direction=left]:data-[state=open]:animate-slide-in-from-left data-[swipe-direction=left]:data-[state=closed]:animate-slide-out-to-left',
   // right: side panel
   'data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:h-dvh data-[swipe-direction=right]:w-[min(26rem,100%)] data-[swipe-direction=right]:border-l',
-  'data-[swipe-direction=right]:before:inset-y-0 data-[swipe-direction=right]:before:left-0 data-[swipe-direction=right]:before:w-px',
+  'data-[swipe-direction=right]:after:inset-y-0 data-[swipe-direction=right]:after:left-0 data-[swipe-direction=right]:after:w-px',
   'data-[swipe-direction=right]:translate-x-[calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-x,0px))]',
   'data-[swipe-direction=right]:data-[state=open]:animate-slide-in-from-right data-[swipe-direction=right]:data-[state=closed]:animate-slide-out-to-right',
 ].join(' ')

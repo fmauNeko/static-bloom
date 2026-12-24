@@ -1,4 +1,21 @@
-/* The tokens that carry the identity next to the palette: Static Bloom has its own. */
+/* The tokens that carry the identity next to the palette: Static Bloom has its own.
+   Fonts, tracking, radii and motion sit on :root. The motif tokens that read a flavor or accent
+   color (the wire gradient, the glow, the scanlines, the grid) are re-declared on every scope that
+   can change one, because a var() resolves on the element that declares it. The cut geometry is
+   declared on every element, so that setting --nw-cut or --nw-fill on one element rebuilds the
+   shape there. */
+
+/* Inputs of the cut and wire motifs. Registered as non-inheriting so a surface nested in another
+   one falls back to its own default instead of taking over its container's fill or edge. */
+@property --nw-fill {
+  syntax: '*';
+  inherits: false;
+}
+@property --nw-edge {
+  syntax: '*';
+  inherits: false;
+}
+
 @layer theme {
   :root {
     /* Fonts */
@@ -35,5 +52,163 @@
     --nw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --nw-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
     --nw-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
+
+    /* Motif geometry: the chamfer on the top-right and bottom-left corners, and the grid pitch. */
+    --nw-cut: 10px;
+    --nw-grid-size: 32px;
+  }
+
+  :root,
+  [data-flavor],
+  [data-accent] {
+    /* The signature gradient is the wire: primary toward the top left, secondary opposite. */
+    --nw-gradient-bloom: linear-gradient(135deg, var(--nw-primary), var(--nw-secondary));
+    --nw-gradient-haze:
+      radial-gradient(
+        60rem 32rem at 85% -10%,
+        color-mix(in oklab, var(--nw-primary) calc(8% + 14% * var(--nw-flavor-dark)), transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        48rem 30rem at -10% 30%,
+        color-mix(in oklab, var(--nw-secondary) calc(5% + 7% * var(--nw-flavor-dark)), transparent),
+        transparent 70%
+      );
+
+    /* The scrim is dark in every flavor: a cut dialog has no shadow to stand out with. */
+    --nw-backdrop: color-mix(
+      in oklab,
+      var(--nw-shadow-color) calc(35% + 37% * var(--nw-flavor-dark)),
+      transparent
+    );
+
+    /* Glow keeps .45 of its strength on Lumen; the palette exposes --nw-flavor-dark as 1 (dark)
+       or 0 (light). */
+    --nw-glow-color: var(--nw-primary);
+    --nw-glow-strength: calc(0.45 + 0.55 * var(--nw-flavor-dark));
+
+    /* The wire bloom follows the gradient: primary toward the top left, secondary opposite. */
+    --nw-glow-wire:
+      -4px -4px 18px -6px
+        color-mix(in oklab, var(--nw-primary) calc(75% * var(--nw-glow-strength)), transparent),
+      4px 4px 18px -6px
+        color-mix(in oklab, var(--nw-secondary) calc(75% * var(--nw-glow-strength)), transparent);
+    --nw-glow-drop-wire: drop-shadow(
+        -3px -3px 7px
+          color-mix(in oklab, var(--nw-primary) calc(50% * var(--nw-glow-strength)), transparent)
+      )
+      drop-shadow(
+        3px 3px 7px
+          color-mix(in oklab, var(--nw-secondary) calc(50% * var(--nw-glow-strength)), transparent)
+      );
+
+    --nw-scanlines: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2px,
+      color-mix(
+          in oklab,
+          var(--nw-shadow-color) calc(8% + 20% * var(--nw-flavor-dark)),
+          transparent
+        )
+        2px 3px
+    );
+    --nw-grid-line: color-mix(in oklab, var(--nw-line) 30%, transparent);
+  }
+
+  /* Declared on every element so that setting --nw-glow-color, --nw-cut or --nw-fill on one
+     element rebuilds these values there, instead of inheriting a value already resolved against
+     an ancestor. */
+  *,
+  ::before,
+  ::after {
+    --nw-glow-sm:
+      0 0 4px
+        color-mix(in oklab, var(--nw-glow-color) calc(60% * var(--nw-glow-strength)), transparent),
+      0 0 14px
+        color-mix(in oklab, var(--nw-glow-color) calc(30% * var(--nw-glow-strength)), transparent);
+    --nw-glow-md:
+      0 0 6px
+        color-mix(in oklab, var(--nw-glow-color) calc(65% * var(--nw-glow-strength)), transparent),
+      0 0 22px
+        color-mix(in oklab, var(--nw-glow-color) calc(38% * var(--nw-glow-strength)), transparent),
+      0 0 48px
+        color-mix(in oklab, var(--nw-glow-color) calc(18% * var(--nw-glow-strength)), transparent);
+    --nw-glow-lg:
+      0 0 10px
+        color-mix(in oklab, var(--nw-glow-color) calc(70% * var(--nw-glow-strength)), transparent),
+      0 0 36px
+        color-mix(in oklab, var(--nw-glow-color) calc(44% * var(--nw-glow-strength)), transparent),
+      0 0 88px
+        color-mix(in oklab, var(--nw-glow-color) calc(24% * var(--nw-glow-strength)), transparent);
+    --nw-text-glow:
+      0 0 0.3em
+        color-mix(in oklab, var(--nw-glow-color) calc(70% * var(--nw-glow-strength)), transparent),
+      0 0 0.9em
+        color-mix(in oklab, var(--nw-glow-color) calc(38% * var(--nw-glow-strength)), transparent);
+
+    /* clip-path clips box-shadow, so a cut surface glows through filter instead. */
+    --nw-glow-drop-sm: drop-shadow(
+        0 0 3px
+          color-mix(in oklab, var(--nw-glow-color) calc(55% * var(--nw-glow-strength)), transparent)
+      )
+      drop-shadow(
+        0 0 10px
+          color-mix(in oklab, var(--nw-glow-color) calc(28% * var(--nw-glow-strength)), transparent)
+      );
+    --nw-glow-drop-md: drop-shadow(
+        0 0 5px
+          color-mix(in oklab, var(--nw-glow-color) calc(60% * var(--nw-glow-strength)), transparent)
+      )
+      drop-shadow(
+        0 0 18px
+          color-mix(in oklab, var(--nw-glow-color) calc(34% * var(--nw-glow-strength)), transparent)
+      );
+    --nw-glow-drop-lg: drop-shadow(
+        0 0 8px
+          color-mix(in oklab, var(--nw-glow-color) calc(65% * var(--nw-glow-strength)), transparent)
+      )
+      drop-shadow(
+        0 0 30px
+          color-mix(in oklab, var(--nw-glow-color) calc(40% * var(--nw-glow-strength)), transparent)
+      );
+
+    /* Chamfer on the top-right and bottom-left corners, sized by --nw-cut.
+       path: the outline, for clipping media and overlays.
+       ring: a 1px band along that outline (0.414px keeps the band 1px wide on the diagonals).
+       surface: the same shape as a background, so the element itself stays unclipped and a
+       filter glow on it survives. 0.7071 turns the cut length into a distance along the 225deg
+       gradient line; the 1px ramp antialiases the diagonal. */
+    --nw-cut-path: polygon(
+      0 0,
+      calc(100% - var(--nw-cut)) 0,
+      100% var(--nw-cut),
+      100% 100%,
+      var(--nw-cut) 100%,
+      0 calc(100% - var(--nw-cut))
+    );
+    --nw-cut-ring: polygon(
+      evenodd,
+      0 0,
+      calc(100% - var(--nw-cut)) 0,
+      100% var(--nw-cut),
+      100% 100%,
+      var(--nw-cut) 100%,
+      0 calc(100% - var(--nw-cut)),
+      0 0,
+      1px 1px,
+      calc(100% - var(--nw-cut) - 0.414px) 1px,
+      calc(100% - 1px) calc(var(--nw-cut) + 0.414px),
+      calc(100% - 1px) calc(100% - 1px),
+      calc(var(--nw-cut) + 0.414px) calc(100% - 1px),
+      1px calc(100% - var(--nw-cut) - 0.414px),
+      1px 1px
+    );
+    --nw-cut-surface: linear-gradient(
+      225deg,
+      transparent calc(var(--nw-cut) * 0.7071),
+      var(--nw-fill, var(--nw-panel)) calc(var(--nw-cut) * 0.7071 + 1px),
+      var(--nw-fill, var(--nw-panel)) calc(100% - var(--nw-cut) * 0.7071 - 1px),
+      transparent calc(100% - var(--nw-cut) * 0.7071)
+    );
   }
 }

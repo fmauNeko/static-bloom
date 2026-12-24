@@ -1,3 +1,4 @@
+@import './motifs.css';
 /* Effect utilities (contract §3.4 "utilities"). Pseudo-element budget: .sb-brackets owns ::before,
    .sb-static owns ::after, .sb-scanlines paints into background-image, so the three combine. */
 @layer utilities {
@@ -95,48 +96,6 @@
   .sb-scanlines {
     background-image: var(--sb-scanlines);
     background-size: 100% 3px;
-  }
-
-  /* Corner brackets: HUD frame ticks */
-  .sb-brackets {
-    position: relative;
-    --_bc: var(--sb-brackets-color, var(--sb-primary));
-    --_bs: var(--sb-brackets-size, 12px);
-    --_bw: var(--sb-brackets-width, 1.5px);
-  }
-  .sb-brackets::before {
-    content: '';
-    position: absolute;
-    inset: var(--sb-brackets-inset, -1px);
-    z-index: 2;
-    pointer-events: none;
-    background-image:
-      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc)),
-      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc)),
-      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc)),
-      linear-gradient(var(--_bc), var(--_bc)), linear-gradient(var(--_bc), var(--_bc));
-    background-size:
-      var(--_bs) var(--_bw),
-      var(--_bw) var(--_bs),
-      var(--_bs) var(--_bw),
-      var(--_bw) var(--_bs),
-      var(--_bs) var(--_bw),
-      var(--_bw) var(--_bs),
-      var(--_bs) var(--_bw),
-      var(--_bw) var(--_bs);
-    background-position:
-      top left,
-      top left,
-      top right,
-      top right,
-      bottom left,
-      bottom left,
-      bottom right,
-      bottom right;
-    background-repeat: no-repeat;
-    filter: drop-shadow(
-      0 0 4px color-mix(in oklab, var(--_bc) calc(70% * var(--sb-glow-strength)), transparent)
-    );
   }
 
   /* Glass: blurred, tinted panel for text over game imagery */

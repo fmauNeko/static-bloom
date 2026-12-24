@@ -118,15 +118,24 @@ describe('dist/static-bloom.css', () => {
   })
 
   test('glow strength and glow shadows derive from the flavor flag and glow color', () => {
-    expect(bundle).toMatch(/--sb-glow-strength:\s*calc\(\.35 \+ \.65 \* var\(--sb-flavor-dark\)\)/)
+    expect(bundle).toMatch(
+      /--sb-glow-strength:\s*calc\([.\d]+ \+ [.\d]+ \* var\(--sb-flavor-dark\)\)/,
+    )
     expect(bundle).toMatch(
       /--sb-glow-md:[^;]*color-mix\(in oklab, var\(--sb-glow-color\)[^;]*var\(--sb-glow-strength\)/,
     )
+    expect(bundle).toMatch(/--sb-gradient-bloom:\s*linear-gradient\(135deg,/)
+    expect(bundle).toMatch(/--sb-noise:\s*url\("data:image\/svg\+xml,[^"]*feTurbulence/)
+  })
+
+  // theme:static-bloom
+  test('the bloom runs from plasma to ultraviolet and the glow dims to .35 on Daybreak', () => {
+    expect(bundle).toMatch(/--sb-glow-strength:\s*calc\(\.35 \+ \.65 \* var\(--sb-flavor-dark\)\)/)
     expect(bundle).toMatch(
       /--sb-gradient-bloom:\s*linear-gradient\(135deg,\s*var\(--sb-plasma\),\s*var\(--sb-ultraviolet\)\)/,
     )
-    expect(bundle).toMatch(/--sb-noise:\s*url\("data:image\/svg\+xml,[^"]*feTurbulence/)
   })
+  // /theme
 
   test('soft ink is set per flavor, including the light-preference root', () => {
     expect(bundle).toMatch(/:root,\s*\[data-flavor="midnight"\]\s*\{\s*--sb-soft-ink:\s*90%;\s*\}/)

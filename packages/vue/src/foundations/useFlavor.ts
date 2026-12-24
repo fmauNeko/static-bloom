@@ -264,7 +264,7 @@ let detachedState: FlavorState | undefined
  * Reactive flavor (theme) controller shared by every call inside one Vue app.
  *
  * - SSR-safe: nothing touches `window`/`document` until the first component mounts.
- * - Standalone (in-game, no page runtime): persists under `static-bloom:flavor`, follows
+ * - Standalone (no page runtime): persists under `static-bloom:flavor`, follows
  *   `prefers-color-scheme` while `auto`, and sets `data-flavor` + `data-theme` +
  *   `color-scheme` on the target element (default `<html>`).
  * - On websites with the Astro/Starlight runtime (`window.staticBloom`): delegates

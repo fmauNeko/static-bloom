@@ -61,7 +61,7 @@ Options are read by the first `useFlavor` call in a Vue app, which creates the a
 
 **With a page runtime.** When `window.staticBloom` exists (installed by the [Astro integration](/astro/integration/) or the [Starlight plugin](/starlight/setup/)), the runtime owns `<html>`, storage and the media query. `useFlavor` reads its current preference on mount, `setFlavor` calls `staticBloom.setFlavor()`, and the change comes back through the runtime's event. Storage, target and media options are not used in this mode.
 
-**Standalone.** In-game pages and Vite apps have no runtime. Then `useFlavor` loads the stored preference, follows `prefers-color-scheme` while the preference is `'auto'`, writes each change to storage, and sets `data-flavor`, `data-theme` and `color-scheme` on the target.
+**Standalone.** Vite apps have no runtime. Then `useFlavor` loads the stored preference, follows `prefers-color-scheme` while the preference is `'auto'`, writes each change to storage, and sets `data-flavor`, `data-theme` and `color-scheme` on the target.
 
 ### Synchronization
 

@@ -14,9 +14,11 @@ sidebar:
 prev:
   link: /
   label: Static Bloom home
+# theme:static-bloom
 next:
   link: /showcase/
   label: Astro layout showcase
+# /theme
 ---
 
 import {
@@ -42,16 +44,16 @@ This page renders every Starlight building block with the Static Bloom plugin: *
 <Aside type="tip">A **tip** in ultraviolet. Tips work well for optional shortcuts.</Aside>
 
 <Aside type="caution" title="Watch the frame budget">
-  Each OPEN//77 WebUI page costs GPU memory. Group HUD widgets on one page.
+  Every extra page costs memory. Group HUD widgets on one page.
 </Aside>
 
 <Aside type="danger">
-  Never use native `<select>` popups inside in-game CEF pages; use the Vue `SbSelect`.
+  Never use native `<select>` popups where the browser cannot draw them; use the Vue `SbSelect`.
 
-| Surface | Native select |
-| ------- | ------------- |
-| Website | allowed       |
-| In-game | forbidden     |
+| Surface  | Native select |
+| -------- | ------------- |
+| Website  | allowed       |
+| Embedded | forbidden     |
 
 </Aside>
 
@@ -87,8 +89,8 @@ Asides also come from the `:::note` directive syntax.
   <Card title="Astro" icon="rocket">
     An integration with a flash-free flavor runtime.
   </Card>
-  <Card title="In-game" icon="setting">
-    Local fonts, no CDN, CEF-safe controls.
+  <Card title="Offline" icon="setting">
+    Local fonts, no CDN, controls that need no native popup.
   </Card>
 </CardGrid>
 
@@ -96,7 +98,9 @@ Asides also come from the `:::note` directive syntax.
 
 <CardGrid>
   <LinkCard title="Home" href="/" description="Back to the splash page." />
+  {/* theme:static-bloom */}
   <LinkCard title="Showcase" href="/showcase/" description="Astro layout outside Starlight." />
+  {/* /theme */}
 </CardGrid>
 
 ## Link buttons
@@ -104,9 +108,11 @@ Asides also come from the `:::note` directive syntax.
 <LinkButton href="/" icon="right-arrow">
   Primary action
 </LinkButton>
+{/* theme:static-bloom */}
 <LinkButton href="/showcase/" variant="secondary" icon="external">
   Secondary
 </LinkButton>
+{/* /theme */}
 <LinkButton href="#tabs" variant="minimal">
   Minimal
 </LinkButton>
@@ -256,7 +262,7 @@ defineProps<{ flavor: string }>()
 | -------- | ---------------- | --------- | --------- | ----: |
 | Dusk     | Long reading     | `#2f2235` | `#f1edf3` |     0 |
 | Midnight | Default dark     | `#111629` | `#ebedf2` |     1 |
-| Blackout | In-game HUD      | `#060910` | `#eef0f4` |     2 |
+| Blackout | HUD              | `#060910` | `#eef0f4` |     2 |
 | Daybreak | Light (docs/web) | `#f9f5fa` | `#2a1d2d` |     3 |
 
 ## Blockquote

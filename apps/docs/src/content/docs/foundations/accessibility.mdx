@@ -1,6 +1,6 @@
 ---
 title: Accessibility
-description: The palette's contrast gate with live results, focus rings, keyboard support, reduced motion and the extra rules for in-game pages.
+description: The palette's contrast gate with live results, focus rings, keyboard support, reduced motion and layout targets.
 ---
 
 import { Aside } from '@astrojs/starlight/components'
@@ -15,7 +15,13 @@ Static Bloom guarantees what a palette can guarantee: every color meant for text
 
 <ContrastGate />
 
-The gate also checks identity: every dark accent must stay at least 0.07 ΔE<sub>OK</sub> from seven Cyberpunk 2077 UI reference colors. It prints APCA Lc values for text roles as information.
+The gate also checks identity: the palette must keep its distance from the reference colors it is not meant to imitate. It prints APCA Lc values for text roles as information.
+
+{/* theme:static-bloom */}
+
+For Static Bloom, every dark accent must stay at least 0.07 ΔE<sub>OK</sub> from seven Cyberpunk 2077 UI reference colors.
+
+{/* /theme */}
 
 What follows from the table:
 
@@ -27,8 +33,7 @@ What follows from the table:
 
 <Aside type="caution">
   These are solid-color guarantees. Text over imagery, colors at reduced opacity, and new color
-  pairs need checking where you use them. On in-game pages, put text on a glass or solid panel
-  instead of straight on the game.
+  pairs need checking where you use them. Put text over imagery on a glass or solid panel.
 </Aside>
 
 ## Focus
@@ -54,7 +59,7 @@ Tokens: `--sb-ring`, `--sb-ring-width` (2px), `--sb-ring-offset` (2px) and `--sb
 
 - **CSS components** build on native elements (`<button>`, `<a>`, `<details>`, `<dialog>`, the Popover API), so keyboard behavior comes from the browser.
 - **Vue components** wrap [Reka UI](https://reka-ui.com/) primitives: arrow-key roving focus in toolbars and toggle groups, typeahead in lists, Escape to close the topmost overlay, focus trapped inside dialogs and returned to the trigger on close, and the ARIA roles and states each pattern needs.
-- Icon-only buttons need an accessible name: give them `aria-label`, since `title` tooltips are not allowed in game.
+- Icon-only buttons need an accessible name: give them `aria-label`, since `title` tooltips are not shown everywhere.
 
 ## Motion
 
@@ -68,6 +73,8 @@ Intent colors always travel with words or icons: alerts have titles, badges have
 
 Button heights are 1.75rem (`xs`), 2rem (`sm`), 2.5rem (`md`, the default) and 3rem (`lg`), above the 24px WCAG 2.2 minimum. Inputs are 2.5rem tall. On touch layouts, prefer `md` or larger.
 
+{/* theme:static-bloom */}
+
 ## In-game pages
 
 OPEN//77 pages are Chromium pages drawn over the game, which adds constraints:
@@ -77,3 +84,5 @@ OPEN//77 pages are Chromium pages drawn over the game, which adds constraints:
 - **Focus belongs to the game.** A page that takes keyboard focus stops game input. Release it on every exit path, and give each dialog a visible close button, because the platform handles Escape itself unless the page asks to consume it.
 
 [In-game UIs](/open77/in-game/) has the details and the client API.
+
+{/* /theme */}

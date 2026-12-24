@@ -33,7 +33,7 @@ import menubarSource from '../../../components/vue-docs/overlays/MenubarDemo.vue
 import ToastDemo from '../../../components/vue-docs/overlays/ToastDemo.vue'
 import toastSource from '../../../components/vue-docs/overlays/ToastDemo.vue?raw'
 
-Every overlay in this family is a Reka UI primitive whose content is portalled into `<body>`, or into the element set by `SbProvider`'s `teleport-to`. Nothing uses a browser-drawn popup, a native `<dialog>` or a `title` tooltip, so they all render in OPEN//77's in-game browser.
+Every overlay in this family is a Reka UI primitive whose content is portalled into `<body>`, or into the element set by `SbProvider`'s `teleport-to`. Nothing uses a browser-drawn popup, a native `<dialog>` or a `title` tooltip, so they render in any embedded browser.
 
 Root components (`SbDialog`, `SbPopover`, `SbDropdownMenu`, …) forward every Reka root prop and emit, including `v-model:open`. Triggers, closes and anchors accept `as-child`, so you can use an `SbButton` as the trigger.
 
@@ -407,10 +407,16 @@ Emits `select` with the chosen command's `value`. Without a trigger, open it fro
 
 **Keyboard and accessibility.** The search field is a `combobox` that controls the results `listbox`. ArrowDown and ArrowUp move through the results, skipping disabled commands, and Enter runs the highlighted one. The empty message is a `status`, so screen readers announce it. Escape closes the dialog and returns focus to the trigger.
 
-## In-game notes
+## Notes
 
-- All of these render in the page; none depends on a browser-drawn popup, a native `<dialog>` or a `title` attribute, which OPEN//77's in-game browser cannot be relied on to show.
 - Portals mount in `<body>` by default. If an `SbProvider` scopes a flavor to a subtree, set its `teleport-to` inside that subtree so menus and dialogs keep the flavor.
 - Menus use the popover layer, so they open above dialogs; toasts use their own `--sb-z-toast` layer.
-- Pick `variant="glass"` for popovers, menus and toasts that sit over game imagery; `solid` keeps maximum contrast.
-- Keep a visible close control on drawers and toasts for controller players, and call `window.Open77?.ready()` only after mounting, as for any in-game page.
+- Pick `variant="glass"` for popovers, menus and toasts that sit over imagery; `solid` keeps maximum contrast.
+- Keep a visible close control on drawers and toasts for controller players.
+
+{/* theme:static-bloom */}
+
+- All of these render in the page; none depends on a browser-drawn popup, a native `<dialog>` or a `title` attribute, which OPEN//77's in-game browser cannot be relied on to show.
+- Call `window.Open77?.ready()` only after mounting, as for any in-game page.
+
+{/* /theme */}

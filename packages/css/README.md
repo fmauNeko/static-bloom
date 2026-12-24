@@ -2,13 +2,6 @@
 
 Static Bloom for plain HTML: design tokens, locally bundled fonts, a base layer, typography and framework-free `sb-*` component classes. No JavaScript and no build step are required. The Vue package (`@static-bloom/vue`) follows the same visual spec, so a page can mix both.
 
-The package is private, on Pkgly: map the `@static-bloom` scope in your project's `.npmrc` before you install, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
 ```sh
 pnpm add @static-bloom/css
 ```
@@ -36,7 +29,7 @@ pnpm add @static-bloom/css
 @import '@static-bloom/css/components.css';
 ```
 
-The bundle uses the cascade layers `theme, base, components, utilities`, the same names Tailwind CSS v4 uses, so Tailwind utilities override component styles without `!important`. The fonts ship as `woff2` files next to the CSS and are referenced with relative URLs: nothing is loaded from a CDN, which OPEN//77 in-game pages require. In TypeScript, `import '@static-bloom/css'` is typed as a side-effect import.
+The bundle uses the cascade layers `theme, base, components, utilities`, the same names Tailwind CSS v4 uses, so Tailwind utilities override component styles without `!important`. The fonts ship as `woff2` files next to the CSS and are referenced with relative URLs: nothing is loaded from a CDN. In TypeScript, `import '@static-bloom/css'` is typed as a side-effect import.
 
 ## Flavors and accents
 
@@ -82,7 +75,7 @@ Glow is full strength on the dark flavors and dimmed on Daybreak. Setting `--sb-
 | `forms.css`                                     | `sb-label`, `sb-input`, `sb-textarea`, `sb-select`, `sb-checkbox`, `sb-radio`, `sb-switch`, `sb-range`, `sb-input-group`                            |
 | `field.css`                                     | `sb-field`, `sb-field-hint`, `sb-field-error`; invalid state via `aria-invalid="true"`                                                              |
 | `card.css`                                      | `sb-card` and its header, title, description, body and footer parts, `sb-card-interactive`                                                          |
-| `hud-panel.css`                                 | `sb-hud-panel`: glass surface with corner brackets for HUDs over game imagery                                                                       |
+| `hud-panel.css`                                 | `sb-hud-panel`: glass surface with corner brackets for HUDs over imagery                                                                            |
 | `badge.css`                                     | `sb-badge` in solid, soft and outline, with intents and one class per accent                                                                        |
 | `alert.css`                                     | `sb-alert` with intents, title, description and icon                                                                                                |
 | `avatar.css`                                    | `sb-avatar` with sizes, square shape, status dot and groups                                                                                         |
@@ -107,9 +100,13 @@ Utilities: `sb-glow`, `sb-glow-sm`, `sb-glow-lg`, `sb-glow-<accent|intent>`, `sb
 
 Decorative motion stops under `prefers-reduced-motion: reduce`.
 
+<!-- theme:static-bloom -->
+
 ### In-game pages
 
 OPEN//77 renders in-game pages in an embedded Chromium that cannot draw native popups. On those pages, do not use `sb-select` (a styled native `<select>`), native date, time or color inputs, or the CSS-only `[data-tooltip]`; use the Vue components (`SbSelect`, `SbDatePicker`, `SbColorPicker`, `SbTooltip`), which render in the page.
+
+<!-- /theme -->
 
 ## Demo pages
 
@@ -117,7 +114,7 @@ OPEN//77 renders in-game pages in an embedded Chromium that cannot draw native p
 
 ## For AI agents
 
-This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; the CLI comes from Pkgly too, through the same scope mapping. [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
 
 ## Development
 

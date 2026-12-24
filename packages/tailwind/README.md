@@ -4,13 +4,6 @@ CSS-first Static Bloom theme for Tailwind CSS 4.3, plus a typed class merger usi
 
 ## Setup
 
-The package is private, on Pkgly: map the `@static-bloom` scope in your project's `.npmrc` before you install, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
 ```sh
 pnpm add @static-bloom/tailwind
 ```
@@ -23,7 +16,7 @@ Use the project's Tailwind Vite plugin or CLI, then put these imports in the con
 @import '@static-bloom/vue/tailwind.css';
 ```
 
-The third line registers the Vue package's distributed component sources. Omit it when using only CSS. The root entry also loads the locally bundled Oxanium, Geist, and JetBrains Mono font files (no network needed, which OPEN//77 in-game pages require). Import `@static-bloom/tailwind/theme.css` instead to get the theme without the fonts, e.g. when another entry already loads `@static-bloom/css/fonts.css`.
+The third line registers the Vue package's distributed component sources. Omit it when using only CSS. The root entry also loads the locally bundled Oxanium, Geist, and JetBrains Mono font files (no network needed). Import `@static-bloom/tailwind/theme.css` instead to get the theme without the fonts, e.g. when another entry already loads `@static-bloom/css/fonts.css`.
 
 Set flavor and theme together on the document or a nested scope:
 
@@ -171,4 +164,4 @@ This package provides styling primitives; WCAG 2.2 AA for a consumer depends on 
 
 ## For AI agents
 
-This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; the CLI comes from Pkgly too, through the same scope mapping. [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.

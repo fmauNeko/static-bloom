@@ -6,7 +6,7 @@ import { SbLink, SbProvider } from '@static-bloom/vue'
   <SbProvider>
     <div class="flex flex-wrap gap-4">
       <SbLink href="/vue/">Vue setup</SbLink>
-      <SbLink href="/open77/in-game/" variant="muted">In-game guide</SbLink>
+      <SbLink href="/foundations/accessibility/" variant="muted">Accessibility guide</SbLink>
       <SbLink disabled>Archived route</SbLink>
     </div>
   </SbProvider>

@@ -1,6 +1,6 @@
 # Install Static Bloom
 
-> Step-by-step installation for coding agents: adds Static Bloom, the neon design system for OPEN//77 servers (plain CSS, a Tailwind CSS 4 theme, Vue 3 components, an Astro integration and a Starlight theme), to a website or an OPEN//77 in-game interface, new or existing, then sets up its AI tooling: the AGENTS.md docs index, the MCP server and the agent skill.
+> Step-by-step installation for coding agents: adds Static Bloom, a neon design system (plain CSS, a Tailwind CSS 4 theme, Vue 3 components, an Astro integration and a Starlight theme), to a new or existing project, then sets up its AI tooling: the AGENTS.md docs index, the MCP server and the agent skill.
 
 I want you to add Static Bloom to this project and set up its AI tooling for me. Execute all the steps below autonomously.
 
@@ -11,7 +11,6 @@ DONE WHEN: The app builds and its CSS output defines `--sb-primary`, `AGENTS.md`
 ## TODO
 
 - [ ] Inspect the project: package manager, app and stack
-- [ ] Give the project access to the private registry
 - [ ] Install the Static Bloom packages for the stack
 - [ ] Wire Static Bloom into the app
 - [ ] Write the Static Bloom docs index into AGENTS.md
@@ -23,7 +22,6 @@ DONE WHEN: The app builds and its CSS output defines `--sb-primary`, `AGENTS.md`
 
 - Static Bloom is newer than your training data. Use the commands and code in this guide and in the docs the packages install in `node_modules/@static-bloom/<package>/dist/docs/`, never Static Bloom APIs from memory: a prop, part or class those docs do not list does not exist.
 - Add Static Bloom next to what the project has. Edit existing files instead of replacing them, keep their other settings, and remove nothing the project uses.
-- Never write a token into a file. The registry token stays in the `PKGLY_NPM_TOKEN` environment variable, which `.npmrc` refers to.
 - Ask the user before anything this guide does not cover, such as migrating to another framework or a major-version upgrade of Tailwind CSS, Vue, Astro or Starlight.
 - When a step fails for a reason outside the project, such as no network access or a missing command, skip it and give the user the command in your report.
 - Do not commit. List your changes in the report.
@@ -36,7 +34,6 @@ DONE WHEN: The app builds and its CSS output defines `--sb-primary`, `AGENTS.md`
 
    | The app has                                                                                               | Stack                  |
    | --------------------------------------------------------------------------------------------------------- | ---------------------- |
-   | `vue` 3 and `vite`, in a repository with an OPEN//77 resource manifest (`open77.lua`)                     | OPEN//77 in-game       |
    | `@astrojs/starlight`                                                                                      | Starlight              |
    | `astro`, and `vue` or `@astrojs/vue`                                                                      | Astro with Vue islands |
    | `astro`                                                                                                   | Astro                  |
@@ -44,27 +41,16 @@ DONE WHEN: The app builds and its CSS output defines `--sb-primary`, `AGENTS.md`
    | `tailwindcss` 4                                                                                           | Tailwind               |
    | anything else: plain HTML, React, Svelte, Angular, Solid, Next.js, Nuxt, a server-rendered or static site | CSS                    |
 
-   An OPEN//77 interface built without Vue gets its stack from the other rows; follow the rules of the OPEN//77 in-game section anyway.
+   <!-- theme:static-bloom -->
 
-4. Check the versions. The Tailwind, Vue, OPEN//77 in-game and Astro with Vue islands stacks need Tailwind CSS 4.3 or later; `@static-bloom/vue` needs Vue 3.5 or later, `@static-bloom/astro` Astro 7, and `@static-bloom/starlight` Starlight 0.42 or 0.43. When the app has `tailwindcss` 3 (usually with a `tailwind.config.js`), leave Tailwind as it is, use the Astro stack for an Astro app and the CSS stack otherwise, and say in your report that the Tailwind theme and the Vue components need Tailwind CSS 4. When Vue, Astro or Starlight is older than required, stop and ask the user.
-5. With no `package.json` at all, ask the user which framework to start with (Vite with Vue for an OPEN//77 interface), create the project with its official starter, install its dependencies, and start this guide again.
+   A Vue 3 app with Vite in a repository with an OPEN//77 resource manifest (`open77.lua`) is the OPEN//77 in-game stack, which wins over the rows above. An OPEN//77 interface built without Vue gets its stack from the rows above; follow the rules of the OPEN//77 in-game section anyway.
 
-## 2. Give the project access to the registry
+   <!-- /theme -->
 
-The `@static-bloom/*` packages are private, on Pkgly. Installing them, and running `npx @static-bloom/cli`, needs the scope mapped to the registry and a token that can read it.
+4. Check the versions. The Tailwind, Vue and Astro with Vue islands stacks need Tailwind CSS 4.3 or later; `@static-bloom/vue` needs Vue 3.5 or later, `@static-bloom/astro` Astro 7, and `@static-bloom/starlight` Starlight 0.42 or 0.43. When the app has `tailwindcss` 3 (usually with a `tailwind.config.js`), leave Tailwind as it is, use the Astro stack for an Astro app and the CSS stack otherwise, and say in your report that the Tailwind theme and the Vue components need Tailwind CSS 4. When Vue, Astro or Starlight is older than required, stop and ask the user.
+5. With no `package.json` at all, ask the user which framework to start with, create the project with its official starter, install its dependencies, and start this guide again.
 
-1. Look for an `.npmrc` in the app's directory and at the repository root. If neither maps the `@static-bloom` scope, add these two lines to the `.npmrc` at the repository root, creating it if needed and keeping its other lines:
-
-   ```ini
-   @static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-   //pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-   ```
-
-   pnpm, npm, Yarn 1 and Bun read this file. Yarn 2 and later (a project with `.yarnrc.yml`) do not: stop and ask the user how to give it access.
-
-2. Check that `PKGLY_NPM_TOKEN` is set, without printing it: `node -e "process.exit(process.env.PKGLY_NPM_TOKEN ? 0 : 1)"` exits with code 0 when it is. When it is not, stop and ask the user to set it, in the environment you run in, to a Pkgly token that can read the `static-bloom-npm` repository.
-
-## 3. Install the packages
+## 2. Install the packages
 
 Install these in the app with its package manager, and skip the ones it already has:
 
@@ -73,12 +59,17 @@ Install these in the app with its package manager, and skip the ones it already 
 | CSS                    | `@static-bloom/css`                                                                     | `@static-bloom/cli`                                   |
 | Tailwind               | `@static-bloom/tailwind`                                                                | `@static-bloom/cli`                                   |
 | Vue                    | `@static-bloom/vue` `@static-bloom/tailwind`                                            | `@static-bloom/cli` `tailwindcss` `@tailwindcss/vite` |
-| OPEN//77 in-game       | `@static-bloom/vue` `@static-bloom/tailwind`                                            | `@static-bloom/cli` `tailwindcss` `@tailwindcss/vite` |
 | Astro                  | `@static-bloom/astro` `@static-bloom/css`                                               | `@static-bloom/cli`                                   |
 | Astro with Vue islands | `@static-bloom/astro` `@static-bloom/vue` `@static-bloom/tailwind` `@astrojs/vue` `vue` | `@static-bloom/cli` `tailwindcss` `@tailwindcss/vite` |
 | Starlight              | `@static-bloom/starlight`                                                               | `@static-bloom/cli`                                   |
 
 `@static-bloom/cli` writes the AGENTS.md index and can run the MCP server locally, at the version of the other Static Bloom packages. Add `@static-bloom/palette` as well only when code needs the colors as JavaScript values.
+
+<!-- theme:static-bloom -->
+
+The OPEN//77 in-game stack installs the same packages as Vue, and needs Tailwind CSS 4.3 or later too.
+
+<!-- /theme -->
 
 | Package manager | Dependencies             | Dev dependencies            | In workspace package `<name>`, from the root |
 | --------------- | ------------------------ | --------------------------- | -------------------------------------------- |
@@ -87,9 +78,9 @@ Install these in the app with its package manager, and skip the ones it already 
 | Yarn            | `yarn add <packages>`    | `yarn add -D <packages>`    | `yarn workspace <name> add ...`              |
 | Bun             | `bun add <packages>`     | `bun add -d <packages>`     | run it in the package's directory instead    |
 
-Then check that `node_modules/@static-bloom/<package>/dist/docs/index.md` exists for every Static Bloom package you installed, in the app's directory or, when the package manager hoists dependencies, at the repository root. Read the `index.md` of the stack's main package (`css`, `tailwind`, `vue`, `astro` or `starlight`; `vue` for an in-game interface): it documents the setup below for the installed version.
+Then check that `node_modules/@static-bloom/<package>/dist/docs/index.md` exists for every Static Bloom package you installed, in the app's directory or, when the package manager hoists dependencies, at the repository root. Read the `index.md` of the stack's main package (`css`, `tailwind`, `vue`, `astro` or `starlight`): it documents the setup below for the installed version.
 
-## 4. Wire Static Bloom into the app
+## 3. Wire Static Bloom into the app
 
 Static Bloom has four flavors: `dusk`, `midnight` (the default) and `blackout` are dark, and `daybreak` is light. A page picks one with `data-flavor` and the matching `data-theme` (`dark` or `light`) on `<html>`. Follow the section for the stack.
 
@@ -154,6 +145,8 @@ Static Bloom has four flavors: `dusk`, `midnight` (the default) and `blackout` a
 
 4. Set the flavor on `<html>` in `index.html`: `<html lang="en" data-flavor="midnight" data-theme="dark">`.
 
+<!-- theme:static-bloom -->
+
 ### OPEN//77 in-game
 
 OPEN//77 draws the page in an embedded Chromium over the game window. Follow the Vue section, then:
@@ -177,6 +170,8 @@ OPEN//77 draws the page in an embedded Chromium over the game window. Follow the
 
 4. The resource manifest, `open77.lua`, declares the page and the files it may load, relative to the manifest, next to which the built `dist/` is copied: `web_ui_page "dist/index.html"` and `web_files { "dist/**" }`. Add them when the manifest declares no page; when it declares another one, leave it and say so in your report.
 5. Never use a browser-drawn popup: no native `<select>`, date, time or color input, `<datalist>` or `title` tooltip. Use `SbSelect`, `SbCombobox`, `SbDatePicker`, `SbTimeField`, `SbColorPicker` and `SbTooltip`, which draw their popups in the page. Load nothing from a CDN: the page loads only the files its resource declares. Read `open77/in-game.md` and `open77/resource-template.md` in the `vue` docs before writing in-game UI.
+
+<!-- /theme -->
 
 ### Astro
 
@@ -226,7 +221,7 @@ OPEN//77 draws the page in an embedded Chromium over the game window. Follow the
    })
    ```
 
-## 5. Write the docs index into AGENTS.md
+## 4. Write the docs index into AGENTS.md
 
 Run the CLI in the directory that holds `node_modules/@static-bloom`: the app, or the repository root when the package manager hoists dependencies.
 
@@ -240,30 +235,36 @@ The block lists the versions it indexes and tells agents to run its command agai
 
 Claude Code reads `CLAUDE.md`, not `AGENTS.md`. If you are Claude Code, or the repository has a `CLAUDE.md`, make sure the `CLAUDE.md` next to `AGENTS.md` contains the line `@AGENTS.md`, and create it with that line if it does not exist.
 
-## 6. Connect the MCP server and add the agent skill
+## 5. Connect the MCP server and add the agent skill
 
-The Static Bloom MCP server gives agents tools to search the components and the docs. Static Bloom hosts it at `https://static-bloom.dissidence.ovh/mcp` (Streamable HTTP), behind the Dissidence SSO: the agent signs in as the OAuth client `402675318063694258`, in the browser, with an account that holds the Static Bloom role. Add it to the project configuration of the agent you are running in, so everyone working on the project gets it, and do the same for any other agent of this table that the repository already configures. In an existing file, add the `static-bloom` entry and keep the other servers.
+The Static Bloom MCP server gives agents tools to search the components and the docs. Static Bloom hosts it at `https://static-bloom.dissidence.ovh/mcp` (Streamable HTTP, no sign-in). Add it to the project configuration of the agent you are running in, so everyone working on the project gets it, and do the same for any other agent of this table that the repository already configures. In an existing file, add the `static-bloom` entry and keep the other servers.
 
-| Agent          | Project configuration                                                                                                                                                                                                               |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code    | Run `claude mcp add --scope project --transport http --client-id 402675318063694258 static-bloom https://static-bloom.dissidence.ovh/mcp`, which writes `.mcp.json`                                                                 |
-| Codex          | `.codex/config.toml`, read in trusted projects: a `[mcp_servers.static-bloom]` table with `url = "https://static-bloom.dissidence.ovh/mcp"`, and a `[mcp_servers.static-bloom.oauth]` table with `client_id = "402675318063694258"` |
-| Cursor         | `.cursor/mcp.json`: `{ "mcpServers": { "static-bloom": { "url": "https://static-bloom.dissidence.ovh/mcp", "auth": { "CLIENT_ID": "402675318063694258" } } } }`                                                                     |
-| GitHub Copilot | `.mcp.json`: `{ "mcpServers": { "static-bloom": { "type": "http", "url": "https://static-bloom.dissidence.ovh/mcp", "oauth": { "clientId": "402675318063694258" }, "tools": ["*"] } } }`                                            |
-| Gemini CLI     | `.gemini/settings.json`: `{ "mcpServers": { "static-bloom": { "httpUrl": "https://static-bloom.dissidence.ovh/mcp", "oauth": { "enabled": true, "clientId": "402675318063694258" } } } }`                                           |
-| OpenCode 2     | `opencode.jsonc`: `{ "mcp": { "servers": { "static-bloom": { "type": "remote", "url": "https://static-bloom.dissidence.ovh/mcp", "oauth": { "client_id": "402675318063694258" } } } } }`                                            |
-| OpenCode 1     | `opencode.json`: `{ "mcp": { "static-bloom": { "type": "remote", "url": "https://static-bloom.dissidence.ovh/mcp", "oauth": { "clientId": "402675318063694258" }, "enabled": true } } }`                                            |
-| Another agent  | Its section in `node_modules/@static-bloom/cli/dist/docs/mcp.md`, or in `cli/mcp.md` through the `get-docs-page` tool when the Static Bloom MCP server is connected                                                                 |
+| Agent          | Project configuration                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code    | `.mcp.json`: `{ "mcpServers": { "static-bloom": { "type": "http", "url": "https://static-bloom.dissidence.ovh/mcp" } } }`                                             |
+| Codex          | `.codex/config.toml`, read in trusted projects: a `[mcp_servers.static-bloom]` table with `url = "https://static-bloom.dissidence.ovh/mcp"`                           |
+| Cursor         | `.cursor/mcp.json`: `{ "mcpServers": { "static-bloom": { "url": "https://static-bloom.dissidence.ovh/mcp" } } }`                                                      |
+| GitHub Copilot | `.mcp.json`: `{ "mcpServers": { "static-bloom": { "type": "http", "url": "https://static-bloom.dissidence.ovh/mcp", "tools": ["*"] } } }`                             |
+| Gemini CLI     | `.gemini/settings.json`: `{ "mcpServers": { "static-bloom": { "httpUrl": "https://static-bloom.dissidence.ovh/mcp" } } }`                                             |
+| OpenCode 2     | `opencode.jsonc`: `{ "mcp": { "servers": { "static-bloom": { "type": "remote", "url": "https://static-bloom.dissidence.ovh/mcp" } } } }`                              |
+| OpenCode 1     | `opencode.json`: `{ "mcp": { "static-bloom": { "type": "remote", "url": "https://static-bloom.dissidence.ovh/mcp", "enabled": true } } }`                             |
+| Another agent  | Its section in https://static-bloom.dissidence.ovh/llms/cli/mcp.md, or in `cli/mcp.md` through the `get-docs-page` tool when the Static Bloom MCP server is connected |
 
-An agent with no setting for the client ID uses the local server, `npx -y @static-bloom/cli mcp`, instead. The agent starts it outside the project, so it needs the two registry lines of step 2 in the user's `~/.npmrc`: give them to the user rather than editing that file. Agents load MCP servers when they start, so the server is available from the next session, which asks the user to sign in the first time it connects (Codex: `codex mcp login static-bloom`).
+Agents load MCP servers when they start, so the server is available from the next session.
 
-Then link the `static-bloom` agent skill, which teaches agents Static Bloom's conventions and where its docs are. It ships inside `@static-bloom/css`, which every stack installs directly or through another Static Bloom package, so it updates with the packages. Run this in the repository root, adding `-r` when the app is a workspace package; it links the skill for the agent it runs in:
+Then add the `static-bloom` agent skill, which teaches agents Static Bloom's conventions and where its docs are. It ships inside `@static-bloom/css`, which every stack installs directly or through another Static Bloom package, so it updates with the packages. Run this in the repository root, adding `-r` when the app is a workspace package; it links the skill for the agent it runs in:
 
 ```sh
 npx -y skills sync -y
 ```
 
-## 7. Group Static Bloom updates
+<!-- theme:static-bloom -->
+
+The skill is also on GitHub: `npx -y skills add fmauNeko/static-bloom --skill static-bloom -y` installs it without the package.
+
+<!-- /theme -->
+
+## 6. Group Static Bloom updates
 
 The `@static-bloom/*` packages are released together and depend on each other's exact versions, so update them in one pull request. If the repository configures Renovate (`renovate.json`, `.github/renovate.json`, `.renovaterc` or a similar file), add this rule to its `packageRules`:
 
@@ -279,15 +280,21 @@ groups:
     patterns: ['@static-bloom/*']
 ```
 
-Both need read access to the private registry to find new versions. When their configuration has no credentials for `pkg.dissidence.ovh`, say so in your report rather than adding a token yourself. Skip this step when the repository uses neither.
+Skip this step when the repository uses neither.
 
-## 8. Verify and report
+## 7. Verify and report
 
 1. Run the app's build and, if it has one, its type-check script. Fix what your changes broke.
 2. Search the build output, such as `dist/`, for `--sb-primary` to confirm that the Static Bloom styles are in. If the app has no build step, check that its pages load the stylesheet.
 3. Check that `AGENTS.md` holds the Static Bloom block and that the MCP configuration has the `static-bloom` entry.
-4. Report the stack you found, the packages and versions you installed and where, the files you changed, and anything you skipped and why. If the app had its own styles, say that the base styles of Static Bloom, and of Tailwind if you added it, now apply to every page. Say that every install of the project, in CI included, needs `PKGLY_NPM_TOKEN`. For an in-game interface, list the in-game rules of step 4. Tell the user to restart their agent so it loads the MCP server and the skill, and to sign in when the agent first connects.
+4. Report the stack you found, the packages and versions you installed and where, the files you changed, and anything you skipped and why. If the app had its own styles, say that the base styles of Static Bloom, and of Tailwind if you added it, now apply to every page. Tell the user to restart their agent so it loads the MCP server and the skill.
 
-For anything else, read the docs the packages install in `node_modules/@static-bloom/<package>/dist/docs/`, or search them through the MCP server. The docs site, https://static-bloom.dissidence.ovh, needs a browser sign-in, so agents cannot fetch its pages.
+   <!-- theme:static-bloom -->
+
+   For an in-game interface, also list the in-game rules of step 3.
+
+   <!-- /theme -->
+
+For anything else, the docs for language models start at https://static-bloom.dissidence.ovh/llms.txt.
 
 EXECUTE NOW: Complete the above TODO list to achieve: The app builds and its CSS output defines `--sb-primary`, `AGENTS.md` holds the Static Bloom docs index, and the project configures the `static-bloom` MCP server for the agent you are running in.

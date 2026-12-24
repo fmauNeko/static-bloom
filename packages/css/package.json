@@ -1,7 +1,7 @@
 {
   "name": "@static-bloom/css",
   "version": "0.1.0",
-  "description": "Static Bloom's CSS: tokens, fonts, typography and sb-* components for any HTML page and for OPEN//77 in-game UIs, in four flavors.",
+  "description": "Static Bloom's CSS: tokens, fonts, typography and sb-* components for any HTML page, in four flavors.",
   "keywords": [
     "static-bloom",
     "design-system",
@@ -9,8 +9,7 @@
     "css-components",
     "design-tokens",
     "dark-mode",
-    "neon",
-    "open77"
+    "neon"
   ],
   "homepage": "https://static-bloom.dissidence.ovh/css-components/",
   "bugs": {

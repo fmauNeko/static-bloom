@@ -59,7 +59,7 @@ Tables describe the wrapper's additions and defaults, including theme defaults. 
 
 Native attributes such as `id`, `disabled`, `readonly`, `autocomplete` and `inputmode` reach the input. The `leading` and `trailing` slots add non-interactive adornments. The model emits `update:modelValue` with a string or number; a native number input's text edits are still strings.
 
-Connect `SbLabel`'s `for` to the input's `id`, or use `SbFieldLabel` in a field. Clicking the label focuses the input. Native text editing and Tab navigation remain available. Use selection and datetime components for in-game popups; the input's type union deliberately excludes native date, time and color types.
+Connect `SbLabel`'s `for` to the input's `id`, or use `SbFieldLabel` in a field. Clicking the label focuses the input. Native text editing and Tab navigation remain available. Use selection and datetime components for popups; the input's type union deliberately excludes native date, time and color types.
 
 ## SbInputGroup
 
@@ -224,7 +224,13 @@ Remaining `SwitchRootProps` and emits pass through. `v-model` is the on/off valu
 
 Remaining `SliderRootProps` and emits pass through. The model is an array, even for one thumb. Use `:default-value="[20, 80]"` for a range. ArrowRight changes the value; Home/End move to the bounds. Each thumb exposes `aria-valuenow`. A disabled vertical slider removes thumbs from tab order. Name both ends of a range distinctly.
 
-For game settings, coordinate pointer focus with the game client so dragging a slider does not also move the camera. Keep a numeric alternative available when exact entry matters.
+{/* theme:static-bloom */}
+
+For game settings, coordinate pointer focus with the game client so dragging a slider does not also move the camera.
+
+{/* /theme */}
+
+Keep a numeric alternative available when exact entry matters.
 
 ## SbNumberField
 
@@ -336,7 +342,7 @@ Remaining generic `TagsInputRootProps<T>`/emits pass through; `T` is string by d
 | Input `label`                          | `string`                  | `'Editable text'`                  | Input accessible name                                |
 | Edit / Submit / Cancel trigger `label` | `string`                  | `'Edit'` / `'Submit'` / `'Cancel'` | Accessible name and fallback text                    |
 
-The example explicitly sets `activation-mode="none"` and `submit-mode="enter"`. Its `[&[hidden]]:hidden` utilities preserve Reka's hidden state when component display classes override the browser's default hidden rule. Edit starts entry, Submit commits, and Escape cancels edits. Give the editor a name describing the record. In-game Escape handling depends on the page's keep-input configuration; retain the visible Cancel trigger.
+The example explicitly sets `activation-mode="none"` and `submit-mode="enter"`. Its `[&[hidden]]:hidden` utilities preserve Reka's hidden state when component display classes override the browser's default hidden rule. Edit starts entry, Submit commits, and Escape cancels edits. Give the editor a name describing the record. Retain the visible Cancel trigger, since a platform may handle Escape itself.
 
 ## SbTagGroup
 
@@ -365,4 +371,10 @@ The example explicitly sets `activation-mode="none"` and `submit-mode="enter"`. 
 
 The root model tracks selected values. A `remove` event supplies values for the consumer to remove from its own collection, as shown above. The tests exercise keyboard selection and Delete removal. Label the group and give each item readable text; disable locked tags instead of removing their explanation.
 
-All these controls render in the document and need WebUI focus to receive keyboard input in OPEN//77. Keep game shortcuts from interfering while a text control is focused, and call the platform's ready hook after the app mounts. See [In-game UIs](/open77/in-game/).
+All these controls render in the document and need page focus to receive keyboard input. Keep global shortcuts from interfering while a text control is focused.
+
+{/* theme:static-bloom */}
+
+In OPEN//77, keep game shortcuts from interfering and call the platform's ready hook after the app mounts. See [In-game UIs](/open77/in-game/).
+
+{/* /theme */}

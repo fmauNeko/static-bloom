@@ -94,7 +94,7 @@ export const collections = {
 With `flavorSelect: false`, Starlight's dark, light and auto picker stays and keeps working: its choices map to `flavors.dark`, `flavors.light` and Auto. The plugin mirrors the flavor into Starlight's `starlight-theme` storage key, and adopts a visitor's earlier Starlight choice once, if no flavor was stored yet. `window.StarlightThemeProvider.updatePickers()` stays available for code that calls it.
 
 <Aside type="caution">
-  The picker is a native `<select>`, which suits a website. In-game OPEN//77 pages use the Vue [`SbFlavorSelect`](/vue/) instead.
+  The picker is a native `<select>`, which suits a website. Where native popups are unavailable, use the Vue [`SbFlavorSelect`](/vue/) instead.
 </Aside>
 
 ## Expressive Code

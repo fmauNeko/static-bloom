@@ -5,13 +5,6 @@ Static Bloom's four flavors, 24 colors each. Hex is canonical; RGB (0-255), HSL
 the build. The shipped JavaScript contains precomputed data and needs no color
 conversion library at runtime.
 
-The package is private, on Pkgly: map the `@static-bloom` scope in your project's `.npmrc` before you install, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
 ```sh
 pnpm add @static-bloom/palette
 ```
@@ -92,11 +85,17 @@ The pure `scripts/gate.ts` evaluator and CLI enforce contract 2.4: primary text
 7:1 on crust/mantle/base/surface0 and 4.5:1 on surface1/2; subtexts 4.5:1 on
 their documented backgrounds; overlay2 and overlay1 3:1; decorative overlay0
 1.4:1; accents and on-accent text 4.5:1; pairwise accent delta E_OK at least
-0.06; dark accents at least 0.07 from all seven Cyberpunk 2077 reference colors.
-APCA Lc is informational. OPEN//77 accent and popular-base distances below 0.03
-are advisory only. The CLI prints every color against base and exits 1 on any
+0.06; the identity rules of `scripts/identity.ts` keep the palette away from the
+reference colors it must not imitate. APCA Lc is informational, and the rules
+marked advisory only report. The CLI prints every color against base and exits 1 on any
 hard failure. `node scripts/check.ts --stdin` accepts proposed hex palette JSON
 (four flavor keys, each containing 24 named hex strings).
+
+<!-- theme:static-bloom -->
+
+For Static Bloom, dark accents stay at least 0.07 from all seven Cyberpunk 2077 reference colors, and OPEN//77 accent and popular-base distances below 0.03 are advisory only.
+
+<!-- /theme -->
 
 These are solid-color contrast guarantees, not a WCAG certification of consuming
 interfaces: overlays on imagery, opacity, focus, keyboard behavior, and target
@@ -104,4 +103,4 @@ sizes must be checked where the colors are used.
 
 ## For AI agents
 
-This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; the CLI comes from Pkgly too, through the same scope mapping. [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.

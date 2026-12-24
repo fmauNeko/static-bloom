@@ -63,7 +63,7 @@ A labelled native `<select>` with Auto and the four flavors, wrapped in an `<sb-
 The control stays disabled until a runtime is available, including when JavaScript is off. It is styled with `sb-label` and `sb-select`, so pages that do not load the full CSS need `@static-bloom/css/components.css`.
 
 <Aside type="caution">
-  A native `<select>` is for websites. In OPEN//77 in-game pages its popup does not render reliably; use the Vue [`SbFlavorSelect`](/vue/) there.
+  A native `<select>` is for websites. Where its popup does not render reliably, use the Vue [`SbFlavorSelect`](/vue/).
 </Aside>
 
 ## FlavorScript
@@ -84,4 +84,8 @@ import FlavorScript from '@static-bloom/astro/components/FlavorScript.astro'
 
 Put it once per page, in the head, so it runs before the first paint. Its `styles` prop is validated but imports nothing: import the CSS in the page or layout. Do not combine it with the integration, which already injects the same script.
 
+{/* theme:static-bloom */}
+
 The [showcase](/showcase/) is built this way: a Layout page in this Starlight project, with `FlavorScript`, its own stylesheet, the Astro `FlavorSelect` and Vue islands.
+
+{/* /theme */}

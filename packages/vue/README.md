@@ -1,15 +1,8 @@
 # @static-bloom/vue
 
-Static Bloom components for Vue 3: more than 400 `Sb*` components built on [Reka UI](https://reka-ui.com) (accessible, headless primitives) and styled with the Static Bloom Tailwind CSS v4 theme. Every popup (select, combobox, date and color pickers, menus, dialogs, tooltips, toasts) renders in the page DOM through portals, so the components work inside OPEN//77's in-game browser, where native popups do not render.
+Static Bloom components for Vue 3: more than 400 `Sb*` components built on [Reka UI](https://reka-ui.com) (accessible, headless primitives) and styled with the Static Bloom Tailwind CSS v4 theme. Every popup (select, combobox, date and color pickers, menus, dialogs, tooltips, toasts) renders in the page DOM through portals, so the components work where native popups do not render.
 
 ## Install
-
-The Static Bloom packages are private, on Pkgly: map the `@static-bloom` scope in your project's `.npmrc` before you install, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
 
 ```sh
 pnpm add @static-bloom/vue @static-bloom/tailwind vue
@@ -134,6 +127,8 @@ Options: `title`, `description`, `intent` (`primary`, `secondary`, `neutral`, `i
 
 The components render on the server: `SbProvider` passes Vue's `useId` to Reka so ids match after hydration, and `useFlavor` touches `window` only after mount. In Astro, add `@astrojs/vue` and hydrate interactive components with `client:visible` or `client:load`; give each island its own `SbProvider`.
 
+<!-- theme:static-bloom -->
+
 ## In-game pages (OPEN//77)
 
 - Build with Vite and `base: './'`; in-game pages are served from an isolated origin.
@@ -143,9 +138,11 @@ The components render on the server: `SbProvider` passes Vue's `useId` to Reka s
 
 `apps/playground` in this repository is a complete in-game example with an OPEN//77 resource template.
 
+<!-- /theme -->
+
 ## For AI agents
 
-This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; the CLI comes from Pkgly too, through the same scope mapping. [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
 
 ## Development
 

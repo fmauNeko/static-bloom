@@ -1,5 +1,5 @@
 /* Build the version-matched Markdown and manifests published in each package's dist/docs. */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { headingsOf, mapProse, routeUrl, slugify, splitSections, tidy } from './markdown.ts'
 import { convertMdx } from './mdx.ts'
@@ -78,6 +78,9 @@ export async function generate(
     for (const slug of FOUNDATIONS) wholePage(`foundations/${slug}`, `foundations/${slug}.md`)
   }
   for (const [route, outPath] of Object.entries(plan.pages ?? {})) wholePage(route, outPath)
+  for (const [route, outPath] of Object.entries(plan.optionalPages ?? {})) {
+    if (existsSync(path.join(docsDir, `${route}.mdx`))) wholePage(route, outPath)
+  }
   for (const [outPath, source] of Object.entries(plan.markdown ?? {})) {
     files.push(markdownFile(outPath, readFileSync(path.join(packageDir, source), 'utf8')))
   }

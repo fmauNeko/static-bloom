@@ -71,11 +71,17 @@ The three use different slots (`::before`, `::after`, background), so they combi
 
 ## Glass
 
-`.sb-glass` is `--sb-glass` (`base` at 88%) with a 12px backdrop blur and a hairline border, for panels over game imagery. How legible its text stays depends on the flavor and the scene: in Blackout, HUD text keeps 4.5:1 over bright, dark and neon scenes, while accent-colored text in the other flavors can dip below it ([measurements](/open77/hud-patterns/#legibility-over-the-game)).
+`.sb-glass` is `--sb-glass` (`base` at 88%) with a 12px backdrop blur and a hairline border, for panels over imagery. How legible its text stays depends on the flavor and the scene.
+
+{/* theme:static-bloom */}
+
+In Blackout, HUD text keeps 4.5:1 over bright, dark and neon scenes, while accent-colored text in the other flavors can dip below it ([measurements](/open77/hud-patterns/#legibility-over-the-game)).
+
+{/* /theme */}
 
 <Demo backdrop="game" label="Glass over a busy backdrop">
   <div class="sb-docs-tile sb-glass sb-brackets">
-    sb-glass <code>panels over game imagery</code>
+    sb-glass <code>panels over busy imagery</code>
   </div>
   <div class="sb-docs-tile sb-glass">
     Status <code>no brackets</code>

@@ -395,8 +395,14 @@ SbSidenav (nav)
 
 **Accessibility.** Each group is a `role="group"` labelled by its visible heading, so screen readers announce "Traffic, group" before its links. The current link carries `aria-current="page"`.
 
-## In-game notes
+## Notes
 
 - The navigation menu's panels and every other part render in the page, so nothing depends on a browser-drawn popup.
-- `SbScrollArea` draws its own scrollbars, which keeps long lists on themed bars when the in-game browser's default scrollbars would clash with a HUD; keep `<html>` and `<body>` transparent and give the area a panel background.
+- `SbScrollArea` draws its own scrollbars, which keeps long lists on themed bars where the browser's default scrollbars would clash with the design.
 - For controller-driven cursors, prefer `size="lg"` pagination (2.75rem, 44 px buttons; `md` is 2.25rem). Accordion triggers are at least 2.75rem tall; tree rows are at least 2.25rem.
+
+{/* theme:static-bloom */}
+
+In OPEN//77 in-game pages the browser's default scrollbars would clash with a HUD: keep `<html>` and `<body>` transparent and give the `SbScrollArea` a panel background.
+
+{/* /theme */}

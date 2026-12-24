@@ -13,7 +13,7 @@ A flavor is a complete palette: neutrals from the deepest background to body tex
 | ---------- | ----- | ---------------------------------- | -------------------------- |
 | `dusk`     | dark  | Plum ink, the lightest dark base   | Long reading               |
 | `midnight` | dark  | Saturated midnight indigo          | Websites and docs, default |
-| `blackout` | dark  | Near-black steel, highest contrast | In-game HUDs               |
+| `blackout` | dark  | Near-black steel, highest contrast | HUDs and overlays          |
 | `daybreak` | light | Pale dawn lavender, deeper accents | Light mode                 |
 
 The three dark flavors share the exact same accent values; only their neutrals change.
@@ -149,7 +149,7 @@ const { flavor, resolvedFlavor, isDark, flavors, setFlavor } = useFlavor()
 </template>
 ```
 
-Every call inside one Vue app shares a single state. On a page with `window.staticBloom`, `useFlavor` delegates to the runtime and mirrors its events, which is how the island above stays in sync with the header. Without a runtime (an in-game page), it runs standalone: it persists under the same key, follows the system preference while `auto`, and sets `data-flavor`, `data-theme` and `color-scheme` on `<html>` or on a `target` element. The first call can pass options:
+Every call inside one Vue app shares a single state. On a page with `window.staticBloom`, `useFlavor` delegates to the runtime and mirrors its events, which is how the island above stays in sync with the header. Without a runtime, it runs standalone: it persists under the same key, follows the system preference while `auto`, and sets `data-flavor`, `data-theme` and `color-scheme` on `<html>` or on a `target` element. The first call can pass options:
 
 ```ts
 useFlavor({

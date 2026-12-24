@@ -1,0 +1,158 @@
+---
+title: Upgrading from 0.1
+description: What changed for projects on @nyxwire/* 0.1.x - palette variable names, component classes, and the props and components that are gone - and where to find each replacement.
+---
+
+Nyxwire now shares its API with Static Bloom, its sibling design system. Both are generated from one source, so the class names, the props and the CSS variables follow one scheme, and Nyxwire keeps its own palette, fonts and look. A project on `@nyxwire/*` 0.1.x needs a few edits when it moves up. This page lists what changed and how to find the replacement for anything it does not name.
+
+## Upgrade
+
+1. Install the new versions of every `@nyxwire/*` package you use, all at the same version: the packages depend on each other's exact versions.
+2. Run `npx @nyxwire/cli agents-md` so the docs index in `AGENTS.md` points at the new docs.
+3. Fix the changes below, starting with the variables and the component props, which fail loudest.
+4. Build the project, and search its sources for the removed names this page lists.
+
+## Palette variables
+
+The CSS variables and Tailwind keys of the palette are now kebab-case, with a hyphen before every digit:
+
+| 0.1.x                                          | Now                                    |
+| ---------------------------------------------- | -------------------------------------- |
+| `--nw-surface0`, `--nw-surface0-rgb`           | `--nw-surface-0`, `--nw-surface-0-rgb` |
+| `--nw-overlay1`, `--nw-subtext1`               | `--nw-overlay-1`, `--nw-subtext-1`     |
+| `nw-surface0` (Tailwind key, `bg-nw-surface0`) | `nw-surface-0` (`bg-nw-surface-0`)     |
+
+The same goes for `surface1`, `surface2`, `overlay0`, `overlay2` and `subtext0`. The accent names and the neutrals without a digit do not change. A search for `surface0|surface1|surface2|overlay0|overlay1|overlay2|subtext0|subtext1` finds every use; the JavaScript palette keeps its camelCase keys.
+
+Other variables changed too:
+
+| 0.1.x                                                                               | Now                                                             |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `--nw-tertiary`, `--nw-tertiary-soft`, `--nw-on-tertiary`                           | Removed. Use `--nw-secondary` and its companions.               |
+| `--nw-glow-text`                                                                    | `--nw-text-glow`                                                |
+| `--nw-gradient-wire`                                                                | `--nw-gradient-bloom`                                           |
+| `--nw-gradient-haze`, `--nw-glow-wire`, `--nw-glow-drop-*`                          | Removed. Use `--nw-glow-sm`, `--nw-glow-md` and `--nw-glow-lg`. |
+| `--nw-cut`, `--nw-cut-*`, `--nw-fill`, `--nw-frame-ratio`                           | Removed.                                                        |
+| `--nw-grid-size`, `--nw-grid-line`                                                  | Removed.                                                        |
+| `--nw-control-xs` to `--nw-control-lg`                                              | Removed. Components size themselves.                            |
+| `--nw-shadow-ink`, `--nw-shadow-strength`                                           | `--nw-shadow-color`, `--nw-shadow-alpha`                        |
+| `--nw-ease-back`, `--nw-ease-in-out`                                                | `--nw-ease-emphasized`                                          |
+| `--nw-space-2-5`, `--nw-leading-none`, `--nw-slide-distance`, `--nw-toast-duration` | Removed.                                                        |
+
+## Tailwind
+
+The theme maps the new variable names, so the color keys follow the table above (`bg-nw-surface-0`). The semantic keys (`bg-canvas`, `text-fg`, `bg-primary`) do not change. Also:
+
+- `tertiary`, `on-tertiary`, the `*-soft` keys, `selection` and `shadow-ink` are removed. Use `secondary` instead of `tertiary`.
+- `shadow-glow-sm`, `shadow-glow-md`, `shadow-glow-lg`, `shadow-glow-wire` and `text-shadow-glow` are replaced by the utilities `glow-sm`, `glow` (the old `glow-md`), `glow-lg` and `text-glow`.
+- `animate-glow-pulse` is `animate-pulse-glow`. The `ease-back` and `ease-in-out` easings are replaced by `ease-emphasized`.
+- The utilities `cut`, `wire`, `wire-glow`, `bg-wire`, `text-wire`, `grid-bg` and `glitch` are removed.
+- The `dark` and `light` variants follow `data-theme`, so set it next to `data-flavor`, as the [installation guide](/getting-started/installation/) shows.
+
+## Component props
+
+In the Vue components:
+
+- `intent="tertiary"` is gone from every component. Use `secondary`.
+- The `cut` and `wire` props, and the `glow` variants of buttons, cards, badges and other components, are gone. Add a glow with the `glow-*` utilities on the element.
+- Sizes and variants follow the CSS classes of the next section. A value that has no class now is not a prop value either.
+- `NyxwirePlugin` and `NwProvider` do not change. `NwProvider` takes `flavor` and `accent` instead of `v-model:flavor` and `v-model:accent`.
+
+The 19 extra components of 0.1.x are still there, without those props: `NwChip`, `NwCode`, `NwCommandPalette`, `NwDataTable`, `NwEmpty`, `NwIconButton`, `NwLayout`, `NwList`, `NwMeter`, `NwNavbar` (with `NwNavbarActions`, `NwNavbarBrand` and `NwNavbarLink`), `NwSidenav` (with `NwSidenavGroup`, `NwSidenavItem`, `NwSidenavLink` and `NwSidenavList`) and `NwStat`. Their `intent`, `size` and `variant` props take the same values as the matching base components.
+
+## Component classes
+
+Only the classes that changed are listed. Every class that is not here keeps its name and meaning. The components of the previous section no longer have CSS classes of their own: where a table row says a class is removed, use the Vue component, or the class it names. Intent classes are `-primary`, `-secondary`, `-info`, `-success`, `-warning` and `-danger`; the ones a component keeps are named in the third column.
+
+| Component         | 0.1.x class                                                                                                   | Now                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Accordion         | `nw-accordion-trigger`                                                                                        | Style the `<summary>` through `nw-accordion`                                 |
+| Accordion         | `-sm`, `-md`, `-lg`, intent classes                                                                           | Removed                                                                      |
+| Alert             | `nw-alert-soft`                                                                                               | `nw-alert` (soft is the default)                                             |
+| Alert             | `-sm`, `-md`, `-lg`                                                                                           | Removed                                                                      |
+| Avatar            | `-solid`, `-outline`, intent classes, `-cut`, `-glow`                                                         | Removed                                                                      |
+| Badge             | `-count`, `-pulse`, `-round`, `-xs`                                                                           | Removed                                                                      |
+| Breadcrumbs       | `-list`, `-item`, `-link`                                                                                     | Plain `<ol>`, `<li>` and `<a>` inside `nw-breadcrumbs`                       |
+| Breadcrumbs       | `-arrow`                                                                                                      | `nw-breadcrumbs-chevron`                                                     |
+| Breadcrumbs       | `-xs`, `-md`, intent classes                                                                                  | `-sm` and `-lg` stay; the rest is removed                                    |
+| Button            | `nw-btn-cut`, `-wire`, `-glow`                                                                                | Removed. Add `nw-glow-primary` or another `nw-glow-*` for a glow.            |
+| Card              | `-solid`, `-soft`, `-outline`, `-ghost`, intent classes, `-md`                                                | Removed. `nw-card-flat` and `nw-card-glass` are new.                         |
+| Card              | `-cut`, `-wire`, `-wire-glow`, `-glow`                                                                        | Removed                                                                      |
+| Checkbox, radio   | `-md`, intent classes                                                                                         | Removed (`-sm` and `-lg` stay)                                               |
+| Switch            | `-md`, intent classes                                                                                         | Removed (`-sm` and `-lg` stay)                                               |
+| Slider            | `nw-slider`, `-vertical`, sizes, intent classes                                                               | `nw-range`                                                                   |
+| Chip              | `nw-chip`, `-remove`, `-check`, and every modifier                                                            | `nw-badge`                                                                   |
+| Code              | `-plain`, `-xs`, `-sm`, `-md`, `-lg`, intent classes                                                          | Removed (`-primary`, `-secondary` and `-wrap` stay)                          |
+| Code blocks       | `nw-pre-body`, `-xs`, `-md`, `-lg`, `-cut`, `-wire`; `nw-output`                                              | Removed (`-sm` stays)                                                        |
+| Dialog            | `nw-dialog-backdrop`                                                                                          | Style `::backdrop` of `<dialog class="nw-dialog">`                           |
+| Dialog            | `-icon`, `-xs`, `-cut`, `-glow`, `-primary`, `-secondary`, `-info`, `-success`, `-warning`, `-neutral`        | Removed (`-danger` stays)                                                    |
+| Divider           | `-wire`, `-glow`, `-fade`                                                                                     | `nw-divider-neon`                                                            |
+| Divider           | `-bright`                                                                                                     | `nw-divider-strong`                                                          |
+| Divider           | `-xs`, `-sm`, `-md`, `-lg`                                                                                    | `nw-divider-tight`, `nw-divider-loose`                                       |
+| Divider           | intent classes                                                                                                | Removed                                                                      |
+| Empty state       | `nw-empty` and every part                                                                                     | Removed                                                                      |
+| Field             | `-disabled`, `-legend`, `-sm`, `-md`, `-lg`                                                                   | Removed. Disable the control itself.                                         |
+| Label             | `-sm`, `-md`, `-lg`, `nw-label-text`                                                                          | Removed                                                                      |
+| HUD               | `nw-hud`                                                                                                      | `nw-hud-panel`                                                               |
+| HUD               | `-header`, `-title`, `-actions`, `-body`, `-footer`                                                           | `nw-hud-panel-header`, `-title`, `-actions`, `-body`, `-footer`              |
+| HUD               | `-alarm`, `-solid`, `-info`, `-secondary`, `-success`, `-warning`, `-danger`, `-neutral`                      | The same suffixes on `nw-hud-panel`                                          |
+| HUD               | `-xs`, `-sm`                                                                                                  | `nw-hud-panel-compact`                                                       |
+| HUD               | `-scanlines`                                                                                                  | `nw-scanlines` on the panel                                                  |
+| HUD               | `-status`, `-interactive`, `-md`, `-lg`, `-primary`, `-cut`, `-wire`                                          | Removed. `nw-hud-panel-no-brackets` is new.                                  |
+| Input             | `-ghost`, `-xs`, intent classes                                                                               | Removed (`-sm`, `-md` and `-lg` stay)                                        |
+| Input group       | `-xs`, `-md`                                                                                                  | Removed (`-sm` and `-lg` stay)                                               |
+| Select            | `-xs`, `-sm`, `-md`, `-lg`, intent classes                                                                    | Removed                                                                      |
+| Keyboard          | `nw-hotkey`, `nw-hotkey-label`                                                                                | `nw-key-hint`, `nw-key-hint-label`                                           |
+| Keyboard          | `nw-hotkeys`, `nw-hotkeys-vertical`                                                                           | `nw-key-hints`, `nw-key-hints-vertical`                                      |
+| Keyboard          | `nw-kbd-combo`                                                                                                | `nw-kbd-group`                                                               |
+| Keyboard          | `-combo-plain`, `-xs`, `-md`, `-solid`, `-outline`, `-glow`, `-pressed`, `-disabled`, intent classes          | Removed (`-sm`, `-lg` and `-primary` stay)                                   |
+| Layout: stack     | `nw-stack-xs`, `-sm`, `-md`, `-lg`, `-xl`                                                                     | `nw-stack-0`, `-1`, `-2`, `-3`, `-4`, `-6`, `-8`, `-12`, or `--nw-stack-gap` |
+| Layout: cluster   | `nw-cluster-xs`, `-sm`, `-md`, `-lg`, `-xl`                                                                   | `nw-cluster-1`, `-3`, `-4`, `-6`, or `--nw-cluster-gap`                      |
+| Layout: cluster   | `nw-cluster-top`, `nw-gap-none`                                                                               | Removed                                                                      |
+| Layout: grid      | `nw-span-2`, `nw-span-full`                                                                                   | `nw-grid-span-2`, `nw-grid-span-full`                                        |
+| Layout: grid      | `-xs`, `-md`, `-xl`, `-6`, `-center`, `-start`, `nw-span-3`                                                   | Removed. Set `--nw-grid-min` for the column width.                           |
+| Layout: container | `nw-container-xs`                                                                                             | Removed                                                                      |
+| Layout            | `nw-frame*`, `nw-shell*`, `nw-sidebar-top`                                                                    | Removed                                                                      |
+| Link              | `-quiet`                                                                                                      | `nw-link-muted`                                                              |
+| Link              | `-xs`, `-sm`, `-md`, `-lg`, `-glow`, intent classes                                                           | Removed                                                                      |
+| List              | `nw-list*`, `nw-dl*`                                                                                          | Removed                                                                      |
+| Menu              | `-xs`, `-md`, `-soft`, `-wire`, intent classes                                                                | Removed. `nw-menu-glass` is new.                                             |
+| Meter             | `-segmented`                                                                                                  | The default; `nw-meter-continuous` is the solid bar                          |
+| Meter             | `-value`                                                                                                      | `nw-stat-value`                                                              |
+| Meter             | `-pill`, `-vertical`, `-row`, `-glow`, `-xs`, `-tertiary`                                                     | Removed                                                                      |
+| Stat              | `-boxed`, `-cut`, `-wire`, `-delta*`, `-group*`, `-icon`, `-description`                                      | Removed. `nw-stat-stacked` and `nw-stat-critical` are new.                   |
+| Navbar, sidenav   | `nw-navbar*`, `nw-sidenav*`                                                                                   | Removed                                                                      |
+| Pagination        | `nw-pagination-active`                                                                                        | `aria-current="page"` or `data-selected` on the item                         |
+| Pagination        | `-xs`, `-md`, `-cut`, intent classes                                                                          | Removed                                                                      |
+| Popover           | `-xs`, `-cut`, `-wire`, `-glow`, intent classes                                                               | Removed. `nw-popover-glass` is new.                                          |
+| Progress          | `-indeterminate`                                                                                              | Leave out the `value` of the `<progress>`                                    |
+| Progress          | `-fill`, `-value`, `-cut`, `-tertiary`                                                                        | Removed                                                                      |
+| Progress          | `-pill`                                                                                                       | The default; `nw-progress-square` gives square ends                          |
+| Skeleton          | `-xs`, `-sm`, `-md`, `-lg`, `-pulse`, `-cut`, intent classes                                                  | Removed                                                                      |
+| Spinner           | `-bars`, `-tertiary`                                                                                          | Removed (`-dots` stays)                                                      |
+| Steps             | `nw-steps*`, `nw-step*`                                                                                       | Removed. `NwStepper` stays in Vue.                                           |
+| Table             | `-sm`, `-md`, `-lg`                                                                                           | `nw-table-compact` for the dense layout; the others are removed              |
+| Table             | `-ink`, `-sort`, `-empty`, intent classes                                                                     | Removed                                                                      |
+| Tabs              | `nw-tabs-list`, `nw-tabs-panel`                                                                               | `nw-tablist`, `nw-tabpanel`                                                  |
+| Tabs              | `-xs`, `-md`, `-cut`, intent classes                                                                          | Removed (`-sm` and `-lg` stay)                                               |
+| Toast             | `nw-toast-actions`                                                                                            | `nw-toast-action`                                                            |
+| Toast             | `-body`, `-soft`, `-primary`, `-secondary`, `-xs`, `-sm`, `-md`, `-lg`, `-cut`, `-glow`, `-wire`, `-tertiary` | Removed                                                                      |
+| Tooltip           | `-xs`, `-sm`, `-md`, `-lg`, `-glow`, intent classes                                                           | Removed                                                                      |
+| Typography        | `nw-display`                                                                                                  | `nw-display-sm`, `nw-display-md`, `nw-display-lg`                            |
+| Typography        | `nw-text-2xs` to `nw-text-7xl`, `nw-text-<intent>`, `-faint`, `-disabled`                                     | Tailwind's `text-*` utilities, or a variable such as `var(--nw-primary)`     |
+| Effects           | `nw-glow-md`, `nw-glow-tertiary`                                                                              | `nw-glow`, `nw-glow-secondary`                                               |
+| Effects           | `nw-cut`, `nw-wire`, `nw-wire-glow`, `nw-glitch`, `nw-grid-bg`                                                | Removed                                                                      |
+
+## Runtime
+
+- The flavor is stored under `nyxwire:flavor` instead of `nyxwire-flavor`, and the change event is `nyxwire:flavor-change` instead of `nyxwire:flavor`. A visitor's stored choice is read once from the new key, so it is not carried over.
+- The Astro integration drops the `persist` and `css` options. `styles: false` replaces `css: false`, and the choice is always stored.
+
+## Find a replacement
+
+When a name is not listed here:
+
+- Search the installed docs: `node_modules/@nyxwire/css/dist/docs/` has one file per component with every class, and `@nyxwire/vue` has the props of each Vue component.
+- Ask an agent: the MCP server of [AI tools](/getting-started/ai/) answers `search-components` and `get-component-api` for the installed version.
+- Search the built stylesheet: `grep -o '\.nw-[a-z0-9-]*' node_modules/@nyxwire/css/dist/nyxwire.css | sort -u` lists every class there is.
+- Read the matching page of [CSS components](/css-components/) or [Vue](/vue/). Its tables name every class and prop.

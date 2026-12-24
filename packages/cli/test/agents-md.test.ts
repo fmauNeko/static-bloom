@@ -225,7 +225,7 @@ describe('static-bloom agents-md', () => {
     const block = agents()
     expect(Buffer.byteLength(block)).toBeLessThan(4096)
     expect(block).toContain('|vue/dist/docs:{composables.md,index.md,components/{accordion,')
-    expect(block).toContain('|cli/dist/docs:{index.md,install.md,mcp.md}')
+    expect(block).toContain('|cli/dist/docs:{index.md,install.md,mcp.md')
     expect(block.match(/foundations\//g)).toHaveLength(1)
   })
 })

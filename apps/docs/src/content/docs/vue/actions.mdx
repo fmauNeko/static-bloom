@@ -1,6 +1,6 @@
 ---
 title: Actions & HUD
-description: Buttons, display components, feedback and game HUD surfaces, with live Vue examples and source-backed API references.
+description: Buttons, display components, feedback and HUD surfaces, with live Vue examples and source-backed API references.
 sidebar:
   label: Actions & HUD
   order: 1
@@ -194,7 +194,13 @@ Keep the status in text; the dot alone does not convey its meaning to a screen r
 | KeyHint `label`    | `string`               | unset    | Action text; default slot can replace it |
 | KeyHint `disabled` | `boolean`              | `false`  | Muted state and `aria-disabled`          |
 
-Bind the actual shortcut in the app. In OPEN//77, Escape may be consumed by the platform unless keep-input is enabled; do not promise an Escape action without checking that page's input configuration.
+Bind the actual shortcut in the app.
+
+{/* theme:static-bloom */}
+
+In OPEN//77, Escape may be consumed by the platform unless keep-input is enabled; do not promise an Escape action without checking that page's input configuration.
+
+{/* /theme */}
 
 ## SbCard
 
@@ -354,7 +360,7 @@ The dismiss button emits `dismiss` without removing the alert; the consumer cont
 | `disabled`      | `boolean`                          | `false`                  | Removes href, adds `aria-disabled`  |
 | `as`            | `PrimitiveProps['as']`             | `'a'`                    | Rendered element                    |
 
-Native links activate with Enter. In-game pages should use app navigation or an explicit bridge action when a browser tab is not meaningful. With `as-child`, the child owns its content and external hint.
+Native links activate with Enter. Use app navigation or an explicit action when a browser tab is not meaningful. With `as-child`, the child owns its content and external hint.
 
 ## SbProgress
 
@@ -451,8 +457,8 @@ For HudPanel and StatBar, **HUD intent** is Intent as defined above. NeonText ac
 | HudPanel `title`                        | `string`                                                | unset               | Optional header title                                |
 | HudPanel `titleAs`                      | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'span'` | `'h3'`              | Title element                                        |
 | HudPanel `status`                       | `boolean`                                               | `false`             | Decorative status dot                                |
-| HudPanel `brackets`                     | `boolean`                                               | `true`              | Corner brackets                                      |
-| HudPanel `scanlines`, `solid`           | `boolean`                                               | `false`             | Scanlines / opaque sunken surface instead of glass   |
+| HudPanel `brackets`                     | `boolean`                                               | `true`              | The frame motif                                      |
+| HudPanel `scanlines`, `solid`           | `boolean`                                               | `false`             | Scanlines / opaque sunken surface                    |
 | StatBar `label`, `value`                | `string`, `number`                                      | required            | Meter name and current value                         |
 | StatBar `max`, `segments`               | `number`                                                | `100`, `10`         | Maximum value and segment count                      |
 | StatBar `intent`, `size`                | HUD intent, `'sm' \| 'md' \| 'lg'`                      | `'primary'`, `'md'` | Tone and dimensions                                  |
@@ -465,7 +471,13 @@ For HudPanel and StatBar, **HUD intent** is Intent as defined above. NeonText ac
 
 The meter clamps `value` between zero and `max`, and exposes its minimum, maximum and current value. These displays do not take focus or announce every telemetry update. The panel's status dot is decorative; include status text when it matters.
 
-For OPEN//77, put HUD widgets on one WebUI page, keep the document transparent and use sufficiently opaque panel surfaces over game imagery. Use `solid` when the scene makes glass hard to read. Interactive HUD controls still need page focus from the game client. [In-game UIs](/open77/in-game/) covers input and bridge setup.
+Use sufficiently opaque panel surfaces over imagery, and `solid` when the scene makes glass hard to read.
+
+{/* theme:static-bloom */}
+
+For OPEN//77, put HUD widgets on one WebUI page and keep the document transparent. Interactive HUD controls still need page focus from the game client. [In-game UIs](/open77/in-game/) covers input and bridge setup.
+
+{/* /theme */}
 
 ## SbChip
 
@@ -476,11 +488,11 @@ For OPEN//77, put HUD widgets on one WebUI page, keep the document transparent a
 </Demo>
 <Code code={chipSource} lang="vue" title="ChipDemo.vue" />
 
-| Prop                        | Type            | Default                       | Effect                                                       |
-| --------------------------- | --------------- | ----------------------------- | ------------------------------------------------------------ |
-| `intent`, `variant`, `size` | As on `SbBadge` | `'primary'`, `'soft'`, `'md'` | Badge color, surface and size                                |
-| `removeLabel`               | `string`        | unset                         | Shows the remove button and names it (`aria-label`, `title`) |
-| `disabled`                  | `boolean`       | `false`                       | Disables the remove button                                   |
+| Prop                        | Type            | Default                       | Effect                                              |
+| --------------------------- | --------------- | ----------------------------- | --------------------------------------------------- |
+| `intent`, `variant`, `size` | As on `SbBadge` | `'primary'`, `'soft'`, `'md'` | Badge color, surface and size                       |
+| `removeLabel`               | `string`        | unset                         | Shows the remove button and names it (`aria-label`) |
+| `disabled`                  | `boolean`       | `false`                       | Disables the remove button                          |
 
 The chip does not remove itself: handle `remove` and drop the item from your state. Tab reaches each remove button and Enter or Space activates it. Name each button after its chip (`Remove eu-west`), since several identical "Remove" buttons are ambiguous. For editable tag lists with keyboard entry, use `SbTagsInput` from [Forms](/vue/forms/).
 
@@ -547,7 +559,7 @@ Put the primary way forward in the slot, as a real button or link. The empty sta
 
 | Prop                        | Type             | Default                        | Effect                         |
 | --------------------------- | ---------------- | ------------------------------ | ------------------------------ |
-| `label`                     | `string`         | required                       | Accessible name and `title`    |
+| `label`                     | `string`         | required                       | Accessible name (`aria-label`) |
 | `intent`, `variant`, `size` | As on `SbButton` | `'primary'`, `'solid'`, `'md'` | Button color, surface and size |
 | `disabled`, `loading`       | `boolean`        | `false`                        | Forwarded to `SbButton`        |
 

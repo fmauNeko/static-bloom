@@ -7,7 +7,7 @@ interface Props {
 }
 const { label = 'Color flavor', class: className } = Astro.props
 ---
-<!-- Websites only: in-game CEF interfaces must use the Vue SbFlavorSelect. -->
+<!-- A native select: use the Vue SbFlavorSelect where native popups do not render. -->
 <sb-flavor-select class={className}>
   <label class="sb-label">
     <span>{label}</span>

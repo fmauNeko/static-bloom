@@ -5,13 +5,6 @@ Fonts, colors, and styles are bundled locally; no CDN is used.
 
 ## Install
 
-The Static Bloom packages are private, on Pkgly: map the `@static-bloom` scope in your project's `.npmrc` before you install, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`:
-
-```ini
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
 ```sh
 pnpm add @static-bloom/astro @static-bloom/css
 ```
@@ -114,8 +107,14 @@ element. Multiple selectors stay synchronized through the document change event.
 Listeners are removed when an element disconnects. The control stays disabled
 until a runtime is available, including when JavaScript is disabled.
 
-This native control is **for websites only**. In-game OPEN//77 CEF interfaces
-must use Vue's `SbFlavorSelect`, whose popup is rendered in the DOM.
+This native control is **for websites**. Where native popups do not render, use Vue's
+`SbFlavorSelect`, whose popup is rendered in the DOM.
+
+<!-- theme:static-bloom -->
+
+OPEN//77 in-game CEF interfaces are such a place.
+
+<!-- /theme -->
 
 ## Shared runtime API
 
@@ -196,4 +195,4 @@ the flavor runtime in a real Astro build.
 
 ## For AI agents
 
-This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; the CLI comes from Pkgly too, through the same scope mapping. [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @static-bloom/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://static-bloom.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.

@@ -1,20 +1,13 @@
 ---
 title: Installation
-description: Install Static Bloom for plain CSS, Tailwind, Vue, Astro, Starlight or an OPEN//77 in-game resource.
+description: Install Static Bloom for plain CSS, Tailwind, Vue, Astro or Starlight.
 ---
 
 import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components'
 
 Pick the tab that matches your stack. Every setup bundles its fonts locally and reads the same flavor attributes. Commands use pnpm; npm, Yarn and Bun work the same way.
 
-The packages are private, on Pkgly. Map their scope in your project's `.npmrc` before you install them, with a Pkgly token that can read the `static-bloom-npm` repository in `PKGLY_NPM_TOKEN`:
-
-```ini title=".npmrc"
-@static-bloom:registry=https://pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/
-//pkg.dissidence.ovh/repositories/ovh-rbx/static-bloom-npm/:_authToken=${PKGLY_NPM_TOKEN}
-```
-
-A coding agent can do it for you, and set up its own access to the docs: give it the install guide, as [AI tools](/getting-started/ai/#set-up-a-project-with-an-agent) explains.
+A coding agent can do it for you, and set up its own access to the docs: give it the [install guide](/install.md), as [AI tools](/getting-started/ai/#set-up-a-project-with-an-agent) explains.
 
 <Tabs syncKey="stack">
   <TabItem label="CSS only">
@@ -163,7 +156,7 @@ More in [Vue](/vue/).
    ---
    <Layout title="Home">
      <main class="sb-container">
-       <h1>Hello, Night City</h1>
+       <h1>Hello, neon</h1>
        <FlavorSelect />
      </main>
    </Layout>
@@ -206,6 +199,9 @@ More in [Astro integration](/astro/integration/).
 The plugin themes the whole site, swaps the theme picker for a flavor picker and generates code themes. More in [Starlight setup](/starlight/setup/).
 
   </TabItem>
+
+{/* theme:static-bloom */}
+
   <TabItem label="OPEN//77 in-game">
 
 <Steps>
@@ -256,4 +252,7 @@ The plugin themes the whole site, swaps the theme picker for a flavor picker and
 </Aside>
 
   </TabItem>
+
+{/* /theme */}
+
 </Tabs>

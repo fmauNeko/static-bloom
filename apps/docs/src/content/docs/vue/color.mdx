@@ -21,7 +21,7 @@ import colorSwatchSource from '../../../components/vue-docs/color/ColorSwatchDem
 import ColorSwatchPickerDemo from '../../../components/vue-docs/color/ColorSwatchPickerDemo.vue'
 import colorSwatchPickerSource from '../../../components/vue-docs/color/ColorSwatchPickerDemo.vue?raw'
 
-The color family wraps Reka UI's color primitives. Every part is drawn in the page, so it replaces `<input type="color">`, whose browser picker does not open in OPEN//77's in-game browser.
+The color family wraps Reka UI's color primitives. Every part is drawn in the page, so it replaces `<input type="color">`, whose browser picker does not open everywhere.
 
 Values are hex strings or Reka `Color` objects (`{ space: 'hsl', h, s, l, alpha }`); `v-model` hands back whatever the primitive produces, so bind a ref typed with the component's `modelValue` prop when you share one value between parts.
 
@@ -195,8 +195,14 @@ The picker accepts the other Reka listbox props (`multiple`, `orientation`, …)
 
 **Keyboard and accessibility.** Give the picker an `aria-label`. Arrow keys move between swatches and select them, updating `v-model`.
 
-## In-game notes
+## Notes
 
-- Every popup and control here is DOM-rendered, so the picker works in OPEN//77's in-game browser, where native color inputs do not open.
+- Every popup and control here is DOM-rendered, so the picker works where native color inputs do not open.
 - The picker's popover portals to `<body>` (or `SbProvider`'s `teleport-to`). On a [scoped island](/astro/vue-islands/#flavors), point `teleport-to` inside the scope to keep the popover in its flavor.
 - The parts are sized for cursor and controller input: the trigger and swatch items are at least 2.75rem (44 px), sliders are 2.75rem tall, and thumbs extend their hit area 0.5rem beyond the visible ring.
+
+{/* theme:static-bloom */}
+
+The picker works in OPEN//77's in-game browser, where native color inputs do not open.
+
+{/* /theme */}

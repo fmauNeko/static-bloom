@@ -1,6 +1,6 @@
 ---
 title: Overlays
-description: Dialogs and drawers on native dialog, popovers and menus on the Popover API, tooltips and toasts - plus what works inside OPEN//77's in-game browser.
+description: Dialogs and drawers on native dialog, popovers and menus on the Popover API, tooltips and toasts.
 sidebar:
   label: Overlays
   order: 6
@@ -209,9 +209,13 @@ export const toasts = `<div class="sb-toast-region sb-toast-region-bottom-right"
   </div>
 </div>`
 
+{/* theme:static-bloom */}
+
 :::note[What works in OPEN//77]
 OPEN//77 renders in-game pages in an embedded Chromium. Elements that live in the page DOM work: `<dialog>`, the Popover API, `<details>`, and `sb-tooltip` boxes you position yourself. OS-level native popups do **not**: native `<select>`, date and color pickers, and the browser's `title` tooltip. The CSS-only `[data-tooltip]` is also websites-only, because it needs `:hover` and cannot escape clipping ancestors. For in-game pages use the Vue components, which render these as DOM overlays: see [the Vue components](/vue/).
 :::
+
+{/* /theme */}
 
 ## .sb-dialog
 
@@ -312,7 +316,7 @@ There are two tooltips, for two environments.
 
 <CssDemo label="CSS-only tooltips" code={tooltips} />
 
-**`.sb-tooltip` (in-game safe)** is the box itself. A script (Vue `SbTooltip`, Floating UI) positions it next to its anchor and sets `data-state` and `data-side`. It carries `role="tooltip"` and should be referenced from the anchor with `aria-describedby`. Shown here statically:
+**`.sb-tooltip`** is the box itself. A script (Vue `SbTooltip`, Floating UI) positions it next to its anchor and sets `data-state` and `data-side`. It carries `role="tooltip"` and should be referenced from the anchor with `aria-describedby`. Shown here statically:
 
 <CssDemo label="Tooltip boxes" code={tooltipBoxes} />
 

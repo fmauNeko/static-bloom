@@ -1,8 +1,16 @@
+import { existsSync } from 'node:fs'
 import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 import vue from '@astrojs/vue'
 import tailwindcss from '@tailwindcss/vite'
 import staticBloomStarlight from '@static-bloom/starlight'
+
+// A theme that has an upgrade guide lists it under Start here.
+const upgrading = existsSync(
+  new URL('./src/content/docs/getting-started/upgrading.mdx', import.meta.url),
+)
+  ? [{ label: 'Upgrading', slug: 'getting-started/upgrading' }]
+  : []
 
 export default defineConfig({
   // The public URL, for the sitemap and canonical links; SITE_URL builds the docs for another host.
@@ -11,7 +19,11 @@ export default defineConfig({
     starlight({
       title: 'Static Bloom',
       description:
-        'A neon design system for OPEN//77 servers: palette, CSS components, Tailwind theme, Vue components, and Astro and Starlight themes.',
+        'A neon design system' +
+        // theme:static-bloom
+        ' for OPEN//77 servers' +
+        // /theme
+        ': palette, CSS components, Tailwind theme, Vue components, and Astro and Starlight themes.',
       logo: { dark: './src/assets/logo.svg', light: './src/assets/logo-light.svg' },
       favicon: '/favicon.svg',
       // src/content/docs/404.md is the 404 page. The docs route renders it to 404.html; Starlight's
@@ -27,6 +39,7 @@ export default defineConfig({
             { label: 'Installation', slug: 'getting-started/installation' },
             { label: 'AI tools', slug: 'getting-started/ai' },
             { label: 'MCP server', slug: 'getting-started/mcp' },
+            ...upgrading,
           ],
         },
         {
@@ -68,6 +81,7 @@ export default defineConfig({
             { label: 'Kitchen sink', slug: 'starlight/kitchen-sink' },
           ],
         },
+        // theme:static-bloom
         {
           label: 'OPEN//77 in-game',
           items: [
@@ -76,6 +90,7 @@ export default defineConfig({
             { label: 'Resource template', slug: 'open77/resource-template' },
           ],
         },
+        // /theme
       ],
     }),
     vue(),

@@ -144,7 +144,7 @@
   }
 
   .sb-breadcrumbs-eyebrow [aria-current='page'] {
-    color: var(--sb-primary);
+    color: color-mix(in oklab, var(--sb-primary) var(--sb-soft-ink), var(--sb-fg));
     text-shadow: var(--sb-text-glow);
   }
 

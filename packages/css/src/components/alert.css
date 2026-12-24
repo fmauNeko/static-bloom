@@ -67,7 +67,7 @@
     font-weight: 600;
     line-height: var(--sb-leading-snug);
     letter-spacing: var(--sb-tracking-tight);
-    color: var(--_c);
+    color: color-mix(in oklab, var(--_c) var(--sb-soft-ink, 100%), var(--sb-fg));
   }
   .sb-alert-description {
     margin: 0;

@@ -128,7 +128,7 @@
   }
 
   .sb-link-nav:is([aria-current='page'], [aria-current='true'], .sb-link-active) {
-    color: var(--sb-primary);
+    color: color-mix(in oklab, var(--sb-primary) var(--sb-soft-ink), var(--sb-fg));
     text-shadow: var(--sb-text-glow);
   }
 

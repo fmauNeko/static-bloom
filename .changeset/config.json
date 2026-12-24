@@ -5,7 +5,7 @@
   "commit": false,
   "fixed": [["@static-bloom/*"]],
   "linked": [],
-  "access": "restricted",
+  "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": []

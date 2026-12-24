@@ -2,6 +2,7 @@ import { differenceEuclidean, wcagContrast } from 'culori'
 import { calcAPCA } from 'apca-w3'
 import { accentNames, colorNames } from '../src/palette.ts'
 import type { ColorName, FlavorName } from '../src/palette.ts'
+import { identityRules } from './identity.ts'
 
 export type Palette = Readonly<Record<FlavorName, Readonly<Record<ColorName, string>>>>
 export type Finding = {
@@ -19,29 +20,6 @@ export type Row = {
   readonly lc: number
 }
 export const flavorNames = ['dusk', 'midnight', 'blackout', 'daybreak'] as const
-const gameReferences = [
-  '#ff003c',
-  '#f75049',
-  '#fcee0a',
-  '#f3e600',
-  '#5ef6ff',
-  '#00f0ff',
-  '#02d7f2',
-] as const
-const brandReferences = ['#22d8e2', '#00f7fc', '#ff5964'] as const
-const themeReferences = {
-  Synthwave84: '#262335',
-  Dracula: '#282a36',
-  'Tokyo Night': '#1a1b26',
-  'Catppuccin Mocha': '#1e1e2e',
-  'Catppuccin Macchiato': '#24273a',
-  'Catppuccin Frappe': '#303446',
-  'Rose Pine': '#191724',
-  'Rose Pine Moon': '#232136',
-  'One Dark': '#282c34',
-  'Night Owl': '#011627',
-  Nord: '#2e3440',
-} as const
 const distance = differenceEuclidean('oklab')
 const backgrounds = ['crust', 'mantle', 'base', 'surface0'] as const
 
@@ -95,40 +73,23 @@ export function evaluatePalette(palette: Palette) {
             minimum: 0.06,
           })
       }
-      if (flavor !== 'daybreak')
-        for (const reference of gameReferences) {
-          const actual = distance(colors[accent], reference)
-          if (actual < 0.07)
-            failures.push({
-              flavor,
-              rule: 'game-identity',
-              pair: `${accent}/${reference}`,
-              actual,
-              minimum: 0.07,
-            })
-        }
-      for (const reference of brandReferences) {
-        const actual = distance(colors[accent], reference)
-        if (actual < 0.03)
-          advisories.push({
-            flavor,
-            rule: 'brand-proximity',
-            pair: `${accent}/${reference}`,
-            actual,
-            minimum: 0.03,
-          })
-      }
     }
-    for (const [name, reference] of Object.entries(themeReferences)) {
-      const actual = distance(colors.base, reference)
-      if (actual < 0.03)
-        advisories.push({
-          flavor,
-          rule: 'theme-proximity',
-          pair: `base/${name} ${reference}`,
-          actual,
-          minimum: 0.03,
-        })
+    for (const { rule, colors: compared, references, minimum, level, darkOnly } of identityRules) {
+      if (darkOnly && flavor === 'daybreak') continue
+      for (const name of compared) {
+        for (const [label, reference] of Object.entries(references)) {
+          const actual = distance(colors[name], reference)
+          if (actual >= minimum) continue
+          const finding = {
+            flavor,
+            rule,
+            pair: `${name}/${label === reference ? reference : `${label} ${reference}`}`,
+            actual,
+            minimum,
+          }
+          ;(level === 'fail' ? failures : advisories).push(finding)
+        }
+      }
     }
     for (const name of colorNames)
       rows.push({

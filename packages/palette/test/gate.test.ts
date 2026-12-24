@@ -10,14 +10,13 @@ test.each(flavorNames)('%s satisfies every contrast and identity rule', (flavor)
   )
 })
 
-test('bad fixture reports the exact independent broken rule names', () => {
+test('bad fixture reports the exact independent broken contrast and distance rules', () => {
   const failures = evaluatePalette(badPalette).failures.filter(
-    (failure) => failure.flavor === 'midnight',
+    ({ flavor, rule }) => flavor === 'midnight' && /-(contrast|distance)$/.test(rule),
   )
   expect([...new Set(failures.map((failure) => failure.rule))].sort()).toEqual([
     'accent-contrast',
     'accent-distance',
-    'game-identity',
     'onAccent-contrast',
     'overlay0-contrast',
     'overlay1-contrast',
@@ -34,14 +33,6 @@ test('bad fixture reports the exact independent broken rule names', () => {
       minimum: 0.06,
     }),
   )
-  expect(failures).toContainEqual(
-    expect.objectContaining({
-      rule: 'game-identity',
-      pair: 'laser/#ff003c',
-      actual: 0,
-      minimum: 0.07,
-    }),
-  )
 })
 
 test('check CLI exits 1 for the bad fixture and prints its rule failures', () => {
@@ -51,7 +42,6 @@ test('check CLI exits 1 for the bad fixture and prints its rule failures', () =>
     encoding: 'utf8',
   })
   expect(result.status, result.stderr).toBe(1)
-  expect(result.stdout).toContain('FAIL midnight game-identity laser/#ff003c')
   expect(result.stdout).toContain('FAIL midnight text-contrast text/base')
 })
 
@@ -116,29 +106,6 @@ test.each([
     )
   },
 )
-
-test('brand and popular theme proximity are advisory only', () => {
-  const proposed = {
-    ...palette,
-    midnight: { ...palette.midnight, base: '#262335', plasma: '#22d8e2' },
-  }
-  const result = evaluatePalette(proposed)
-  expect(result.advisories).toContainEqual({
-    flavor: 'midnight',
-    rule: 'brand-proximity',
-    pair: 'plasma/#22d8e2',
-    actual: 0,
-    minimum: 0.03,
-  })
-  expect(result.advisories).toContainEqual({
-    flavor: 'midnight',
-    rule: 'theme-proximity',
-    pair: 'base/Synthwave84 #262335',
-    actual: 0,
-    minimum: 0.03,
-  })
-  expect(result.failures.some(({ rule }) => rule.endsWith('-proximity'))).toBe(false)
-})
 
 test('evaluation leaves its input untouched and reports signed informational APCA', () => {
   const before = JSON.stringify(palette)

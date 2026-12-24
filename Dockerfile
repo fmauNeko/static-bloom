@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-# Two images from one build, both listening on port 8080: the docs (apps/docs) at / and the
-# playground (apps/playground) at /playground/ served by unprivileged nginx, the default target,
-# and the MCP server (@static-bloom/cli) at /mcp, the `mcp` target. deploy/kubernetes is a
-# Kustomize base for both.
+# Two images from one build, both listening on port 8080: the site served by unprivileged nginx, the
+# default target, with the docs (apps/docs) at / and, for Static Bloom, the playground at
+# /playground/; and the MCP server (@static-bloom/cli) at /mcp, the `mcp` target. deploy/ has the
+# Kustomize files for both.
 #
 #   docker build --build-arg SITE_URL=https://static-bloom.example.com -t static-bloom .
 #   docker run --rm -p 8080:8080 static-bloom
@@ -32,7 +32,10 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
 COPY tsconfig.base.json ./
 COPY packages ./packages
 COPY apps ./apps
-RUN pnpm build && pnpm --filter playground build
+RUN pnpm build
+# theme:static-bloom
+RUN pnpm --filter playground build
+# /theme
 
 # The MCP server's files: @static-bloom/cli with its production dependencies alone, at the path the
 # mcp stage runs them from.
@@ -51,21 +54,23 @@ LABEL org.opencontainers.image.title="Static Bloom MCP server" \
       org.opencontainers.image.description="The Static Bloom docs over the Model Context Protocol, at /mcp" \
       org.opencontainers.image.url="https://github.com/fmauNeko/static-bloom" \
       org.opencontainers.image.source="https://github.com/fmauNeko/static-bloom" \
-      org.opencontainers.image.licenses="LicenseRef-Proprietary"
+      org.opencontainers.image.licenses="MIT"
 COPY --from=mcp-files /app /app
 USER node
 EXPOSE 8080
 CMD ["node", "/app/dist/cli.js", "mcp", "--http", "--host", "0.0.0.0"]
 
 FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
-LABEL org.opencontainers.image.title="Static Bloom docs and playground" \
-      org.opencontainers.image.description="The Static Bloom docs at / and playground at /playground/" \
+LABEL org.opencontainers.image.title="Static Bloom docs" \
+      org.opencontainers.image.description="The Static Bloom documentation site" \
       org.opencontainers.image.url="https://github.com/fmauNeko/static-bloom" \
       org.opencontainers.image.source="https://github.com/fmauNeko/static-bloom" \
-      org.opencontainers.image.licenses="LicenseRef-Proprietary"
+      org.opencontainers.image.licenses="MIT"
 # The entrypoint's config helpers have nothing to do here and cannot write a read-only root
 # filesystem anyway; keep their notices out of the logs.
 ENV NGINX_ENTRYPOINT_QUIET_LOGS=1
 COPY --chmod=644 deploy/nginx.conf /etc/nginx/nginx.conf
 COPY --from=docs /repo/apps/docs/dist /usr/share/nginx/static-bloom
+# theme:static-bloom
 COPY --from=build /repo/apps/playground/dist /usr/share/nginx/static-bloom/playground
+# /theme

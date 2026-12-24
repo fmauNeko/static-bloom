@@ -1,0 +1,201 @@
+name: Container image of a theme
+
+# Builds the site image and the MCP server image of one theme for amd64 and arm64. Pull requests only
+# build them. On main they are pushed to GHCR, then the pin job writes their names, tags and digests
+# into the theme's kustomization, which Argo CD deploys.
+on:
+  workflow_call:
+    inputs:
+      theme:
+        description: The name of the theme, and of its images.
+        type: string
+        required: true
+      context:
+        description: The Docker build context. For a generated theme, the folder pnpm theme writes.
+        type: string
+        required: true
+      kustomization:
+        description: The file that pins the images.
+        type: string
+        required: true
+
+permissions: {}
+
+env:
+  IMAGE: ghcr.io/fmauneko/${{ inputs.theme }}
+  MCP_IMAGE: ghcr.io/fmauneko/${{ inputs.theme }}-mcp
+
+jobs:
+  image:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      digest: ${{ steps.build.outputs.digest }}
+      mcp-digest: ${{ steps.mcp.outputs.digest }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Version
+        id: version
+        run: |
+          echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Generate the theme
+        if: inputs.theme != 'static-bloom'
+        run: node scripts/theme.ts "$THEME"
+        env:
+          THEME: ${{ inputs.theme }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GHCR
+        if: github.event_name == 'push'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # The Node stages run once on the runner's platform and the runtime stages have no RUN step,
+      # so both platforms build without QEMU.
+      - name: Build and push the site
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ inputs.context }}
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name == 'push' }}
+          tags: ${{ env.IMAGE }}:${{ steps.version.outputs.tag }}
+          # The Dockerfile sets the title, description, url, source and licenses labels.
+          labels: |
+            org.opencontainers.image.created=${{ steps.version.outputs.created }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.tag }}
+          cache-from: type=gha,scope=${{ inputs.theme }}
+          cache-to: ${{ github.event_name == 'push' && format('type=gha,mode=max,scope={0}', inputs.theme) || '' }}
+
+      # latest is what docker run takes by default: like the hosted server, it serves the docs of main.
+      - name: Build and push the MCP server
+        id: mcp
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ inputs.context }}
+          target: mcp
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ${{ env.MCP_IMAGE }}:${{ steps.version.outputs.tag }}
+            ${{ env.MCP_IMAGE }}:latest
+          labels: |
+            org.opencontainers.image.created=${{ steps.version.outputs.created }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.tag }}
+          cache-from: type=gha,scope=${{ inputs.theme }}
+
+  pin:
+    needs: image
+    if: github.event_name == 'push'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # Commits through the GraphQL API: no checkout, a verified commit, and (like every
+      # GITHUB_TOKEN commit) no new workflow run.
+      - name: Pin the images
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          THEME: ${{ inputs.theme }}
+          KUSTOMIZATION: ${{ inputs.kustomization }}
+          TAG: ${{ needs.image.outputs.tag }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+          MCP_DIGEST: ${{ needs.image.outputs.mcp-digest }}
+        run: |
+          set -euo pipefail
+          path=$KUSTOMIZATION
+          for digest in "$DIGEST" "$MCP_DIGEST"; do
+            if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+              echo "::error::The build did not report an image digest"
+              exit 1
+            fi
+          done
+          # Prints how $2 relates to $1 (ahead, behind, identical or diverged), or "missing" when
+          # GitHub knows no such commit. Any other API error stops the job.
+          compare() {
+            if gh api "repos/$GITHUB_REPOSITORY/compare/$1...$2" --jq .status 2> compare-error.txt; then
+              return
+            fi
+            if grep -q 'HTTP 404' compare-error.txt; then
+              echo missing
+            else
+              cat compare-error.txt >&2
+              return 1
+            fi
+          }
+          for attempt in 1 2 3 4 5; do
+            # Every check below runs against this exact main commit, and the pin commit is only
+            # created on top of it (expectedHeadOid): if main moves in between, the attempt starts over.
+            head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+            # A force-push can drop the commit this run built: only pin commits that main contains.
+            on_main=$(compare "$GITHUB_SHA" "$head")
+            if [[ ! "$on_main" =~ ^(ahead|identical)$ ]]; then
+              echo "main no longer contains $GITHUB_SHA ($on_main), so $TAG is not pinned"
+              exit 0
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=$head" --jq .content | base64 -d > before.yaml
+            cp before.yaml after.yaml
+            for name in static-bloom static-bloom-mcp; do
+              if [ "$(name=$name yq '[.images[] | select(.name == strenv(name))] | length' after.yaml)" != 1 ]; then
+                echo "::error::$path has no single $name image entry"
+                exit 1
+              fi
+            done
+            # Builds run in parallel and can finish out of order: keep a newer pin that main still
+            # contains. A pin main no longer contains gets replaced.
+            pinned=$(yq '.images[] | select(.name == "static-bloom") | .newTag' after.yaml)
+            if [[ "$pinned" =~ ^sha-[0-9a-f]{7}$ ]]; then
+              pinned_on_main=$(compare "${pinned#sha-}" "$head")
+              if [[ "$pinned_on_main" =~ ^(ahead|identical)$ ]]; then
+                order=$(compare "${pinned#sha-}" "$GITHUB_SHA")
+                if [ "$order" = behind ]; then
+                  echo "main already pins $pinned, which is newer than $TAG"
+                  exit 0
+                fi
+              fi
+            fi
+            yq -i '(.images[] | select(.name == "static-bloom")) |= (.newName = strenv(IMAGE) | .newTag = strenv(TAG) | .digest = strenv(DIGEST)) |
+              (.images[] | select(.name == "static-bloom-mcp")) |= (.newName = strenv(MCP_IMAGE) | .newTag = strenv(TAG) | .digest = strenv(MCP_DIGEST))' after.yaml
+            if cmp -s before.yaml after.yaml; then
+              echo "$path already pins $TAG"
+              exit 0
+            fi
+            if jq -n --arg repo "$GITHUB_REPOSITORY" --arg head "$head" --arg path "$path" \
+              --arg headline "chore(deploy): pin the $THEME images to $TAG" \
+              --arg contents "$(base64 -w0 after.yaml)" \
+              '{query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+                variables: {input: {branch: {repositoryNameWithOwner: $repo, branchName: "main"},
+                  expectedHeadOid: $head, message: {headline: $headline},
+                  fileChanges: {additions: [{path: $path, contents: $contents}]}}}}' \
+              | gh api graphql --input - --jq .data.createCommitOnBranch.commit.oid > commit.txt 2> error.txt; then
+              echo "Pinned $TAG in $(cat commit.txt)"
+              exit 0
+            fi
+            # GitHub refuses the commit when main no longer points to $head, and it has reworded that
+            # refusal before: retry whenever main moved, and fail on any other error.
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$head" ]; then
+              cat error.txt >&2
+              exit 1
+            fi
+            echo "::warning::main moved during attempt $attempt, retrying"
+          done
+          echo "::error::Could not pin $TAG after 5 attempts"
+          exit 1

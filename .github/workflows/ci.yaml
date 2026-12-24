@@ -1,8 +1,10 @@
 name: CI
 
-# The gates every change has to pass before it merges: the Prettier check, the build, the type
-# checks (astro check on the docs and vue-tsc on the playground included), the tests (the Vue suite
-# runs in headless Chromium), the palette contrast gate, and the docs and playground builds.
+# The gates every change has to pass before it merges, for Static Bloom and for the Nyxwire that
+# `pnpm theme` generates from it: the Prettier check, the build, the type checks (astro check on the
+# docs and vue-tsc on the playground included), the tests (the Vue suite runs in headless Chromium),
+# the palette contrast gate, and the docs and playground builds. Pull requests can come from anyone,
+# so every job of this repository runs on GitHub's runners.
 on:
   pull_request:
   push:
@@ -18,11 +20,19 @@ concurrency:
 
 jobs:
   gates:
-    name: Gates
-    runs-on: arc-static-bloom
+    name: Gates (${{ matrix.theme }})
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - theme: static-bloom
+            directory: .
+          - theme: nyxwire
+            directory: .themes/nyxwire
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,21 +45,36 @@ jobs:
         with:
           node-version: 26
           cache: pnpm
+      - name: Generate the theme
+        if: matrix.theme != 'static-bloom'
+        run: node scripts/theme.ts "$THEME"
+        env:
+          THEME: ${{ matrix.theme }}
       - name: Install
         run: pnpm install --frozen-lockfile
+        working-directory: ${{ matrix.directory }}
+      # The generated files are the formatted source with other names in it.
       - name: Format check
+        if: matrix.theme == 'static-bloom'
         run: pnpm format:check
       - name: Install Chromium for the Vue tests
-        run: pnpm --filter @static-bloom/vue exec playwright install --with-deps chromium
+        run: pnpm --filter "./packages/vue" exec playwright install --with-deps chromium
+        working-directory: ${{ matrix.directory }}
       - name: Build
         run: pnpm build
+        working-directory: ${{ matrix.directory }}
       - name: Type check
         run: pnpm typecheck
+        working-directory: ${{ matrix.directory }}
       - name: Test
         run: pnpm test
+        working-directory: ${{ matrix.directory }}
       - name: Contrast gate
         run: pnpm check:contrast
+        working-directory: ${{ matrix.directory }}
       - name: Build the docs
         run: pnpm build:docs
+        working-directory: ${{ matrix.directory }}
       - name: Build the playground
+        if: matrix.theme == 'static-bloom'
         run: pnpm build:playground

@@ -1,0 +1,37 @@
+---
+/*
+  Landing page for Patchbay, a fictional relay-network product, outside Starlight: the
+  @nyxwire/astro Layout in standalone mode. This app does not use the nyxwire() integration
+  (the Starlight plugin's ThemeProvider runs the flavor runtime on docs pages only), so this page
+  adds FlavorScript to the head and imports its styles itself. Each section is a component in
+  src/components/showcase/.
+*/
+import '@nyxwire/css'
+import '../styles/showcase.css'
+import Layout from '@nyxwire/astro/components/Layout.astro'
+import FlavorScript from '@nyxwire/astro/components/FlavorScript.astro'
+import Capabilities from '../components/showcase/Capabilities.astro'
+import Console from '../components/showcase/Console.astro'
+import Hero from '../components/showcase/Hero.astro'
+import Install from '../components/showcase/Install.astro'
+import Relays from '../components/showcase/Relays.astro'
+import ShowcaseFooter from '../components/showcase/ShowcaseFooter.astro'
+import ShowcaseHeader from '../components/showcase/ShowcaseHeader.astro'
+---
+
+<Layout
+  title="Patchbay · Nyxwire showcase"
+  description="A landing page for Patchbay, a fictional control plane for relay networks, built with the Nyxwire Astro layout, CSS components, Tailwind utilities and Vue islands."
+>
+  <FlavorScript slot="head" />
+  <link slot="head" rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <ShowcaseHeader />
+  <main id="main">
+    <Hero />
+    <Capabilities />
+    <Relays />
+    <Console />
+    <Install />
+  </main>
+  <ShowcaseFooter />
+</Layout>

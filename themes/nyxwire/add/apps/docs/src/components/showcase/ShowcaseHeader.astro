@@ -1,0 +1,148 @@
+---
+import HeaderFlavor from './HeaderFlavor.vue'
+import ShowcaseIcon from './ShowcaseIcon.vue'
+
+const links = [
+  { href: '#routing', label: 'Routing' },
+  { href: '#relays', label: 'Relays' },
+  { href: '#console', label: 'Console' },
+  { href: '#install', label: 'Install' },
+]
+---
+
+<a class="skip nw-btn nw-btn-sm" href="#main">Skip to content</a>
+<p class="notice">
+  Showcase: Patchbay is a fictional product, built with the <code>@nyxwire/astro</code> layout, the CSS components
+  and Vue islands. <a class="nw-link" href="/">Back to the docs</a>
+</p>
+<header class="header">
+  <div class="nw-container bar">
+    <a class="brand" href="#main">
+      <ShowcaseIcon name="brand" />
+      <span>PATCHBAY</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <HeaderFlavor client:load />
+  </div>
+</header>
+
+<style>
+  .skip {
+    position: absolute;
+    inset-block-start: var(--nw-space-2);
+    inset-inline-start: var(--nw-space-2);
+    z-index: var(--nw-z-overlay);
+    transform: translateY(-200%);
+  }
+
+  .skip:focus-visible {
+    transform: none;
+  }
+
+  .notice {
+    margin: 0;
+    padding: var(--nw-space-2) var(--nw-container-pad);
+    font-size: var(--nw-text-xs);
+    text-align: center;
+    color: var(--nw-fg-muted);
+    background-color: var(--nw-canvas-sunken);
+    border-block-end: 1px solid var(--nw-line);
+  }
+
+  .header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--nw-z-sticky);
+    background-color: var(--nw-glass);
+    backdrop-filter: blur(var(--nw-blur-md));
+    border-block-end: 1px solid var(--nw-line);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nw-space-1) var(--nw-space-6);
+    padding-block: var(--nw-space-2);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nw-space-2);
+    margin-inline-end: auto;
+    font-family: var(--nw-font-display);
+    font-size: var(--nw-text-lg);
+    font-weight: 700;
+    color: var(--nw-fg);
+    text-decoration: none;
+  }
+
+  .brand :global(svg) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--nw-primary);
+  }
+
+  /* The links take a row of their own below the brand on a phone. */
+  nav {
+    order: 1;
+    inline-size: 100%;
+  }
+
+  .links {
+    display: flex;
+    gap: var(--nw-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.25rem;
+    padding-inline: var(--nw-space-3);
+    font-size: var(--nw-text-sm);
+    font-weight: 500;
+    color: var(--nw-fg-muted);
+    text-decoration: none;
+    border-radius: var(--nw-radius-md);
+    transition: color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+
+  .links li:first-child a {
+    margin-inline-start: calc(-1 * var(--nw-space-3));
+  }
+
+  .links a:hover {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel-hover);
+  }
+
+  @media (min-width: 48rem) {
+    .brand {
+      margin-inline-end: 0;
+    }
+
+    nav {
+      order: 0;
+      inline-size: auto;
+      margin-inline-end: auto;
+    }
+
+    .links li:first-child a {
+      margin-inline-start: 0;
+    }
+  }
+</style>

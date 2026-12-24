@@ -1,0 +1,274 @@
+---
+/* Three capabilities in a 7 + 5 / 12 bento. Each card previews its operation with a CSS component:
+   a description list, a progress bar and a list of hops. */
+import ShowcaseIcon from './ShowcaseIcon.vue'
+
+const route = [
+  { term: 'From', detail: 'eu-west ingress' },
+  { term: 'Relays', detail: 'fra-01, then ams-02' },
+  { term: 'Fallback', detail: 'lhr-03' },
+]
+
+const drain = { relay: 'ams-02', moved: 1284, total: 1900 }
+
+const hops = [
+  { name: 'ingress', ms: 2 },
+  { name: 'fra-01', ms: 4 },
+  { name: 'lhr-03', ms: 9 },
+  { name: 'origin', ms: 21 },
+]
+const elapsed = hops.reduce((sum, hop) => sum + hop.ms, 0)
+
+const count = new Intl.NumberFormat('en-US')
+---
+
+<section class="showcase-section" id="routing" aria-labelledby="routing-title">
+  <div class="nw-container">
+    <div class="showcase-head">
+      <h2 class="nw-h2" id="routing-title">Declare. Drain. Trace.</h2>
+      <p>Three operations cover a relay's whole life in the network. The figures in the cards are sample data.</p>
+    </div>
+    <div class="bento">
+      <article class="nw-card nw-card-lg declare">
+        <div class="nw-card-body content">
+        <h3 class="nw-card-title title">
+          <ShowcaseIcon name="declare" />
+          Declare routes
+        </h3>
+        <p class="body">
+          A route is a short text file: where traffic enters, which relays carry it and where it falls back. Apply it
+          and every relay converges on the same plan.
+        </p>
+        <div class="sample">
+          <p class="filename">edge-eu.route</p>
+          <dl class="fields">
+            {
+              route.map((field) => (
+                <>
+                  <dt>{field.term}</dt>
+                  <dd>{field.detail}</dd>
+                </>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+      </article>
+      <article class="nw-card nw-card-lg drain">
+        <div class="nw-card-body content">
+        <h3 class="nw-card-title title">
+          <ShowcaseIcon name="drain" />
+          Drain relays
+        </h3>
+        <p class="body">
+          Take a relay out for maintenance. Its sessions move to the next relay in the route before it stops accepting
+          traffic.
+        </p>
+        <div class="sample">
+          <div class="progress">
+            <span id="drain-label">Draining {drain.relay}</span>
+            <span class="moved">
+              {count.format(drain.moved)} of {count.format(drain.total)} sessions
+            </span>
+          </div>
+          <progress class="nw-progress" value={drain.moved} max={drain.total} aria-labelledby="drain-label"></progress>
+        </div>
+      </div>
+      </article>
+      <article class="nw-card nw-card-lg trace">
+        <div class="nw-card-body content">
+        <div class="nw-stack nw-stack-3">
+          <h3 class="nw-card-title title">
+            <ShowcaseIcon name="trace" />
+            Trace hops
+          </h3>
+          <p class="body">
+            Every request records each relay it crossed and the time it spent there, so a slow route points at one hop.
+          </p>
+        </div>
+        <div class="sample">
+          <ol class="hops" aria-label={`Hops of request 8f2c, ${elapsed} ms in total`}>
+            {
+              hops.map((hop) => (
+                <li>
+                  <span class="hop-name">{hop.name}</span>
+                  <span class="hop">{hop.ms} ms</span>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="caption">Request 8f2c crossed four hops in {elapsed} ms.</p>
+        </div>
+      </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nw-space-6);
+  }
+
+  /* The copy takes the free row, so the previews of two cards in a row share a baseline. */
+  .content {
+    display: grid;
+    gap: var(--nw-space-4);
+  }
+
+  .declare .content,
+  .drain .content {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: var(--nw-space-2);
+    font-size: var(--nw-text-xl);
+  }
+
+  .title :global(svg) {
+    flex: none;
+    inline-size: var(--nw-space-5);
+    block-size: var(--nw-space-5);
+    color: var(--nw-primary);
+  }
+
+  .body {
+    max-inline-size: 60ch;
+    margin: 0;
+    font-size: var(--nw-text-base);
+    color: var(--nw-fg-muted);
+  }
+
+  .sample {
+    display: grid;
+    gap: var(--nw-space-3);
+    padding-block-start: var(--nw-space-4);
+    border-block-start: 1px solid var(--nw-line);
+  }
+
+  .filename,
+  .hop {
+    font-family: var(--nw-font-mono);
+    color: var(--nw-fg-muted);
+  }
+
+  .filename {
+    margin: 0;
+    font-size: var(--nw-text-xs);
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--nw-space-1) var(--nw-space-6);
+    margin: 0;
+  }
+
+  .fields dt {
+    color: var(--nw-fg-muted);
+  }
+
+  .fields dd {
+    margin: 0;
+  }
+
+  .progress {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--nw-space-1) var(--nw-space-4);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+  }
+
+  .moved {
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-fg-muted);
+  }
+
+  /* One wire from ingress to origin, with a diamond at each hop. */
+  .hops {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hops li {
+    position: relative;
+    display: grid;
+    gap: var(--nw-space-1);
+    padding-block-start: var(--nw-space-6);
+  }
+
+  .hops li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-start: 0.125rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    background-color: var(--nw-primary);
+    box-shadow: var(--nw-glow-sm);
+    rotate: 45deg;
+  }
+
+  .hops li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline: 1rem 0.25rem;
+    border-block-start: 1px solid var(--nw-line-strong);
+  }
+
+  .hop-name {
+    font-weight: 600;
+  }
+
+  .hop {
+    font-size: var(--nw-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .caption {
+    margin: 0;
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-muted);
+  }
+
+  @media (min-width: 56rem) {
+    .bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .declare {
+      grid-column: span 7;
+    }
+
+    .drain {
+      grid-column: span 5;
+    }
+
+    .trace {
+      grid-column: 1 / -1;
+    }
+
+    .trace .content {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      column-gap: var(--nw-space-12);
+    }
+
+    /* Beside the copy the preview needs no rule: the column gap separates the two. */
+    .trace .sample {
+      padding-block-start: 0;
+      border-block-start: 0;
+    }
+  }
+</style>

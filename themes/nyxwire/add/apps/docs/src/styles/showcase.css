@@ -1,0 +1,76 @@
+/* Showcase page, outside Starlight. The page imports the full @nyxwire/css bundle (tokens, fonts,
+   reset, components, utilities); this file adds Tailwind's theme and utilities for the layout
+   classes and for the Vue islands, then the few rules every section of the page shares. Tailwind's
+   preflight stays out: the bundle's base layer is the reset. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@nyxwire/tailwind/theme.css';
+@import '@nyxwire/vue/tailwind.css';
+
+@layer base {
+  :root {
+    /* One gutter for .nw-container and the full-bleed bars, so their content edges line up. */
+    --nw-container-pad: clamp(var(--nw-space-4), 4vw, var(--nw-space-8));
+    /* Anchor targets and focused controls stop below the sticky bar, not under it. */
+    scroll-padding-block-start: var(--nw-space-20);
+  }
+
+  /* Tailwind's preflight is not loaded on this page (the bundle's base layer is the reset), so the
+     native button chrome has to be cleared here: the Vue recipes style buttons but do not reset
+     their background, border or padding. Component classes override these in the cascade. */
+  :where(button, [type='button'], [type='submit'], [type='reset']) {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .showcase-section {
+    padding-block: var(--nw-space-16);
+  }
+
+  .showcase-section-sunken {
+    background-color: var(--nw-canvas-subtle);
+    border-block: 1px solid var(--nw-line);
+  }
+
+  /* A section heading sits closer to the content it introduces than to the section above it. */
+  .showcase-head {
+    display: grid;
+    gap: var(--nw-space-3);
+    max-inline-size: 60ch;
+    margin-block-end: var(--nw-space-8);
+  }
+
+  .showcase-head p {
+    color: var(--nw-fg-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .showcase-section {
+      padding-block: var(--nw-space-20);
+    }
+  }
+
+  /* Arrival: the hero blocks rise in once, in reading order. The delay is not shortened by the
+     bundle's reduced-motion rule, so the whole animation is opt-in. */
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase-arrive {
+      animation: showcase-arrive var(--nw-duration-slower) var(--nw-ease-out) both;
+      animation-delay: calc(var(--showcase-order, 0) * 70ms);
+    }
+  }
+
+  @keyframes showcase-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(var(--nw-space-4));
+    }
+  }
+}

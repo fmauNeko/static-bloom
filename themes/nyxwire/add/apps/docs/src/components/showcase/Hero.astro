@@ -1,0 +1,99 @@
+---
+import StatusPanel from './StatusPanel.vue'
+import Topology from './Topology.astro'
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="backdrop nw-grid-bg" aria-hidden="true"></div>
+  <div class="mesh" aria-hidden="true">
+    <Topology />
+  </div>
+  <div class="nw-container inner">
+    <div class="copy">
+      <h1 class="nw-display-lg title showcase-arrive" id="hero-title">
+        Route every packet <span class="text-bloom accent">on purpose.</span>
+      </h1>
+      <p class="nw-lead lead showcase-arrive" style="--showcase-order: 1">
+        Patchbay is a control plane for private relay networks. Declare routes, drain relays and trace every hop from
+        one console.
+      </p>
+      <div class="nw-cluster showcase-arrive" style="--showcase-order: 2">
+        <a class="nw-btn nw-btn-lg" href="#install">Install the CLI</a>
+        <a class="nw-btn nw-btn-lg nw-btn-outline nw-btn-neutral" href="#console">Open the console</a>
+      </div>
+    </div>
+    <div class="showcase-arrive" style="--showcase-order: 3">
+      <StatusPanel client:load />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --mesh-height: 7rem;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: var(--nw-space-12) calc(var(--mesh-height) + var(--nw-space-6));
+    background-image: var(--nw-gradient-haze);
+    border-block-end: 1px solid var(--nw-line);
+  }
+
+  /* The circuit grid shows behind the status panel and fades out toward the copy. */
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    mask-image: radial-gradient(60rem 30rem at 85% 0%, black 15%, transparent 75%);
+  }
+
+  .mesh {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    block-size: var(--mesh-height);
+    mask-image: linear-gradient(to top, black 40%, transparent);
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--nw-space-10);
+  }
+
+  .copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--nw-space-6);
+  }
+
+  /* Two lines beside the panel on desktop: the display role, capped one step lower. */
+  .title {
+    font-size: clamp(var(--nw-text-5xl), 1.4rem + 3vw, var(--nw-text-6xl));
+  }
+
+  /* text-bloom makes the glyphs transparent, so the glow is a filter, not a text-shadow. */
+  .accent {
+    white-space: nowrap;
+    filter: var(--nw-glow-drop-sm);
+  }
+
+  .lead {
+    max-inline-size: 34rem;
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      --mesh-height: 11rem;
+
+      padding-block-start: var(--nw-space-20);
+    }
+
+    .inner {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--nw-space-12);
+    }
+  }
+</style>

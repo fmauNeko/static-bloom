@@ -1,0 +1,33 @@
+---
+/* Live components. Each island brings its own NwProvider; add Vue islands as new cells of the pair. */
+import CommandDeck from './CommandDeck.vue'
+import RouteConsole from './RouteConsole.vue'
+---
+
+<section class="showcase-section" id="console" aria-labelledby="console-title">
+  <div class="nw-container">
+    <div class="showcase-head">
+      <h2 class="nw-h2" id="console-title">Change a route from the console</h2>
+      <p>Both panels are live Vue islands. They run in your browser and deploy nothing.</p>
+    </div>
+    <div class="pair">
+      <RouteConsole client:visible />
+      <CommandDeck client:visible />
+    </div>
+  </div>
+</section>
+
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--nw-space-6);
+  }
+
+  @media (min-width: 56rem) {
+    .pair {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+</style>

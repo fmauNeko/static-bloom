@@ -82,8 +82,8 @@ jobs:
   publish:
     name: Publish to npm
     needs: select
-    # npm only trusts this workflow for packages that already exist: the first version of each is
-    # published by hand (see the README), then the NPM_TRUSTED_PUBLISHING variable turns this on.
+    # npm only trusts this workflow for packages that already exist: each one is reserved by hand (see
+    # the README), then the NPM_TRUSTED_PUBLISHING variable turns this on.
     if: needs.select.outputs.mode == 'publish' && vars.NPM_TRUSTED_PUBLISHING == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 30
@@ -101,7 +101,8 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-          cache: pnpm
+          # No cache: what gets published is built from a fresh install.
+          package-manager-cache: false
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Build and publish

@@ -186,15 +186,16 @@ Nyxwire was a repository of its own until version 0.1.2; its history is part of 
 
 Releases go through [Changesets](https://changesets.dev), and every package of both themes shares one version. Describe a change with `pnpm changeset`, for the `@static-bloom/*` packages it touches: Nyxwire's changelogs follow. On `main`, the release workflow ([`.github/workflows/release.yaml`](.github/workflows/release.yaml)) opens a "chore(release): version packages" pull request from the pending changesets, and merging it publishes the new version of both themes to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers): no npm token is stored, and every version carries provenance.
 
-npm only accepts a trusted publisher for a package that already exists, so a package's first version is published by hand, from a clean checkout of `main`:
+npm only accepts a trusted publisher for a package that already exists. Reserve a new package with an empty version, from a folder outside the repository, then let it trust the workflow:
 
 ```sh
 npm login
-pnpm release
+echo '{ "name": "@static-bloom/<package>", "version": "0.0.0-stage" }' > package.json
+npm publish --access public --tag stage
 npm trust github @static-bloom/<package> --repo fmauNeko/static-bloom --file release.yaml --allow-publish --yes
 ```
 
-The workflow's publish job waits for the `NPM_TRUSTED_PUBLISHING` repository variable: set it to `true` once every package has been published and trusts the workflow.
+Do the same for `@nyxwire/<package>`. A new trusted publisher expires after two days unless a release goes through it, so do this right before merging the version pull request. The workflow's publish job only runs while the `NPM_TRUSTED_PUBLISHING` repository variable is `true`.
 
 ## Container image
 

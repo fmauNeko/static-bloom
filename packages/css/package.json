@@ -55,8 +55,11 @@
   },
   "devDependencies": {
     "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/inter": "catalog:",
     "@fontsource-variable/jetbrains-mono": "catalog:",
+    "@fontsource-variable/martian-mono": "catalog:",
     "@fontsource-variable/oxanium": "catalog:",
+    "@fontsource-variable/space-grotesk": "catalog:",
     "@types/node": "catalog:",
     "lightningcss": "catalog:",
     "typescript": "catalog:",

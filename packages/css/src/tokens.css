@@ -1,16 +1,11 @@
 @import '@static-bloom/palette/css';
 @import './semantic.css';
+@import './brand.css';
 
 /* Non-color tokens (contract §3.3). Flavor-independent values live on :root; anything that
    reads a flavor-dependent var is re-declared on every flavor/accent scope. */
 @layer theme {
   :root {
-    /* Fonts */
-    --sb-font-display: 'Oxanium Variable', 'Oxanium', ui-sans-serif, system-ui, sans-serif;
-    --sb-font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
-    --sb-font-mono:
-      'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
-
     /* Type scale */
     --sb-text-2xs: 0.6875rem;
     --sb-text-xs: 0.75rem;
@@ -30,13 +25,6 @@
     --sb-leading-normal: 1.55;
     --sb-leading-relaxed: 1.7;
 
-    --sb-tracking-tighter: -0.02em;
-    --sb-tracking-tight: -0.01em;
-    --sb-tracking-normal: 0;
-    --sb-tracking-wide: 0.04em;
-    --sb-tracking-wider: 0.08em;
-    --sb-tracking-widest: 0.2em;
-
     /* Space (0.25rem grid). Fractional steps use a hyphen: 0-5 = 0.5, 1-5 = 1.5. */
     --sb-space-0: 0;
     --sb-space-px: 1px;
@@ -55,31 +43,11 @@
     --sb-space-20: 5rem;
     --sb-space-24: 6rem;
 
-    /* Radius */
-    --sb-radius-xs: 2px;
-    --sb-radius-sm: 4px;
-    --sb-radius-md: 6px;
-    --sb-radius-lg: 10px;
-    --sb-radius-xl: 14px;
-    --sb-radius-2xl: 20px;
-    --sb-radius-full: 9999px;
-
     /* Effects */
     --sb-blur-sm: 4px;
     --sb-blur-md: 12px;
     --sb-blur-lg: 24px;
     --sb-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-
-    /* Motion */
-    --sb-duration-instant: 75ms;
-    --sb-duration-fast: 150ms;
-    --sb-duration-base: 220ms;
-    --sb-duration-slow: 350ms;
-    --sb-duration-slower: 500ms;
-    --sb-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-    --sb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --sb-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-    --sb-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
 
     /* Z-index */
     --sb-z-dropdown: 1000;

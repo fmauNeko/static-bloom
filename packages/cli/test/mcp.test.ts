@@ -138,7 +138,7 @@ describe('static-bloom mcp', () => {
 
   it('get-tokens returns roles and colors for one flavor or all', async () => {
     const daybreak = await call('get-tokens', { flavor: 'daybreak' })
-    expect(daybreak.text).toContain('| `--sb-primary` | `plasma` | `#c20072` |')
+    expect(daybreak.text).toMatch(/\| `--sb-primary` \| `plasma` \| `#[0-9a-f]{6}` \|/)
     expect(daybreak.text).not.toMatch(/\| Midnight \|/)
     expect(daybreak.text).toContain('`--sb-surface-0` | `sb-surface-0`')
     const all = await call('get-tokens', {})

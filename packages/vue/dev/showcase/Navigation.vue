@@ -113,8 +113,7 @@ const objectives = ['Meet the fixer', 'Retrieve the shard', 'Leave the district'
           >
           <N.SbStepperDescription>{{
             ['Contact confirmed', 'Search the archive', 'Return to the safehouse'][index]
-          }}</N.SbStepperDescription
-          ><N.SbStepperSeparator v-if="index < 2" />
+          }}</N.SbStepperDescription><N.SbStepperSeparator v-if="index < 2" />
         </N.SbStepperItem>
         <div class="flex w-full flex-wrap gap-3 pt-4">
           <button
@@ -154,8 +153,7 @@ const objectives = ['Meet the fixer', 'Retrieve the shard', 'Leave the district'
           >
           <N.SbStepperDescription class="ps-12">{{
             index === 2 ? 'Unavailable until extraction' : 'Mission history'
-          }}</N.SbStepperDescription
-          ><N.SbStepperSeparator v-if="index < 2" />
+          }}</N.SbStepperDescription><N.SbStepperSeparator v-if="index < 2" />
         </N.SbStepperItem>
       </N.SbStepper>
     </section>
@@ -279,8 +277,7 @@ const objectives = ['Meet the fixer', 'Retrieve the shard', 'Leave the district'
           :key="job"
           class="flex items-center justify-between gap-4 p-4"
         >
-          <span>{{ job }}</span
-          ><span class="text-sm text-success">Open</span>
+          <span>{{ job }}</span><span class="text-sm text-success">Open</span>
         </li>
       </ul>
       <N.SbPagination v-model:page="jobsPage" :total="6" :items-per-page="2">
@@ -376,8 +373,7 @@ const objectives = ['Meet the fixer', 'Retrieve the shard', 'Leave the district'
             >
               <span class="me-4 font-mono text-fg-subtle">{{
                 String(index + 1).padStart(2, '0')
-              }}</span
-              >{{ job }} / Watson dispatch / awaiting a runner
+              }}</span>{{ job }} / Watson dispatch / awaiting a runner
             </li>
           </ul></N.SbScrollAreaViewport
         >

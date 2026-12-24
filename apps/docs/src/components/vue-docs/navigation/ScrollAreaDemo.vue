@@ -24,8 +24,7 @@ const dispatches = Array.from({ length: 20 }, (_, index) => ({
           <li v-for="item in dispatches" :key="item.id" class="px-4 py-2 text-sm text-fg-muted">
             <span class="me-3 tabular-nums text-fg-subtle">{{
               String(item.id).padStart(2, '0')
-            }}</span
-            >{{ item.text }}
+            }}</span>{{ item.text }}
           </li>
         </ul>
       </SbScrollAreaViewport>

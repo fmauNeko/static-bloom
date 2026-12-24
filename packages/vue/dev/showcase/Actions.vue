@@ -375,8 +375,9 @@ const externalHref = 'https://example.com'
               :selected="row.name === selectedRow"
               @click="selectedRow = row.name"
             >
-              <A.SbTableCell>{{ row.name }}</A.SbTableCell
-              ><A.SbTableCell>{{ row.role }}</A.SbTableCell
+              <A.SbTableCell>{{ row.name }}</A.SbTableCell><A.SbTableCell>{{
+                row.role
+              }}</A.SbTableCell
               ><A.SbTableCell>{{ row.status }}</A.SbTableCell>
             </A.SbTableRow>
           </A.SbTableBody>

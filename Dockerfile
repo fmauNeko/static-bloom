@@ -1,9 +1,11 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # Two images from one build, both listening on port 8080: the site served by unprivileged nginx, the
-# default target, with the docs (apps/docs) at / and, for Static Bloom, the playground at
-# /playground/; and the MCP server (@static-bloom/cli) at /mcp, the `mcp` target. deploy/ has the
-# Kustomize files for both.
+# default target, with the docs (apps/docs) at /; and the MCP server (@static-bloom/cli) at /mcp, the
+# `mcp` target. deploy/ has the Kustomize files for both.
+# theme:static-bloom
+# The site also has the playground (apps/playground) at /playground/.
+# /theme
 #
 #   docker build --build-arg SITE_URL=https://static-bloom.example.com -t static-bloom .
 #   docker run --rm -p 8080:8080 static-bloom

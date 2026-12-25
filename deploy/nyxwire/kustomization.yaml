@@ -40,8 +40,8 @@ images:
   - name: static-bloom-mcp
     newName: ghcr.io/fmauneko/nyxwire-mcp
     newTag: sha-f1a144b
-    digest: sha256:fa7da831aafaf85367161aecac5c7db7ee4116c3c86ac018bf87661a2f4c03d8
+    digest: sha256:0de178a1ed5c199bafb9f6dc40fdcaa35899014e0e112dc69b5e915d4d6d63d5
   - name: static-bloom
     newName: ghcr.io/fmauneko/nyxwire
     newTag: sha-f1a144b
-    digest: sha256:080232e421e3de87884d669a1351d1b61eb6660e669cc38f133a3cbde27a7e11
+    digest: sha256:5f11319bc876e5c20c8708a85e5e6b459f719e19182baa66070d6da649b280ab

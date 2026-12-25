@@ -6,24 +6,32 @@ kind: Kustomization
 resources:
   - ../base
 patches:
-  - target: {kind: Deployment, name: static-bloom}
+  - target:
+      kind: Deployment
+      name: static-bloom
     patch: |
       - { op: replace, path: /metadata/name, value: nyxwire }
       - { op: replace, path: /metadata/labels/app.kubernetes.io~1name, value: nyxwire }
       - { op: replace, path: /spec/selector/matchLabels/app.kubernetes.io~1name, value: nyxwire }
       - { op: replace, path: /spec/template/metadata/labels/app.kubernetes.io~1name, value: nyxwire }
-  - target: {kind: Service, name: static-bloom}
+  - target:
+      kind: Service
+      name: static-bloom
     patch: |
       - { op: replace, path: /metadata/name, value: nyxwire }
       - { op: replace, path: /metadata/labels/app.kubernetes.io~1name, value: nyxwire }
       - { op: replace, path: /spec/selector/app.kubernetes.io~1name, value: nyxwire }
-  - target: {kind: Deployment, name: static-bloom-mcp}
+  - target:
+      kind: Deployment
+      name: static-bloom-mcp
     patch: |
       - { op: replace, path: /metadata/name, value: nyxwire-mcp }
       - { op: replace, path: /metadata/labels/app.kubernetes.io~1name, value: nyxwire-mcp }
       - { op: replace, path: /spec/selector/matchLabels/app.kubernetes.io~1name, value: nyxwire-mcp }
       - { op: replace, path: /spec/template/metadata/labels/app.kubernetes.io~1name, value: nyxwire-mcp }
-  - target: {kind: Service, name: static-bloom-mcp}
+  - target:
+      kind: Service
+      name: static-bloom-mcp
     patch: |
       - { op: replace, path: /metadata/name, value: nyxwire-mcp }
       - { op: replace, path: /metadata/labels/app.kubernetes.io~1name, value: nyxwire-mcp }

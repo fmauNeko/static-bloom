@@ -1,6 +1,6 @@
 {
   "name": "@static-bloom/starlight",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Static Bloom's Starlight plugin: every docs surface, the code blocks and a four-flavor select in Static Bloom's identity.",
   "keywords": [
     "static-bloom",

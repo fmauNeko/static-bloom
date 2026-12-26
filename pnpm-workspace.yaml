@@ -14,7 +14,7 @@ catalog:
   vitest-browser-vue: 3.1.0
   playwright: 1.66.1
   axe-core: 4.14.1
-  typescript: 6.0.3
+  typescript: 7.1.2
   vue-tsc: 3.4.4
   vue-component-meta: 3.4.4
   tailwindcss: 4.3.5
@@ -49,7 +49,7 @@ catalog:
   '@changesets/cli': 3.2.0
 
 overrides:
-  typescript: 6.0.3
+  typescript: 7.1.2
   # @napi-rs/wasm-runtime accepts ^1 || ^2.0.0-alpha for both peers; without a pin pnpm pairs a
   # 2.0 beta runtime with a 1.x core, which crashes @astrojs/check on import.
   '@emnapi/core': 1.11.3

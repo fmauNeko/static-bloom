@@ -8,9 +8,9 @@ resources:
 images:
   - name: static-bloom-mcp
     newName: ghcr.io/fmauneko/static-bloom-mcp
-    newTag: sha-8c0ba7d
-    digest: sha256:3af14049442c2cb2158ffdb747993163dd23ebab8f5e5411a04da7f17bd580f8
+    newTag: sha-3dc6a90
+    digest: sha256:49807938075251df34ec04ff678290c182946281fc3899a65a0d3b9907f0e142
   - name: static-bloom
     newName: ghcr.io/fmauneko/static-bloom
-    newTag: sha-8c0ba7d
-    digest: sha256:8837184f56677143ae947f4d6619df6ac15746f7ec7ba65119c46ff6ff351651
+    newTag: sha-3dc6a90
+    digest: sha256:bb5e743b394a4c2a7895ec67be9a54f1eb15903af68ad86938b4767d5e24711c

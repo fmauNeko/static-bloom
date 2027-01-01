@@ -39,9 +39,9 @@ patches:
 images:
   - name: static-bloom-mcp
     newName: ghcr.io/fmauneko/nyxwire-mcp
-    newTag: sha-4343e75
-    digest: sha256:43be26d8f1dedfb84d5deba795a0d63721481455b280d08a772850b1ca473a48
+    newTag: sha-a12e08c
+    digest: sha256:7a6b66efac935fc2f78975bf9b4d2b42862d1aee849a02a83ca4c7fc3731ff62
   - name: static-bloom
     newName: ghcr.io/fmauneko/nyxwire
-    newTag: sha-4343e75
-    digest: sha256:f45f8ec130847f810a64a6370d4f76544b719889fcda256bfd0ea97f99caebc1
+    newTag: sha-a12e08c
+    digest: sha256:93c909a8772179db1bbf6f69d663bfa06b78078b03c010da52e3da456d2898cd

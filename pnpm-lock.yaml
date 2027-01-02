@@ -262,8 +262,8 @@ catalogs:
       specifier: 3.10.3
       version: 3.10.3
     reka-ui:
-      specifier: 2.12.0
-      version: 2.12.0
+      specifier: 2.13.1
+      version: 2.13.1
     tailwind-merge:
       specifier: 3.7.3
       version: 3.7.3
@@ -604,7 +604,7 @@ importers:
         version: 15.1.0(vue@3.5.48(typescript@6.0.3))
       reka-ui:
         specifier: 'catalog:'
-        version: 2.12.0(vue@3.5.48(typescript@6.0.3))
+        version: 2.13.1(vue@3.5.48(typescript@6.0.3))
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.7.3
@@ -3375,10 +3375,17 @@ packages:
   rehype-expressive-code@0.44.4:
     resolution: {integrity: sha512-TciCyvRGs1bAXsTr7ZtUksNBxj6gqvgD9yqJDOW/c/V3mkYglgwcjnY281nbYblGDUn+IhBT+HwQP6rT/OFwsw==}
 
-  reka-ui@2.12.0:
-    resolution: {integrity: sha512-MRH1Pn913Ddh/3z9AklI5AykWAkeCCkNcBBDRomCF6jW4liVlXUWwXLFYi8IgXWt7OAPO1wmOBMEvuO2Rgp9cw==}
+  reka-ui@2.13.1:
+    resolution: {integrity: sha512-jxo7iKQEtTOEkEubRCZBD/Zq/gXbkyJ7ttZPKeVc5fpCYoSWfcbvvmuHz0nogrCHwKgH6XDvF5nEleioXh8XCw==}
     peerDependencies:
+      '@nuxt/kit': '>=3.0.0'
+      '@nuxt/schema': '>=3.0.0'
       vue: '>= 3.5.22'
+    peerDependenciesMeta:
+      '@nuxt/kit':
+        optional: true
+      '@nuxt/schema':
+        optional: true
 
   remark-directive@4.0.0:
     resolution: {integrity: sha512-7sxn4RfF1o3izevPV1DheyGDD6X4c9hrGpfdUpm7uC++dqrnJxIZVkk7CoKqcLm0VUMAuOol7Mno3m6g8cfMuA==}
@@ -6997,7 +7004,7 @@ snapshots:
     dependencies:
       expressive-code: 0.44.4
 
-  reka-ui@2.12.0(vue@3.5.48(typescript@6.0.3)):
+  reka-ui@2.13.1(vue@3.5.48(typescript@6.0.3)):
     dependencies:
       '@floating-ui/vue': 2.0.2(vue@3.5.48(typescript@6.0.3))
       '@internationalized/date': 3.12.4
